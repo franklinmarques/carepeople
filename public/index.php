@@ -808,7 +808,28 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                        ; */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                             ; */
         font-size: 1.3rem;
     }
 
@@ -920,7 +941,28 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                        ; */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                             ; */
         font-size: 1.2rem;
     }
 
@@ -1220,7 +1262,28 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
 
 
 
-    <?php echo '#' . $color_front_end; ?>                                                                                                        ; */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <?php echo '#' . $color_front_end; ?>                                                                                                                             ; */
     }
 
 
@@ -1410,15 +1473,61 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
 
 </style>
 
-<audio id="background_music" autoplay>
-    <source src="<?= BASE_URL . 'assets/uploads/' . $background_music ?>" type="audio/mpeg">
+<audio id="background_music">
+    <source src="<?= $background_music ? BASE_URL . 'assets/uploads/' . $background_music : '' ?>" type="audio/mpeg">
     Seu navegador não suporta o elemento de áudio.
 </audio>
 
 <!--<button id="btnAudioBoasVindas" class="btn btn-link" onclick="executarAudioBoasVindas();"><i-->
 <!--            class="fa fa-file-audio-o"></i></button>-->
 
-<div class="contact-area mt-4">
+<?php
+
+$q = $pdo->prepare("SELECT * FROM tbl_partner 
+						   WHERE type = 2 AND is_active = 1 AND 
+						         (is_standard = 1 OR (city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0))
+						   ORDER BY is_standard ASC, id ASC
+							");
+$q->execute();
+$advertisers = $q->fetchAll();
+
+?>
+<div style="position: absolute; top: 128px; z-index: 1000; width: 100%">
+    <button id="btnModalBoasVindas" class="btn btn-sm btn-link" onclick="exibirModalBoasVindas();">
+        <i
+                class="fa fa-exclamation-circle"></i></button>
+    <button id="btnAudioBoasVindas" class="btn btn-sm btn-link float-right" onclick="executarAudioBoasVindas();"><i
+                class="fa fa-volume-up"></i></button>
+</div>
+<?php if (count($advertisers) > 0): ?>
+    <div class="advertiser py-0">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <div class="advertiser-carousel owl-carousel">
+                        <?php foreach ($advertisers as $adv): ?>
+                            <div class="item">
+                                <div class="photo">
+                                    <?php if ($adv['url'] == ''): ?>
+                                        <img src="<?= BASE_URL ?>assets/uploads/<?= $adv['photo'] ?>"
+                                             alt="<?= $adv['name'] ?>">
+                                    <?php else: ?>
+                                        <a href="<?= $adv['url'] ?>" target="_blank"><img
+                                                    src="<?= BASE_URL ?>assets/uploads/<?= $adv['photo'] ?>"
+                                                    alt="<?= $adv['name'] ?>"></a>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </div>
+            <hr class="m-1" style="border: 1px solid <?= '#' . ($color_front_end ?? 000) ?>;">
+        </div>
+    </div>
+<?php endif; ?>
+
+<div class="contact-area">
     <div class="container text-center">
         <!-- <hr class="mt-1 mb-1" style="border: 1px solid <?php // '#' . ($color_front_end ?? 000) ?>;"> -->
         <!-- <h3 class="how_to_it_works_title">O que é CarePeople?</h3> -->
@@ -1556,14 +1665,6 @@ foreach ($submenuPrivacy as $k => $submenu) {
     $submenu_index[2][] = $submenu;
 }
 
-$q = $pdo->prepare("SELECT * FROM tbl_partner 
-						   WHERE type = 2 AND is_active = 1 AND 
-						         (is_standard = 1 OR (city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0))
-						   ORDER BY is_standard ASC, id ASC
-							");
-$q->execute();
-$advertisers = $q->fetchAll();
-
 ?>
 
 
@@ -1625,33 +1726,6 @@ $advertisers = $q->fetchAll();
                 </div>
             </div>
         </form>
-    </div>
-<?php endif; ?>
-
-<?php if (count($advertisers) > 0): ?>
-    <div class="advertiser py-0">
-        <div class="container">
-            <div class="row">
-                <div class="col">
-                    <div class="advertiser-carousel owl-carousel">
-                        <?php foreach ($advertisers as $adv): ?>
-                            <div class="item">
-                                <div class="photo">
-                                    <?php if ($adv['url'] == ''): ?>
-                                        <img src="<?= BASE_URL ?>assets/uploads/<?= $adv['photo'] ?>"
-                                             alt="<?= $adv['name'] ?>">
-                                    <?php else: ?>
-                                        <a href="<?= $adv['url'] ?>" target="_blank"><img
-                                                    src="<?= BASE_URL ?>assets/uploads/<?= $adv['photo'] ?>"
-                                                    alt="<?= $adv['name'] ?>"></a>
-                                    <?php endif; ?>
-                                </div>
-                            </div>
-                        <?php endforeach; ?>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 <?php endif; ?>
 
@@ -2038,9 +2112,7 @@ $advertisers = $q->fetchAll();
                                 <li>Data: <?php echo str_replace('-', '/', $row['news_date']); ?></li>
                             </ul>
                             <div class="latest-pra">
-                                <p>
-                                    <?php echo substr($row['news_content'], 0, 120) . ' ...'; ?>
-                                </p>
+                                <?php echo substr($row['news_content'], 0, 120) . ' ...'; ?>
                                 <a href="<?php echo BASE_URL . 'news-single.php?id=' . $row['news_id']; ?>">Leia
                                     mais</a>
                             </div>
@@ -2106,6 +2178,71 @@ $advertisers = $q->fetchAll();
     </div>
 <?php endif; ?>
 
+<div id="modal_boas_vindas" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title"><span id="welcome_username" class="text-primary uppercase">Bem vindos ao portal CarePeole</span>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 18px;">Aqui você encontra:</p>
+                <ul>
+                    <li>
+                        Profissionais das áreas da saúde e cuidados pessoais;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        Produtos de saúde;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        Cadastra plantões e encontra vagas de plantões;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        Cadastra vagas e encontra vagas de emprego;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        Encontra dicas de especialistas em saúde;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        Encontra cursos gratuitos;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        E muito mais.
+                    </li>
+                </ul>
+                <p style="font-size: 18px;">Para acessar os serviços, basta se cadastrar e entrar.</p>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <div class="col">
+                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                                data-toggle="modal" data-target="#modal_register">Cadastre-se gratuitamente
+                        </button>
+                    </div>
+                    <div class="col">
+                        <button id="welcome_role" type="button" class="btn btn-default" data-dismiss="modal">
+                            Fechar
+                        </button>
+                        <br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <?php
 require_once('scripts_js.php');
@@ -2113,9 +2250,31 @@ require_once('scripts_js.php');
 
 <script>
 
-    $(document).ready(function () {
-        executarAudioBoasVindas(true);
-    });
+    function exibirModalBoasVindas() {
+        $('#modal_boas_vindas').modal('show');
+    }
+
+
+    function executarAudioBoasVindas(exibirModal = false) {
+        const background_music = document.getElementById('background_music');
+        if (background_music !== null) {
+            if (!background_music.paused) {
+                background_music.pause();
+                $('#btnAudioBoasVindas i').removeClass('fa-volume-off').addClass('fa-volume-up');
+            } else {
+                background_music.play();
+                $('#btnAudioBoasVindas i').removeClass('fa-volume-up').addClass('fa-volume-off');
+            }
+        }
+        /*let theme = sessionStorage.getItem('carepeople_welcome');
+        if (exibirModal && theme === null) {
+            setTimeout(function () {
+                $('#modal_boas_vindas').modal('show');
+                sessionStorage.setItem('carepeople_welcome', 'ok');
+            }, 5000);
+        }*/
+    }
+
 
     $('.cep').inputmask({'mask': '99999-999', 'greedy': false});
 

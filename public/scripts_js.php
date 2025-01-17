@@ -1,4 +1,9 @@
 <?php
+
+/**
+ * @var PDO $pdo
+ */
+
 $statement = $pdo->prepare("SELECT IF(CHAR_LENGTH(menu_url) > 0, CONCAT(menu_url, IF(LOCATE('#tab=', menu_url) = 0, '.php', '')), NULL) AS menu FROM tbl_menu WHERE menu_private_access = 1");
 $statement->execute();
 $menu_url = $statement->fetchAll(PDO::FETCH_ASSOC);
@@ -71,18 +76,6 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
             showError = function () {
             };
             navigator.geolocation.getCurrentPosition(showPosition, showError, {'enableHighAccuracy': true});
-        }
-    }
-
-    function executarAudioBoasVindas(exibirModal = false) {
-        const background_music = document.getElementById('background_music');
-        if (background_music !== null) {
-            background_music.play();
-        }
-        if (exibirModal) {
-            setTimeout(function () {
-                $('#modal_boas_vindas').modal('show');
-            }, 5000);
         }
     }
 

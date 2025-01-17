@@ -1618,8 +1618,13 @@ foreach ($result as $row) {
                                 <div class="form-group">
                                     <label for="" class="col-sm-4 control-label">Foto Existente</label>
                                     <div class="col-sm-8">
-                                        <img src="assets/uploads/<?= $user['photo'] ?>" class="existing-photo"
-                                             style="height:80px;" alt="">
+                                        <?php if ($user['photo']): ?>
+                                            <img src="assets/uploads/<?= $user['photo'] ?>" class="existing-photo"
+                                                 style="height:80px;" alt="">
+                                        <?php else: ?>
+                                            <img src="assets/uploads/no-photo1.jpg" class="existing-photo"
+                                                 style="height:80px;" alt="">
+                                        <?php endif; ?>
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -1665,71 +1670,7 @@ foreach ($result as $row) {
     </div>
 </div>
 
-<div id="modal_boas_vindas" class="modal fade" tabindex="-1" data-backdrop="static" role="dialog">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title"><span id="welcome_username" class="text-primary uppercase">Bem vindos ao portal CarePeole</span>
-                </h4>
-            </div>
-            <div class="modal-body">
-                <p style="font-size: 18px;">Aqui você encontra:</p>
-                <ul>
-                    <li>
-                        Profissionais das áreas da saúde e cuidados pessoais;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Produtos de saúde;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Cadastra plantões e encontra vagas de plantões;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Cadastra vagas e encontra vagas de emprego;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Encontra dicas de especialistas em saúde;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Encontra cursos gratuitos;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        E muito mais.
-                    </li>
-                </ul>
-                <p style="font-size: 18px;">Para acessar os serviços, basta se cadastrar e entrar.</p>
-            </div>
-            <div class="modal-footer">
-                <div class="row">
-                    <div class="col">
-                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                                data-toggle="modal" data-target="#modal_register">Cadastre-se gratuitamente
-                        </button>
-                    </div>
-                    <div class="col">
-                        <button id="welcome_role" type="button" class="btn btn-default" data-dismiss="modal">
-                            Fechar
-                        </button>
-                        <br>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
 <script>
     var logo = '<a href="<?= BASE_URL ?>"><img src="<?= BASE_URL ?>assets/uploads/<?= $logo ?>" alt=""></a>';
 </script>
+
