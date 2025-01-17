@@ -1,19 +1,19 @@
 <?php
 
+// Error Reporting Turn On
+//error_reporting(E_ALL);
+//ini_set('display_errors', 'On');
+ini_set('error_reporting', E_ALL);
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: *');
+header('Access-Control-Allow-Headers: *');
+header('Access-Control-Allow-Credentials: true');
+
 define('ROOT_PATH', dirname(__DIR__, 3));
 
 include ROOT_PATH . '/vendor/autoload.php';
 
 Dotenv\Dotenv::createImmutable(ROOT_PATH)->safeLoad();
-
-// Error Reporting Turn On
-error_reporting(E_ALL);
-ini_set('display_errors', 'On');
-//ini_set('error_reporting', E_ALL);
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: *');
-header('Access-Control-Allow-Headers: *');
-header('Access-Control-Allow-Credentials: true');
 
 // Setting up the time zone
 date_default_timezone_set('America/Sao_Paulo');
