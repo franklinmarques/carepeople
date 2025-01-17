@@ -1,0 +1,1629 @@
+<?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ * @var string $color_front_end
+ */
+
+// Getting the detailed data of a page from page slug
+$statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
+$statement->execute(array(1));
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+foreach ($result as $row) {
+    $banner = $row['banner'];
+    $status = $row['status'];
+}
+
+// If a page is not active, redirect the user while direct URL press
+if ($status == 'Inactive') {
+    header('location: ' . BASE_URL);
+    exit;
+}
+
+
+$statement = $pdo->prepare('SELECT state_code FROM tbl_states WHERE state_id = ?');
+$statement->execute([$_SESSION['user']['state_id'] ?? 'São Paulo']);
+$uf = $statement->fetch(PDO::FETCH_ASSOC)['state_code'] ?? null;
+
+$statement = $pdo->prepare('SELECT city_name FROM tbl_cities WHERE state_id = ? AND city_id = ?');
+$statement->execute([$_SESSION['user']['state_id'] ?? 'São Paulo', $_SESSION['user']['city_id'] ?? 'São Paulo']);
+$cidade = $statement->fetch(PDO::FETCH_ASSOC)['city_name'] ?? null;
+
+
+$statement = $pdo->prepare('SELECT state_code FROM tbl_states ORDER BY state_code');
+$statement->execute();
+$rowsEstados = $statement->fetchAll(PDO::FETCH_ASSOC);
+$buscaEstados = array_column($rowsEstados, 'state_code');
+
+
+$statement = $pdo->prepare("SELECT * FROM tbl_service WHERE category = 'Service' ORDER BY name ASC");
+$statement->execute();
+$serviceResult = $statement->fetchAll(PDO::FETCH_ASSOC);
+$buscaTipos = array_column($serviceResult, 'name', 'name');
+//$buscaTipos = [
+//    'Cuidador de adultos',
+//    'Cuidador de crianças',
+//    'Cuidador de gestantes',
+//    'Cuidador de idosos',
+//    'Cuidador para pós-cirúrgico',
+//    'Cuidador para Diabéticos',
+//    'Cuidador para Doença de Alzheimer',
+//    'Cuidador para Doença de Parkinson',
+//    'Cuidador para Limitações físicas',
+//    'Cuidador para Necessidades especiais',
+//    'Cuidador para Portadores de artrite',
+//    'Cuidador para Pós-parto',
+//    'Cuidador para Recém-nascidos',
+////    'Cuidador para Recuperação de cirurgia',
+//    'Cuidador para Recuperação de saúde',
+//    'Cuidador para Solidão',
+//    'Enfermeiro',
+//    'Auxiliar de Enfermagem',
+//    'Fisioterapeuta',
+//];
+
+$statement = $pdo->prepare("SELECT DISTINCT(name) FROM tbl_products ORDER BY name");
+$statement->execute();
+$companyProductsResult = $statement->fetchAll(PDO::FETCH_ASSOC);
+$buscaProdutos = array_column($companyProductsResult, 'name');
+
+$cat = $_GET['cat'] ?? 'professional';
+$prof = ($cat === 'professional' ? $_GET['prof'] ?? $_GET['kw'] ?? null : null);
+$prod = ($cat === 'product' ? $_GET['prod'] ?? null : null);
+$est = $_GET['est'] ?? $uf;
+$cid = $_GET['cid'] ?? $cidade;
+//$lc = $_GET['lc'] ?? null;
+$lc = null;
+$page = $cat == 'professional' ? ($_GET['p'] ?? 1) : 1;
+$minPage = 1;
+$maxPage = 1;
+$totalPages = 1;
+$queryString = http_build_query(array_filter(['prof' => $prof, 'prod' => $prod, 'est' => $est, 'cid' => $cid]));
+$url = BASE_URL . implode('?', ['contratar-cuidador.php', $queryString]);
+//$url = BASE_URL . "contratar-cuidador.php?prof={$prof}&lc={$lc}";
+
+
+$statement = $pdo->prepare('SELECT a.city_name 
+                                  FROM tbl_cities a
+                                  INNER JOIN tbl_states b ON b.state_id = a.state_id
+                                  LEFT JOIN tbl_states c ON c.state_id = b.state_id AND b.state_capital_id = a.city_id
+                                  WHERE b.state_code=? 
+                                  ORDER BY c.state_id DESC, a.city_name ASC');
+$statement->execute([$est]);
+$rowsCidades = $statement->fetchAll(PDO::FETCH_ASSOC);
+$buscaCidades = array_column($rowsCidades, 'city_name');
+
+
+$sqlProfessionals = "SELECT b.id, b.name, b.email, b.photo, d.state_code, e.city_name
+                     FROM tbl_professional_services a
+                     LEFT JOIN tbl_user b ON b.id = a.user_id
+                     LEFT JOIN tbl_service c ON c.id = a.service_id
+                     LEFT JOIN tbl_states d ON d.state_id = b.state_id
+                     LEFT JOIN tbl_cities e ON e.city_id = b.city_id
+                     WHERE ?";
+$whereProfessionals = [1];
+if ($est) {
+    $sqlProfessionals .= " AND d.state_code = ?";
+    $whereProfessionals[] = $est;
+}
+if ($cid) {
+    $sqlProfessionals .= " AND e.city_name = ?";
+    $whereProfessionals[] = $cid;
+}
+if ($prof) {
+    $sqlProfessionals .= " AND c.name LIKE ?";
+    $whereProfessionals[] = '%' . $prof . '%';
+}
+if ($prod) {
+    $sqlProfessionals .= " AND c.name LIKE ?";
+    $whereProfessionals[] = '%' . $prod . '%';
+}
+if ($lc) {
+//    $sqlProfessionals .= " AND (b.zip_code LIKE ? OR e.city_name LIKE ? OR b.neighborhood LIKE ?)";
+    $sqlProfessionals .= " AND b.neighborhood LIKE ?";
+//    $whereProfessionals[] = substr($lc, 0, 5) . '%';
+//    $whereProfessionals[] = '%' . $lc . '%';
+    $whereProfessionals[] = '%' . $lc . '%';
+}
+//elseif (!empty($_SESSION['user']['neighborhood'])) {
+//    $sqlProfessionals .= " AND b.neighborhood LIKE ?";
+//    $whereProfessionals[] = substr($_SESSION['user']['neighborhood'], 0, 5) . '%';
+//}
+$sqlProfessionals .= " GROUP BY b.id";
+
+$statement = $pdo->prepare($sqlProfessionals);
+$statement->execute($whereProfessionals);
+$totalProfessionals = $statement->rowCount();
+
+
+$limit = 10;
+$totalPages = ceil($totalProfessionals / $limit);
+$minPage = max(1, $totalPages - 4);
+$maxPage = min($page + 4, $totalPages);
+
+$sqlProfessionals .= ' LIMIT 10 OFFSET ' . (($page - 1) * $limit);
+
+$statement = $pdo->prepare($sqlProfessionals);
+$statement->execute($whereProfessionals);
+$rowsProfessionals = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+$idProfessionals = array_column($rowsProfessionals, 'id');
+$indexesProfessionals = implode(',', $idProfessionals);
+
+$sqlProfessionalServices = "SELECT a.user_id, c.name
+                            FROM tbl_professional_services a
+                            LEFT JOIN tbl_user b ON b.id = a.user_id
+                            LEFT JOIN tbl_service c ON c.id = a.service_id
+                            WHERE 1";
+if ($idProfessionals) {
+    $sqlProfessionalServices .= " AND b.id IN ({$indexesProfessionals})";
+}
+$sqlProfessionalServices .= " GROUP BY a.id";
+$statement = $pdo->prepare($sqlProfessionalServices);
+$statement->execute();
+$rowsProfessionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+$professionalServices = [];
+foreach ($rowsProfessionalServices as $rowProfessionalService) {
+    $professionalServices[$rowProfessionalService['user_id']][] = $rowProfessionalService['name'];
+}
+
+
+$sqlProfessionalExperiences = "SELECT a.user_id, a.description
+                               FROM tbl_professional_experiences a
+                               LEFT JOIN tbl_user b ON b.id = a.user_id
+                               WHERE ?";
+
+$whereProfessionalExperiences = [1];
+if ($idProfessionals) {
+    $whereProfessionalExperiences + $idProfessionals;
+    $sqlProfessionalExperiences .= " AND b.id IN ({$indexesProfessionals})";
+}
+$sqlProfessionalExperiences .= " GROUP BY a.id LIMIT 2";
+$statement = $pdo->prepare($sqlProfessionalExperiences);
+$statement->execute($whereProfessionalExperiences);
+$rowsProfessionalExperiences = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+$professionalExperiences = [];
+foreach ($rowsProfessionalExperiences as $rowProfessionalExperience) {
+    $professionalExperiences[$rowProfessionalExperience['user_id']][] = $rowProfessionalExperience['description'];
+}
+
+$availableProfessionals = [];
+foreach ($rowsProfessionals as $rowProfessional) {
+    $sevices = $professionalServices[$rowProfessional['id']];
+    $serviceLength = min(2, count($sevices) / 2 + (count($sevices) % 2));
+
+    $experiences = $professionalExperiences[$rowProfessional['id']] ?? [];
+
+    $availableProfessionals[$rowProfessional['id']] = [
+        'name' => $rowProfessional['name'],
+        'email' => $rowProfessional['email'],
+        'photo' => $rowProfessional['photo'],
+        'services1' => [$sevices[0] ?? null],
+        'services2' => [$sevices[1] ?? null],
+//        'services1' => array_slice($sevices, 0, $serviceLength),
+//        'services2' => array_slice($sevices, 1, $serviceLength),
+        'experiences' => $experiences,
+    ];
+}
+if (count($availableProfessionals) % 2 == 1) {
+    $availableProfessionals[] = [];
+}
+
+// =============================================================
+$page2 = $cat == 'product' ? ($_GET['p'] ?? 1) : 1;
+
+$sqlProviders = "SELECT b.id, b.name AS company, b.photo, b.company_url, b.phone,
+                        b.address, b.address_number, b.complement, b.neighborhood, d.city_name, c.state_code,
+                        GROUP_CONCAT(DISTINCT a.name ORDER BY aa.name, a.name SEPARATOR ', ') AS name
+                     FROM tbl_products a
+                     LEFT JOIN tbl_user b ON b.id = a.company_user_id
+                     LEFT JOIN tbl_products aa ON aa.company_user_id = a.company_user_id
+                     LEFT JOIN tbl_states c ON c.state_id = b.state_id
+                     LEFT JOIN tbl_cities d ON d.city_id = b.city_id
+                     WHERE ?";
+$whereProviders = [1];
+if ($est) {
+    $sqlProviders .= " AND c.state_code = ?";
+    $whereProviders[] = $est;
+}
+if ($cid) {
+    $sqlProviders .= " AND d.city_name = ?";
+    $whereProviders[] = $cid;
+}
+if ($prof) {
+    $sqlProviders .= " AND b.name LIKE ?";
+    $whereProviders[] = '%' . $prof . '%';
+}
+if ($prod) {
+    $sqlProviders .= " AND aa.name LIKE ?";
+    $whereProviders[] = '%' . $prod . '%';
+}
+if ($lc) {
+    $sqlProviders .= " AND b.neighborhood LIKE ?";
+    $whereProviders[] = '%' . $lc . '%';
+}
+$sqlProviders .= " GROUP BY b.id";
+
+$statement = $pdo->prepare($sqlProviders);
+$statement->execute($whereProviders);
+$totalProviders = $statement->rowCount();
+
+$limit2 = 10;
+$totalPages2 = ceil($totalProviders / $limit2);
+$minPage2 = max(1, $totalPages2 - 4);
+$maxPage2 = min($page2 + 4, $totalPages2);
+
+$sqlProviders .= ' LIMIT 10 OFFSET ' . (($page2 - 1) * $limit2);
+
+$statement = $pdo->prepare($sqlProviders);
+$statement->execute($whereProviders);
+$rowsProviders = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+$idProviders = array_column($rowsProviders, 'id');
+$indexesProviders = implode(',', $idProviders);
+
+$availableProviders = [];
+foreach ($rowsProviders as $rowProvider) {
+    $availableProviders[$rowProvider['id']] = $rowProvider;
+}
+if (count($availableProviders) % 2 == 1) {
+    $availableProviders[] = null;
+}
+
+$q = $pdo->prepare("SELECT a.* FROM tbl_partner a
+                           LEFT JOIN tbl_cities b ON b.city_id = a.city_id
+						   WHERE a.type = 3 AND a.is_active = 1 AND 
+						         (a.is_standard = 1 OR (b.city_name = '$cid' OR CHAR_LENGTH('$cid') = 0))
+						   ORDER BY a.is_standard ASC, id ASC
+							");
+$q->execute();
+$advertisers = $q->fetchAll();
+
+?>
+
+<style>
+
+    p {
+        margin-bottom: 0;
+    }
+
+    #busca_profissional label {
+        margin-bottom: 0 !important;
+    }
+
+    .card.rounded {
+        border-radius: .5rem !important;
+    }
+
+    .how_to_it_works_title {
+        font-family: "Times New Roman";
+        font-style: italic;
+        font-weight: bold;
+        font-size: 1.5rem !important;
+        margin-bottom: 0;
+        color: <?= '#' . $color_front_end ?>;
+    }
+
+    .card h5.card-title,
+    #busca_profissional label {
+        font-weight: bold;
+        /*color: */
+    <?php //echo '#' . $color_front_end ?> /*;*/
+    }
+
+    /* .card .list-group-item {
+        background-color: #eee;
+    } */
+
+    .modal .card .list-group-item,
+    #modal_view_profile .card-title,
+    #modal_view_profile ul.nav li {
+        color: <?= '#' . $color_front_end ?>;
+    }
+
+    #modal_view_profile ul.nav li {
+        font-size: 1rem;
+        font-weight: bold;
+    }
+
+    .card_professional,
+    .card_provider {
+        border-color: <?= '#' . $color_front_end ?>;
+        /* background-color: #eee !important; */
+    }
+
+    .card_professional h5,
+    .card_provider h5 {
+        font-size: 1rem;
+    }
+
+    .contact-area .container span {
+        border-top-left-radius: 10px !important;
+        border-bottom-left-radius: 10px !important;
+        width: 32px;
+    }
+
+    .contact-area .container input,
+    .contact-area .container select {
+        border-top-right-radius: 10px !important;
+        border-bottom-right-radius: 10px !important;
+        font-weight: bold;
+    }
+
+    .contact-area .container .btn {
+        border-radius: 10px !important;
+        font-weight: bold;
+        background-color: <?= '#' . $color_front_end ?>;
+        border-color: <?= '#' . $color_front_end ?>;
+    }
+
+    .contact-area .card {
+        /*border-width: 0;*/
+        background-color: transparent;
+    }
+
+    .contact-area .container .btn-outline-primary {
+        color: <?= '#' . $color_front_end ?>;
+        background-color: #fff;
+        border-color: <?= '#' . $color_front_end ?>;
+    }
+
+    .form-control {
+        font-size: 1rem !important;
+    }
+
+    .professional_experience {
+        width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        -webkit-line-clamp: 3;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        white-space: normal
+    }
+
+    .product_description {
+        width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        -webkit-line-clamp: 8;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        white-space: normal
+    }
+
+    #product_iframe iframe {
+        border-width: 2px;
+        border-style: solid;
+        border-color: <?= ' #' . $color_front_end ?>
+    }
+
+    @media only screen and (max-width: 767px) {
+        .advertiser-carousel {
+            max-width: 80%;
+        }
+
+        .card_professional h5,
+        .card_provider h5 {
+            font-size: .9rem;
+        }
+
+        .banner-slider {
+            height: 100px;
+        }
+
+        .banner-text h1 {
+            font-size: 20px;
+        }
+
+        .how_to_it_works_title {
+            font-size: .9rem !important;
+        }
+
+        #busca_profissional label {
+            font-size: .8rem;
+            margin-bottom: 0 !important;
+        }
+
+        /*.card_professional img,*/
+        .card_provider img {
+            max-width: 50%;
+        }
+
+        #modal_view_profile,
+        #modal_view_product {
+            padding: 0 20px !important;
+        }
+
+        #modal_view_profile .modal-title,
+        #modal_view_product .modal-title {
+            font-size: 1rem;
+        }
+
+        .list_profissionais p,
+        .list_produtos_servicos p {
+            font-size: .9rem !important;
+        }
+
+
+        #product_name {
+            font-size: 1.3rem;
+        }
+    }
+
+
+    @media only screen and (min-width: 768px) {
+        .card_professional img,
+        .card_provider img {
+            margin-left: 5px;
+        }
+    }
+
+
+    @media only screen and (min-width: 992px) {
+        #busca_profissional label:not(.input-group-text) {
+            font-size: 1.2rem;
+        }
+    }
+
+    .card.card_professional .card-header,
+    .card.card_provider .card-header {
+        color: white;
+        background-color: <?= '#' . $color_front_end ?>;
+    }
+
+    .card-body {
+        padding: .5rem;
+    }
+
+    .h4, h4 {
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+
+    #product_list .nav-link {
+        padding: .25rem 1rem;
+    }
+
+    #product_content .card {
+        border-width: 0;
+    }
+
+    #product_content .card-header {
+        min-height: 125px;
+        background-color: #ffffff;
+        border-bottom-width: 0;
+    }
+
+    #product_list,
+    #product_content .card-body {
+        min-height: 200px;
+    }
+
+    #product_content .card-img-top {
+        max-height: 100px;
+    }
+
+</style>
+
+<hr style="margin: 0; border: 1px solid <?= '#' . $color_front_end ?>">
+<div class="container">
+
+    <!--<div class="banner-slider">
+        <div class="bannder-table">
+            <div class="banner-text">
+
+            </div>
+        </div>
+    </div>-->
+
+    <div class="row">
+        <div class="col-12 text-center">
+            <h6 class="d-block d-md-none" style="font-weight: bold; color: <?= '#' . $color_front_end ?>;">Contratar ou
+                comprar é simples e rápido!</h6>
+            <h3 class="d-none d-md-block" style="font-weight: bold; color: <?= '#' . $color_front_end ?>;">Contratar ou
+                comprar é simples e rápido!</h3>
+        </div>
+    </div>
+</div>
+
+<?php if (count($advertisers) > 0): ?>
+    <div class="advertiser py-0">
+        <div class="container">
+            <hr class="m-0" style="border: 1px solid <?= '#' . ($color_front_end ?? 000) ?>;">
+            <div class="row">
+                <div class="col">
+                    <div class="advertiser-carousel owl-carousel">
+                        <?php foreach ($advertisers as $adv): ?>
+                            <div class="item">
+                                <div class="photo">
+                                    <?php if ($adv['url'] == ''): ?>
+                                        <img src="<?= BASE_URL ?>assets/uploads/<?= $adv['photo'] ?>"
+                                             alt="<?= $adv['name'] ?>">
+                                    <?php else: ?>
+                                        <a href="<?= $adv['url'] ?>" target="_blank"><img
+                                                    src="<?= BASE_URL ?>assets/uploads/<?= $adv['photo'] ?>"
+                                                    alt="<?= $adv['name'] ?>"></a>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>
+
+<div class="contact-area">
+    <div class="container">
+        <form id="busca_profissional" class="form-horizontal" autocomplete="off">
+            <div class="row justify-content-md-center mt-0 mb-2 searchbox">
+                <div class="col-12 text-center" style="font-size: 1.1rem;">
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="search_professional" name="cat"
+                               value="professional"
+                               class="custom-control-input" <?= $cat == 'professional' ? 'checked' : '' ?>>
+                        <label class="custom-control-label" for="search_professional">Contratar profissionais</label>
+                    </div>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="search_product_service" name="cat"
+                               value="product" class="custom-control-input" <?= $cat == 'product' ? 'checked' : '' ?>>
+                        <label class="custom-control-label"
+                               for="search_product_service">Comprar produtos</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-12 col-md">
+                    <div id="select_profissional" style="display: <?= $cat == 'professional' ? 'block' : 'none' ?>;">
+                        <label for="tipo_profissional">Tipo de profissional desejado</label>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text bg-white">
+                                    <i class="fa fa-user"></i>
+                                </span>
+                            </div>
+                            <select name="prof" id="tipo_profissional" class="form-control">
+                                <option value="" <?= strlen($prof ?? '') == 0 ? 'selected' : '' ?>>Todos</option>
+                                <?php foreach ($buscaTipos as $buscaTipo): ?>
+                                    <option value="<?= $buscaTipo ?>" <?= $prof === $buscaTipo ? 'selected' : '' ?>><?= $buscaTipo ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="select_produto_servico" style="display: <?= $cat == 'product' ? 'block' : 'none' ?>;">
+                        <label for="prod">Tipo de produto desejado</label>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text bg-white">
+                                    <i class="fa fa-briefcase"></i>
+                                </span>
+                            </div>
+                            <select name="prod" id="prod" class="form-control">
+                                <option value="" <?= strlen($prod ?? '') == 0 ? 'selected' : '' ?>>Todos
+                                </option>
+                                <?php foreach ($buscaProdutos as $buscaProduto): ?>
+                                    <option value="<?= $buscaProduto ?>" <?= $buscaProduto === $prod ? 'selected' : '' ?>><?= $buscaProduto ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <label for="state_code">Estado</label>
+                    <div class="input-group input-group-sm">
+                        <div class="input-group-prepend">
+                                <span class="input-group-text bg-white d-none d-md-block">
+                                    <i class="fa fa-map-marker"></i>
+                                </span>
+                        </div>
+                        <select name="est" id="state_code" class="form-control"
+                                onchange="search_cities_professionals();">
+                            <option value="" <?= strlen($est ?? '') == 0 ? 'selected' : '' ?>>Todos</option>
+                            <?php foreach ($buscaEstados as $buscaEstado): ?>
+                                <option value="<?= $buscaEstado ?>" <?= $est === $buscaEstado ? 'selected' : '' ?>><?= $buscaEstado ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="row">
+                        <div class="col">
+                            <label for="lc">Cidade</label>
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                <span class="input-group-text bg-white d-none d-md-block">
+                                    <i class="fa fa-map-marker"></i>
+                                </span>
+                                </div>
+                                <select name="cid" id="city_name" class="form-control">
+                                    <option value="" <?= strlen($cid ?? '') == 0 ? 'selected' : '' ?>>Todas</option>
+                                    <?php foreach ($buscaCidades as $buscaCidade): ?>
+                                        <option value="<?= $buscaCidade ?>" <?= $cid === $buscaCidade ? 'selected' : '' ?>><?= $buscaCidade ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-auto align-self-end mt-2">
+                    <button type="submit" class="btn btn-sm btn-primary">
+                        Procurar
+                    </button>
+                    <button type="button" class="btn btn-sm btn-primary" onclick="fill_via_localization();"
+                            title="Clique para preencher os campos com a sua localização atual">
+                        <i class="fa fa-map-marker"></i>
+                    </button>
+                </div>
+                <!--<div class="col-12 col-md-auto">
+                    <div class="row">
+                        <div class="col">
+                            <label for="lc">Bairro de atuação</label>
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                <span class="input-group-text bg-white">
+                                    <i class="fa fa-map-marker"></i>
+                                </span>
+                                </div>
+                                <input autocomplete="off" type="text" id="lc" name="lc" class="form-control"
+                                       value="<?php /* = $lc ?: $_SESSION['user']['neighborhood'] ?? '' */ ?>">
+                            </div>
+                        </div>
+                        <div class="col-auto align-self-end">
+                            <button type="submit" class="btn btn-sm btn-primary mb-1">Buscar</button>
+                        </div>
+                    </div>
+                </div>-->
+            </div>
+        </form>
+
+        <br>
+
+        <div id="list_profissionais" style="display: <?= $cat == 'professional' ? 'block' : 'none' ?>;">
+            <h4 class="how_to_it_works_title">Profissionais disponíveis</h4>
+
+            <?php if ($availableProfessionals): ?>
+                <?php $indexesProfessionals = 0; ?>
+                <?php foreach ($availableProfessionals as $userId => $availableProfessional): ?>
+                    <?php if ($indexesProfessionals % 2 == 0): ?>
+                        <div class="row row-cols-1 row-cols-md-2">
+                    <?php endif; ?>
+                    <div class="col-12 d-flex">
+                        <?php if ($availableProfessional): ?>
+                            <div class="card flex-fill p-1 my-2 rounded card_professional" style="border-width: 5px;">
+                                <div class="card-header py-1">
+                                    <div class="row align-items-center no-gutters">
+                                        <div class="col">
+                                            <h5 class="d-block d-md-none card-title mb-1"><?= $availableProfessional['name'] ?></h5>
+                                            <h4 class="d-none d-md-block card-title mb-1"><?= $availableProfessional['name'] ?></h4>
+                                        </div>
+                                        <div class="col-auto mx-1">
+                                            <button class="btn btn-outline-primary btn-sm"
+                                                    onclick="get_available_professional(<?= $userId ?>)">
+                                                Perfil
+                                            </button>
+                                        </div>
+                                        <div class="col-auto">
+                                            <button class="btn btn-outline-primary btn-sm"
+                                                    title="Se deseja que o fornecedor te contate, acione este botão."
+                                                    data-toggle="tooltip" data-placement="bottom"
+                                                    onclick="send_email_to_professional(<?= $userId ?>)">
+                                                Solicitar contato
+                                            </button>
+                                        </div>
+                                        <!--                                        <div class="col-auto">-->
+                                        <!--                                            <i class="fa fa-star"></i>-->
+                                        <!--                                            <i class="fa fa-star"></i>-->
+                                        <!--                                            <i class="fa fa-star"></i>-->
+                                        <!--                                            <i class="fa fa-star-half-empty"></i>-->
+                                        <!--                                            <i class="fa fa-star-o"></i>-->
+                                        <!--                                        </div>-->
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-12 col-md-3 my-2 text-center">
+                                            <img src="assets/uploads/<?= $availableProfessional['photo'] ?? 'no-photo.jpg' ?>"
+                                                 class="card-img rounded-circle border"
+                                                 alt="assets/uploads/no-photo.jpg"
+                                                 style="width: 100px; height: 100px; object-fit: cover; border-color: <?= '#' . $color_front_end ?> !important;">
+                                        </div>
+                                        <div class="col">
+                                            <div class="row-cols-12">
+                                                <h5 class="card-title mb-0"
+                                                    style="color: <?= '#' . $color_front_end; ?>;"><u>Especialidades</u>
+                                                </h5>
+                                            </div>
+                                            <div class="row mb-2">
+                                                <div class="col-12 col-md">
+                                                    <div class="list-group list-group-flush">
+                                                        <?php if (array_key_exists('services1', $availableProfessional)): ?>
+                                                            <?php foreach ($availableProfessional['services1'] as $service): ?>
+                                                                <div class="list-group-item p-0">
+                                                                    <div class="d-flex w-100 justify-content-between"
+                                                                         style="word-break: break-all;">
+                                                                        <p class="mb-0"><?= $service ?></p>
+                                                                    </div>
+                                                                </div>
+                                                            <?php endforeach; ?>
+                                                        <?php endif; ?>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-md px-3">
+                                                    <div class="list-group list-group-flush">
+                                                        <?php if (array_key_exists('services2', $availableProfessional)): ?>
+                                                            <?php foreach ($availableProfessional['services2'] as $service): ?>
+                                                                <div class="list-group-item p-0">
+                                                                    <div class="d-flex w-100 justify-content-between"
+                                                                         style="word-break: break-all;">
+                                                                        <p class="mb-0"><?= $service ?></p>
+                                                                    </div>
+                                                                </div>
+                                                            <?php endforeach; ?>
+                                                        <?php endif; ?>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row-cols-12">
+                                                <h5 class="card-title mb-0"
+                                                    style="color: <?= '#' . $color_front_end; ?>;"><u>Vivências
+                                                        do profissional</u></h5>
+                                            </div>
+                                            <div class="row-cols-12">
+                                                <div class="list-group list-group-flush">
+                                                    <?php if (array_key_exists('experiences', $availableProfessional)): ?>
+                                                        <?php foreach ($availableProfessional['experiences'] as $experience): ?>
+                                                            <div class="list-group-item p-0">
+                                                                <div class="d-flex w-100 justify-content-between">
+                                                                    <p class="professional_experience mb-0"><?= $experience ?></p>
+                                                                </div>
+                                                            </div>
+                                                        <?php endforeach; ?>
+                                                    <?php endif; ?>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php else: ?>
+                            <div class="d-none d-md-block card flex-fill" style="border-width: 0;">
+
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    <?php if ($indexesProfessionals % 2 == 1): ?>
+                        </div>
+                    <?php endif; ?>
+                    <?php $indexesProfessionals++; ?>
+                <?php endforeach; ?>
+
+                <br>
+
+                <div class="row">
+                    <div class="col text-right col-md-12">
+                        <div class="pagination" style="margin-top: 0 !important;">
+
+                            <?php if ($page > 1): ?>
+                                <a href="<?= $url ?>&p=<?= $page - 1 ?>" style="margin-right:10px;">Anterior</a>
+                            <?php endif; ?>
+
+                            <?php if ($minPage > 1) {
+                                echo ' ... ';
+                            } ?>
+
+                            <?php for ($i = $minPage; $i < $page; $i++): ?>
+                                <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right:10px;"><?= $i ?></a>
+                            <?php endfor; ?>
+
+                            <a role="button" style="margin-right:10px;"><?= $page ?></a>
+
+                            <?php for ($i = $page + 1; $i <= $maxPage; $i++): ?>
+                                <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right:10px;"><?= $i ?></a>
+                            <?php endfor; ?>
+
+                            <?php if ($maxPage < $totalPages) {
+                                echo ' ... ';
+                            } ?>
+
+                            <?php if ($page < $totalPages): ?>
+                                <a href="<?= $url ?>&p=<?= $page + 1 ?>" style="margin-right:10px;">Próxima</a>
+                            <?php endif; ?>
+
+                        </div>
+                    </div>
+                </div>
+
+            <?php else: ?>
+                <h5 class="text-center">Nenhum profissional próximo a esta localidade.</h5>
+            <?php endif; ?>
+        </div>
+
+        <div id="list_produtos_servicos" style="display: <?= $cat == 'product' ? 'block' : 'none' ?>;">
+            <h4 class="how_to_it_works_title">Fornecedores disponíveis</h4>
+
+            <?php if ($availableProviders): ?>
+                <?php $indexesProviders = 0; ?>
+                <?php foreach ($availableProviders as $productId => $availableProvider): ?>
+                    <?php if ($indexesProviders % 2 == 0): ?>
+                        <div class="row row-cols-1 row-cols-md-2">
+                    <?php endif; ?>
+                    <div class="col d-flex">
+                        <?php if (is_array($availableProvider)): ?>
+                            <div class="card flex-fill p-1 my-2 rounded card_provider" style="border-width: 5px;">
+                                <div class="card-header py-1 pr-1">
+                                    <div class="row align-items-center no-gutters">
+                                        <div class="col">
+                                            <h5 class="d-block d-md-none card-title mb-1"><?= $availableProvider['company'] ?></h5>
+                                            <h4 class="d-none d-md-block card-title mb-1"><?= $availableProvider['company'] ?></h4>
+                                        </div>
+                                        <div class="col-auto mx-1">
+                                            <button class="btn btn-outline-primary btn-sm"
+                                                    onclick="get_available_product_service(<?= $productId ?>)">
+                                                Produtos
+                                            </button>
+                                        </div>
+                                        <div class="col-auto">
+                                            <button class="btn btn-outline-primary btn-sm"
+                                                    data-toggle="tooltip" data-placement="bottom"
+                                                    title="Se deseja que o fornecedor te contate, acione este botão."
+                                                    onclick="send_email_to_supplier(<?= $productId ?>)">
+                                                Orçamento
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <!--<div class="col-12 col-md-3 my-2 text-center">
+                                            <img src="assets/uploads/<?php /*= $availableProvider['photo'] ?? 'no-photo.jpg' */ ?>"
+                                                 class="card-img rounded-circle border"
+                                                 alt="assets/uploads/no-photo.jpg"
+                                                 style="width: 100px; height: 100px; object-fit: cover; border-color: <?php /*= '#' . $color_front_end */ ?> !important;">
+                                        </div>-->
+                                        <div class="col">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <h5 class="card-title mb-0"
+                                                        style="color: <?= '#' . $color_front_end; ?>;"><u>Produtos
+                                                            e serviços</u></h5>
+                                                    <p class="mb-2"><?= $availableProvider['name'] ?></p>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <?php if ($availableProvider['company_url']): ?>
+                                                        <h5 class="card-title mb-0"
+                                                            style="color: <?= '#' . $color_front_end; ?>;">
+                                                            <u>Dados para contato</u>
+                                                        </h5>
+                                                        <p class="product_description mb-0">
+                                                            <strong>Site:</strong>
+                                                            <a href="<?= $availableProvider['company_url'] ?>"
+                                                               target="_blank"><?= $availableProvider['company_url'] ?></a>
+                                                        </p>
+                                                    <?php endif; ?>
+                                                    <?php if ($availableProvider['address']):
+                                                        $address = implode(', ', array_filter([$availableProvider['address'], $availableProvider['address_number']]));
+                                                        if ($availableProvider['complement']) {
+                                                            $address .= " ({$availableProvider['complement']})";
+                                                        }
+                                                        $availableProvider['address'] = implode(' - ', array_filter([
+                                                            $availableProvider['neighborhood'],
+                                                            $availableProvider['city_name'],
+                                                            $availableProvider['state_code']
+                                                        ]));
+                                                        ?>
+                                                        <p class="product_description mb-0">
+                                                            <strong>Endereço:</strong> <?= $address . '<br>' . $availableProvider['address'] ?>
+                                                            <?php if ($availableProvider['phone']): ?>
+                                                                <br>
+                                                                <strong>Telefone:</strong> <?= $availableProvider['phone'] ?>
+                                                            <?php endif; ?>
+                                                        </p>
+                                                    <?php endif; ?>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    <?php if ($indexesProviders % 2 == 1): ?>
+                        </div>
+                    <?php endif; ?>
+                    <?php $indexesProviders++; ?>
+                <?php endforeach; ?>
+
+                <br>
+
+                <div class="row">
+                    <div class="col text-right col-md-12">
+                        <div class="pagination" style="margin-top: 0 !important;">
+
+                            <?php if ($page2 > 1): ?>
+                                <a href="<?= $url ?>&p=<?= $page2 - 1 ?>" style="margin-right:10px;">Anterior</a>
+                            <?php endif; ?>
+
+                            <?php if ($minPage2 > 1) {
+                                echo ' ... ';
+                            } ?>
+
+                            <?php for ($i = $minPage2; $i < $page2; $i++): ?>
+                                <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right:10px;"><?= $i ?></a>
+                            <?php endfor; ?>
+
+                            <a role="button" style="margin-right:10px;"><?= $page2 ?></a>
+
+                            <?php for ($i = $page2 + 1; $i <= $maxPage2; $i++): ?>
+                                <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right:10px;"><?= $i ?></a>
+                            <?php endfor; ?>
+
+                            <?php if ($maxPage2 < $totalPages2) {
+                                echo ' ... ';
+                            } ?>
+
+                            <?php if ($page2 < $totalPages2): ?>
+                                <a href="<?= $url ?>&p=<?= $page2 + 1 ?>" style="margin-right:10px;">Próxima</a>
+                            <?php endif; ?>
+
+                        </div>
+                    </div>
+                </div>
+
+            <?php else: ?>
+                <h5 class="text-center">Nenhum fornecedor próximo a esta localidade.</h5>
+            <?php endif; ?>
+        </div>
+    </div>
+
+</div>
+
+<div id="modal_view_profile" class="modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header pb-0">
+                <h4 class="modal-title text-center w-100"
+                    style="font-weight: bold; color: <?= '#' . $color_front_end; ?>"><span
+                            id="profile_name" class="profile_input"></span></h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row d-none d-md-block">
+                    <div class="col">
+                        <div class="row">
+                            <div class="col">
+                                <div class="card h-100 mb-3 bg-transparent border-0 align-items-center">
+                                    <img src="assets/uploads/no-photo.jpg"
+                                         class="card-img rounded-circle border img-fluid"
+                                         alt="assets/uploads/no-photo.jpg"
+                                         style="width: 10rem; height: 10rem; object-fit: cover; border-color: #17435E !important;">
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="nav_contact_tab" data-toggle="tab"
+                                        data-target="#nav_contact" type="button" role="tab" aria-controls="nav_contact"
+                                        aria-selected="true">Contato
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="nav_preferences_tab" data-toggle="tab"
+                                        data-target="#nav_preferences" type="button" role="tab"
+                                        aria-controls="nav_preferences"
+                                        aria-selected="false">Preferências
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="nav_specialties_tab" data-toggle="tab"
+                                        data-target="#nav_specialties" type="button" role="tab"
+                                        aria-controls="nav_specialties"
+                                        aria-selected="false">Especialidades
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="nav_restrictions_tab" data-toggle="tab"
+                                        data-target="#nav_restrictions" type="button" role="tab"
+                                        aria-controls="nav_restrictions" aria-selected="false">Restrições
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="nav_experiences_tab" data-toggle="tab"
+                                        data-target="#nav_experiences" type="button" role="tab"
+                                        aria-controls="nav_experiences"
+                                        aria-selected="false">Experiência/Vivências
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="nav_training_tab" data-toggle="tab"
+                                        data-target="#nav_training"
+                                        type="button" role="tab" aria-controls="nav_training" aria-selected="false">
+                                    Formação
+                                </button>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="myTabContent">
+                            <div class="tab-pane fade show active" id="nav_contact" role="tabpanel"
+                                 aria-labelledby="nav_contact_tab">
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                <span class="card-text" style="word-break: break-all;">Telefone: <span
+                                            id="profile_phone_2"
+                                            class="profile_input"></span>
+                                </span>
+                                        <br>
+                                        <span class="card-text" style="word-break: break-all;">E-mail: <span
+                                                    id="profile_email_2"
+                                                    class="profile_input"></span>
+                                </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="nav_preferences" role="tabpanel"
+                                 aria-labelledby="nav_preferences_tab">
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <div class="row form-group">
+                                            <div class="col-12"> Homem</div>
+                                            <div class="col-12"><i class="fa fa-check text-success"></i> Mulher</div>
+                                            <div class="col-12"><i class="fa fa-check text-success"></i> Adulto</div>
+                                            <div class="col-12"> Criança</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="nav_specialties" role="tabpanel"
+                                 aria-labelledby="nav_specialties_tab">
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <div class="list-group list-group-flush profile_input" id="profile_services">
+                                            <div class="list-group-item">
+                                                <div class="d-flex w-100 justify-content-between"
+                                                     style="word-break: break-all;">
+                                                    <h6>Serviço 1</h6>
+                                                </div>
+                                            </div>
+                                            <div class="list-group-item">
+                                                <div class="d-flex w-100 justify-content-between"
+                                                     style="word-break: break-all;">
+                                                    <h6>Serviço 2</h6>
+                                                </div>
+                                            </div>
+                                            <div class="list-group-item">
+                                                <div class="d-flex w-100 justify-content-between"
+                                                     style="word-break: break-all;">
+                                                    <h6>Serviço 3</h6>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="nav_restrictions" role="tabpanel"
+                                 aria-labelledby="nav_restrictions_tab">
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <p class="card-text profile_input" id="profile_restrictions">Lorem ipsum dolor
+                                            sit amet, consectetur adipiscing elit. Praesent fringilla, mauris non
+                                            hendrerit efficitur, leo justo tincidunt elit, vel vehicula risus leo at
+                                            ipsum.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="nav_experiences" role="tabpanel"
+                                 aria-labelledby="nav_experiences_tab">
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <p class="card-text profile_input" id="profile_experiences">Nossos entes idosos
+                                            merecem toda nossa atenção, carinho, cuidado e atenção.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="nav_training" role="tabpanel"
+                                 aria-labelledby="nav_training_tab">
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <p class="card-text profile_input" id="profile_courses">Nossos entes idosos
+                                            merecem toda nossa atenção, carinho, cuidado e atenção.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-block d-md-none">
+                    <div class="row">
+                        <div class="col">
+                            <div class="row row-cols-1 row-cols-md-4 g-4 mb-3">
+                                <div class="col-12 col-md-2">
+                                    <div class="card h-100 mb-3 bg-transparent border-0 align-items-center">
+                                        <img src="assets/uploads/no-photo.jpg"
+                                             class="card-img rounded-circle border img-fluid"
+                                             alt="assets/uploads/no-photo.jpg"
+                                             style="width: 10rem; height: 10rem; object-fit: cover; border-color: #17435E !important;">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-3 d-none d-md-block">
+                                    <div class="card h-100 rounded mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Dados para contato</h5>
+                                            <!--<span class="card-text">Whatsapp: <span id="profile_whatsapp_2" class="profile_input"></span>
+                                            </span>-->
+                                            <span class="card-text" style="word-break: break-all;">Telefone: <span
+                                                        id="profile_phone_2"
+                                                        class="profile_input"></span>
+                                </span>
+                                            <br>
+                                            <span class="card-text" style="word-break: break-all;">E-mail: <span
+                                                        id="profile_email_2"
+                                                        class="profile_input"></span>
+                                </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-3 d-md-none">
+                                    <div class="card h-100 rounded mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Dados para contato</h5>
+                                            <!--<p class="card-text">Fone/Whats: <span id="profile_whatsapp"
+                                                                                 class="profile_input"></span>
+                                            </p>-->
+                                            <p class="card-text" style="word-break: break-all;">Fone/Whats: <span
+                                                        id="profile_phone"
+                                                        class="profile_input"></span>
+                                            </p>
+                                            <p class="card-text" style="word-break: break-all;">E-mail: <span
+                                                        id="profile_email"
+                                                        class="profile_input"></span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <div class="card h-100 rounded mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Preferências</h5>
+                                            <div class="row form-group">
+                                                <div class="col-12"> Homem</div>
+                                                <div class="col-12"><i class="fa fa-check text-success"></i> Mulher
+                                                </div>
+                                                <div class="col-12"><i class="fa fa-check text-success"></i> Adulto
+                                                </div>
+                                                <div class="col-12"> Criança</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <div class="card h-100 rounded mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Especialidades</h5>
+                                            <div class="list-group list-group-flush profile_input"
+                                                 id="profile_services_2">
+                                                <div class="list-group-item">
+                                                    <div class="d-flex w-100 justify-content-between"
+                                                         style="word-break: break-all;">
+                                                        <h6>Serviço 1</h6>
+                                                    </div>
+                                                </div>
+                                                <div class="list-group-item">
+                                                    <div class="d-flex w-100 justify-content-between"
+                                                         style="word-break: break-all;">
+                                                        <h6>Serviço 2</h6>
+                                                    </div>
+                                                </div>
+                                                <div class="list-group-item">
+                                                    <div class="d-flex w-100 justify-content-between"
+                                                         style="word-break: break-all;">
+                                                        <h6>Serviço 3</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <!--<div class="col-12 col-md-4">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="col-6 col-xs-offset-6 col-md-4 col-md-offset-0 pb-4">
+                                        <img src="../assets/uploads/cuidador-adultos1.jpg" class="card-img"
+                                             alt="../assets/uploads/no-photo.jpg">
+                                    </div>
+                                    <div class="col profile_input mb-3" id="profile_video">
+                                        <div class="embed-responsive embed-responsive-16by9">
+                                            <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/=0"
+                                                    allowfullscreen></iframe>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Especialidades</h5>
+                                            <div class="list-group list-group-flush profile_input" id="profile_services">
+                                                <div class="list-group-item">
+                                                    <div class="d-flex w-100 justify-content-between">
+                                                        <h6>Serviço 1</h6>
+                                                    </div>
+                                                </div>
+                                                <div class="list-group-item">
+                                                    <div class="d-flex w-100 justify-content-between">
+                                                        <h6>Serviço 2</h6>
+                                                    </div>
+                                                </div>
+                                                <div class="list-group-item">
+                                                    <div class="d-flex w-100 justify-content-between">
+                                                        <h6>Serviço 3</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>-->
+                        <div class="col-12 col-md">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card rounded mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Restrições</h5>
+                                            <p class="card-text profile_input" id="profile_restrictions_2">Lorem ipsum
+                                                dolor sit amet, consectetur adipiscing elit. Praesent fringilla, mauris
+                                                non hendrerit efficitur, leo justo tincidunt elit, vel vehicula risus
+                                                leo at ipsum.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="card rounded mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Experiência/Vivências</h5>
+                                            <p class="card-text profile_input" id="profile_experiences_2">Nossos entes
+                                                idosos merecem toda nossa atenção, carinho, cuidado e atenção.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="card rounded mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Cursos/Formação</h5>
+                                            <p class="card-text profile_input" id="profile_courses_2">Nossos entes
+                                                idosos
+                                                merecem toda nossa atenção, carinho, cuidado e atenção.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--<div class="col-12">
+                                    <div class="card rounded mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Avaliações</h5>
+                                            <p class="card-text profile_input" id="profile_assessments">Nossos entes idosos
+                                                merecem toda nossa atenção, carinho, cuidado e atenção.</p>
+                                        </div>
+                                    </div>
+                                </div>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal_view_product" class="modal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header pb-1">
+                <h4 class="modal-title" style="font-weight: bold; color: <?= '#' . $color_front_end; ?>"><span
+                            id="product_company" class="profile_input"></span></h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body pt-0">
+                <div class="row">
+                    <div class="col align-self-end">Produtos</div>
+                    <div class="col text-right">
+                        <button class="btn btn-outline-primary btn-sm" id="product_company_id"
+                                data-toggle="tooltip" data-placement="bottom"
+                                title="Se deseja que o fornecedor te contate, acione este botão."
+                                onclick="javascript:void(0);">
+                            Solicitar orçamento
+                        </button>
+                    </div>
+                </div>
+                <div class="row px-3 pb-3">
+                    <div class="col-12 col-md mt-3 p-0 border rounded-lg">
+                        <nav class="nav flex-column nav-pills" id="product_list"
+                             style="max-height: 768px; overflow-y: auto;">
+                        </nav>
+                    </div>
+                    <div class="col-12 col-md mt-3 p-0">
+                        <div class="tab-content" id="product_content">
+                            <div class="tab-pane show active" id="v-pills-home" role="tabpanel"
+                                 aria-labelledby="v-pills-home-tab">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!--<div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+            </div>-->
+        </div>
+    </div>
+</div>
+
+<?php require_once('scripts_js.php'); ?>
+
+<script>
+    $('.date').inputmask({
+        'alias': 'datetime',
+        'inputFormat': 'dd/mm/yyyy',
+        'placeholder': 'dd/mm/aaaa',
+        'showMaskOnHover': false,
+        'showMaskOnFocus': false
+    });
+
+    $('#search_professional').on('change', function () {
+        $('#select_profissional, #list_profissionais').show();
+        $('#select_produto_servico, #list_produtos_servicos').hide();
+        $('#busca_oportunidades').prop('action', '<?= BASE_URL . 'contratar-cuidador.php'; ?>');
+    });
+
+    $('#search_product_service').on('change', function () {
+        $('#select_produto_servico, #list_produtos_servicos').show();
+        $('#select_profissional, #list_profissionais').hide();
+        $('#busca_oportunidades').prop('action', '<?= BASE_URL . 'encontrar-produto-servico.php'; ?>');
+    });
+
+
+    function get_available_professional(id) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Professional.php/getAvailableProfessional' ?>',
+            'type': 'GET',
+            'data': {'id': id},
+            'beforeSend': function () {
+                $('.profile_input').html('');
+                $('#modal_view_profile .modal-body img').prop('src', '<?= BASE_URL . 'assets/uploads/no-photo.jpg'?>');
+            },
+            'success': function (json) {
+                $('#profile_name').html(json.name);
+
+                if (json.photo) {
+                    $('#modal_view_profile .modal-body img').prop('src', '<?= BASE_URL . 'assets/uploads/'?>' + json.photo);
+                } else {
+                    $('#modal_view_profile .modal-body img').prop('src', '<?= BASE_URL . 'assets/uploads/no-photo.jpg'?>');
+                }
+
+                if (json.video) {
+                    $('#profile_video').html('<video width="100%" height="190" controls>' +
+                        '<source src="assets/uploads/' + json.video + '">' +
+                        'Your browser does not support the video tag.' +
+                        '</video>');
+                } else {
+                    $('#profile_video').html('<div class="embed-responsive embed-responsive-16by9">' +
+                        '<iframe class="embed-responsive-item" src="https://www.youtube.com/embed/=0" allowfullscreen></iframe>' +
+                        '</div>');
+                }
+
+                if (json.courses) {
+                    $('#profile_courses, #profile_courses_2').html(json.courses);
+                } else {
+                    $('#profile_courses, #profile_courses_2').html('<span class="text-muted">Não há cursos/formações</span>');
+                }
+
+                if (json.experiences) {
+                    $('#profile_experiences, #profile_experiences_2').html(json.experiences);
+                } else {
+                    $('#profile_experiences, #profile_experiences_2').html('<span class="text-muted">Não há experiências/vivências</span>');
+                }
+
+                if (json.restrictions) {
+                    $('#profile_assessments').html(json.assessments);
+                } else {
+                    $('#profile_assessments').html('<span class="text-muted">Não há avaliações</span>');
+                }
+
+                $.each(json.services, function (i, v) {
+                    $('#profile_services, #profile_services_2').append('<div class="list-group-item py-0">' +
+                        '<div class="d-flex w-100 justify-content-between" style="word-break: break-all;">' +
+                        v.name +
+                        '</div>' +
+                        '</div>');
+                });
+
+                // $('#profile_whatsapp, #profile_whatsapp_2').html(json.whatsapp);
+                $('#profile_phone, #profile_phone_2').html(json.phone);
+                $('#profile_email, #profile_email_2').html(json.email);
+
+                if (json.restrictions) {
+                    $('#profile_restrictions, #profile_restrictions_2').html(json.restrictions);
+                } else {
+                    $('#profile_restrictions, #profile_restrictions_2').html('<span class="text-muted">Não há restrições</span>');
+                }
+
+                $('#modal_view_profile').modal('show');
+            }
+        });
+    }
+
+
+    function send_email_to_professional(id) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Professional.php/sendEmailToProfessional' ?>',
+            'type': 'POST',
+            'data': {'id': id},
+            'datatype': 'json',
+            'success': function (json) {
+                if (json.status) {
+                    alert(json.message);
+                } else {
+                    alert(json.message ? json.message : 'O e-mail não pôde ser enviado.');
+                }
+            },
+            'error': function (e) {
+                alert('Erro ao enviar o e-mail.');
+            }
+        });
+    }
+
+
+    function send_email_to_supplier(id) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Professional.php/sendEmailToSupplier' ?>',
+            'type': 'POST',
+            'data': {'id': id},
+            'datatype': 'json',
+            'success': function (json) {
+                if (json.status) {
+                    alert(json.message);
+                } else {
+                    alert(json.message ? json.message : 'O e-mail não pôde ser enviado.');
+                }
+            },
+            'error': function (e) {
+                alert('Erro ao enviar o e-mail.');
+            }
+        });
+    }
+
+
+    function get_available_product_service(id) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Professional.php/getAvailableProducts' ?>',
+            'type': 'GET',
+            'data': {'id': id},
+            'beforeSend': function () {
+                $('.product_input').html('');
+                $('#modal_view_product .modal-body img').prop('src', '<?= BASE_URL . 'assets/uploads/no-photo.jpg'?>');
+            },
+            'success': function (json) {
+                $('#product_company').html(json.company);
+                $('#product_list, #product_content').html('');
+                $('#product_company_id').attr({
+                    'onclick': (json.company_id === null ? 'javascript:void(0);' : 'send_email_to_supplier(' + json.company_id + ');'),
+                    'disabled': json.company_id === null
+                });
+                $.each(json.products, function (i, product) {
+                    let nav = '<a href="#" class="nav-link' + (i === 0 ? ' active' : '') + '" id="v-pills-' + i + '-tab" data-toggle="pill" data-target="#v-pills-' + i + '" role="tab" aria-controls="v-pills-' + i + '" aria-selected="true">' + product.name + '</a>';
+                    let content = '<div class="tab-pane' + (i === 0 ? ' show active' : '') + '" id="v-pills-' + i + '" role="tabpanel" aria-labelledby="v-pills-' + i + '-tab">' +
+                        '<div class="card rounded-lg"><div class="card-header text-center">' +
+                        // (product.photo === null && product.photo2 === null && product.photo3 === null ? '<span class="text-muted">Sem imagem</span>' : '') +
+                        '<img src="<?= BASE_URL ?>assets/uploads/' + product.photo + '" class="card-img-top w-auto" alt="Sem imagem">' +
+                        //(product.photo2 !== null ? '<img src="<?php //= BASE_URL ?>//assets/uploads/' + product.photo2 + '" class="card-img-top" alt="' + product.photo2 + '">' : '') +
+                        //(product.photo3 !== null ? '<img src="<?php //= BASE_URL ?>//assets/uploads/' + product.photo3 + '" class="card-img-top" alt="' + product.photo3 + '">' : '') +
+                        '</div><div class="card-body p-3">' +
+                        '<p class="card-text">' + (product.meta_description === null ? '<span class="text-muted">Sem descrição</span>' : product.meta_description) + '</p>' +
+                        '</div>' +
+                        '</div>' +
+                        '</div>';
+                    $('#product_list').append(nav);
+                    $('#product_content').append(content);
+                })
+
+                /*
+
+
+                                $('#product_').html(json.name);
+
+                                if (json.photo) {
+                                    $('#product_photo').html('<img src="assets/uploads/' + json.photo + '" class="img-thumbnail">');
+                                } else {
+                                    $('#product_photo').html('<img src="assets/uploads/no-photo1.jpg" class="img-thumbnail">');
+                                }
+                                if (json.photo2) {
+                                    $('#product_photo2').html('<img src="assets/uploads/' + json.photo2 + '" class="img-thumbnail">');
+                                } else {
+                                    $('#product_photo2').html('<img src="assets/uploads/no-photo1.jpg" class="img-thumbnail">');
+                                }
+                                if (json.photo3) {
+                                    $('#product_photo3').html('<img src="assets/uploads/' + json.photo3 + '" class="img-thumbnail">');
+                                } else {
+                                    $('#product_photo3').html('<img src="assets/uploads/no-photo1.jpg" class="img-thumbnail">');
+                                }
+
+                                $('#product_description').html(json.meta_description);
+
+                                if (json.company_url) {
+                                    $('#product_iframe').show();
+                                    $('#product_info').hide();
+                                } else {
+                                    $('#product_iframe').hide();
+                                    $('#product_info').show();
+                                }
+                                // $('#product_whatsapp, #product_whatsapp_2').html(json.whatsapp);
+                                $('#product_iframe iframe').prop('src', json.company_url);
+                                $('#product_company_url, #product_company_url_2').html(json.company_url);
+                                $('#product_address, #product_address_2').html(json.address);
+
+                */
+
+                $('#modal_view_product').modal('show');
+            }
+        });
+    }
+
+
+    function search_cities_professionals() {
+        let uf = $('#state_code').val();
+        $.ajax({
+            'url': '<?= BASE_URL . 'User.php/searchCitiesByName' ?>',
+            'type': 'GET',
+            'data': {'uf': uf},
+            'beforeSend': function () {
+                $('#state_code, #city_name').prop('disabled', true);
+            },
+            'success': function (json) {
+                $('#city_name').html(json.cities);
+            },
+            'complete': function () {
+                $('#state_code, #city_name').prop('disabled', false);
+            }
+        });
+    }
+
+
+    function fill_via_localization() {
+        $.get('https://ipinfo.io/json', function (response) {
+            $.ajax({
+                'url': '<?= BASE_URL . 'User.php/getLocalization' ?>',
+                'type': 'POST',
+                'data': response,
+                'beforeSend': function () {
+                    $('#state_code, #city_name').prop('disabled', true);
+                },
+                'success': function (json) {
+                    $('#state_code').val(json.state.state_code);
+                    $('#city_name').html(json.allCities).val(json.city.city_name);
+                },
+                'complete': function () {
+                    $('#state_code, #city_name').prop('disabled', false);
+                }
+            });
+        });
+    }
+
+</script>
+
+<?php require_once('footer.php'); ?>

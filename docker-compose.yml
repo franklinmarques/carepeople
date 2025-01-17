@@ -1,0 +1,59 @@
+version: '3'
+services:
+
+  #PHP Service
+  apache:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: carepeople_apache
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./:/var/www/html
+      - ./dockerfiles/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    networks:
+      - carepeople-network
+
+  #MySQL Service
+  db:
+    image: mysql:5.7
+    platform: linux/amd64
+    container_name: carepeople_db
+    command: --explicit_defaults_for_timestamp
+    volumes:
+      - carepeople_dbdata:/var/lib/mysql
+      - ./dockerfiles/mysql/my.cnf:/etc/mysql/my.cnf
+    environment:
+      - MYSQL_ROOT_PASSWORD=1234
+      - MYSQL_DATABASE=abcbr304_carepeople
+    networks:
+      - carepeople-network
+
+  adminer:
+    image: phpmyadmin/phpmyadmin
+    container_name: carepeople_phpmyadmin
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "8080:80"
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234
+      UPLOAD_LIMIT: 300M
+    depends_on:
+      - db
+    networks:
+      - carepeople-network
+
+#Docker Networks
+networks:
+  carepeople-network:
+    driver: bridge
+
+#Volumes
+volumes:
+  carepeople_dbdata:
+    driver: local

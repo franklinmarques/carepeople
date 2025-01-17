@@ -1,0 +1,7 @@
+.card, .form-control {
+    border-radius: 0;
+}
+
+.btn, ul.main-menu li:hover a {
+    border-radius: .4rem;
+}

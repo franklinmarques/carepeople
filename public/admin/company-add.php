@@ -1,0 +1,110 @@
+<?php require_once('header.php'); ?>
+
+<?php
+if(isset($_POST['form1'])) {
+	$valid = 1;
+
+	if(empty($_POST['company_name'])) {
+		$valid = 0;
+		$error_message .= 'Company name can not be empty<br>';
+	}
+
+	$path = $_FILES['photo']['name'];
+    $path_tmp = $_FILES['photo']['tmp_name'];
+
+
+    if($path!='') {
+        $ext = pathinfo( $path, PATHINFO_EXTENSION );
+        $file_name = basename( $path, '.' . $ext );
+        if( $ext!='jpg' && $ext!='png' && $ext!='jpeg' && $ext!='gif' && $ext!='JPG' && $ext!='PNG' && $ext!='JPEG' && $ext!='GIF' ) {
+            $valid = 0;
+            $error_message .= 'You must have to upload jpg, jpeg, gif or png photo<br>';
+        }
+    } else {
+    	$valid = 0;
+        $error_message .= 'You must have to select a photo<br>';
+    }
+	
+
+	if($valid == 1) {
+
+		// getting auto increment id for photo renaming
+		$statement = $pdo->prepare("SHOW TABLE STATUS LIKE 'tbl_company'");
+		$statement->execute();
+		$result = $statement->fetchAll();
+		foreach($result as $row) {
+			$ai_id=$row[10];
+		}
+
+		
+		// uploading the photo into the main location and giving it a final name
+		$final_name = 'company-'.$ai_id.'.'.$ext;
+        move_uploaded_file( $path_tmp, '../assets/uploads/'.$final_name );
+
+        $statement = $pdo->prepare("INSERT INTO tbl_company (company_name,company_logo) VALUES (?,?)");
+		$statement->execute(array($_POST['company_name'],$final_name));
+	
+		$success_message = 'Company is added successfully!';
+	}
+}
+?>
+
+<section class="content-header">
+	<div class="content-header-left">
+		<h1>Add Company</h1>
+	</div>
+	<div class="content-header-right">
+		<a href="company.php" class="btn btn-primary btn-sm">View All</a>
+	</div>
+</section>
+
+
+<section class="content">
+
+	<div class="row">
+		<div class="col">
+
+			<?php if($error_message): ?>
+			<div class="callout callout-danger">
+				<p>
+				<?php echo $error_message; ?>
+				</p>
+			</div>
+			<?php endif; ?>
+
+			<?php if($success_message): ?>
+			<div class="callout callout-success">
+				<p><?php echo $success_message; ?></p>
+			</div>
+			<?php endif; ?>
+
+			<form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
+				<div class="box box-info">
+					<div class="box-body">
+						<div class="form-group row">
+							<label for="" class="col-sm-2 control-label text-right"><strong>Company Name *</strong></label>
+							<div class="col-sm-4">
+								<input type="text" class="form-control" name="company_name">
+							</div>
+						</div>
+						<div class="form-group row">
+				            <label for="" class="col-sm-2 control-label text-right"><strong>Company Logo *</strong></label>
+				            <div class="col-sm-6" style="padding-top:6px;">
+				                <input type="file" name="photo">
+				            </div>
+				        </div>						
+						<div class="form-group row">
+							<label for="" class="col-sm-2 control-label"></label>
+							<div class="col-sm-6">
+								<button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+
+</section>
+
+<?php require_once('footer.php'); ?>

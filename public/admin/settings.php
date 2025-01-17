@@ -1,0 +1,2040 @@
+<?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$success_message = $error_message = '';
+
+if (isset($_POST['form_logo'])) {
+    $valid = 1;
+
+    $path = $_FILES['photo_logo']['name'] ?? null;
+    $path_tmp = $_FILES['photo_logo']['tmp_name'] ?? null;
+
+    if ($path == '') {
+        $valid = 0;
+        $error_message .= 'You must have to select a photo<br>';
+    } else {
+        $ext = pathinfo($path, PATHINFO_EXTENSION);
+        $file_name = basename($path, '.' . $ext);
+        if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif') {
+            $valid = 0;
+            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+        }
+    }
+
+    if ($valid == 1) {
+        // removing the existing photo
+        $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+        $statement->execute();
+        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($result as $row) {
+            $logo = $row['logo'];
+            @unlink('../assets/uploads/' . $logo);
+        }
+
+        // updating the data
+        $final_name = 'logo' . '.' . $ext;
+        move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
+
+        // updating the database
+        $statement = $pdo->prepare("UPDATE tbl_settings SET logo=? WHERE id=1");
+        $statement->execute(array($final_name));
+
+        $success_message = 'Logo is updated successfully.';
+
+    }
+}
+
+if (isset($_POST['form_logo_admin'])) {
+    $valid = 1;
+
+    $path = $_FILES['photo_logo_admin']['name'] ?? null;
+    $path_tmp = $_FILES['photo_logo_admin']['tmp_name'] ?? null;
+
+    if ($path == '') {
+        $valid = 0;
+        $error_message .= 'You must have to select a photo<br>';
+    } else {
+        $ext = pathinfo($path, PATHINFO_EXTENSION);
+        $file_name = basename($path, '.' . $ext);
+        if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif') {
+            $valid = 0;
+            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+        }
+    }
+
+    if ($valid == 1) {
+        // removing the existing photo
+        $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+        $statement->execute();
+        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($result as $row) {
+            $logo_admin = $row['logo_admin'];
+            @unlink('../assets/uploads/' . $logo_admin);
+        }
+
+        // updating the data
+        $final_name = 'logo_admin' . '.' . $ext;
+        move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
+
+        // updating the database
+        $statement = $pdo->prepare("UPDATE tbl_settings SET logo_admin=? WHERE id=1");
+        $statement->execute(array($final_name));
+
+        $success_message = 'Admin Logo is updated successfully.';
+
+    }
+}
+
+if (isset($_POST['form2'])) {
+    $valid = 1;
+
+    $path = $_FILES['photo_favicon']['name'] ?? null;
+    $path_tmp = $_FILES['photo_favicon']['tmp_name'] ?? null;
+
+    if ($path == '') {
+        $valid = 0;
+        $error_message .= 'You must have to select a photo<br>';
+    } else {
+        $ext = pathinfo($path, PATHINFO_EXTENSION);
+        $file_name = basename($path, '.' . $ext);
+        if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif') {
+            $valid = 0;
+            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+        }
+    }
+
+    if ($valid == 1) {
+        // removing the existing photo
+        $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+        $statement->execute();
+        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($result as $row) {
+            $favicon = $row['favicon'];
+            @unlink('../assets/uploads/' . $favicon);
+        }
+
+        // updating the data
+        $final_name = 'favicon' . '.' . $ext;
+        move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
+
+        // updating the database
+        $statement = $pdo->prepare("UPDATE tbl_settings SET favicon=? WHERE id=1");
+        $statement->execute(array($final_name));
+
+        $success_message = 'Favicon is updated successfully.';
+
+    }
+}
+
+
+if (isset($_POST['form_login_bg'])) {
+    $valid = 1;
+
+    $path = $_FILES['login_bg']['name'] ?? null;
+    $path_tmp = $_FILES['login_bg']['tmp_name'] ?? null;
+
+    if ($path == '') {
+        $valid = 0;
+        $error_message .= 'You must have to select a photo<br>';
+    } else {
+        $ext = pathinfo($path, PATHINFO_EXTENSION);
+        $file_name = basename($path, '.' . $ext);
+        if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'JPG' && $ext != 'PNG' && $ext != 'JPEG' && $ext != 'GIF') {
+            $valid = 0;
+            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+        }
+    }
+
+    if ($valid == 1) {
+
+        // removing the existing photo
+        $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+        $statement->execute();
+        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($result as $row) {
+            $login_bg = $row['login_bg'];
+            @unlink('../assets/uploads/' . $login_bg);
+        }
+
+        // updating the data
+        $final_name = 'login_bg' . '.' . $ext;
+        move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
+
+        // updating the database
+        $statement = $pdo->prepare("UPDATE tbl_settings SET login_bg=? WHERE id=1");
+        $statement->execute(array($final_name));
+
+        $success_message = 'Login Background is updated successfully.';
+
+    }
+}
+
+if (isset($_POST['form3'])) {
+
+    // updating the database
+    $statement = $pdo->prepare("UPDATE tbl_settings SET footer_copyright=?, contact_address=?, contact_email=?, contact_phone=?, contact_map_iframe=? WHERE id=1");
+    $statement->execute(array($_POST['footer_copyright'], $_POST['contact_address'], $_POST['contact_email'], $_POST['contact_phone'], $_POST['contact_map_iframe']));
+
+    $success_message = 'Footer and Contact settings is updated successfully.';
+
+}
+
+if (isset($_POST['form4'])) {
+    // updating the database
+    $statement = $pdo->prepare("UPDATE tbl_settings SET receive_email=?, receive_email_subject=?,receive_email_thank_you_message=? WHERE id=1");
+    $statement->execute(array($_POST['receive_email'], $_POST['receive_email_subject'], $_POST['receive_email_thank_you_message']));
+
+    $success_message = 'Contact form email settings is updated successfully.';
+}
+
+
+if (isset($_POST['form5'])) {
+    // updating the database
+    $statement = $pdo->prepare("UPDATE tbl_settings SET total_recent_news_footer=?, total_popular_news_footer=?, total_recent_news_sidebar=?, total_popular_news_sidebar=?, total_recent_news_home_page=? WHERE id=1");
+    $statement->execute(array($_POST['total_recent_news_footer'], $_POST['total_popular_news_footer'], $_POST['total_recent_news_sidebar'], $_POST['total_popular_news_sidebar'], $_POST['total_recent_news_home_page']));
+
+    $success_message = 'Sidebar settings is updated successfully.';
+}
+
+if (isset($_POST['form_option'])) {
+    $statement = $pdo->prepare("UPDATE tbl_settings SET affiliate_id=?, how_many_result_per_page=?, default_location=? WHERE id=1");
+    $statement->execute(array($_POST['affiliate_id'], $_POST['how_many_result_per_page'], $_POST['default_location']));
+
+    $success_message = 'Site Option is updated successfully.';
+}
+
+
+if (isset($_POST['form6'])) {
+    $valid = 1;
+
+    $path = $_FILES['background_music']['name'] ?? null;
+    $path_tmp = $_FILES['background_music']['tmp_name'] ?? null;
+
+    if (strlen($path ?? '') > 0) {
+        $ext = pathinfo($path, PATHINFO_EXTENSION);
+        $file_name = basename($path, '.' . $ext);
+        if ($ext != 'mp3' && $ext != 'wma' && $ext != 'wav' && $ext != 'ogg') {
+            $valid = 0;
+            $error_message .= 'You must have to upload mp3, wma, wav or ogg file<br>';
+        }
+    }
+
+    if ($valid == 1) {
+        // removing the existing photo
+        $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+        $statement->execute();
+        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($result as $row) {
+            $backgroundMusic = $row['background_music'];
+            @unlink('../assets/uploads/' . $backgroundMusic);
+        }
+
+        // updating the data
+        if (strlen($path ?? '') > 0) {
+            $final_name = $path;
+            move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
+        } else {
+            $final_name = null;
+        }
+
+        $statement = $pdo->prepare("UPDATE tbl_settings SET meta_title_home=?, meta_keyword_home=?, meta_description_home=?,portal_mission=?, investment_value=?, investment_value_company=?,background_music=?  WHERE id=1");
+        $statement->execute(array($_POST['meta_title_home'], $_POST['meta_keyword_home'], $_POST['meta_description_home'], $_POST['portal_mission'], $_POST['investment_value'], $_POST['investment_value_company'], $final_name));
+
+        $success_message = 'Home Meta settings is updated successfully.';
+    }
+}
+
+if (isset($_POST['form_what_we_do'])) {
+    $statement = $pdo->prepare("UPDATE tbl_settings SET what_we_do_title=?, what_we_do_title_2=?, what_we_do_status=? WHERE id=1");
+    $statement->execute(array($_POST['what_we_do_title'], $_POST['what_we_do_title_2'], $_POST['what_we_do_status']));
+
+    $success_message = 'What We Do Section is updated successfully.';
+}
+
+if (isset($_POST['form_job_by_company'])) {
+    $statement = $pdo->prepare("UPDATE tbl_settings SET job_by_company_title=?, job_by_company_status=? WHERE id=1");
+    $statement->execute(array($_POST['job_by_company_title'], $_POST['job_by_company_status']));
+
+    $success_message = 'Job by Company Section is updated successfully.';
+}
+
+if (isset($_POST['form_job_by_category'])) {
+    $statement = $pdo->prepare("UPDATE tbl_settings SET job_by_category_title=?, job_by_category_status=? WHERE id=1");
+    $statement->execute(array($_POST['job_by_category_title'], $_POST['job_by_category_status']));
+
+    $success_message = 'Job by Category Section is updated successfully.';
+}
+
+if (isset($_POST['form_latest_news'])) {
+    $statement = $pdo->prepare("UPDATE tbl_settings SET latest_news_title=?, latest_news_status=? WHERE id=1");
+    $statement->execute(array($_POST['latest_news_title'], $_POST['latest_news_status']));
+
+    $success_message = 'Latest News Section is updated successfully.';
+}
+
+if (isset($_POST['form_partner'])) {
+    $statement = $pdo->prepare("UPDATE tbl_settings SET partner_title=?, partner_status=? WHERE id=1");
+    $statement->execute(array($_POST['partner_title'], $_POST['partner_status']));
+
+    $success_message = 'Partner Section is updated successfully.';
+}
+
+if (isset($_POST['form_top'])) {
+    $statement = $pdo->prepare("UPDATE tbl_settings SET top_bar_phone=?, top_bar_email=? WHERE id=1");
+    $statement->execute(array($_POST['top_bar_phone'], $_POST['top_bar_email']));
+
+    $success_message = 'Top Section is updated successfully.';
+}
+
+if (isset($_POST['form6_1'])) {
+
+    $valid = 1;
+
+    if (empty($_POST['search_title'])) {
+        $valid = 0;
+        $error_message .= 'Search Title can not be empty<br>';
+    }
+
+    $path = $_FILES['search_photo']['name'] ?? null;
+    $path_tmp = $_FILES['search_photo']['tmp_name'] ?? null;
+
+    if ($path != '') {
+        $ext = pathinfo($path, PATHINFO_EXTENSION);
+        $file_name = basename($path, '.' . $ext);
+        if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif') {
+            $valid = 0;
+            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+        }
+    }
+
+    $path2 = $_FILES['search_second_photo']['name'] ?? null;
+    $path2_tmp = $_FILES['search_second_photo']['tmp_name'] ?? null;
+
+    if ($path2 != '') {
+        $ext2 = pathinfo($path2, PATHINFO_EXTENSION);
+        $file_name2 = basename($path2, '.' . $ext2);
+        if ($ext2 != 'jpg' && $ext2 != 'png' && $ext2 != 'jpeg' && $ext2 != 'gif') {
+            $valid = 0;
+            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+        }
+    }
+
+    $path3 = $_FILES['search_third_photo']['name'] ?? null;
+    $path3_tmp = $_FILES['search_third_photo']['tmp_name'] ?? null;
+
+    if ($path3 != '') {
+        $ext3 = pathinfo($path3, PATHINFO_EXTENSION);
+        $file_name3 = basename($path3, '.' . $ext3);
+        if ($ext3 != 'jpg' && $ext3 != 'png' && $ext3 != 'jpeg' && $ext3 != 'gif') {
+            $valid = 0;
+            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+        }
+    }
+
+    $path4 = $_FILES['search_background_image']['name'] ?? null;
+    $path4_tmp = $_FILES['search_background_image']['tmp_name'] ?? null;
+
+    if ($path4 != '') {
+        $ext4 = pathinfo($path4, PATHINFO_EXTENSION);
+        $file_name4 = basename($path4, '.' . $ext4);
+        if ($ext4 != 'jpg' && $ext4 != 'png' && $ext4 != 'jpeg' && $ext4 != 'gif') {
+            $valid = 0;
+            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+        }
+    }
+
+    if ($valid == 1) {
+
+
+        if ($path != '') {
+            // removing the existing photo
+            $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+            $statement->execute();
+            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+            foreach ($result as $row) {
+                $search_photo = $row['search_photo'];
+                @unlink('../assets/uploads/' . $search_photo);
+            }
+
+            // updating the data
+            $final_name = 'search' . '.' . $ext;
+            move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
+
+            // updating the database
+            $statement = $pdo->prepare("UPDATE tbl_settings SET search_title=?, search_transition=?, search_photo=?, duration_photo=? WHERE id=1");
+            $statement->execute(array($_POST['search_title'], $_POST['search_transition'], $final_name, $_POST['duration_photo']));
+        } else {
+            // updating the database
+            $statement = $pdo->prepare("UPDATE tbl_settings SET search_title=?, search_transition=?, duration_photo=? WHERE id=1");
+            $statement->execute(array($_POST['search_title'], $_POST['search_transition'], $_POST['duration_photo']));
+        }
+
+        if ($path2 != '') {
+            // removing the existing second photo
+            $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+            $statement->execute();
+            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+            foreach ($result as $row) {
+                $search_second_photo = $row['search_second_photo'];
+                @unlink('../assets/uploads/' . $search_second_photo);
+            }
+
+            // updating the data
+            $final_name2 = 'search2' . '.' . $ext2;
+
+            move_uploaded_file($path2_tmp, '../assets/uploads/' . $final_name2);
+            // updating the database
+            $statement = $pdo->prepare("UPDATE tbl_settings SET search_second_photo=?, duration_second_photo=? WHERE id=1");
+            $statement->execute([$final_name2, $_POST['duration_second_photo']]);
+        }
+
+        if ($path3 != '') {
+            // removing the existing third photo
+            $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+            $statement->execute();
+            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+            foreach ($result as $row) {
+                $search_third_photo = $row['search_third_photo'];
+                @unlink('../assets/uploads/' . $search_third_photo);
+            }
+
+            // updating the data
+            $final_name3 = 'search3' . '.' . $ext3;
+            move_uploaded_file($path3_tmp, '../assets/uploads/' . $final_name3);
+
+            // updating the database
+            $statement = $pdo->prepare("UPDATE tbl_settings SET search_third_photo=?, duration_third_photo=? WHERE id=1");
+            $statement->execute([$final_name3, $_POST['duration_third_photo']]);
+        }
+
+        if ($path4 != '') {
+            // removing the existing third photo
+            $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+            $statement->execute();
+            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+            foreach ($result as $row) {
+                $search_background_image = $row['search_background_image'];
+                @unlink('../assets/uploads/' . $search_background_image);
+            }
+
+            // updating the data
+            $final_name4 = 'search4' . '.' . $ext4;
+            move_uploaded_file($path4_tmp, '../assets/uploads/' . $final_name4);
+
+            // updating the database
+            $statement = $pdo->prepare("UPDATE tbl_settings SET search_background_image=? WHERE id=1");
+            $statement->execute([$final_name4]);
+        }
+
+        $enableBackgroundImage = $_POST['enable_background_image'] ?? null;
+
+        $statement = $pdo->prepare("UPDATE tbl_settings SET enable_background_image=? WHERE id=1");
+        $statement->execute([$enableBackgroundImage]);
+
+        $success_message = 'Search Data is updated successfully.';
+
+    }
+}
+
+
+if (isset($_POST['form_testimonial'])) {
+
+    $valid = 1;
+
+    $path = $_FILES['testimonial_photo']['name'] ?? null;
+    $path_tmp = $_FILES['testimonial_photo']['tmp_name'] ?? null;
+
+    if ($path != '') {
+        $ext = pathinfo($path, PATHINFO_EXTENSION);
+        $file_name = basename($path, '.' . $ext);
+        if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif') {
+            $valid = 0;
+            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+        }
+    }
+
+    if ($valid == 1) {
+
+        if ($path != '') {
+            // removing the existing photo
+            $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+            $statement->execute();
+            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+            foreach ($result as $row) {
+                $testimonial_photo = $row['testimonial_photo'];
+                @unlink('../assets/uploads/' . $testimonial_photo);
+            }
+
+            // updating the data
+            $final_name = 'testimonial' . '.' . $ext;
+            move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
+
+            // updating the database
+            $statement = $pdo->prepare("UPDATE tbl_settings SET testimonial_title=?,testimonial_photo=?,testimonial_status=? WHERE id=1");
+            $statement->execute(array($_POST['testimonial_title'], $final_name, $_POST['testimonial_status']));
+
+        } else {
+            // updating the database
+            $statement = $pdo->prepare("UPDATE tbl_settings SET testimonial_title=?,testimonial_status=? WHERE id=1");
+            $statement->execute(array($_POST['testimonial_title'], $_POST['testimonial_status']));
+        }
+
+        $success_message = 'Testimonial Data is updated successfully.';
+
+    }
+}
+
+
+if (isset($_POST['form_newsletter'])) {
+
+    $valid = 1;
+
+    $path = $_FILES['newsletter_photo']['name'] ?? null;
+    $path_tmp = $_FILES['newsletter_photo']['tmp_name'] ?? null;
+
+    if ($path != '') {
+        $ext = pathinfo($path, PATHINFO_EXTENSION);
+        $file_name = basename($path, '.' . $ext);
+        if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif') {
+            $valid = 0;
+            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+        }
+    }
+
+    if ($valid == 1) {
+
+        if ($path != '') {
+            // removing the existing photo
+            $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+            $statement->execute();
+            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+            foreach ($result as $row) {
+                $newsletter_photo = $row['newsletter_photo'];
+                @unlink('../assets/uploads/' . $newsletter_photo);
+            }
+
+            // updating the data
+            $final_name = 'newsletter' . '.' . $ext;
+            move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
+
+            // updating the database
+            $statement = $pdo->prepare("UPDATE tbl_settings SET newsletter_title=?,newsletter_text=?,newsletter_photo=?,newsletter_status=? WHERE id=1");
+            $statement->execute(array($_POST['newsletter_title'], $_POST['newsletter_text'], $final_name, $_POST['newsletter_status']));
+
+        } else {
+            // updating the database
+            $statement = $pdo->prepare("UPDATE tbl_settings SET newsletter_title=?,newsletter_text=?,newsletter_status=? WHERE id=1");
+            $statement->execute(array($_POST['newsletter_title'], $_POST['newsletter_text'], $_POST['newsletter_status']));
+        }
+
+        $success_message = 'Newsletter Data is updated successfully.';
+
+    }
+}
+
+
+if (isset($_POST['form_banner_service'])) {
+    $valid = 1;
+
+    $path = $_FILES['photo']['name'] ?? null;
+    $path_tmp = $_FILES['photo']['tmp_name'] ?? null;
+
+    if ($path == '') {
+        $valid = 0;
+        $error_message .= 'You must have to select a photo<br>';
+    } else {
+        $ext = pathinfo($path, PATHINFO_EXTENSION);
+        $file_name = basename($path, '.' . $ext);
+        if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif') {
+            $valid = 0;
+            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+        }
+    }
+
+    if ($valid == 1) {
+        // removing the existing photo
+        $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+        $statement->execute();
+        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($result as $row) {
+            $banner_service = $row['banner_service'];
+            @unlink('../assets/uploads/' . $banner_service);
+        }
+
+        // updating the data
+        $final_name = 'banner_service' . '.' . $ext;
+        move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
+
+        // updating the database
+        $statement = $pdo->prepare("UPDATE tbl_settings SET banner_service=? WHERE id=1");
+        $statement->execute(array($final_name));
+
+        $success_message = 'Service Page Banner is updated successfully.';
+
+    }
+}
+
+
+if (isset($_POST['form_color'])) {
+    // updating the database
+    $statement = $pdo->prepare("UPDATE tbl_settings SET color_front_end=?, color_back_end=? WHERE id=1");
+    $statement->execute(array($_POST['color_front_end'], $_POST['color_back_end']));
+
+    $success_message = 'Color settings is updated successfully.';
+}
+
+
+if (isset($_POST['form_search_result_page'])) {
+    // updating the database
+    $statement = $pdo->prepare("UPDATE tbl_settings SET meta_title_search_result_page=?, meta_keyword_search_result_page=?, meta_description_search_result_page=? WHERE id=1");
+    $statement->execute(array($_POST['meta_title_search_result_page'], $_POST['meta_keyword_search_result_page'], $_POST['meta_description_search_result_page']));
+
+    $success_message = 'Search Result Page settings is updated successfully.';
+}
+
+
+$formDeletePhoto = [
+    'form_delete_photo_logo',
+    'form_delete_photo_logo_admin',
+    'form_delete_photo_favicon',
+    'form_delete_login_bg',
+    'form_delete_search_photo',
+    'form_delete_search_second_photo',
+    'form_delete_search_third_photo',
+    'form_delete_testimonial_photo',
+    'form_delete_newsletter_photo',
+    'form_delete_banner_service'
+];
+
+foreach ($formDeletePhoto as $row) {
+    if (array_key_exists($row, $_POST)) {
+        $photo = str_replace('form_delete_', '', $row);
+        if ($photo == 'banner_service') {
+            $photo = 'photo';
+        }
+
+        $statement = $pdo->prepare("SELECT {$photo} AS delete_photo FROM tbl_settings WHERE id=1");
+        $statement->execute();
+        $result = $statement->fetchAll();
+        foreach ($result as $row2) {
+            $deletePhoto = $row2['delete_photo'];
+            @unlink('../assets/uploads/' . $deletePhoto);
+        }
+
+        $statement = $pdo->prepare("UPDATE tbl_settings SET {$photo}=null WHERE id=1");
+        $statement->execute();
+
+        $success_message = 'Data is updated successfully.';
+    }
+}
+
+
+?>
+
+    <section class="content-header">
+        <div class="content-header-left">
+            <h1>Settings</h1>
+        </div>
+    </section>
+
+<?php
+$statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+foreach ($result as $row) {
+    $logo = $row['logo'];
+    $logo_admin = $row['logo_admin'];
+    $favicon = $row['favicon'];
+    $login_bg = $row['login_bg'];
+    $footer_about = $row['footer_about'];
+    $footer_copyright = $row['footer_copyright'];
+    $contact_address = $row['contact_address'];
+    $contact_email = $row['contact_email'];
+    $contact_phone = $row['contact_phone'];
+    $contact_map_iframe = $row['contact_map_iframe'];
+    $receive_email = $row['receive_email'];
+    $receive_email_subject = $row['receive_email_subject'];
+    $receive_email_thank_you_message = $row['receive_email_thank_you_message'];
+    $total_recent_news_footer = $row['total_recent_news_footer'];
+    $total_popular_news_footer = $row['total_popular_news_footer'];
+    $total_recent_news_sidebar = $row['total_recent_news_sidebar'];
+    $total_popular_news_sidebar = $row['total_popular_news_sidebar'];
+    $total_recent_news_home_page = $row['total_recent_news_home_page'];
+    $meta_title_home = $row['meta_title_home'];
+    $meta_keyword_home = $row['meta_keyword_home'];
+    $meta_description_home = $row['meta_description_home'];
+    $portal_mission = $row['portal_mission'];
+    $investment_value = str_replace('.', ',', $row['investment_value']);
+    $investment_value_company = str_replace('.', ',', $row['investment_value_company']);
+    $background_music = $row['background_music'];
+    $banner_service = $row['banner_service'];
+    $search_title = $row['search_title'];
+    $search_transition = $row['search_transition'];
+    $search_photo = $row['search_photo'];
+    $duration_photo = $row['duration_photo'];
+    $search_second_photo = $row['search_second_photo'];
+    $duration_second_photo = $row['duration_second_photo'];
+    $search_third_photo = $row['search_third_photo'];
+    $search_background_image = $row['search_background_image'];
+    $enable_background_image = $row['enable_background_image'];
+    $duration_third_photo = $row['duration_third_photo'];
+    $testimonial_title = $row['testimonial_title'];
+    $testimonial_photo = $row['testimonial_photo'];
+    $testimonial_status = $row['testimonial_status'];
+    $newsletter_title = $row['newsletter_title'];
+    $newsletter_text = $row['newsletter_text'];
+    $newsletter_photo = $row['newsletter_photo'];
+    $newsletter_status = $row['newsletter_status'];
+    $affiliate_id = $row['affiliate_id'];
+    $how_many_result_per_page = $row['how_many_result_per_page'];
+    $default_location = $row['default_location'];
+    $what_we_do_title = $row['what_we_do_title'];
+    $what_we_do_title_2 = $row['what_we_do_title_2'];
+    $what_we_do_status = $row['what_we_do_status'];
+    $job_by_company_title = $row['job_by_company_title'];
+    $job_by_company_status = $row['job_by_company_status'];
+    $job_by_category_title = $row['job_by_category_title'];
+    $job_by_category_status = $row['job_by_category_status'];
+    $latest_news_title = $row['latest_news_title'];
+    $latest_news_status = $row['latest_news_status'];
+    $partner_title = $row['partner_title'];
+    $partner_status = $row['partner_status'];
+    $color_front_end = $row['color_front_end'];
+    $color_back_end = $row['color_back_end'];
+    $meta_title_search_result_page = $row['meta_title_search_result_page'];
+    $meta_keyword_search_result_page = $row['meta_keyword_search_result_page'];
+    $meta_description_search_result_page = $row['meta_description_search_result_page'];
+    $top_bar_phone = $row['top_bar_phone'];
+    $top_bar_email = $row['top_bar_email'];
+}
+
+/*$transitions = [
+    'Attention Seekers' => [
+        'bounce' => 'bounce',
+        'flash' => 'flash',
+        'pulse' => 'pulse',
+        'rubberBand' => 'rubberBand',
+        'shake' => 'shake',
+        'swing' => 'swing',
+        'tada' => 'tada',
+        'wobble' => 'wobble',
+        'jello' => 'jello',
+        'heartBeat' => 'heartBeat'
+    ],
+    'Bouncing Entrances' => [
+        'bounceIn' => 'bounceIn',
+        'bounceInDown' => 'bounceInDown',
+        'bounceInLeft' => 'bounceInLeft',
+        'bounceInRight' => 'bounceInRight',
+        'bounceInUp' => 'bounceInUp'
+    ],
+    'Bouncing Exits' => [
+        'bounceOut' => 'bounceOut',
+        'bounceOutDown' => 'bounceOutDown',
+        'bounceOutLeft' => 'bounceOutLeft',
+        'bounceOutRight' => 'bounceOutRight',
+        'bounceOutUp' => 'bounceOutUp'
+    ],
+    'Fading Entrances' => [
+        'fadeIn' => 'fadeIn',
+        'fadeInDown' => 'fadeInDown',
+        'fadeInDownBig' => 'fadeInDownBig',
+        'fadeInLeft' => 'fadeInLeft',
+        'fadeInLeftBig' => 'fadeInLeftBig',
+        'fadeInRight' => 'fadeInRight',
+        'fadeInRightBig' => 'fadeInRightBig',
+        'fadeInUp' => 'fadeInUp',
+        'fadeInUpBig' => 'fadeInUpBig'
+    ],
+    'Fading Exits' => [
+        'fadeOut' => 'fadeOut',
+        'fadeOutDown' => 'fadeOutDown',
+        'fadeOutDownBig' => 'fadeOutDownBig',
+        'fadeOutLeft' => 'fadeOutLeft',
+        'fadeOutLeftBig' => 'fadeOutLeftBig',
+        'fadeOutRight' => 'fadeOutRight',
+        'fadeOutRightBig' => 'fadeOutRightBig',
+        'fadeOutUp' => 'fadeOutUp',
+        'fadeOutUpBig' => 'fadeOutUpBig'
+    ],
+    'Flippers' => [
+        'flip' => 'flip',
+        'flipInX' => 'flipInX',
+        'flipInY' => 'flipInY',
+        'flipOutX' => 'flipOutX',
+        'flipOutY' => 'flipOutY'
+    ],
+    'Lightspeed' => [
+        'lightSpeedIn' => 'lightSpeedIn',
+        'lightSpeedOut' => 'lightSpeedOut'
+    ],
+    'Rotating Entrances' => [
+        'rotateIn' => 'rotateIn',
+        'rotateInDownLeft' => 'rotateInDownLeft',
+        'rotateInDownRight' => 'rotateInDownRight',
+        'rotateInUpLeft' => 'rotateInUpLeft',
+        'rotateInUpRight' => 'rotateInUpRight'
+    ],
+    'Rotating Exits' => [
+        'rotateOut' => 'rotateOut',
+        'rotateOutDownLeft' => 'rotateOutDownLeft',
+        'rotateOutDownRight' => 'rotateOutDownRight',
+        'rotateOutUpLeft' => 'rotateOutUpLeft',
+        'rotateOutUpRight' => 'rotateOutUpRight'
+    ],
+    'Sliding Entrances' => [
+        'slideInUp' => 'slideInUp',
+        'slideInDown' => 'slideInDown',
+        'slideInLeft' => 'slideInLeft',
+        'slideInRight' => 'slideInRight'
+    ],
+    'Sliding Exits' => [
+        'slideOutUp' => 'slideOutUp',
+        'slideOutDown' => 'slideOutDown',
+        'slideOutLeft' => 'slideOutLeft',
+        'slideOutRight' => 'slideOutRight'
+    ],
+    'Zoom Entrances' => [
+        'zoomIn' => 'zoomIn',
+        'zoomInDown' => 'zoomInDown',
+        'zoomInLeft' => 'zoomInLeft',
+        'zoomInRight' => 'zoomInRight',
+        'zoomInUp' => 'zoomInUp'
+    ],
+    'Zoom Exits' => [
+        'zoomOut' => 'zoomOut',
+        'zoomOutDown' => 'zoomOutDown',
+        'zoomOutLeft' => 'zoomOutLeft',
+        'zoomOutRight' => 'zoomOutRight',
+        'zoomOutUp' => 'zoomOutUp'
+    ],
+    'Specials' => [
+        'hinge' => 'hinge',
+        'jackInTheBox' => 'jackInTheBox',
+        'rollIn' => 'rollIn',
+        'rollOut' => 'rollOut'
+    ]
+];*/
+?>
+
+
+    <section class="content" style="min-height:auto;margin-bottom: -30px;">
+        <div class="row">
+            <div class="col">
+                <?php if ($error_message): ?>
+                    <div class="callout callout-danger">
+
+                        <p>
+                            <?php echo $error_message; ?>
+                        </p>
+                    </div>
+                <?php endif; ?>
+
+                <?php if ($success_message): ?>
+                    <div class="callout callout-success">
+
+                        <p><?php echo $success_message; ?></p>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </section>
+
+    <section class="content">
+
+        <div class="row">
+            <div class="col">
+
+                <div class="nav-tabs-custom arr-nav">
+                    <ul class="nav nav-tabs">
+                        <li class="nav-item"><a class="nav-link active" href="#tab_1" data-toggle="tab">Logo</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#tab_2" data-toggle="tab">Favicon</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#tab_11" data-toggle="tab">Login</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#tab_3" data-toggle="tab">Footer & Contact</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#tab_4" data-toggle="tab">Email</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#tab_12" data-toggle="tab">Top Bar</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#tab_5" data-toggle="tab">News</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#tab_6" data-toggle="tab">Home Page</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#tab_7" data-toggle="tab">Search Result Page</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#tab_8" data-toggle="tab">Banner</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#tab_9" data-toggle="tab">Site Options</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#tab_10" data-toggle="tab">Color</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tab_1">
+
+                            <h3 style="font-size:18px;">Website Logo</h3>
+                            <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row mb-2">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                                    Photo</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <img src="../assets/uploads/<?php echo $logo; ?>" class="existing-photo"
+                                                     style="height:80px;">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col offset-2">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_photo_logo" <?= strlen($logo ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                    Delete
+                                                    existing photo
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                                    Photo</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <input type="file" name="photo_logo">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_logo">Update Logo
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+
+                            <h3 style="font-size:18px;">Admin Logo</h3>
+
+                            <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                                    Photo</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;background: #f2f2f2;">
+                                                <img src="../assets/uploads/<?php echo $logo_admin; ?>"
+                                                     class="existing-photo" style="height:80px;">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col offset-2">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_photo_logo_admin" <?= strlen($logo_admin ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                    Delete
+                                                    existing photo
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                                    Photo</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <input type="file" name="photo_logo_admin">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_logo_admin">Update Logo
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+
+                        <div class="tab-pane" id="tab_2">
+                            <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row mb-2">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                                    Photo</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <img src="../assets/uploads/<?php echo $favicon; ?>"
+                                                     class="existing-photo" style="height:40px;">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col offset-2">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_photo_favicon" <?= strlen($favicon ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                    Delete
+                                                    existing photo
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                                    Photo</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <input type="file" name="photo_favicon">
+                                            </div>
+                                        </div>
+                                        <div class="form- row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left" name="form2">
+                                                    Update Favicon
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="tab-pane" id="tab_11">
+                            <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                                    Photo</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <img src="../assets/uploads/<?php echo $login_bg; ?>"
+                                                     class="existing-photo" style="height:250px;max-width:100%;">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col offset-2">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_login_bg" <?= strlen($login_bg ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                    Delete
+                                                    existing photo
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                                    Photo</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <input type="file" name="login_bg">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_login_bg">Update Photo
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+
+                        <div class="tab-pane" id="tab_3">
+
+                            <form class="form-horizontal" action="" method="post">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-right"><strong>Footer -
+                                                    Copyright </strong></label>
+                                            <div class="col-sm-6">
+                                                <input class="form-control" type="text" name="footer_copyright"
+                                                       value="<?php echo $footer_copyright; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-right"><strong>Contact Page
+                                                    Address </strong></label>
+                                            <div class="col-sm-6">
+                                                <textarea class="form-control" name="contact_address"
+                                                          style="height:100px;"><?php echo $contact_address; ?></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-right"><strong>Contact Page
+                                                    Email </strong></label>
+                                            <div class="col-sm-6">
+                                                <textarea class="form-control" name="contact_email"
+                                                          style="height:100px;"><?php echo $contact_email; ?></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-right"><strong>Contact Page
+                                                    Phone Number </strong></label>
+                                            <div class="col-sm-6">
+                                                <textarea class="form-control" name="contact_phone"
+                                                          style="height:100px;"><?php echo $contact_phone; ?></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-right"><strong>Contact Page
+                                                    Map iFrame </strong></label>
+                                            <div class="col-sm-8">
+                                                <textarea class="form-control" name="contact_map_iframe"
+                                                          style="height:200px;"><?php echo $contact_map_iframe; ?></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left" name="form3">
+                                                    Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+
+                        </div>
+
+                        <div class="tab-pane" id="tab_4">
+
+                            <form class="form-horizontal" action="" method="post">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-right"><strong>Contact
+                                                    Email Address</strong></label>
+                                            <div class="col-sm-4">
+                                                <input type="text" class="form-control" name="receive_email"
+                                                       value="<?php echo $receive_email; ?>"> (Visitor's Email will be
+                                                sent to this email address)
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-right"><strong>Contact
+                                                    Email Subject</strong></label>
+                                            <div class="col-sm-8">
+                                                <input type="text" class="form-control" name="receive_email_subject"
+                                                       value="<?php echo $receive_email_subject; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-right"><strong>Contact
+                                                    Email Thank you message</strong></label>
+                                            <div class="col-sm-8">
+                                                <textarea class="form-control"
+                                                          name="receive_email_thank_you_message"><?php echo $receive_email_thank_you_message; ?></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label"></label>
+                                            <div class="col-sm-5">
+                                                <button type="submit" class="btn btn-success pull-left" name="form4">
+                                                    Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+
+                        </div>
+
+
+                        <div class="tab-pane" id="tab_12">
+
+                            <form class="form-horizontal" action="" method="post">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-right"><strong>Top Bar
+                                                    Phone</strong></label>
+                                            <div class="col-sm-4">
+                                                <input type="text" class="form-control" name="top_bar_phone"
+                                                       value="<?php echo $top_bar_phone; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-right"><strong>Top Bar
+                                                    Email</strong></label>
+                                            <div class="col-sm-4">
+                                                <input type="text" class="form-control" name="top_bar_email"
+                                                       value="<?php echo $top_bar_email; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label"></label>
+                                            <div class="col-sm-5">
+                                                <button type="submit" class="btn btn-success pull-left" name="form_top">
+                                                    Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+
+                        </div>
+
+
+                        <div class="tab-pane" id="tab_5">
+
+                            <form class="form-horizontal" action="" method="post">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-4 control-label text-right"><strong>Footer (How
+                                                    many recent news?)<span>*</span></strong></label>
+                                            <div class="col-sm-2">
+                                                <input type="text" class="form-control" name="total_recent_news_footer"
+                                                       value="<?php echo $total_recent_news_footer; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-4 control-label text-right"><strong>Footer (How
+                                                    many popular news?)<span>*</span></strong></label>
+                                            <div class="col-sm-2">
+                                                <input type="text" class="form-control" name="total_popular_news_footer"
+                                                       value="<?php echo $total_popular_news_footer; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-4 control-label text-right"><strong>Sidebar (How
+                                                    many recent news?)<span>*</span></strong></label>
+                                            <div class="col-sm-2">
+                                                <input type="text" class="form-control" name="total_recent_news_sidebar"
+                                                       value="<?php echo $total_recent_news_sidebar; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-4 control-label text-right"><strong>Sidebar (How
+                                                    many popular news?)<span>*</span></strong></label>
+                                            <div class="col-sm-2">
+                                                <input type="text" class="form-control"
+                                                       name="total_popular_news_sidebar"
+                                                       value="<?php echo $total_popular_news_sidebar; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-4 control-label text-right"><strong>Home Page
+                                                    (How many recent news?)<span>*</span></strong></label>
+                                            <div class="col-sm-2">
+                                                <input type="text" class="form-control"
+                                                       name="total_recent_news_home_page"
+                                                       value="<?php echo $total_recent_news_home_page; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-4 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left" name="form5">
+                                                    Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+
+                        </div>
+
+
+                        <div class="tab-pane" id="tab_6">
+
+                            <h3>Meta Section</h3>
+                            <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Meta
+                                                    Title</strong></label>
+                                            <div class="col-sm-9">
+                                                <input type="text" name="meta_title_home" class="form-control"
+                                                       value="<?php echo $meta_title_home ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Meta
+                                                    Keyword</strong></label>
+                                            <div class="col-sm-9">
+                                                <textarea class="form-control" name="meta_keyword_home"
+                                                          style="height:100px;"><?php echo $meta_keyword_home ?></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Meta
+                                                    Description</strong></label>
+                                            <div class="col-sm-9">
+                                                <textarea class="form-control" name="meta_description_home"
+                                                          style="height:200px;"><?php echo $meta_description_home ?></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Portal
+                                                    Mission</strong></label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" name="portal_mission"
+                                                       value="<?php echo $portal_mission ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Investment
+                                                    value</strong></label>
+                                            <div class="col-sm-3">
+                                                <input type="text" class="form-control money" name="investment_value"
+                                                       value="<?php echo $investment_value ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Investment
+                                                    value (company)</strong></label>
+                                            <div class="col-sm-3">
+                                                <input type="text" class="form-control money"
+                                                       name="investment_value_company"
+                                                       value="<?php echo $investment_value_company ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                                    Audio</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <input type="file" name="background_music" accept="audio/*">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col offset-2">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_background_music" <?= strlen($background_music ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                    Delete existing audio
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left" name="form6">
+                                                    Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <h3>Search Section</h3>
+                            <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
+                                <div class="box box-info">
+                                    <div class="box-body">
+
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Search
+                                                    Section Title<span>*</span></strong></label>
+                                            <div class="col-sm-6">
+                                                <input type="text" class="form-control" name="search_title"
+                                                       value="<?php echo $search_title; ?>">
+                                            </div>
+                                            <label for=""
+                                                   class="col-sm-1 control-label text-right"><strong>Transition</strong></label>
+                                            <div class="col-sm-2" style="padding-top:6px;">
+                                                <select class="form-control" name="search_transition">
+                                                    <option value=""<?= $search_transition === '' ? ' selected' : ''; ?>>
+                                                        None
+                                                    </option>
+                                                    <option value="slide"<?= $search_transition === 'slide' ? ' selected' : ''; ?>>
+                                                        Slide
+                                                    </option>
+                                                    <option value="fade"<?= $search_transition === 'fade' ? ' selected' : ''; ?>>
+                                                        Fade
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row mb-2">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                                    Search Photo</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <img src="../assets/uploads/<?php echo $search_photo . '?' . date('YmdHis');; ?>"
+                                                     class="existing-photo" style="height:80px;">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col offset-2">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_search_photo" <?= strlen($search_photo ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                    Delete existing search photo
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>New Search
+                                                    Photo</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <input type="file" name="search_photo">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Duration
+                                                    (milliseconds)</strong></label>
+                                            <div class="col-sm-2" style="padding-top:6px;">
+                                                <input type="text" class="form-control number" name="duration_photo"
+                                                       value="<?php echo($duration_photo > 0 ? $duration_photo : 5000); ?>">
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="form-group row mb-2">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                                    Search Photo 2</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <img src="../assets/uploads/<?php echo $search_second_photo . '?' . date('YmdHis');; ?>"
+                                                     class="existing-photo" style="height:80px;">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col offset-2">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_search_second_photo" <?= strlen($search_second_photo ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                    Delete existing search photo
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>New Search
+                                                    Photo 2</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <input type="file" name="search_second_photo">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Duration
+                                                    (milliseconds)</strong></label>
+                                            <div class="col-sm-2" style="padding-top:6px;">
+                                                <input type="text" class="form-control number"
+                                                       name="duration_second_photo"
+                                                       value="<?php echo($duration_second_photo > 0 ? $duration_second_photo : 5000); ?>">
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="form-group row mb-2">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                                    Search Photo 3</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <img src="../assets/uploads/<?php echo $search_third_photo . '?' . date('YmdHis');; ?>"
+                                                     class="existing-photo" style="height:80px;">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col offset-2">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_search_third_photo" <?= strlen($search_third_photo ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                    Delete existing search photo
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>New Search
+                                                    Photo 3</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <input type="file" name="search_third_photo">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Duration
+                                                    (milliseconds)</strong></label>
+                                            <div class="col-sm-2" style="padding-top:6px;">
+                                                <input type="text" class="form-control number"
+                                                       name="duration_third_photo"
+                                                       value="<?php echo($duration_third_photo > 0 ? $duration_third_photo : 5000); ?>">
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="form-group row mb-2">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                                    Background image</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <img src="../assets/uploads/<?php echo $search_background_image; ?>"
+                                                     class="existing-photo" style="height:80px;">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col offset-2">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_search_background_image" <?= strlen($search_background_image ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                    Delete existing background image
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                                    Background image</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <input type="file" name="search_background_image">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="form-check col offset-2">
+                                                <input class="form-check-input" type="checkbox" value="1"
+                                                       name="enable_background_image"
+                                                       id="enable_background_image" <?= strlen($enable_background_image ?? '') > 0 ? 'checked' : ''; ?>>
+                                                <label class="form-check-label" for="enable_background_image">
+                                                    Enable background image
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left" name="form6_1">
+                                                    Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+
+                            <h3>What We Do Section</h3>
+                            <form class="form-horizontal" action="" method="post">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for=""
+                                                   class="col-sm-2 control-label text-right"><strong>Service
+                                                    Title</strong></label>
+                                            <div class="col-sm-6">
+                                                <input type="text" name="what_we_do_title" class="form-control"
+                                                       value="<?php echo $what_we_do_title; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for=""
+                                                   class="col-sm-2 control-label text-right"><strong>Product
+                                                    Title</strong></label>
+                                            <div class="col-sm-6">
+                                                <input type="text" name="what_we_do_title_2" class="form-control"
+                                                       value="<?php echo $what_we_do_title_2; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for=""
+                                                   class="col-sm-2 control-label text-right"><strong>Status</strong></label>
+                                            <div class="col-sm-2">
+                                                <select name="what_we_do_status" class="form-control"
+                                                        style="width:auto;">
+                                                    <option value="Show" <?php if ($what_we_do_status == 'Show') {
+                                                        echo 'selected';
+                                                    } ?>>Show
+                                                    </option>
+                                                    <option value="Hide" <?php if ($what_we_do_status == 'Hide') {
+                                                        echo 'selected';
+                                                    } ?>>Hide
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_what_we_do">Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+
+                            <!--                            <h3>Jobs by Company Section</h3>-->
+                            <h3>Super Offers Section</h3>
+                            <form class="form-horizontal" action="" method="post">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for=""
+                                                   class="col-sm-2 control-label text-right"><strong>Title</strong></label>
+                                            <div class="col-sm-6">
+                                                <input type="text" name="job_by_company_title" class="form-control"
+                                                       value="<?php echo $job_by_company_title; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for=""
+                                                   class="col-sm-2 control-label text-right"><strong>Status</strong></label>
+                                            <div class="col-sm-2">
+                                                <select name="job_by_company_status" class="form-control"
+                                                        style="width:auto;">
+                                                    <option value="Show" <?php if ($job_by_company_status == 'Show') {
+                                                        echo 'selected';
+                                                    } ?>>Show
+                                                    </option>
+                                                    <option value="Hide" <?php if ($job_by_company_status == 'Hide') {
+                                                        echo 'selected';
+                                                    } ?>>Hide
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_job_by_company">Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+
+                            <!--                            <h3>Jobs by Category Section</h3>-->
+                            <h3>Vacancies by Segment</h3>
+                            <form class="form-horizontal" action="" method="post">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for=""
+                                                   class="col-sm-2 control-label text-right"><strong>Title</strong></label>
+                                            <div class="col-sm-6">
+                                                <input type="text" name="job_by_category_title" class="form-control"
+                                                       value="<?php echo $job_by_category_title; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for=""
+                                                   class="col-sm-2 control-label text-right"><strong>Status</strong></label>
+                                            <div class="col-sm-2">
+                                                <select name="job_by_category_status" class="form-control"
+                                                        style="width:auto;">
+                                                    <option value="Show" <?php if ($job_by_category_status == 'Show') {
+                                                        echo 'selected';
+                                                    } ?>>Show
+                                                    </option>
+                                                    <option value="Hide" <?php if ($job_by_category_status == 'Hide') {
+                                                        echo 'selected';
+                                                    } ?>>Hide
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_job_by_category">Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+
+                            <h3>Latest News Section</h3>
+                            <form class="form-horizontal" action="" method="post">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for=""
+                                                   class="col-sm-2 control-label text-right"><strong>Title</strong></label>
+                                            <div class="col-sm-6">
+                                                <input type="text" name="latest_news_title" class="form-control"
+                                                       value="<?php echo $latest_news_title; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for=""
+                                                   class="col-sm-2 control-label text-right"><strong>Status</strong></label>
+                                            <div class="col-sm-2">
+                                                <select name="latest_news_status" class="form-control"
+                                                        style="width:auto;">
+                                                    <option value="Show" <?php if ($latest_news_status == 'Show') {
+                                                        echo 'selected';
+                                                    } ?>>Show
+                                                    </option>
+                                                    <option value="Hide" <?php if ($latest_news_status == 'Hide') {
+                                                        echo 'selected';
+                                                    } ?>>Hide
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_latest_news">Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <h3>Partner Section</h3>
+                            <form class="form-horizontal" action="" method="post">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for=""
+                                                   class="col-sm-2 control-label text-right"><strong>Title</strong></label>
+                                            <div class="col-sm-6">
+                                                <input type="text" name="partner_title" class="form-control"
+                                                       value="<?php echo $partner_title; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for=""
+                                                   class="col-sm-2 control-label text-right"><strong>Status</strong></label>
+                                            <div class="col-sm-2">
+                                                <select name="partner_status" class="form-control" style="width:auto;">
+                                                    <option value="Show" <?php if ($partner_status == 'Show') {
+                                                        echo 'selected';
+                                                    } ?>>Show
+                                                    </option>
+                                                    <option value="Hide" <?php if ($partner_status == 'Hide') {
+                                                        echo 'selected';
+                                                    } ?>>Hide
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_partner">Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+
+                            <h3>Testimonial Section</h3>
+                            <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for=""
+                                                   class="col-sm-2 control-label text-right"><strong>Title</strong></label>
+                                            <div class="col-sm-6">
+                                                <input type="text" name="testimonial_title" class="form-control"
+                                                       value="<?php echo $testimonial_title; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row mb-2">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                                    Testimonial Background</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <img src="../assets/uploads/<?php echo $testimonial_photo; ?>"
+                                                     class="existing-photo" style="height:80px;">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col offset-2">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_testimonial_photo" <?= strlen($testimonial_photo ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                    Delete existing testimonial background
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                                    Testimonial Background</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <input type="file" name="testimonial_photo">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for=""
+                                                   class="col-sm-2 control-label text-right"><strong>Status</strong></label>
+                                            <div class="col-sm-2">
+                                                <select name="testimonial_status" class="form-control"
+                                                        style="width:auto;">
+                                                    <option value="Show" <?php if ($testimonial_status == 'Show') {
+                                                        echo 'selected';
+                                                    } ?>>Show
+                                                    </option>
+                                                    <option value="Hide" <?php if ($testimonial_status == 'Hide') {
+                                                        echo 'selected';
+                                                    } ?>>Hide
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_testimonial">Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+
+                            <h3>Newsletter Section</h3>
+                            <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for=""
+                                                   class="col-sm-2 control-label text-right"><strong>Title </strong></label>
+                                            <div class="col-sm-6">
+                                                <input type="text" name="newsletter_title" class="form-control"
+                                                       value="<?php echo $newsletter_title; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Newsletter
+                                                    Text</strong></label>
+                                            <div class="col-sm-8">
+                                                <textarea name="newsletter_text" class="form-control" cols="30"
+                                                          rows="10"
+                                                          style="height: 120px;"><?php echo $newsletter_text; ?></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row mb-2">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                                    Newsletter Background</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <img src="../assets/uploads/<?php echo $newsletter_photo; ?>"
+                                                     class="existing-photo" style="height:80px;">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col offset-2">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_newsletter_photo" <?= strlen($newsletter_photo ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                    Delete existing newsletter background
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                                    Newsletter Background</strong></label>
+                                            <div class="col-sm-6" style="padding-top:6px;">
+                                                <input type="file" name="newsletter_photo">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for=""
+                                                   class="col-sm-2 control-label text-right"><strong>Status</strong></label>
+                                            <div class="col-sm-2">
+                                                <select name="newsletter_status" class="form-control"
+                                                        style="width:auto;">
+                                                    <option value="Show" <?php if ($newsletter_status == 'Show') {
+                                                        echo 'selected';
+                                                    } ?>>Show
+                                                    </option>
+                                                    <option value="Hide" <?php if ($newsletter_status == 'Hide') {
+                                                        echo 'selected';
+                                                    } ?>>Hide
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_newsletter">Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+
+                        </div>
+
+
+                        <div class="tab-pane" id="tab_7">
+
+                            <form class="form-horizontal" action="" method="post">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Meta
+                                                    Title</strong></label>
+                                            <div class="col-sm-9">
+                                                <input type="text" name="meta_title_search_result_page"
+                                                       class="form-control"
+                                                       value="<?php echo $meta_title_search_result_page; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Meta
+                                                    Keyword</strong></label>
+                                            <div class="col-sm-9">
+                                                <textarea class="form-control" name="meta_keyword_search_result_page"
+                                                          style="height:100px;"><?php echo $meta_keyword_search_result_page ?></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Meta
+                                                    Description</strong></label>
+                                            <div class="col-sm-9">
+                                                <textarea class="form-control"
+                                                          name="meta_description_search_result_page"
+                                                          style="height:200px;"><?php echo $meta_description_search_result_page ?></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_search_result_page">Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+
+                        </div>
+
+
+                        <div class="tab-pane" id="tab_8">
+
+                            <table class="table table-bordered">
+
+                                <tr>
+                                    <form action="" method="post" enctype="multipart/form-data">
+                                        <td style="width:50%">
+                                            <h4>Existing Service Page Banner</h4>
+                                            <p>
+                                                <img src="<?php echo BASE_URL . 'assets/uploads/' . $banner_service; ?>"
+                                                     alt="" style="width: 100%;height:auto;">
+                                            </p>
+                                        </td>
+                                        <td style="width:50%">
+                                            <h4>Change Service Page Banner</h4>
+                                            Select Photo<input type="file" name="photo">
+                                            <input type="submit" class="btn btn-success btn-sm" value="Update"
+                                                   style="margin-top:10px;" name="form_banner_service">
+                                            <input type="submit" class="btn btn-danger btn-sm" value="Delete"
+                                                   style="margin-top:10px;"
+                                                   name="form_delete_banner_service" <?= strlen($banner_service ?? '') > 0 ? '' : 'disabled'; ?>>
+                                        </td>
+                                    </form>
+                                </tr>
+                            </table>
+
+                        </div>
+
+
+                        <div class="tab-pane" id="tab_9">
+
+                            <form class="form-horizontal" action="" method="post">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-4 control-label text-right"><strong>Affiliate
+                                                    Id</strong></label>
+                                            <div class="col-sm-2">
+                                                <input type="text" class="form-control" name="affiliate_id"
+                                                       value="<?php echo $affiliate_id; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-4 control-label text-right"><strong>How many
+                                                    results per page?<span>*</span></strong></label>
+                                            <div class="col-sm-2">
+                                                <input type="text" class="form-control" name="how_many_result_per_page"
+                                                       value="<?php echo $how_many_result_per_page; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-4 control-label text-right"><strong>Default
+                                                    Location<span>*</span></strong></label>
+                                            <div class="col-sm-2">
+                                                <input type="text" class="form-control" name="default_location"
+                                                       value="<?php echo $default_location; ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row" style="margin-top:-10px;">
+                                            <label for="" class="col-sm-4 control-label"></label>
+                                            <div class="col-sm-8">
+                                                (When no location is selected by visitor, the result will be shown from
+                                                this location)
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-4 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_option">Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+
+                        </div>
+
+
+                        <div class="tab-pane" id="tab_10">
+                            <form class="form-horizontal" action="" method="post">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Front End
+                                                    Color</strong></label>
+                                            <div class="col-sm-2">
+                                                <input type="text" name="color_front_end" class="form-control jscolor"
+                                                       value="<?php echo $color_front_end; ?>">
+                                            </div>
+                                            <div class="col-sm-2">
+                                                <span class="help-block">Original: #358FDC</span>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>Back End
+                                                    Color</strong></label>
+                                            <div class="col-sm-2">
+                                                <input type="text" name="color_back_end" class="form-control jscolor"
+                                                       value="<?php echo $color_back_end; ?>">
+                                            </div>
+                                            <div class="col-sm-2">
+                                                <span class="help-block">Original: #333333</span>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_color">Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+                </form>
+            </div>
+        </div>
+
+    </section>
+
+<?php require_once('footer.php'); ?>

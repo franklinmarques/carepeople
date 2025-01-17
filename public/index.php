@@ -1,0 +1,2296 @@
+<?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+foreach ($result as $row) {
+    $total_recent_news_home_page = $row['total_recent_news_home_page'];
+    $search_title = $row['search_title'];
+    $search_transition = $row['search_transition'] == 'fade' ? 'slide carousel-fade' : $row['search_transition'];
+    $search_photo = $row['search_photo'];
+    $duration_photo = $row['duration_photo'];
+    $search_second_photo = $row['search_second_photo'];
+    $duration_second_photo = $row['duration_second_photo'];
+    $search_third_photo = $row['search_third_photo'];
+    $duration_third_photo = $row['duration_third_photo'];
+    $search_background_image = $row['search_background_image'];
+    $enable_background_image = $row['enable_background_image'];
+    $testimonial_title = $row['testimonial_title'];
+    $testimonial_photo = $row['testimonial_photo'];
+    $testimonial_status = $row['testimonial_status'];
+    $what_we_do_title = $row['what_we_do_title'];
+    $what_we_do_title_2 = $row['what_we_do_title_2'];
+    $what_we_do_status = $row['what_we_do_status'];
+    $job_by_company_title = $row['job_by_company_title'];
+    $job_by_company_status = $row['job_by_company_status'];
+    $job_by_category_title = $row['job_by_category_title'];
+    $job_by_category_status = $row['job_by_category_status'];
+    $latest_news_title = $row['latest_news_title'];
+    $latest_news_status = $row['latest_news_status'];
+    $partner_title = $row['partner_title'];
+    $partner_status = $row['partner_status'];
+    $color_front_end = $row['color_front_end'];
+    $how_many_result_per_page = $row['how_many_result_per_page'];
+    $default_location = $row['default_location'];
+    $portal_mission = $row['portal_mission'];
+    $background_music = $row['background_music'];
+}
+
+if (isset($_SESSION['user']['state_id']) and isset($_SESSION['user']['city_id'])) {
+    $statement = $pdo->prepare("SELECT a.city_name, b.state_code 
+                                              FROM tbl_cities a
+                                              INNER JOIN tbl_states b ON b.state_id = a.state_id
+                                              WHERE b.state_id=? AND a.city_id=?");
+    $statement->execute([$_SESSION['user']['state_id'], $_SESSION['user']['city_id']]);
+    $result = $statement->fetch(PDO::FETCH_ASSOC);
+    $uf = $result['state_code'] ?? '';
+    $lc = $result['city_name'] ?? '';
+} else {
+    $uf = '';
+    $lc = '';
+}
+
+if (!((isset($_REQUEST['uf']) and isset($_REQUEST['uf'])) or ($uf and $lc))) {
+    $statement = $pdo->prepare("SELECT zip_code FROM tbl_user WHERE id=?");
+    $statement->execute([$_SESSION['user']['id'] ?? null]);
+    $result = $statement->fetch(PDO::FETCH_ASSOC);
+
+    if (!empty($result['zip_code'])) {
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_HEADER, false);
+        curl_setopt($ch, CURLOPT_URL, "viacep.com.br/ws/{$result['zip_code']}/json/");
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_SSLVERSION, 3);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
+        $resultCh = json_decode(curl_exec($ch));
+        curl_close($ch);
+
+        $uf = $resultCh->uf ?? null;
+        $lc = $resultCh->localidade ?? null;
+    } else {
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, 'http://ipinfo.io/' . ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0') . '/json');
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
+        $ipInfo = json_decode(curl_exec($ch));
+        curl_close($ch);
+
+        $statement = $pdo->prepare("SELECT a.city_name, b.state_code 
+                                              FROM tbl_cities a
+                                              INNER JOIN tbl_states b ON b.state_id = a.state_id
+                                              WHERE a.city_name=? AND b.state_name=?");
+        $statement->execute([$ipInfo->city ?? null, $ipInfo->region ?? null]);
+        $resultCh = $statement->fetch(PDO::FETCH_ASSOC);
+
+        $uf = $resultCh['state_code'] ?? '';
+        $lc = $resultCh['city_name'] ?? '';
+    }
+}
+
+$page = $_REQUEST['p'] ?? 1;
+$kw_value = strip_tags($_REQUEST['kw'] ?? '');
+$cg_value = strip_tags($_REQUEST['cg'] ?? '');
+$lt_value = strip_tags(html_entity_decode($_REQUEST['id'] ?? ''));
+$uf_value = strip_tags($_REQUEST['uf'] ?? $uf);
+$lc_value = strip_tags($_REQUEST['lc'] ?? $lc);
+//print_r([$_REQUEST['lc'], $lc]);exit;
+
+$statement = $pdo->prepare('SELECT b.state_id, a.city_id
+                                      FROM tbl_cities a
+                                      INNER JOIN tbl_states b ON b.state_id = a.state_id
+                                      WHERE b.state_code=? AND a.city_name=?');
+$statement->execute([$uf_value, $lc_value]);
+$locationUser = $statement->fetch();
+$stateId = $locationUser['state_id'] ?? $_SESSION['user']['state_id'] ?? null;
+$cityId = $locationUser['city_id'] ?? $_SESSION['user']['city_id'] ?? null;
+$userId = $_SESSION['user']['city_id'] ?? null;
+
+$statement = $pdo->prepare("SELECT a.* FROM tbl_advertisement a 
+                                     LEFT JOIN tbl_user b ON b.id = a.company_id
+                                     WHERE a.adv_location LIKE 'Home Page%'
+                                           AND ((a.state_id=? AND a.city_id=? AND b.id = ?) OR (b.state_id=? AND b.city_id=?) OR b.name = 'CarePeople')
+                                     ORDER BY RAND()");
+//print_r([$stateId, $cityId]);exit;
+$statement->execute([$stateId, $cityId, $userId, $stateId, $cityId]);
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+$advs = [];
+foreach ($result as $k => $row) {
+    $advs[$row['adv_location']][] = [
+        'type' => $row['adv_type'],
+        'photo' => $row['adv_photo'],
+        'url' => $row['adv_url'],
+        'adsense_code' => $row['adv_adsense_code'],
+    ];
+
+//    $adv_id[$row['adv_location']][] = $k;
+//    $adv_type[$row['adv_location']][] = $row['adv_type'];
+//    $adv_photo[$row['adv_location']][] = $row['adv_photo'];
+//    $adv_url[$row['adv_location']][] = $row['adv_url'];
+//    $adv_adsense_code[$row['adv_location']][] = $row['adv_adsense_code'];
+}
+
+
+$adv_home = $advs['Home Page (Below What We Do)'] ?? [];
+$adv_offers = $advs['Home Page (Below Company Section)'] ?? [];
+$adv_vacancies = $advs['Home Page (Below Category Section)'] ?? [];
+
+
+$statement = $pdo->prepare('SELECT offer_category_name FROM tbl_offer_category ORDER BY offer_category_name ASC');
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$categoryOffers = array_column($result, 'offer_category_name');
+
+
+$statement = $pdo->prepare("SELECT s.product_name
+                                    FROM (SELECT offer_category_id, product_name
+                                          FROM tbl_offers
+                                          UNION
+                                          SELECT offer_category_id, SUBSTRING_INDEX(keywords, ',', 1) AS product_name
+                                          FROM tbl_offers
+                                          UNION
+                                          SELECT offer_category_id, SUBSTRING_INDEX(SUBSTRING_INDEX(keywords, ',', 2), ',', -1) AS product_name
+                                          FROM tbl_offers
+                                          UNION
+                                          SELECT offer_category_id, SUBSTRING_INDEX(SUBSTRING_INDEX(keywords, ',', 3), ',', -1) AS product_name
+                                          FROM tbl_offers
+                                          UNION
+                                          SELECT offer_category_id, SUBSTRING_INDEX(SUBSTRING_INDEX(keywords, ',', 4), ',', -1) AS product_name
+                                          FROM tbl_offers) s
+                                    LEFT JOIN tbl_offer_category t ON t.offer_category_id = s.offer_category_id
+                                    WHERE s.product_name IS NOT NULL
+                                          AND s.product_name REGEXP ?
+                                          AND (t.offer_category_name = ? OR CHAR_LENGTH('{$cg_value}') = 0)
+                                    GROUP BY s.product_name
+                                    ORDER BY s.product_name ASC");
+$statement->execute(['^' . ($lt_value === '#' ? '\W' : $lt_value), $cg_value]);
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$productOffers = array_column($result, 'product_name');
+
+
+$statement = $pdo->prepare('SELECT state_id, state_code FROM tbl_states ORDER BY state_code ASC');
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$states = array_column($result, 'state_code', 'state_code');
+
+
+if ($uf_value === '1') {
+    $statement = $pdo->prepare('SELECT city_name 
+                                FROM tbl_cities
+                                ORDER BY city_name ASC');
+    $statement->execute();
+} else {
+    $statement = $pdo->prepare('SELECT a.city_id, a.city_name 
+                                          FROM tbl_cities a
+                                          INNER JOIN tbl_states b ON b.state_id = a.state_id
+                                          LEFT JOIN tbl_states c ON c.state_id = b.state_id AND b.state_capital_id = a.city_id
+                                          WHERE b.state_code=?
+                                          ORDER BY c.state_id DESC, a.city_name ASC');
+    $statement->execute([$uf_value]);
+}
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$cities = array_column($result, 'city_name', 'city_name');
+
+?>
+
+<link rel="stylesheet" href="<?php echo BASE_URL; ?>css/typeaheadjs.css">
+
+<!--<video autoplay loop class="background-video">-->
+<!--    <source src="--><?php //= BASE_URL ?><!--assets/uploads/Video-Cuidador.mp4" type="video/mp4">-->
+<!--</video>-->
+
+<style>
+
+    /*.background-video {*/
+    /*    position: fixed;*/
+    /*    right: 0;*/
+    /*    bottom: 0;*/
+    /*    min-width: 100%;*/
+    /*    min-height: 100%;*/
+    /*    width: 100%;*/
+    /*    height: auto;*/
+    /*    z-index: -1000;*/
+    /*    background-size: contain;*/
+    /*}*/
+
+    .job-company {
+        padding-top: 20px;
+        padding-bottom: 10px;
+        overflow: hidden;
+    }
+
+    .job-company .form-group .form-control {
+        height: 32px;
+        font-size: 0.9rem;
+    }
+
+    #letter_offer label.btn {
+        margin-bottom: 4px;
+    }
+
+    #letter_offer label.btn-primary {
+        background-color: <?php echo '#' . $color_front_end; ?>;
+        border-color: <?php echo '#' . $color_front_end; ?>;
+    }
+
+    #carousel-index img {
+        min-height: 100%;
+        min-width: 100%;
+        height: auto;
+        width: auto;
+        margin-top: auto;
+        margin-bottom: auto;
+        object-fit: cover;
+    }
+
+    .service-item {
+        margin: 0 !important;
+        border: 0 !important;
+        /*background: transparent !important;*/
+    }
+
+    .slider-item {
+        padding: 60px 0 !important;
+    }
+
+    .job1 {
+        width: 100%;
+        height: auto;
+        padding: 20px 0 50px 0;
+    }
+
+    .job-company .card .card-header,
+    .btn_check_offer {
+        padding: .5rem 1.25rem;
+        background-color: <?php echo '#' . $color_front_end; ?> !important;
+        border-color: <?php echo '#' . $color_front_end; ?>;
+    }
+
+    /*.card button.btn-info,
+    #btn_search_offer,
+    #btn_search_offer_2 {
+        background-color: #57C8FF;
+        border-color: #53a3dd;
+        font-size: .8rem;
+    }*/
+
+    #modal_offer .modal-dialog {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    #modal_offer .modal-content .modal-header {
+        background-color: <?php echo '#' . $color_front_end; ?>;
+        color: #ffffff;
+        border-radius: 0;
+        padding: 0.5rem 1rem;
+    }
+
+    #modal_offer .modal-body h4,
+    #modal_offer .modal-body h5 {
+        color: <?php echo '#' . $color_front_end; ?>;
+    }
+
+    #addon_search_offer {
+        background-color: <?php echo '#' . $color_front_end; ?>;
+        border-color: <?php echo '#' . $color_front_end; ?>;
+    }
+
+    /*.service-item p {
+        font-size: 12em;
+        margin: 5px 0 4px 0;
+    }
+
+    .service-item .desc p {
+        text-align: left;
+        font-size: 14px;
+    }*/
+
+    #menu-box .btn {
+        color: #fff;
+        margin: 2px auto;
+        padding: 4px 8px !important;
+        border-color: rgba(127, 127, 127, 0.51);
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.3333333;
+    }
+
+    #menu-box .btn:hover,
+    #menu-box .dropdown-menu > li:hover {
+        background: #fff !important;
+        color: <?php echo '#' . $color_front_end; ?>;
+    }
+
+    #menu-box .btn-primary {
+        background: <?php echo '#' . $color_front_end; ?> !important;
+    }
+
+    #menu-box a.btn {
+        border-top-left-radius: 8px !important;
+        border-bottom-left-radius: 8px !important;
+    }
+
+    #btn_vagas,
+    #btn_funcao {
+        background-color: #fff;
+        color: <?php echo '#' . $color_front_end; ?>;
+        border-color: <?php echo '#' . $color_front_end; ?>;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+
+    #menu-box button.btn {
+        border-top-right-radius: 8px !important;
+        border-bottom-right-radius: 8px !important;
+    }
+
+    #menu-box .dropdown-menu {
+        background: <?php echo '#' . $color_front_end; ?>
+    }
+
+    #menu-box .dropdown-menu > li > a {
+        color: #fff;
+    }
+
+    #menu-box .dropdown-menu > li:hover > a {
+        color: <?php echo '#' . $color_front_end; ?>;
+    }
+
+    .card .card-body p.small {
+        line-height: 1.3;
+    }
+
+    /*.card .carousel-control-prev {
+        left: -23px;
+    }
+
+    .card .carousel-control-next {
+        left: calc(100% - 10px);
+    }
+
+    .card ol.carousel-indicators {
+        margin-top: 1rem;
+        margin-bottom: 0;
+    }*/
+
+    .card .card-body .carousel img {
+        padding: 5px 30px 25px 30px;
+        /*padding: 5px 40px 35px 40px;*/
+        height: 180px;
+    }
+
+    .card .card-title h4,
+    .card .card-title h6,
+    .card h5.text-left {
+        color: <?php echo '#' . $color_front_end; ?>;
+        font-weight: bold;
+    }
+
+    .carousel-control-prev-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23<?php echo $color_front_end; ?>' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath d='M5.25 0l-4 4 4 4 1.5-1.5L4.25 4l2.5-2.5L5.25 0z'/%3e%3c/svg%3e");
+    }
+
+    .carousel-control-next-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23<?php echo $color_front_end; ?>' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath d='M2.75 0l-1.5 1.5L3.75 4l-2.5 2.5L2.75 8l4-4-4-4z'/%3e%3c/svg%3e");
+    }
+
+    .carousel-indicators li {
+        background-color: <?php echo '#' . $color_front_end; ?>;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .service-item .title h2 {
+        font-size: 16px;
+        padding: 0 10px;
+        margin-bottom: 0;
+    }
+
+    .service-item .icon img {
+        width: 180px;
+    }
+
+    #slider_header span {
+        font-size: 1.7rem;
+    }
+
+    @media only screen and (max-width: 767px) {
+        #menu-box {
+            /*padding: 15px 3px !important;*/
+            width: 100%;
+            margin: 0 auto;
+            border-radius: 12px;
+            position: relative;
+            top: 20px;
+            padding: 30px 0 0 0 !important;
+            /*background: rgba(255, 255, 255, 0.8);*/
+            z-index: 1;
+        }
+
+        .form-check-inline {
+            font-size: .8rem;
+        }
+
+        .service-item .title h2 {
+            font-size: 12px;
+            padding: 0 8px;
+        }
+
+        #btn_search_offer,
+        #btn_search_offer_2 {
+            font-size: .8rem;
+        }
+
+        #btn_vagas,
+        #btn_funcao {
+            font-size: 0.7rem;
+        }
+
+        #menu-box .btn {
+            font-size: 10px;
+        }
+
+        #search_opportunities label {
+            margin-bottom: 0;
+            /* color: #fff !important; */
+        }
+
+        .form-group label {
+            font-weight: normal;
+            margin-bottom: 0;
+            font-size: .8rem;
+        }
+
+        .slider-item {
+            padding: 10px !important;
+        }
+
+        #slider_header span {
+            font-size: 1.1rem;
+        }
+
+        .service-item .icon img {
+            width: 160px;
+        }
+
+        .slider-item .container .row {
+            padding: 5px 0 6px !important;
+        }
+
+        .headline h2 {
+            font-size: 16px;
+        }
+
+        .headline-icon {
+            display: none !important;
+        }
+
+        #letter_offer label.btn {
+            padding: .125rem .25rem;
+        }
+
+        .ad-full img {
+            min-height: 80px;
+        }
+
+        #search_opportunities input::-ms-input-placeholder,
+        #search_opportunities input::-webkit-input-placeholder,
+        #search_opportunities input::-moz-placeholder {
+            font-size: 10px;
+        }
+    }
+
+    #search_opportunities .input-group-sm > .custom-select,
+    #search_opportunities .input-group-sm > .form-control,
+    #search_opportunities .input-group-sm > .input-group-append > .btn,
+    #search_opportunities .input-group-sm > .input-group-append > .input-group-text,
+    #search_opportunities .input-group-sm > .input-group-prepend > .btn,
+    #search_opportunities .input-group-sm > .input-group-prepend > .input-group-text {
+        border: 2px solid;
+    }
+
+    #search_opportunities .btn-group-sm > .btn,
+    #search_opportunities .btn-sm {
+        border-width: 2px;
+        line-height: 1.4;
+    }
+
+    @media only screen and (min-width: 768px) {
+        #search_opportunities .input-group-sm > .custom-select,
+        #search_opportunities .input-group-sm > .form-control:not(textarea) {
+            height: calc(2em + .5rem + 2px);
+        }
+
+        #search_opportunities .input-group-sm > .custom-select,
+        #search_opportunities .input-group-sm > .form-control,
+        #search_opportunities .input-group-sm > .input-group-append > .btn,
+        #search_opportunities .input-group-sm > .input-group-append > .input-group-text,
+        #search_opportunities .input-group-sm > .input-group-prepend > .btn,
+        #search_opportunities .input-group-sm > .input-group-prepend > .input-group-text {
+            padding: .25rem .5rem;
+            font-size: 1rem;
+            border: 3px solid;
+            /*font-size: .975rem;*/
+            line-height: 2;
+            /*border-radius: .2rem;*/
+        }
+
+        #search_opportunities .btn-group-sm > .btn,
+        #search_opportunities .btn-sm {
+            padding: .25rem .5rem;
+            font-size: 1rem;
+            /*font-size: .975rem;*/
+            line-height: 1.8;
+            border-radius: .2rem;
+            border-width: 3px
+        }
+
+        /*------------------------------------------------*/
+        #menu-box {
+            /*padding: 15px 20px;*/
+            width: 700px;
+            margin: 0 auto;
+            border-radius: 12px;
+            position: relative;
+            top: 180px;
+            padding: 30px 0 0 0 !important;
+            /*background: rgba(255, 255, 255, 0.8);*/
+            z-index: 1;
+        }
+
+        .slider-area .container {
+            max-width: 36%;
+        }
+
+        #slider_header {
+            padding-bottom: 20px;
+        }
+    }
+
+    .slider-area form input,
+    .slider-area form select {
+        font-size: 0.9rem;
+    }
+
+    /*.slider-area form ::placeholder { !* Chrome, Firefox, Opera, Safari 10.1+ *!
+        color: red !important;
+        opacity: 1 !important; !* Firefox *!
+    }
+
+    .slider-area form :-ms-input-placeholder { !* Internet Explorer 10-11 *!
+        color: red;
+    }
+
+    .slider-area form ::-ms-input-placeholder { !* Microsoft Edge *!
+        color: red;
+    }*/
+
+
+    .slider-area .container .slider-text h1 {
+        color: #ff0;
+        font-weight: bold;
+        text-shadow: 0 1px 2px<?php echo '#' . $color_front_end; ?>;
+    }
+
+    .slider-area .container .btn {
+        border-radius: 10px !important;
+        font-weight: bold;
+    }
+
+    .slider-area .container input,
+    .slider-area .container select {
+        border-top-right-radius: 10px !important;
+        border-bottom-right-radius: 10px !important;
+        font-weight: bold;
+    }
+
+    .slider-area .container span {
+        border-top-left-radius: 10px !important;
+        border-bottom-left-radius: 10px !important;
+        width: 32px;
+    }
+
+    .slider-area .container .btn-primary {
+        color: #fff;
+        background-color: <?php echo '#' . $color_front_end; ?>;
+        border-color: <?php echo '#' . $color_front_end; ?>;
+    }
+
+    .slider-area .container .btn-outline-primary {
+        color: <?php echo '#' . $color_front_end; ?>;
+        background-color: #fff;
+        border-color: <?php echo '#' . $color_front_end; ?>;
+    }
+
+    #geolocalization_menu {
+        position: absolute;
+        top: 260px;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    #geolocalization_menu label.geolocalization_menu-toggle {
+        cursor: pointer;
+        -webkit-box-shadow: 0 5px 11px 0 rgba(0, 0, 0, 0.18), 0 4px 15px 0 rgba(0, 0, 0, 0.15);
+        box-shadow: 0 5px 11px 0 rgba(0, 0, 0, 0.18), 0 4px 15px 0 rgba(0, 0, 0, 0.15);
+    }
+
+    #geolocalization_menu label:focus {
+        outline: none;
+    }
+
+    #geolocalization_menu .geolocalization_menu {
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: #fff;
+        max-width: 300px;
+        width: calc(100% - 50px);
+        height: auto;
+        z-index: 1000;
+        transform: translate3d(-100%, 0, 0);
+        transition: transform 0.35s;
+        -webkit-box-shadow: 0 5px 11px 0 rgba(0, 0, 0, 0.18), 0 4px 15px 0 rgba(0, 0, 0, 0.15);
+        box-shadow: 0 5px 11px 0 rgba(0, 0, 0, 0.18), 0 4px 15px 0 rgba(0, 0, 0, 0.15);
+    }
+
+    #geolocalization_menu .geolocalization_menu label.geolocalization_menu-toggle {
+        position: absolute;
+        top: 30%;
+        right: -50px;
+        width: 50px;
+        height: 50px;
+        line-height: 0px;
+        display: block;
+        padding: 0;
+        text-indent: -9999px;
+        /*background: #fff url(https://cdn4.iconfinder.com/data/icons/wirecons-free-vector-icons/32/menu-alt-512.png) 50% 50%/25px 25px no-repeat;*!*/
+        background: #fff url(<?php echo BASE_URL . 'assets/uploads/target.png'; ?>) 50% 50%/25px 25px no-repeat;
+    }
+
+    /* hide inputs */
+    #geolocalization_menu .geolocalization_menu-checkbox {
+        display: none;
+    }
+
+    /* hide navigation icon for sublabels */
+    #geolocalization_menu .geolocalization_menu .geolocalization_menu label.geolocalization_menu-toggle {
+        background: none;
+    }
+
+    /* fade in checked menu */
+    #geolocalization_menu .geolocalization_menu-checkbox:checked + .geolocalization_menu {
+        transform: translate3d(0, 0, 0);
+    }
+
+    #modal_geolocalization .btn {
+        border-radius: 4px;
+    }
+
+    .slider-area .container {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    #search_opportunities label {
+        margin-bottom: 0;
+        /* color: #fff; */
+        font-weight: bold;
+        /* text-shadow: 1px 1px 1px
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                        ; */
+        font-size: 1.3rem;
+    }
+
+    .link_label {
+        margin-bottom: 0;
+        /* color: #fff; */
+        font-weight: bold;
+        /* text-shadow: 1px 1px 1px
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                        ; */
+        font-size: 1.2rem;
+    }
+
+    input.category + label {
+        font-size: 1.2rem;
+    }
+
+    @media only screen and (max-width: 767px) {
+        #search_opportunities input::placeholder,
+        #search_opportunities input::-ms-input-placeholder,
+        #search_opportunities input::-ms-input-placeholder,
+        #search_opportunities select::placeholder,
+        #search_opportunities select::-ms-input-placeholder,
+        #search_opportunities select::-ms-input-placeholder {
+            font-size: 0.6rem !important;
+        }
+
+        .slider-area .container {
+            padding-top: 10px;
+            /* padding-bottom: 45px; */
+        }
+
+        #btn_url_exchange {
+            padding-top: 24px;
+        }
+
+        #search_opportunities label {
+            font-size: .8rem;
+        }
+
+        .link_label {
+            font-size: .8rem;
+        }
+
+        input.category + label {
+            font-size: 1.1rem;
+        }
+    }
+
+    #search_opportunities .input-group-text,
+    #search_opportunities .form-control {
+        color: <?= '#' . $color_front_end ?>;
+    }
+
+    .slider-area .card {
+        background-color: #fffc;
+        border-radius: 10px;
+        box-shadow: 1px 2px 5px 0 rgba(0, 0, 0, 0.07), 1px 4px 11px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    .service {
+        padding-top: 0;
+        padding-bottom: 0 !important;
+    }
+
+    .custom-control-label::before {
+        border-color: <?= '#' . $color_front_end ?>;
+    }
+
+</style>
+
+<?php
+
+$kw = $_REQUEST['kw'] ?? null;
+$lc = $_REQUEST['lc'] ?? null;
+$ct = $_REQUEST['ct'] ?? null;
+$cp = $_REQUEST['cp'] ?? null;
+
+if (($_SESSION['user']['role'] ?? '') == 'Professional') {
+    $btn_url_exchange = '<a href="about.php/#tab_8" class="btn btn-sm btn-outline-primary text-nowrap">
+                                Plantões | Cadastrar/Encontrar
+                            </a>';
+} elseif (($_SESSION['user']['role'] ?? '') == 'Company') {
+    $btn_url_exchange = '<a href="privacy-policy.php/#tab_9" class="btn btn-sm btn-outline-primary text-nowrap">
+                                Plantões | Cadastrar/Encontrar
+                            </a>';
+} else {
+    $btn_url_exchange = '<button type="button" data-toggle="modal" data-target="#modal_unauthorized" class="btn btn-sm btn-outline-primary text-nowrap">
+                                Plantões | Cadastrar/Encontrar
+                            </button>';
+}
+
+
+$buscaTipos = [
+    'Cuidador de adultos',
+    'Cuidador de crianças',
+    'Cuidador de gestantes',
+    'Cuidador de idosos',
+    'Cuidador para pós-cirúrgico',
+    'Cuidador para Diabéticos',
+    'Cuidador para Doença de Alzheimer',
+    'Cuidador para Doença de Parkinson',
+    'Cuidador para Limitações físicas',
+    'Cuidador para Necessidades especiais',
+    'Cuidador para Portadores de artrite',
+    'Cuidador para Pós-parto',
+    'Cuidador para Recém-nascidos',
+//    'Cuidador para Recuperação de cirurgia',
+    'Cuidador para Recuperação de saúde',
+    'Cuidador para Solidão',
+    'Enfermeiro',
+    'Auxiliar de Enfermagem',
+    'Fisioterapeuta',
+];
+
+$letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',];
+
+$statement = $pdo->prepare("SELECT DISTINCT(name) FROM tbl_products ORDER BY name");
+$statement->execute();
+$companyProductsResult = $statement->fetchAll(PDO::FETCH_ASSOC);
+$buscaProdutos = array_column($companyProductsResult, 'name');
+
+?>
+<!--<hr style="margin: 0; border: 1px solid --><?php //= '#' . $color_front_end ?><!--">-->
+
+<!--<div class="slider-area">-->
+<!--    <div class="slider-item">-->
+<!--        <div class="container" style="padding-top: 0;">-->
+<!--            <div class="bg-3" style="opacity:0.1;"></div>-->
+<!--            <div class="bg-2" style="opacity:1; filter: brightness(100%); overflow: hidden;">-->
+
+<?php if ($search_third_photo): ?>
+    <!--                    <div class="carousel-item" style="height: 100%;">-->
+    <!--                    <img src="--><?php //echo BASE_URL . 'assets/uploads/' . $search_third_photo . '?' . date('Ymd'); ?><!--" class="d-block w-100 opacity-5" alt="...">-->
+    <!--                    </div>-->
+<?php endif; ?>
+<!--<div id="carousel-index" class="carousel slide carousel-fade bg-dark" data-ride="carousel"
+                     style="height: 100%;" data-interval="4000">
+                    <div class="carousel-inner" style="height: 100%;">
+                        <div class="carousel-item active" style="height: 100%;">
+                            <img src="<?php /*echo BASE_URL . 'assets/uploads/' . $search_photo . '?' . date('Ymd'); */ ?>"
+                                 class="d-block w-100 bg-dark opacity-5" alt="...">
+                        </div>
+                        <?php /*if ($search_second_photo): */ ?>
+                            <div class="carousel-item" style="height: 100%;">
+                                <img src="<?php /*echo BASE_URL . 'assets/uploads/' . $search_second_photo . '?' . date('Ymd'); */ ?>"
+                                     class="d-block w-100 opacity-5" alt="...">
+                            </div>
+                        <?php /*endif; */ ?>
+                        <?php /*if ($search_third_photo): */ ?>
+                            <div class="carousel-item" style="height: 100%;">
+                                <img src="<?php /*echo BASE_URL . 'assets/uploads/' . $search_third_photo . '?' . date('Ymd'); */ ?>"
+                                     class="d-block w-100 opacity-5" alt="...">
+                            </div>
+                        <?php /*endif; */ ?>
+                    </div>
+                </div>-->
+<!--            </div>-->
+<!--<div id="slider_header" class="row justify-content-center">
+                <div class="col text-center">
+                    <span style="color: <?php /*= '#' . $color_front_end */ ?>;"><strong>PROFISSIONAIS E PRODUTOS PRÓXIMOS A VOCÊ</strong></span>
+                </div>
+            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+
+<style>
+
+    .how_to_it_works_title {
+        /*font-family: "Times New Roman";*/
+        /*font-style: italic;*/
+        font-weight: bold;
+        /*font-size: 1.7rem !important;*/
+        color: <?php echo '#' . $color_front_end; ?>;
+    }
+
+    .contact-area {
+        padding-bottom: 0;
+    }
+
+    .contact-area .card {
+        border-width: 0;
+        background-color: transparent;
+    }
+
+    #como_funciona_passos h5,
+    #como_funciona_passos p,
+    #como_funciona_passos ul li {
+        font-weight: bold;
+    }
+
+    #como_funciona_passos ul li {
+        font-size: 14px;
+    }
+
+    #search_opportunities h3,
+    #search_opportunities h4 {
+        font-weight: bold;
+        color: <?php echo '#' . $color_front_end; ?>;
+    }
+
+    #search_opportunities label {
+        margin-bottom: 0;
+        /* color:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <?php echo '#' . $color_front_end; ?>                                                                                                        ; */
+    }
+
+
+    @media only screen and (min-width: 768px) {
+        #search_opportunities .input-group-sm > .custom-select,
+        #search_opportunities .input-group-sm > .form-control:not(textarea) {
+            height: calc(2em + .5rem + 2px);
+        }
+
+        #search_opportunities .input-group-sm > .custom-select,
+        #search_opportunities .input-group-sm > .form-control,
+        #search_opportunities .input-group-sm > .input-group-append > .btn,
+        #search_opportunities .input-group-sm > .input-group-append > .input-group-text,
+        #search_opportunities .input-group-sm > .input-group-prepend > .btn,
+        #search_opportunities .input-group-sm > .input-group-prepend > .input-group-text {
+            padding: .25rem .5rem;
+            font-size: .975rem;
+            line-height: 2;
+            /*border-radius: .2rem;*/
+        }
+
+        #search_opportunities .btn-group-sm > .btn,
+        #search_opportunities .btn-sm {
+            padding: .25rem .5rem;
+            font-size: .975rem;
+            line-height: 2;
+            border-radius: .2rem;
+        }
+
+        .slider-area .container {
+            max-width: 50%;
+        }
+
+        #how_to_hire_or_buy {
+            font-size: 2rem !important;
+        }
+
+        .contact-area h3 {
+            font-size: 2.5rem !important;
+        }
+    }
+
+    @media only screen and (max-width: 767px) {
+        .contact-area {
+            padding-top: 0;
+        }
+
+        .how_to_it_works_title,
+        #how_to_hire_or_buy {
+            font-size: 1.2rem;
+        }
+
+        .banner-text h1 {
+            font-size: 20px;
+        }
+
+        .searchbox {
+            margin-top: 10px;
+        }
+
+        #search_opportunities h4 {
+            margin-bottom: 0;
+        }
+
+        h4.text-info {
+            font-size: .8rem !important;
+            line-height: 1
+        }
+
+        #search_opportunities input::-ms-input-placeholder,
+        #search_opportunities input::-webkit-input-placeholder,
+        #search_opportunities input::-moz-placeholder {
+            font-size: 10px;
+        }
+
+        #search_opportunities input::placeholder,
+        #search_opportunities input::-ms-input-placeholder,
+        #search_opportunities input::-ms-input-placeholder,
+        #search_opportunities select::placeholder,
+        #search_opportunities select::-ms-input-placeholder,
+        #search_opportunities select::-ms-input-placeholder {
+            font-size: 0.6rem !important;
+        }
+
+        #search_opportunities label {
+            margin-bottom: 0;
+            /* color: #fff !important; */
+            font-size: .8rem;
+        }
+
+        #search_opportunities h4 {
+            font-size: 1rem;
+        }
+
+        .service-item .desc {
+            padding: 0 15px;
+        }
+
+        .service-item .desc p {
+            margin-bottom: 0;
+        }
+
+        .h3, h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0;
+        }
+    }
+
+    #search_opportunities .input-group-text,
+    #search_opportunities .form-control {
+        color: <?= '#' . $color_front_end ?>;
+    }
+
+    .slider-area .container .btn {
+        border-radius: 10px !important;
+        font-weight: bold;
+    }
+
+    .slider-area .container input,
+    .slider-area .container select {
+        border-top-right-radius: 10px !important;
+        border-bottom-right-radius: 10px !important;
+        font-weight: bold;
+    }
+
+    .slider-area .container span {
+        border-top-left-radius: 10px !important;
+        border-bottom-left-radius: 10px !important;
+        width: 32px;
+    }
+
+    .slider-area .container .btn-primary {
+        color: #fff;
+        background-color: <?php echo '#' . $color_front_end; ?>;
+        border-color: <?php echo '#' . $color_front_end; ?>;
+    }
+
+    .slider-area .container .btn-outline-primary {
+        color: <?php echo '#' . $color_front_end; ?>;
+        background-color: #fff;
+        border-color: <?php echo '#' . $color_front_end; ?>;
+    }
+
+    .nav-tabs {
+        border-bottom: 1px solid<?= '#' . $color_front_end ?>;
+    }
+
+    .nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active {
+        border-color: <?= '#' . $color_front_end ?> <?= '#' . $color_front_end ?> #fff;
+    }
+
+    .btn-primary {
+        color: #fff !important;
+        background-color: <?= '#' . $color_front_end ?> !important;
+        border-color: <?= '#' . $color_front_end ?> !important;
+    }
+
+    .btn_inactive.btn-primary:not([disabled]):not(.disabled).active,
+    .btn_inactive.btn-primary:not([disabled]):not(.disabled):active,
+    .btn_inactive.btn-primary:not([disabled]):not(.disabled).hover,
+    .btn_inactive.btn-primary:not([disabled]):not(.disabled):hover {
+        color: #fff !important;
+        background-color: <?= '#' . $color_front_end ?> !important;
+        border-color: <?= '#' . $color_front_end ?> !important;
+    }
+
+    .btn_inactive.active,
+    .btn_inactive:focus,
+    .btn_inactive:hover,
+    .btn_inactive.focus,
+    .btn_inactive.hover,
+    .btn_inactive.visited {
+        text-decoration: none !important;
+        box-shadow: unset !important;
+        outline: 0 !important;
+        cursor: default;
+    }
+
+    .nav-pills .nav-link {
+        padding: .2rem .4rem;
+    }
+
+    .text_strong {
+        font-size: 1.1rem;
+        font-weight: bold;
+    }
+
+</style>
+
+<audio id="background_music" autoplay>
+    <source src="<?= BASE_URL . 'assets/uploads/' . $background_music ?>" type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+</audio>
+
+<!--<button id="btnAudioBoasVindas" class="btn btn-link" onclick="executarAudioBoasVindas();"><i-->
+<!--            class="fa fa-file-audio-o"></i></button>-->
+
+<div class="contact-area mt-4">
+    <div class="container text-center">
+        <!-- <hr class="mt-1 mb-1" style="border: 1px solid <?php // '#' . ($color_front_end ?? 000) ?>;"> -->
+        <!-- <h3 class="how_to_it_works_title">O que é CarePeople?</h3> -->
+        <h3 class="text-info mb-0" style="font-weight: bold;"><?= $portal_mission ?></h3>
+        <!-- <span class="d-none d-md-block"><br></span> -->
+        <!-- <h3 class="how_to_it_works_title">O que Fazemos?</h3>
+        <h4 class="text-info" style="font-weight: bold;">Aproximamos clientes de profissionais - compradores de
+            vendedores!</h4> -->
+
+        <div class="card center-block mt-0" style="color: <?= '#' . ($color_front_end ?? 000) ?>">
+            <!--<h4 id="how_to_hire_or_buy" class="text-center" style="font-weight: bold;">Passos para utilizar a
+                CarePeople</h4>-->
+
+            <!-- <div class="row">
+                    <div class="col">
+                        <img src="<?php // BASE_URL . 'assets/uploads/carepeopletst1.png' ?>"/>
+                    </div>
+                </div>  -->
+            <hr class="m-1" style="border: 1px solid <?= '#' . ($color_front_end ?? 000) ?>;">
+
+            <!--<div class="row mt-2">
+                    <div class="col-12 col-sm-3 mt-2 mb-3">
+                        <h4 style="font-weight: bold">Passo 1</h4>
+                        <div class="card">
+                            <?php /*if (isset($_SESSION['user'])): */ ?>
+                                <button type="button" class="btn btn-primary btn-block font-weight-bold btn_inactive">
+                                    Crie
+                                    uma conta gratuita
+                                </button>
+                            <?php /*else: */ ?>
+                                <button type="button" class="btn btn-primary btn-block font-weight-bold"
+                                        data-dismiss="modal" data-toggle="modal" data-target="#modal_register">Crie uma
+                                    conta gratuita
+                                </button>
+                            <?php /*endif; */ ?>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-3 mt-2 mb-3">
+                        <h4 style="font-weight: bold">Passo 2</h4>
+                        <div class="card">
+                            <?php /*if (isset($_SESSION['user'])): */ ?>
+                                <button type="button" class="btn btn-primary btn-block font-weight-bold btn_inactive">
+                                    Faça login
+                                </button>
+                            <?php /*else: */ ?>
+                                <button type="button" class="btn btn-primary btn-block font-weight-bold"
+                                        data-dismiss="modal" data-toggle="modal" data-target="#modal_login">Faça login
+                                </button>
+                            <?php /*endif; */ ?>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 mt-2">
+                        <h4 style="font-weight: bold">Passo 3</h4>
+                        <div class="row">
+                            <div class="col-12 col-sm">
+                                <div class="card mb-3">
+                                    <?php /*if (isset($_SESSION['user'])): */ ?>
+                                        <button type="button"
+                                                class="btn btn-primary btn-block font-weight-bold btn_inactive">Quero
+                                            contratar/comprar
+                                        </button>
+                                    <?php /*else: */ ?>
+                                        <button type="button" class="btn btn-primary btn-block font-weight-bold"
+                                                data-dismiss="modal" data-toggle="modal"
+                                                data-target="#modal_unauthorized">
+                                            Quero contratar/comprar
+                                        </button>
+                                    <?php /*endif; */ ?>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm">
+                                <div class="card mb-3">
+                                    <?php /*if (isset($_SESSION['user'])): */ ?>
+                                        <button type="button"
+                                                class="btn btn-primary btn-block font-weight-bold btn_inactive">Quero
+                                            divulgar/vender
+                                        </button>
+                                    <?php /*else: */ ?>
+                                        <button type="button" class="btn btn-primary btn-block font-weight-bold"
+                                                data-dismiss="modal" data-toggle="modal"
+                                                data-target="#modal_unauthorized">
+                                            Quero divulgar/vender
+                                        </button>
+                                    <?php /*endif; */ ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>-->
+        </div>
+
+    </div>
+</div>
+
+
+<?php
+$cat = $_REQUEST['cat'] ?? 'services';
+$category = ucfirst(substr($cat, 0, -1));
+$q = $pdo->prepare("
+                        SELECT * 
+                        FROM tbl_service
+                        WHERE category = '$category'
+                        ORDER BY id ASC
+                    ");
+$q->execute();
+$res = $q->fetchAll();
+$resTitle = array(
+    '1' => 'Profissionais',
+    '2' => 'Todos',
+    '3' => 'Empresas',
+);
+
+$q = $pdo->prepare("
+                        SELECT *
+                        FROM tbl_products
+                        ORDER BY id ASC
+                    ");
+$q->execute();
+$res2 = $q->fetchAll();
+
+$submenu_index = [];
+$submenuAbout = [];
+$submenuDisclaimer = [];
+$submenuPrivacy = [];
+
+foreach ($submenuAbout as $k => $submenu) {
+    $submenu_index[0][] = $submenu;
+}
+
+foreach ($submenuDisclaimer as $k => $submenu) {
+    $submenu_index[1][] = $submenu;
+}
+
+foreach ($submenuPrivacy as $k => $submenu) {
+    $submenu_index[2][] = $submenu;
+}
+
+$q = $pdo->prepare("SELECT * FROM tbl_partner 
+						   WHERE type = 2 AND is_active = 1 AND 
+						         (is_standard = 1 OR (city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0))
+						   ORDER BY is_standard ASC, id ASC
+							");
+$q->execute();
+$advertisers = $q->fetchAll();
+
+?>
+
+
+<?php if (empty($_SESSION['user'])): ?>
+    <div class="pt-1 container">
+        <form id="search_opportunities" action="<?php echo BASE_URL . 'contratar-cuidador.php'; ?>"
+              method="get">
+            <div class="row justify-content-center mt-0 searchbox">
+                <div class="col-auto pb-3 col-md text-center">
+
+                    <h4>Sou cliente, quero</h4>
+                    <?php if (isset($_SESSION['user'])): ?>
+                        <a href="<?= BASE_URL . 'contratar-cuidador.php?cat=professional'; ?>"
+                           class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                            Contratar profissionais
+                        </a>
+                        <a href="<?= BASE_URL . 'contratar-cuidador.php?cat=product'; ?>"
+                           class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                            Comprar produtos
+                        </a>
+                    <?php else: ?>
+                        <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
+                           data-redirect="contratar-cuidador.php?cat=professional" style="cursor: pointer;"
+                           class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                            Contratar profissionais
+                        </a>
+                        <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
+                           style="cursor: pointer;" data-redirect="contratar-cuidador.php?cat=product"
+                           class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                            Comprar produtos
+                        </a>
+                    <?php endif; ?>
+                </div>
+                <div class="col-auto col-md text-center">
+                    <h4>Sou anunciante, quero divulgar</h4>
+                    <?php if (isset($_SESSION['user'])): ?>
+                        <a href="<?= BASE_URL . 'quero-ser-cuidador.php?cat=profile'; ?>"
+                           class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                            Meus serviços
+                        </a>
+                        <a href="<?= BASE_URL . 'quero-ser-cuidador.php?cat=disclosure'; ?>"
+                           class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                            Meus produtos
+                        </a>
+                    <?php else: ?>
+                        <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
+                           data-redirect="quero-ser-cuidador.php?cat=profile" style="cursor: pointer;"
+                           class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                            Meus serviços
+                        </a>
+                        <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
+                           data-redirect="quero-ser-cuidador.php?cat=disclosure" style="cursor: pointer;"
+                           class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                            Meus produtos
+                        </a>
+                    <?php endif; ?>
+                    <br>
+                    <br>
+                </div>
+            </div>
+        </form>
+    </div>
+<?php endif; ?>
+
+<?php if (count($advertisers) > 0): ?>
+    <div class="advertiser py-0">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <div class="advertiser-carousel owl-carousel">
+                        <?php foreach ($advertisers as $adv): ?>
+                            <div class="item">
+                                <div class="photo">
+                                    <?php if ($adv['url'] == ''): ?>
+                                        <img src="<?= BASE_URL ?>assets/uploads/<?= $adv['photo'] ?>"
+                                             alt="<?= $adv['name'] ?>">
+                                    <?php else: ?>
+                                        <a href="<?= $adv['url'] ?>" target="_blank"><img
+                                                    src="<?= BASE_URL ?>assets/uploads/<?= $adv['photo'] ?>"
+                                                    alt="<?= $adv['name'] ?>"></a>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>
+
+<?php if ($what_we_do_status == 'Show'): ?>
+    <div class="service">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col col-md-10">
+                    <div class="banner-carousel owl-carousel">
+                        <?php foreach ($adv_home as $adv): ?>
+                            <div class="ad-full">
+                                <?php
+                                if ($adv['type'] == 'Adsense Code') {
+                                    echo $adv['adsense_code'];
+                                } else {
+                                    if ($adv['url'] == '') {
+                                        echo '<img src="assets/uploads/' . $adv['photo'] . '" alt="Anúncio">';
+                                    } else {
+                                        echo '<a href="' . (strstr($adv['url'], 'http') === false ? (!empty($_SERVER['HTTPS']) ? 'https://' : 'http://') : '') . $adv['url'] . '" target="_blank"><img src="assets/uploads/' . $adv['photo'] . '" alt="Anúncio"></a>';
+                                    }
+                                }
+                                ?>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 text-center text-nowrap mb-3">
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input category" type="radio" name="cat" id="services"
+                               value="services"<?= $cat == 'services' ? ' checked' : '' ?>>
+                        <label class="form-check-label" for="services"><strong>PROFISSIONAIS</strong>&emsp;</label>
+                    </div>
+                    <!--                    <span class="d-none d-md-inline-block"><< VER >>&nbsp;&nbsp;&nbsp;</span>-->
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input category" type="radio" name="cat" id="products"
+                               value="products"<?= $cat == 'products' ? 'checked' : '' ?>>
+                        <label class="form-check-label" for="products"><strong>PRODUTOS</strong>&nbsp;</label>
+                    </div>
+                </div>
+            </div>
+
+            <?php if ($cat == 'services' && $what_we_do_title != ''): ?>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="headline">
+                            <h2><?php echo $what_we_do_title; ?></h2>
+                            <div class="headline-icon"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <?php
+                    $link = 'role="button" data-toggle="modal" data-target="#modal_unauthorized"
+                       data-redirect="contratar-cuidador.php?cat=professional" style="cursor: pointer;"';
+                    foreach ($res as $row) {
+                        if (isset($_SESSION['user'])) {
+                            $link = 'href="' . BASE_URL . 'contratar-cuidador.php?cat=professional&prof=' . str_replace(' ', '+', $row['name']) . '"';
+                        }
+                        ?>
+                        <div class="col-4 col-md-2">
+                            <a <?= $link ?>>
+                                <!--                            <div class="service-item" data-toggle="tooltip" data-placement="top"-->
+                                <!--                                 title="-->
+                                <?php //echo $row['short_des']; ?><!--">-->
+                                <div class="service-item">
+                                    <div class="icon"><img
+                                                src="<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>"
+                                                alt="<?php echo $row['name']; ?>"></div>
+                                    <div class="title"><h2><strong><?php echo $row['name']; ?></strong></h2></div>
+                                    <!--                            <div class="desc"><p>-->
+                                    <?php //echo $row['short_des']; ?><!--</p></div>-->
+                                </div>
+                            </a>
+                        </div>
+                        <?php
+                    }
+                    ?>
+                </div>
+            <?php elseif ($cat == 'products' && $what_we_do_title_2 != ''): ?>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="headline">
+                            <h2><?php echo $what_we_do_title_2; ?></h2>
+                            <div class="headline-icon"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <ul class="nav nav-pills justify-content-center mt-2">
+                            <?php
+                            $rows = [];
+                            foreach ($letters as $k => $letter):
+                                $rows[$k] = array_filter($res2, function ($item) use ($letter) {
+                                    $metaKeywords = explode(',', $item['meta_keyword']);
+                                    $initials = array_map(function ($metaKeyword) {
+                                        return strtoupper(substr(trim($metaKeyword), 0, 1));
+                                    }, $metaKeywords);
+                                    return in_array($letter, $initials);
+                                });
+                                ?>
+                                <li class="nav-item">
+                                    <a class="nav-link<?= ($k == 0 ? ' active' : '') . ($rows[$k] ? ' text_strong' : ' text-muted') ?>"
+                                       id="nav_product_<?= $k ?>_tab" data-toggle="pill"
+                                       data-target="#pills_product_<?= $k ?>" type="button" role="tab"
+                                       aria-controls="pills_product_<?= $k ?>" aria-selected="true"><?= $letter ?></a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <div class="tab-content mt-2">
+                            <?php
+                            $link = 'role="button" data-toggle="modal" data-target="#modal_unauthorized" data-redirect="contratar-cuidador.php?cat=product" style="cursor: pointer;"';
+                            foreach ($letters as $k => $letter): ?>
+                                <div class="tab-pane<?= $k == 0 ? ' show active' : '' ?>" id="pills_product_<?= $k ?>"
+                                     role="tabpanel" aria-labelledby="pills_product_<?= $k ?>_tab">
+                                    <div class="row">
+                                        <div class="col col-md-8 offset-md-2">
+                                            <div class="card border-secondary text-center" style="border-radius: 4px;">
+                                                <ul class="list-group list-group-flush"
+                                                    style="max-height: 182px; overflow-y: scroll;">
+                                                    <?php if ($rows[$k]): ?>
+                                                        <?php foreach ($rows[$k] as $row):
+                                                            if (isset($_SESSION['user'])) {
+                                                                $link = 'href="' . BASE_URL . 'contratar-cuidador.php?cat=product&prod=' . str_replace(' ', '+', $row['name']) . '"';
+                                                            }
+                                                            ?>
+                                                            <li class="list-group-item"
+                                                                style="padding: .25rem 1.25rem;">
+                                                                <a <?= $link ?>><?= $row['name']; ?></a>
+                                                            </li>
+                                                        <?php endforeach; ?>
+                                                    <?php else: ?>
+                                                    <li class="list-group-item text-muted"
+                                                        style="padding: .25rem 1.25rem;">
+                                                        Nenhum produto encontrado
+                                                    </li>
+                                                </ul>
+                                                <?php endif; ?>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+<?php endif; ?>
+
+
+<?php if ($job_by_company_status == 'Show' or true): ?>
+    <div class="job-company" style="padding-top: 1px !important;">
+        <div class="container">
+
+            <?php
+            $limit = 12;
+            $offset = ($page - 1) * $limit;
+            $q = $pdo->prepare("
+						SELECT a.*, c.photo AS featured_image
+						FROM tbl_offers a
+						LEFT JOIN tbl_cities b ON b.city_id = a.city_id
+						LEFT JOIN tbl_offer_media c ON c.offer_id = a.id AND a.featured_media_type = 'image'
+						WHERE (a.product_name LIKE ? OR a.keywords LIKE ? OR CHAR_LENGTH(?) = 0)
+						      AND (b.city_name LIKE ? OR CHAR_LENGTH(?) = 0)
+						GROUP BY a.id
+						ORDER BY a.discount_percentage DESC, a.usual_value DESC
+						LIMIT $limit OFFSET $offset");
+            $q->execute(["%$kw_value%", "%$kw_value%", $kw_value, "%$lc_value%", $lc_value]);
+            $res = $q->fetchAll();
+            $pageOffers = intdiv(max(count($res), $limit), $limit);
+
+            ?>
+
+            <div id="area_vagas" class="row justify-content-center">
+                <div class="col col-md-10">
+                    <div class="banner-carousel owl-carousel">
+                        <?php foreach ($adv_offers as $adv): ?>
+                            <div class="ad-full">
+                                <?php
+                                if ($adv['type'] == 'Adsense Code') {
+                                    echo $adv['adsense_code'];
+                                } else {
+                                    if ($adv['url'] == '') {
+                                        echo '<img src="assets/uploads/' . $adv['photo'] . '" alt="Anúncio">';
+                                    } else {
+                                        echo '<a href="' . (strstr($adv['url'], 'http') === false ? (!empty($_SERVER['HTTPS']) ? 'https://' : 'http://') : '') . $adv['url'] . '" target="_blank"><img src="assets/uploads/' . $adv['photo'] . '" alt="Anúncio"></a>';
+                                    }
+                                }
+                                ?>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+<?php endif; ?>
+
+
+<?php if ($job_by_category_status == 'Show'): ?>
+    <div class="job1 bg-gray">
+        <div class="container">
+
+            <?php if ($job_by_category_title != ''): ?>
+                <div class="row">
+                    <div class="col">
+                        <div class="headline">
+                            <h2><?php echo $job_by_category_title; ?></h2>
+                            <div class="headline-icon"></div>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <?php if (isset($_SESSION['user']['role'])): ?>
+                            <?php if ($_SESSION['user']['role'] == 'Company'): ?>
+                                <a id="btn_funcao" class="btn btn-sm btn-secondary" href="privacy-policy.php">Área da
+                                    empresa</a>
+                            <?php elseif (in_array($_SESSION['user']['role'], ['Purchaser', 'Customer'])): ?>
+                                <a id="btn_funcao" class="btn btn-sm btn-secondary" href="disclaimer.php">Área da
+                                    contratante</a>
+                            <?php elseif ($_SESSION['user']['role'] == 'Professional'): ?>
+                                <a id="btn_funcao" class="btn btn-sm btn-secondary" href="about.php">Área do
+                                    profissional</a>
+                            <?php endif; ?>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <div class="row row-cols-2 row-cols-md-6" style="padding-top: 25px;">
+                <?php
+                $q = $pdo->prepare("
+						SELECT * 
+						FROM tbl_job_category
+						ORDER BY category_name ASC
+					");
+                $q->execute();
+                $res = $q->fetchAll();
+                foreach ($res as $row) {
+                    ?>
+                    <div class="col">
+                        <div class="item">
+                            <div class="icon"><i class="<?php echo $row['category_icon']; ?>"></i></div>
+                            <h3><?php echo $row['category_name']; ?></h3>
+                            <div class="full"><a
+                                        href="<?php echo BASE_URL; ?>contratar-cuidador.php?kw=<?php echo $row['category_name']; ?>&lc=&ct=&cp="></a>
+                            </div>
+                        </div>
+                    </div>
+                    <?php
+                }
+                ?>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col col-md-10">
+                    <div class="banner-carousel owl-carousel">
+                        <?php foreach ($adv_vacancies as $adv): ?>
+                            <div class="ad-full ">
+                                <?php
+                                if ($adv['type'] == 'Adsense Code') {
+                                    echo $adv['adsense_code'];
+                                } else {
+                                    if ($adv['url'] == '') {
+                                        echo '<img src="assets/uploads/' . $adv['photo'] . '" alt="Anúncio">';
+                                    } else {
+                                        echo '<a href="' . (strstr($adv['url'], 'http') === false ? (!empty($_SERVER['HTTPS']) ? 'https://' : 'http://') : '') . $adv['url'] . '" target="_blank"><img src="assets/uploads/' . $adv['photo'] . '" alt="Anúncio"></a>';
+                                    }
+                                }
+                                ?>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>
+
+
+<?php if ($testimonial_status == 'Show'): ?>
+    <div class="testimonial-area"
+         style="background-image: url(<?php echo BASE_URL . 'assets/uploads/' . $testimonial_photo; ?>)">
+        <div class="container">
+            <div class="bg-2" style="background-color: #333;"></div>
+            <div class="row">
+
+                <?php if ($testimonial_title != ''): ?>
+                    <div class="headline headline-white">
+                        <h2><?php echo $testimonial_title; ?></h2>
+                        <div class="headline-icon"></div>
+                    </div>
+                <?php endif; ?>
+
+                <div class="testimonial-gallery owl-carousel">
+                    <?php
+                    $statement = $pdo->prepare("SELECT * FROM tbl_testimonial");
+                    $statement->execute();
+                    $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+                    foreach ($result as $row) {
+                        ?>
+                        <div class="testimonial-item">
+                            <div class="testimonial-photo"
+                                 style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>)"></div>
+                            <div class="testimonial-text">
+                                <h2><?php echo $row['name']; ?></h2>
+                                <h3><?php echo $row['designation'] . '(' . $row['company'] . ')'; ?></h3>
+                                <div class="testimonial-pra">
+                                    <p>
+                                        <?php echo $row['comment']; ?>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <?php
+                    }
+                    ?>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>
+
+
+<?php if ($latest_news_status == 'Show'): ?>
+    <div class="latest-news bg-gray">
+        <div class="container">
+            <hr class="m-1" style="border: 1px solid <?= '#' . ($color_front_end ?? 000) ?>;">
+            <div class="row">
+                <div class="col">
+                    <div class="headline">
+                        <h2><?php echo $latest_news_title; ?></h2>
+                        <div class="headline-icon"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="latest-gallery owl-carousel">
+                <?php
+                $i = 0;
+                $statement = $pdo->prepare("SELECT
+								   t1.news_id,
+								   t1.news_title,
+		                           t1.news_content,
+		                           t1.news_date,
+		                           t1.media_type,
+		                           t1.photo,
+		                           t1.video_url,
+		                           t1.category_id,
+
+		                           t2.category_id,
+		                           t2.category_name
+		                           FROM tbl_news t1
+		                           JOIN tbl_category t2
+		                           ON t1.category_id = t2.category_id 		                           
+		                           ORDER BY t1.news_id DESC");
+                $statement->execute();
+                $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+                foreach ($result as $row) {
+                    $i++;
+                    if ($i > $total_recent_news_home_page) {
+                        break;
+                    }
+                    ?>
+                    <div class="latest-item">
+                        <?php if ($row['media_type'] === 'Video'): ?>
+                            <div class="embed-responsive embed-responsive-4by3">
+                                <iframe class="embed-responsive-item" src="<?php echo $row['video_url']; ?>"
+                                        allowfullscreen></iframe>
+                            </div>
+                        <?php elseif ($row['media_type'] === 'Image'): ?>
+                            <div class="latest-photo"
+                                 style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>)"></div>
+                        <?php endif; ?>
+                        <div class="latest-text">
+                            <h2><?php echo $row['news_title']; ?></h2>
+                            <ul>
+                                <li>Categoria: <a
+                                            href="<?php echo BASE_URL . 'category.php?id=' . $row['category_id']; ?>"><?php echo $row['category_name']; ?></a>
+                                </li>
+                                <li>Data: <?php echo str_replace('-', '/', $row['news_date']); ?></li>
+                            </ul>
+                            <div class="latest-pra">
+                                <p>
+                                    <?php echo substr($row['news_content'], 0, 120) . ' ...'; ?>
+                                </p>
+                                <a href="<?php echo BASE_URL . 'news-single.php?id=' . $row['news_id']; ?>">Leia
+                                    mais</a>
+                            </div>
+                        </div>
+                    </div>
+                    <?php
+                }
+                ?>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>
+
+
+<?php if ($partner_status == 'Show'): ?>
+    <div class="partner py-0">
+        <div class="container">
+            <hr class="m-1" style="border: 1px solid <?= '#' . ($color_front_end ?? 000) ?>;">
+            <div class="row">
+                <div class="col">
+                    <div class="headline">
+                        <h2><?php echo $partner_title; ?></h2>
+                        <div class="headline-icon"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="partner-carousel owl-carousel">
+                        <?php
+
+                        $q = $pdo->prepare("
+								SELECT * 
+								FROM tbl_partner 
+								WHERE type = 1 AND is_active = 1 AND 
+								      (is_standard = 1 OR  (city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0))
+								ORDER BY is_standard ASC, id ASC
+							");
+                        $q->execute();
+                        $res = $q->fetchAll();
+                        foreach ($res as $row) {
+                            ?>
+                            <div class="item">
+                                <div class="photo">
+                                    <?php if ($row['url'] == ''): ?>
+                                        <img src="<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>"
+                                             alt="<?php echo $row['name']; ?>">
+                                    <?php else: ?>
+                                        <a href="<?php echo $row['url']; ?>" target="_blank"><img
+                                                    src="<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>"
+                                                    alt="<?php echo $row['name']; ?>"></a>
+                                    <?php endif; ?>
+
+                                </div>
+                            </div>
+                            <?php
+                        }
+                        ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>
+
+
+<?php
+require_once('scripts_js.php');
+?>
+
+<script>
+
+    $(document).ready(function () {
+        executarAudioBoasVindas(true);
+    });
+
+    $('.cep').inputmask({'mask': '99999-999', 'greedy': false});
+
+    $('input.category').on('change', function () {
+        window.location.href = '<?= BASE_URL . '?cat='; ?>' + this.value;
+    });
+
+    $('#hire_professionals, #publicize_my_profile').on('change', function () {
+        $('#select_professional').show();
+        $('#select_product').hide();
+        $('#search_opportunities').prop('action', '<?php echo BASE_URL . 'contratar-cuidador.php?cat=professional'; ?>');
+    });
+
+    $('#buy_products').on('change', function () {
+        $('#select_product').show();
+        $('#select_professional').hide();
+        $('#search_opportunities').prop('action', '<?php echo BASE_URL . 'contratar-cuidador.php?cat=product'; ?>');
+    });
+
+    $('#publicize_my_profile').on('change', function () {
+        $('#select_professional').show();
+        $('#select_product').hide();
+        //$('#search_opportunities').prop('action', '<?php //echo BASE_URL . 'contratar-cuidador.php?cat=profile'; ?>//');
+        $('#search_opportunities').prop('action', '<?php echo BASE_URL . 'quero-ser-cuidador.php?cat=profile'; ?>');
+    });
+
+    $('#promote_my_products').on('change', function () {
+        $('#select_product').show();
+        $('#select_professional').hide();
+        //$('#search_opportunities').prop('action', '<?php //echo BASE_URL . 'encontrar-produto-servico.php?cat=product'; ?>//');
+        $('#search_opportunities').prop('action', '<?php echo BASE_URL . 'quero-ser-cuidador.php?cat=disclosure'; ?>');
+    });
+
+    $("#btn_vagas").click(function () {
+        $("html, body").animate({
+            scrollTop: $('#area_vagas').offset().top
+        }, 550)
+    });
+
+    let letter_offer = null;
+
+    $('#category_offer').on('change', function () {
+        $('.letter_offer').prop('checked', false);
+        $('#letter_offer').find('label.active').removeClass('active').focusout();
+        letter_offer = null;
+
+        search_products();
+    });
+
+
+    $('.letter_offer').on('click', function () {
+        $('#letter_offer label').removeClass('btn-success').addClass('btn-primary');
+        if (this === letter_offer) {
+            $(this).prop('checked', false);
+            $('#letter_offer').find('label.active').removeClass('active').focusout();
+            letter_offer = null;
+        } else {
+            $('#letter_offer').find('label.active').addClass('btn-success').removeClass('btn-primary');
+            letter_offer = this;
+        }
+        search_products();
+    });
+
+
+    function search_products() {
+        const lt = $('.letter_offer:checked').val();
+        $.ajax({
+            'url': '<?php echo BASE_URL . 'User.php/searchProducts'; ?>',
+            'data': {
+                'cg': $('#category_offer').val(),
+                'lt': (lt === undefined ? null : lt)
+            },
+            'type': 'GET',
+            'beforeSend': function () {
+                $('#letter_offer, #product_offer, #kw, .btn_offer').prop('disabled', true);
+            },
+            'success': function (json) {
+                $('#product_offer').html(json.products).val(json.product);
+                $('#kw').val($('#product_offer').val());
+            },
+            'complete': function () {
+                $('#letter_offer, #product_offer, #kw, .btn_offer').prop('disabled', false);
+            }
+        });
+    }
+
+
+    function search_cities() {
+        $.ajax({
+            'url': '<?php echo BASE_URL . 'User.php/searchCities'; ?>',
+            'data': {
+                'uf': $('#state_offer').val()
+            },
+            'type': 'GET',
+            'beforeSend': function () {
+                $('#state_offer, #city_offer, .btn_offer').prop('disabled', true);
+            },
+            'success': function (json) {
+                $('#city_offer').html(json.cities);
+            },
+            'complete': function () {
+                $('#state_offer, #city_offer, .btn_offer').prop('disabled', false);
+            }
+        });
+    }
+
+
+    function search_offer() {
+        window.location.href = '<?= BASE_URL . 'search-result.php?kw='; ?>' + $('#offer_name').val() + '&lc=&ct=&cp=';
+    }
+
+
+    function check_offer(id) {
+        if (<?= isset($_SESSION['user']['id']) ? 'false' : 'true'; ?>) {
+            $('#modal_unauthorized').modal('show');
+            return false;
+        }
+
+        $.ajax({
+            'url': '<?php echo BASE_URL . 'User.php/checkOffer'; ?>',
+            'data': {'id': id},
+            'type': 'GET',
+            'beforeSend': function () {
+                $('#state_offer, #city_offer, .btn_offer').prop('disabled', true);
+            },
+            'success': function (json) {
+                $('#modal_offer .modal-content .modal-header .modal-title').html(json.discount_percentage);
+                if (json.photo) {
+                    $('.carousel_modal_offer_0').addClass('carousel-item');
+                    $('ol.carousel-indicators li:eq(0)').show();
+                    $('#modal_offer_photo').prop('src', json.photo);
+                } else {
+                    $('.carousel_modal_offer_0').removeClass('carousel-item');
+                    $('ol.carousel-indicators li:eq(0)').hide();
+                }
+                if (json.second_photo) {
+                    $('.carousel_modal_offer_1').addClass('carousel-item');
+                    $('ol.carousel-indicators li:eq(1)').show();
+                    $('#modal_offer_second_photo').prop('src', json.second_photo);
+                } else {
+                    $('.carousel_modal_offer_1').removeClass('carousel-item');
+                    $('ol.carousel-indicators li:eq(1)').hide();
+                }
+                if (json.third_photo) {
+                    $('.carousel_modal_offer_2').addClass('carousel-item');
+                    $('ol.carousel-indicators li:eq(2)').show();
+                    $('#modal_offer_third_photo').prop('src', json.third_photo);
+                } else {
+                    $('.carousel_modal_offer_2').removeClass('carousel-item');
+                    $('ol.carousel-indicators li:eq(2)').hide();
+                }
+                $('#modal_offer_usual_value').html(json.usual_value);
+                $('#modal_offer_discounted_value').html(json.discounted_value);
+                $('#modal_offer_product_name').html(json.product_name);
+                $('#modal_offer_comments').html(json.comments);
+                $('#modal_offer_text_contact').html(json.text_contact);
+
+                $('#modal_offer').modal('show');
+            },
+            'complete': function () {
+                $('#state_offer, #city_offer, .btn_offer').prop('disabled', false);
+            }
+        });
+    }
+
+
+    function procurar_oportunidades() {
+        if (<?= isset($_SESSION['user']['id']) ? 'true' : 'false'; ?>) {
+            $('#search_opportunities').submit();
+        } else {
+            $('#modal_unauthorized').modal('show');
+        }
+    }
+</script>
+
+<?php
+require_once('footer.php');
+?>
