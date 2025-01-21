@@ -9,48 +9,25 @@ require_once('header.php');
 $success_message = $error_message = '';
 
 if (isset($_POST['form1'])) {
-    $valid = 1;
 
-    /*if (empty($_POST['type'])) {
-        $valid = 0;
-        $error_message .= "Tipo não pode ficar vazio<br>";
-    }
+    $data = [
+        $_SESSION['user']['id'],
+        $_POST['knowledge_area_id'],
+        $_POST['specialization_id'],
+        strlen($_POST['type']) > 0 ? $_POST['type'] : null,
+        strlen($_POST['keywords']) > 0 ? $_POST['keywords'] : null,
+        strlen($_POST['course_load']) > 0 ? $_POST['course_load'] : null,
+        strlen($_POST['email']) > 0 ? $_POST['email'] : null,
+        strlen($_POST['description']) > 0 ? $_POST['description'] : null,
+        strlen($_POST['educational_institution']) > 0 ? $_POST['educational_institution'] : null,
+        strlen($_POST['price']) > 0 ? $_POST['price'] : null,
+        strlen($_POST['website']) > 0 ? $_POST['website'] : null,
+    ];
+    // saving into the database
+    $statement = $pdo->prepare("INSERT INTO tbl_courses (company_id,knowledge_area_id,specialization_id,type,keywords,course_load,email,description,educational_institution,price,website) VALUES (?,?,?,?,?,?,?,?,?,?,?)");
+    $statement->execute($data);
 
-    if (empty($_POST['keywords'])) {
-        $valid = 0;
-        $error_message .= "Palavras-chave não pode ficar vazia<br>";
-    }
-
-    if (empty($_POST['course_load'])) {
-        $valid = 0;
-        $error_message .= "Carga horária (horas) não pode ficar vazia<br>";
-    }
-
-    if (empty($_POST['email'])) {
-        $valid = 0;
-        $error_message .= "Email não pode ficar vazio<br>";
-    }*/
-
-    if ($valid == 1) {
-        $data = [
-            $_SESSION['user']['id'],
-            $_POST['knowledge_area_id'],
-            $_POST['specialization_id'],
-            strlen($_POST['type']) > 0 ? $_POST['type'] : null,
-            strlen($_POST['keywords']) > 0 ? $_POST['keywords'] : null,
-            strlen($_POST['course_load']) > 0 ? $_POST['course_load'] : null,
-            strlen($_POST['email']) > 0 ? $_POST['email'] : null,
-            strlen($_POST['description']) > 0 ? $_POST['description'] : null,
-            strlen($_POST['educational_institution']) > 0 ? $_POST['educational_institution'] : null,
-            strlen($_POST['price']) > 0 ? $_POST['price'] : null,
-            strlen($_POST['website']) > 0 ? $_POST['website'] : null,
-        ];
-        // saving into the database
-        $statement = $pdo->prepare("INSERT INTO tbl_courses (company_id,knowledge_area_id,specialization_id,type,keywords,course_load,email,description,educational_institution,price,website) VALUES (?,?,?,?,?,?,?,?,?,?,?)");
-        $statement->execute($data);
-
-        $success_message = 'Course is added successfully.';
-    }
+    $success_message = 'Course is added successfully.';
 }
 
 $statement = $pdo->prepare("SELECT * FROM tbl_courses_knowledge_areas ORDER BY name ASC");
@@ -77,9 +54,7 @@ $coursesKnowledgeAreasList = array_column($result, 'name', 'id');
 
             <?php if ($error_message): ?>
                 <div class="callout callout-danger">
-                    <p>
-                        <?= $error_message ?>
-                    </p>
+                    <p><?= $error_message ?></p>
                 </div>
             <?php endif; ?>
 
@@ -172,7 +147,7 @@ $coursesKnowledgeAreasList = array_column($result, 'name', 'id');
                         <div class="form-group row">
                             <label for="price" class="col-sm-3 control-label text-right"><strong>Preço</strong></label>
                             <div class="col-sm-4">
-                                <input type="text" name="price" id="price" class="form-control">
+                                <input type="text" name="price" id="price" class="form-control money">
                             </div>
                         </div>
                         <div class="form-group row">
@@ -193,25 +168,9 @@ $coursesKnowledgeAreasList = array_column($result, 'name', 'id');
 
             </form>
 
-
         </div>
     </div>
 
 </section>
 
-<script>
-    $('.money').inputmask({
-        'mask': '(.999){+|1},00',
-        'positionCaretOnClick': 'radixFocus',
-        'radixPoint': ',',
-        '_radixDance': true,
-        'numericInput': true,
-        'placeholder': '0',
-        'definitions': {
-            '0': {
-                'validator': '[0-9\uFF11-\uFF19]'
-            }
-        }
-    });
-</script>
 <?php require_once('footer.php'); ?>

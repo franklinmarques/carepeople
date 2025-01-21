@@ -1,39 +1,38 @@
-<?php require_once('header.php'); ?>
-
 <?php
-if(!isset($_REQUEST['id'])) {
-	header('location: logout.php');
-	exit;
-} else {
-	// Check the id is valid or not
-	$statement = $pdo->prepare("SELECT * FROM tbl_company WHERE company_id=?");
-	$statement->execute(array($_REQUEST['id']));
-	$total = $statement->rowCount();
-	if( $total == 0 ) {
-		header('location: logout.php');
-		exit;
-	}
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+if (!isset($_REQUEST['id'])) {
+    header('location: logout.php');
+    exit;
 }
-?>
 
-<?php
-	
-	// Getting photo ID to unlink from folder
-	$statement = $pdo->prepare("SELECT * FROM tbl_company WHERE company_id=?");
-	$statement->execute(array($_REQUEST['id']));
-	$result = $statement->fetchAll(PDO::FETCH_ASSOC);							
-	foreach ($result as $row) {
-		$photo = $row['company_logo'];
-	}
+// Check the id is valid or not
+$statement = $pdo->prepare("SELECT * FROM tbl_company WHERE company_id=?");
+$statement->execute([$_REQUEST['id']]);
+$total = $statement->rowCount();
+if ($total == 0) {
+    header('location: logout.php');
+    exit;
+}
 
-	// Unlink the photo
-	if($photo!='') {
-		unlink('../assets/uploads/'.$photo);	
-	}
+// Getting photo ID to unlink from folder
+$statement = $pdo->prepare("SELECT * FROM tbl_company WHERE company_id=?");
+$statement->execute([$_REQUEST['id']]);
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$photo = $row['company_logo'];
 
-	// Delete from tbl_company
-	$statement = $pdo->prepare("DELETE FROM tbl_company WHERE company_id=?");
-	$statement->execute(array($_REQUEST['id']));
+// Unlink the photo
+if ($photo != '') {
+    unlink('../assets/uploads/' . $photo);
+}
 
-	header('location: company.php');
-?>
+// Delete from tbl_company
+$statement = $pdo->prepare("DELETE FROM tbl_company WHERE company_id=?");
+$statement->execute([$_REQUEST['id']]);
+
+header('location: company.php');

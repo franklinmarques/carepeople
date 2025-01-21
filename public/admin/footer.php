@@ -59,30 +59,41 @@
             });
         });
 
-        $('.cpf').inputmask({'mask': '999.999.999-99', 'greedy': false});
-        $('.rg').inputmask({'mask': '99.999.999-9', 'greedy': false});
-        $('.cnpj').inputmask({'mask': '99.999.999/9999-99', 'greedy': false});
-        $('.zip_code').inputmask({'mask': '99999-999', 'clearIncomplete': false});
+        $('.cpf').inputmask({mask: '999.999.999-99', greedy: false});
+        $('.rg').inputmask({mask: '99.999.999-9', greedy: false});
+        $('.cnpj').inputmask({mask: '99.999.999/9999-99', greedy: false});
+        $('.zip_code').inputmask({mask: '99999-999', clearIncomplete: false});
         $('.number').inputmask({
-            'mask': '99999999999',
-            'placeholder': '',
-            'clearIncomplete': false
+            mask: '99999999999',
+            placeholder: '',
+            clearIncomplete: false
         });
-        $(".money").maskMoney({
-            'decimal': ',',
-            'thousands': '.'
+        // $('.money').inputmask({
+        //     mask: '(.999){+|1},00',
+        //     positionCaretOnClick: 'radixFocus',
+        //     radixPoint: ',',
+        //     _radixDance: true,
+        //     numericInput: true,
+        //     placeholder: '0',
+        //     definitions: [{
+        //         validator: '[0-9\uFF11-\uFF19]'
+        //     }]
+        // });
+        $('.money').maskMoney({
+            decimal: ',',
+            thousands: '.'
         });
-        $(".date").inputmask('dd/mm/yyyy', {"placeholder": "dd-mm-yyyy"});
+        $('.date').inputmask('dd/mm/yyyy', {placeholder: 'dd-mm-yyyy'});
 
         //Initialize Select2 Elements
-        $(".select2").select2();
+        $('.select2').select2();
 
         //Datemask dd/mm/yyyy
-        $("#datemask").inputmask("dd-mm-yyyy", {"placeholder": "dd-mm-yyyy"});
+        $('#datemask').inputmask('dd-mm-yyyy', {placeholder: 'dd-mm-yyyy'});
         //Datemask2 mm/dd/yyyy
-        $("#datemask2").inputmask("mm-dd-yyyy", {"placeholder": "mm-dd-yyyy"});
+        $('#datemask2').inputmask('mm-dd-yyyy', {placeholder: 'mm-dd-yyyy'});
         //Money Euro
-        $("[data-mask]").inputmask();
+        $('[data-mask]').inputmask();
 
         //Date picker
         $('#datepicker').datepicker({
@@ -116,12 +127,12 @@
 
         $("#example1").DataTable();
         $('#example2').DataTable({
-            "paging": true,
-            "lengthChange": false,
-            "searching": false,
-            "ordering": true,
-            "info": true,
-            "autoWidth": false
+            paging: true,
+            lengthChange: false,
+            searching: false,
+            ordering: true,
+            info: true,
+            autoWidth: false
         });
 
         $('#confirm-delete').on('show.bs.modal', function (e) {
@@ -180,7 +191,7 @@
 
     $(document).ready(function () {
 
-        $("#btnAddFaq").click(function () {
+        $('#btnAddFaq').click(function () {
 
             let trNew1 = '';
 
@@ -198,7 +209,7 @@
 
             trNew1 = trNew1 + ' </tr>';
 
-            $("#fqSection tbody").append(trNew1);
+            $('#fqSection tbody').append(trNew1);
 
         });
 
@@ -212,7 +223,7 @@
 
     $(document).ready(function () {
 
-        $("#btnAddOpenningHour").click(function () {
+        $('#btnAddOpenningHour').click(function () {
 
             let trNew1 = '';
 
@@ -230,7 +241,7 @@
 
             trNew1 = trNew1 + ' </tr>';
 
-            $("#ohSection tbody").append(trNew1);
+            $('#ohSection tbody').append(trNew1);
 
         });
 
@@ -244,7 +255,7 @@
 
     const items = {};
     for (let i = 1; i <= 24; i++) {
-        items[i] = document.getElementById("tabField" + i);
+        items[i] = document.getElementById('tabField' + i);
     }
 
     if (items[1] !== null) {
@@ -461,14 +472,14 @@
 
     function filter_course_specialization(elem) {
         $.ajax({
-            'url': '<?= BASE_URL . 'admin/Ajax.php/filterCourseSpecialization' ?>',
-            'data': {'knowledge_area_id': elem.value},
-            'dataType': 'json',
-            'beforeSend': function () {
+            url: '<?= BASE_URL . 'admin/Ajax.php/filterCourseSpecialization' ?>',
+            data: {'knowledge_area_id': elem.value},
+            dataType: 'json',
+            beforeSend: function () {
                 $(elem).prop('disabled', true);
                 $('[name="specialization_id"]').prop('disabled', true);
             },
-            'success': function (json) {
+            success: function (json) {
                 if (json.erro) {
                     alert(json.erro);
                 } else {
@@ -476,7 +487,7 @@
                     $('[name="specialization_id"]').html(json.specializations);
                 }
             },
-            'complete': function () {
+            complete: function () {
                 $(elem).prop('disabled', false);
                 $('[name="specialization_id"]').prop('disabled', false);
             }

@@ -1,4 +1,15 @@
-<?php require_once('header.php'); ?>
+<?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$statement = $pdo->prepare("SELECT file_id, file_title, file_name FROM tbl_file");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+?>
 
     <section class="content-header">
         <div class="content-header-left">
@@ -9,12 +20,10 @@
         </div>
     </section>
 
-
     <section class="content">
 
         <div class="row">
             <div class="col">
-
 
                 <div class="box box-info">
 
@@ -23,60 +32,44 @@
                             <thead class="thead-dark">
                             <tr>
                                 <th scope="col">SL</th>
-                                <th scope="col" width="50%">File Title</th>
-                                <th scope="col" width="50%">File Name</th>
+                                <th scope="col" style="width: 50%;">File Title</th>
+                                <th scope="col" style="width: 50%;">File Name</th>
                                 <th scope="col" data-searchable="false" data-orderable="false" nowrap>Copy Link</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Action</th>
                             </tr>
                             </thead>
                             <tbody>
-
-                            <?php
-                            $i = 0;
-                            $statement = $pdo->prepare("SELECT 
-            	                           
-											file_id,
-											file_title,
-											file_name
-
-            	                           	FROM tbl_file
-            	                           	");
-                            $statement->execute();
-                            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                            foreach ($result as $row) {
-                                $i++;
-                                ?>
+                            <?php foreach ($result as $i => $row): ?>
                                 <tr>
-                                    <th scope="row" class="text-right"><?php echo $i; ?></th>
-                                    <td><?php echo $row['file_title']; ?></td>
+                                    <th scope="row" class="text-right"><?= $i + 1 ?></th>
+                                    <td><?= $row['file_title'] ?></td>
+                                    <td><?= $row['file_name'] ?></td>
                                     <td>
-                                        <?php
-                                        echo $row['file_name'];
-                                        ?>
-                                    </td>
-                                    <td>
-                                        <a download="<?php echo $row['file_name']; ?>"
-                                           href="../assets/uploads/<?php echo $row['file_name']; ?>">Click Here</a>
+                                        <?php if ($row['file_name']): ?>
+                                            <a download="<?= $row['file_name'] ?>"
+                                               href="../assets/uploads/<?= $row['file_name'] ?>">Click Here</a>
+                                        <?php else: ?>
+                                            <span class="text-muted">No file</span>
+                                        <?php endif; ?>
                                     </td>
                                     <td class="text-nowrap">
-                                        <a href="file-edit.php?id=<?php echo $row['file_id']; ?>"
+                                        <a href="file-edit.php?id=<?= $row['file_id'] ?>"
                                            class="btn btn-primary btn-sm">Edit</a>
                                         <a href="#" class="btn btn-danger btn-sm"
-                                           data-href="file-delete.php?id=<?php echo $row['file_id']; ?>"
+                                           data-href="file-delete.php?id=<?= $row['file_id'] ?>"
                                            data-toggle="modal" data-target="#confirm-delete">Delete</a>
                                     </td>
                                 </tr>
-                                <?php
-                            }
-                            ?>
+                            <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
+            </div>
+        </div>
 
     </section>
-
 
     <div class="modal fade" id="confirm-delete" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
@@ -98,6 +91,5 @@
             </div>
         </div>
     </div>
-
 
 <?php require_once('footer.php'); ?>

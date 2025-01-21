@@ -1,4 +1,15 @@
-<?php require_once('header.php'); ?>
+<?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$statement = $pdo->prepare("SELECT * FROM tbl_faq_category ORDER BY faq_category_id ASC");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+?>
 
     <section class="content-header">
         <div class="content-header-left">
@@ -8,7 +19,6 @@
             <a href="faq-category-add.php" class="btn btn-primary btn-sm">Add New</a>
         </div>
     </section>
-
 
     <section class="content">
 
@@ -22,40 +32,33 @@
                             <thead class="thead-dark">
                             <tr>
                                 <th scope="col">SL</th>
-                                <th scope="col" width="100%">FAQ Category</th>
+                                <th scope="col" style="width: 100%;">FAQ Category</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Action</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <?php
-                            $i = 0;
-                            $statement = $pdo->prepare("SELECT * FROM tbl_faq_category ORDER BY faq_category_id ASC");
-                            $statement->execute();
-                            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                            foreach ($result as $row) {
-                                $i++;
-                                ?>
+                            <?php foreach ($result as $i => $row): ?>
                                 <tr>
-                                    <th scope="row" class="text-right"><?php echo $i; ?></th>
-                                    <td><?php echo $row['faq_category_name']; ?></td>
+                                    <th scope="row" class="text-right"><?= $i + 1 ?></th>
+                                    <td><?= $row['faq_category_name'] ?></td>
                                     <td class="text-nowrap">
-                                        <a href="faq-category-edit.php?id=<?php echo $row['faq_category_id']; ?>"
+                                        <a href="faq-category-edit.php?id=<?= $row['faq_category_id'] ?>"
                                            class="btn btn-primary btn-sm">Edit</a>
                                         <a href="#" class="btn btn-danger btn-sm"
-                                           data-href="faq-category-delete.php?id=<?php echo $row['faq_category_id']; ?>"
+                                           data-href="faq-category-delete.php?id=<?= $row['faq_category_id'] ?>"
                                            data-toggle="modal" data-target="#confirm-delete">Delete</a>
                                     </td>
                                 </tr>
-                                <?php
-                            }
-                            ?>
+                            <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-    </section>
+            </div>
+        </div>
 
+    </section>
 
     <div class="modal fade" id="confirm-delete" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
@@ -78,6 +81,5 @@
             </div>
         </div>
     </div>
-
 
 <?php require_once('footer.php'); ?>

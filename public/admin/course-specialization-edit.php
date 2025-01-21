@@ -1,9 +1,15 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$success_message = $error_message = '';
+
 if (isset($_POST['form1'])) {
     $valid = 1;
-    $error_message = '';
 
     if (empty($_POST['knowledge_area_id'])) {
         $valid = 0;
@@ -42,22 +48,20 @@ if (isset($_POST['form1'])) {
         $success_message = 'Course Specialization is updated successfully.';
     }
 }
-?>
 
-<?php
 if (!isset($_REQUEST['id'])) {
     header('location: logout.php');
     exit;
-} else {
-    // Check the id is valid or not
-    $statement = $pdo->prepare("SELECT * FROM tbl_courses_specializations WHERE id=?");
-    $statement->execute(array($_REQUEST['id']));
-    $total = $statement->rowCount();
-    $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-    if ($total == 0) {
-        header('location: logout.php');
-        exit;
-    }
+}
+
+// Check the id is valid or not
+$statement = $pdo->prepare("SELECT * FROM tbl_courses_specializations WHERE id=?");
+$statement->execute([$_REQUEST['id']]);
+$total = $statement->rowCount();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+if ($total == 0) {
+    header('location: logout.php');
+    exit;
 }
 ?>
 
@@ -85,7 +89,6 @@ $coursesKnowledgeAreasList = ['' => 'None'] + array_column($result, 'name', 'id'
 
 ?>
 
-
 <section class="content">
 
     <div class="row">
@@ -93,17 +96,13 @@ $coursesKnowledgeAreasList = ['' => 'None'] + array_column($result, 'name', 'id'
 
             <?php if ($error_message): ?>
                 <div class="callout callout-danger">
-
-                    <p>
-                        <?php echo $error_message; ?>
-                    </p>
+                    <p><?= $error_message ?></p>
                 </div>
             <?php endif; ?>
 
             <?php if ($success_message): ?>
                 <div class="callout callout-success">
-
-                    <p><?php echo $success_message; ?></p>
+                    <p><?= $success_message ?></p>
                 </div>
             <?php endif; ?>
 
@@ -111,23 +110,22 @@ $coursesKnowledgeAreasList = ['' => 'None'] + array_column($result, 'name', 'id'
                 <div class="box box-info">
                     <div class="box-body">
                         <div class="form-group row">
-                            <label for="" class="col-sm-3 control-label text-right"><strong>Course Knowledge Area <span>*</span></strong></label>
+                            <label for="knowledge_area_id" class="col-sm-3 control-label text-right"><strong>Course
+                                    Knowledge Area <span>*</span></strong></label>
                             <div class="col-sm-4">
-                                <select name="knowledge_area_id" class="form-control">
-                                    <?php
-                                    foreach ($coursesKnowledgeAreasList as $knowledgeAreaId => $knowledgeAreaName) {
-                                        $selected = $knowledge_area_id == $knowledgeAreaId ? ' selected=""' : '';
-                                        echo '<option value="' . $knowledgeAreaId . '"' . $selected . '>' . $knowledgeAreaName . '</option>';
-                                    }
-                                    ?>
+                                <select id="knowledge_area_id" name="knowledge_area_id" class="form-control">
+                                    <?php foreach ($coursesKnowledgeAreasList as $knowledgeAreaId => $knowledgeAreaName) : ?>
+                                        <option value="<?= $knowledgeAreaId ?>"<?= $knowledge_area_id == $knowledgeAreaId ? ' selected' : '' ?>><?= $knowledgeAreaName ?></option>
+                                    <?php endforeach; ?>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="" class="col-sm-3 control-label text-right"><strong>Course Specialization Name
+                            <label for="name" class="col-sm-3 control-label text-right"><strong>Course Specialization
+                                    Name
                                     <span>*</span></strong></label>
                             <div class="col-sm-4">
-                                <input type="text" class="form-control" name="name" value="<?php echo $name; ?>"
+                                <input type="text" class="form-control" id="name" name="name" value="<?= $name ?>"
                                        autocomplete="off">
                             </div>
                         </div>

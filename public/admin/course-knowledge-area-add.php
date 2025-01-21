@@ -1,6 +1,13 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$success_message = $error_message = '';
+
 if (isset($_POST['form1'])) {
     $valid = 1;
 
@@ -10,7 +17,7 @@ if (isset($_POST['form1'])) {
     } else {
         // Duplicate Category checking
         $statement = $pdo->prepare("SELECT * FROM tbl_courses_knowledge_areas WHERE name=?");
-        $statement->execute(array($_POST['name']));
+        $statement->execute([$_POST['name']]);
         $total = $statement->rowCount();
         if ($total) {
             $valid = 0;
@@ -18,12 +25,10 @@ if (isset($_POST['form1'])) {
         }
     }
 
-
     if ($valid == 1) {
-
         // saving into the database
         $statement = $pdo->prepare("INSERT INTO tbl_courses_knowledge_areas (name) VALUES (?)");
-        $statement->execute(array($_POST['name']));
+        $statement->execute([$_POST['name']]);
 
         $success_message = 'Course Knowledge Area is added successfully.';
     }
@@ -47,17 +52,13 @@ if (isset($_POST['form1'])) {
 
             <?php if ($error_message): ?>
                 <div class="callout callout-danger">
-
-                    <p>
-                        <?php echo $error_message; ?>
-                    </p>
+                    <p><?= $error_message ?></p>
                 </div>
             <?php endif; ?>
 
             <?php if ($success_message): ?>
                 <div class="callout callout-success">
-
-                    <p><?php echo $success_message; ?></p>
+                    <p><?= $success_message ?></p>
                 </div>
             <?php endif; ?>
 
@@ -66,10 +67,11 @@ if (isset($_POST['form1'])) {
                 <div class="box box-info">
                     <div class="box-body">
                         <div class="form-group row">
-                            <label for="" class="col-sm-3 control-label text-right"><strong>Course Knowledge Area Name
+                            <label for="name" class="col-sm-3 control-label text-right"><strong>Course Knowledge Area
+                                    Name
                                     <span>*</span></strong></label>
                             <div class="col-sm-4">
-                                <input type="text" class="form-control" name="name" autocomplete="off">
+                                <input type="text" class="form-control" id="name" name="name" autocomplete="off">
                             </div>
                         </div>
                         <div class="form-group row">
@@ -82,7 +84,6 @@ if (isset($_POST['form1'])) {
                 </div>
 
             </form>
-
 
         </div>
     </div>

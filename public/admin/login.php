@@ -1,8 +1,14 @@
 <?php
+
 ob_start();
-include("inc/config.php");
-include("inc/CSRF_Protect.php");
+include('inc/config.php');
+include('inc/CSRF_Protect.php');
 CSRF_Protect::setSession();
+
+/**
+ * @var PDO $pdo
+ */
+
 $error_message = '';
 
 if (isset($_POST['form1'])) {
@@ -23,20 +29,17 @@ if (isset($_POST['form1'])) {
     }
     if (empty($error_message)) {
         $statement = $pdo->prepare("SELECT * FROM tbl_user WHERE email=? AND status=?");
-        $statement->execute(array($_POST['email'], 'Active'));
+        $statement->execute([$_POST['email'], 'Active']);
         $total = $statement->rowCount();
-        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+        $row = $statement->fetch(PDO::FETCH_ASSOC);
         $row_password = null;
         $isAdmin = true;
         if ($total == 0) {
             $error_message .= 'Credentials do not match an admin user<br>';
         } else {
-            foreach ($result as $row) {
-                $row_password = $row['password'];
-                $isAdmin = $row['role'] == 'Admin';
-            }
+            $row_password = $row['password'];
+            $isAdmin = $row['role'] == 'Admin';
 
-//            if( $row_password != md5($_POST['password']) ) {
             if (!password_verify($_POST['password'], $row_password) or !$isAdmin) {
                 $error_message .= 'Credentials do not match an admin user<br>';
             } else {
@@ -50,12 +53,18 @@ if (isset($_POST['form1'])) {
             }
         }
     }
-
-
 }
+
+$statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+$statement->execute();
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$color_back_end = $row['color_back_end'];
+$logo_admin = $row['logo_admin'];
+$login_bg = $row['login_bg'];
+
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -74,29 +83,19 @@ if (isset($_POST['form1'])) {
     <link rel="stylesheet" href="css/_all-skins.min.css">
 
     <link rel="stylesheet" href="style.css">
-    <?php
-    $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
-    $statement->execute();
-    $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-    foreach ($result as $row) {
-        $color_back_end = $row['color_back_end'];
-        $logo_admin = $row['logo_admin'];
-        $login_bg = $row['login_bg'];
-    }
-    ?>
     <style>
 
         .login-page {
-            background-image: url(../assets/uploads/<?php echo $login_bg; ?>) !important;
+            background-image: url(<?= '../assets/uploads/' . $login_bg; ?>) !important;
         }
 
         input[type=submit].btn-block {
-            background: <?php echo '#' . $color_back_end; ?> !important;
+            background: <?= '#' . $color_back_end; ?> !important;
         }
 
         input[type=submit].btn-block,
         .form-control:focus {
-            border-color: <?php echo '#' . $color_back_end; ?> !important;
+            border-color: <?= '#' . $color_back_end; ?> !important;
         }
     </style>
 
@@ -106,25 +105,25 @@ if (isset($_POST['form1'])) {
 
 <div class="login-box">
     <div class="login-logo">
-        <b><img src="../assets/uploads/<?php echo $logo_admin; ?>" alt="" style="max-width: 100%;"></b>
+        <b><img src="../assets/uploads/<?= $logo_admin ?>" alt="" style="max-width: 100%;"></b>
     </div>
     <div class="login-box-body">
         <h4 class="login-box-msg">Admin Panel Login</h4>
 
-        <?php
-        if ((isset($error_message)) && ($error_message != '')):
-            echo '<div class="error">' . $error_message . '</div>';
-        endif;
-        ?>
+        <?php if (isset($error_message)): ?>
+            <div class="error"><?= $error_message ?></div>
+        <?php endif; ?>
 
         <form action="" method="post">
             <div class="form-group has-feedback">
-                <input class="form-control" placeholder="Email address" name="email" type="email" autocomplete="off"
-                       autofocus>
+                <label for="email"></label>
+                <input class="form-control" placeholder="Email address" id="email" name="email" type="email"
+                       autocomplete="off" autofocus>
             </div>
             <div class="form-group has-feedback">
-                <input class="form-control" placeholder="Password" name="password" type="password" autocomplete="off"
-                       value="">
+                <label for="password"></label>
+                <input class="form-control" placeholder="Password" id="password" name="password" type="password"
+                       autocomplete="off" value="">
             </div>
             <div class="form-group has-feedback form-check">
                 <input class="form-check-input" type="checkbox" id="remember_me" name="remember_me" autocomplete="off">

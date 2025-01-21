@@ -1,8 +1,16 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$success_message = $error_message = '';
+
 if (isset($_POST['form1'])) {
     $valid = 1;
+    $path = $path_tmp = $ext = '';
 
     if (empty($_POST['company_name'])) {
         $valid = 0;
@@ -25,11 +33,10 @@ if (isset($_POST['form1'])) {
 
     if ($valid == 1) {
 
-
         // If user do not want to change the photo
         if ($path == '') {
             $statement = $pdo->prepare("UPDATE tbl_company SET company_name=? WHERE company_id=?");
-            $statement->execute(array($_POST['company_name'], $_REQUEST['id']));
+            $statement->execute([$_POST['company_name'], $_REQUEST['id']]);
         }
 
         // If user want to change the photo
@@ -41,7 +48,7 @@ if (isset($_POST['form1'])) {
             move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
 
             $statement = $pdo->prepare("UPDATE tbl_company SET company_name=?, company_logo=? WHERE company_id=?");
-            $statement->execute(array($_POST['company_name'], $final_name, $_REQUEST['id']));
+            $statement->execute([$_POST['company_name'], $final_name, $_REQUEST['id']]);
         }
 
         $success_message = 'Company Information is updated successfully!';
@@ -58,23 +65,27 @@ if (isset($_POST['form1'])) {
 
     $success_message = 'Company Information is updated successfully!';
 }
-?>
 
-<?php
 if (!isset($_REQUEST['id'])) {
     header('location: logout.php');
     exit;
-} else {
-    // Check the id is valid or not
-    $statement = $pdo->prepare("SELECT * FROM tbl_company WHERE company_id=?");
-    $statement->execute(array($_REQUEST['id']));
-    $total = $statement->rowCount();
-    $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-    if ($total == 0) {
-        header('location: logout.php');
-        exit;
-    }
 }
+
+// Check the id is valid or not
+$statement = $pdo->prepare("SELECT * FROM tbl_company WHERE company_id=?");
+$statement->execute([$_REQUEST['id']]);
+$total = $statement->rowCount();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+if ($total == 0) {
+    header('location: logout.php');
+    exit;
+}
+
+$statement = $pdo->prepare("SELECT * FROM tbl_company WHERE company_id=?");
+$statement->execute([$_REQUEST['id']]);
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$company_name = $row['company_name'];
+$company_logo = $row['company_logo'];
 ?>
 
     <section class="content-header">
@@ -86,16 +97,6 @@ if (!isset($_REQUEST['id'])) {
         </div>
     </section>
 
-<?php
-$statement = $pdo->prepare("SELECT * FROM tbl_company WHERE company_id=?");
-$statement->execute(array($_REQUEST['id']));
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $company_name = $row['company_name'];
-    $company_logo = $row['company_logo'];
-}
-?>
-
     <section class="content">
 
         <div class="row">
@@ -103,17 +104,13 @@ foreach ($result as $row) {
 
                 <?php if ($error_message): ?>
                     <div class="callout callout-danger">
-
-                        <p>
-                            <?php echo $error_message; ?>
-                        </p>
+                        <p><?= $error_message ?></p>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($success_message): ?>
                     <div class="callout callout-success">
-
-                        <p><?php echo $success_message; ?></p>
+                        <p><?= $success_message ?></p>
                     </div>
                 <?php endif; ?>
 
@@ -121,33 +118,31 @@ foreach ($result as $row) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Company Name
+                                <label for="company_name" class="col-sm-2 control-label text-right"><strong>Company Name
                                         <span>*</span></strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="company_name"
-                                           value="<?php echo $company_name; ?>">
+                                    <input type="text" class="form-control" id="company_name" name="company_name"
+                                           value="<?= $company_name ?>">
                                 </div>
                             </div>
                             <div class="form-group row mb-2">
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                         Logo</strong></label>
                                 <div class="col-sm-6" style="padding-top:6px;">
-                                    <?php
-                                    if ($company_logo == '') {
-                                        echo 'No photo found';
-                                    } else {
-                                        echo '<img src="../assets/uploads/' . $company_logo . '" class="existing-photo" style="width:200px;">';
-                                    }
-                                    ?>
-                                    <input type="hidden" name="previous_photo" value="<?php echo $company_logo; ?>">
+                                    <?php if ($company_logo == ''): ?>
+                                        <img src="../assets/uploads/no-photo1.jpg" alt="" style="width:200px;">
+                                    <?php else: ?>
+                                        <img src="../assets/uploads/<?= $company_logo ?>" class="existing-photo"
+                                             alt="<?= $row['company_name'] ?>" style="width:200px;">
+                                    <?php endif; ?>
+                                    <input type="hidden" name="previous_photo" value="<?= $company_logo ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <div class="col offset-2">
                                     <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                            name="form_delete_photo" <?= strlen($company_logo) > 0 ? '' : 'disabled'; ?>>
-                                        Delete
-                                        existing photo
+                                            name="form_delete_photo"<?= strlen($company_logo ?? '') > 0 ? '' : ' disabled'; ?>>
+                                        Delete existing photo
                                     </button>
                                 </div>
                             </div>

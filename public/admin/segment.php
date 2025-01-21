@@ -1,5 +1,16 @@
-<?php require_once('header.php'); ?>
+<?php
 
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$statement = $pdo->prepare("SELECT * FROM tbl_segments ORDER BY segment_id ASC");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+?>
     <section class="content-header">
         <div class="content-header-left">
             <h1>View Segments</h1>
@@ -9,12 +20,10 @@
         </div>
     </section>
 
-
     <section class="content">
 
         <div class="row">
             <div class="col">
-
 
                 <div class="box box-info">
 
@@ -23,41 +32,33 @@
                             <thead class="thead-dark">
                             <tr>
                                 <th scope="col">SL</th>
-                                <th scope="col" width="100%">Segment Name</th>
+                                <th scope="col" style="width: 100%;">Segment Name</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Action</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <?php
-                            $i = 0;
-                            $statement = $pdo->prepare("SELECT * FROM tbl_segments ORDER BY segment_id ASC");
-                            $statement->execute();
-                            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                            foreach ($result as $row) {
-                                $i++;
-                                ?>
+                            <?php foreach ($result as $i => $row): ?>
                                 <tr>
-                                    <th scope="row" class="text-right"><?php echo $i; ?></th>
-                                    <td><?php echo $row['segment_name']; ?></td>
+                                    <th scope="row" class="text-right"><?= $i + 1 ?></th>
+                                    <td><?= $row['segment_name'] ?></td>
                                     <td class="text-nowrap">
-                                        <a href="segment-edit.php?id=<?php echo $row['segment_id']; ?>"
+                                        <a href="segment-edit.php?id=<?= $row['segment_id'] ?>"
                                            class="btn btn-primary btn-sm">Edit</a>
                                         <a href="#" class="btn btn-danger btn-sm"
-                                           data-href="segment-delete.php?id=<?php echo $row['segment_id']; ?>"
+                                           data-href="segment-delete.php?id=<?= $row['segment_id'] ?>"
                                            data-toggle="modal" data-target="#confirm-delete">Delete</a>
                                     </td>
                                 </tr>
-                                <?php
-                            }
-                            ?>
+                            <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
+            </div>
+        </div>
 
     </section>
-
 
     <div class="modal fade" id="confirm-delete" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
@@ -80,6 +81,5 @@
             </div>
         </div>
     </div>
-
 
 <?php require_once('footer.php'); ?>

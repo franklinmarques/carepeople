@@ -1,4 +1,15 @@
-<?php require_once('header.php'); ?>
+<?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$statement = $pdo->prepare("SELECT * FROM tbl_courses WHERE usual_value IS NULL OR usual_value = 0 ORDER BY id ASC");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+?>
 
 <section class="content-header">
     <div class="content-header-left">
@@ -22,37 +33,30 @@
                         <thead class="thead-dark">
                         <tr>
                             <th scope="col">SL</th>
-                            <th scope="col" width="100%">Course</th>
+                            <th scope="col" style="width: 100%;">Course</th>
                             <th scope="col" data-searchable="false" data-orderable="false">Action</th>
                         </tr>
                         </thead>
                         <tbody>
-                        <?php
-                        $i = 0;
-                        $statement = $pdo->prepare("SELECT * FROM tbl_courses WHERE usual_value IS NULL OR usual_value = 0 ORDER BY id ASC");
-                        $statement->execute();
-                        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                        foreach ($result as $row) {
-                            $i++;
-                            ?>
+                        <?php foreach ($result as $i => $row): ?>
                             <tr>
-                                <th scope="row" class="text-right"><?php echo $i; ?></th>
-                                <td><?php echo $row['description']; ?></td>
+                                <th scope="row" class="text-right"><?= $i + 1 ?></th>
+                                <td><?= $row['description'] ?></td>
                                 <td class="text-nowrap">
-                                    <a href="course-free-edit.php?id=<?php echo $row['id']; ?>"
-                                       class="btn btn-primary btn-sm">Edit</a>
+                                    <a href="course-free-edit.php?id=<?= $row['id'] ?>" class="btn btn-primary btn-sm">Edit</a>
                                     <a href="#" class="btn btn-danger btn-sm"
-                                       data-href="course-free-delete.php?id=<?php echo $row['id']; ?>"
-                                       data-toggle="modal" data-target="#confirm-delete">Delete</a>
+                                       data-href="course-free-delete.php?id=<?= $row['id'] ?>" data-toggle="modal"
+                                       data-target="#confirm-delete">Delete</a>
                                 </td>
                             </tr>
-                            <?php
-                        }
-                        ?>
+                        <?php endforeach; ?>
                         </tbody>
                     </table>
                 </div>
             </div>
+
+        </div>
+    </div>
 
 </section>
 

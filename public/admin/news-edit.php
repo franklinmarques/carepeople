@@ -1,6 +1,13 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$success_message = $error_message = '';
+
 if (isset($_POST['form1'])) {
     $valid = 1;
 
@@ -11,14 +18,14 @@ if (isset($_POST['form1'])) {
         // Duplicate Category checking
         // current news title that is in the database
         $statement = $pdo->prepare("SELECT * FROM tbl_news WHERE news_id=?");
-        $statement->execute(array($_REQUEST['id']));
+        $statement->execute([$_REQUEST['id']]);
         $result = $statement->fetchAll(PDO::FETCH_ASSOC);
         foreach ($result as $row) {
             $current_news_title = $row['news_title'];
         }
 
         $statement = $pdo->prepare("SELECT * FROM tbl_news WHERE news_title=? and news_title!=?");
-        $statement->execute(array($_POST['news_title'], $current_news_title));
+        $statement->execute([$_POST['news_title'], $current_news_title]);
         $total = $statement->rowCount();
         if ($total) {
             $valid = 0;
@@ -48,7 +55,7 @@ if (isset($_POST['form1'])) {
     }
 
     $videoUrl = strlen($_POST['video_url']) > 0 ? $_POST['video_url'] : null;
-    if (strpos($videoUrl, 'youtube.com') !== false or strpos($videoUrl, 'youtu.be') !== false) {
+    if (str_contains($videoUrl, 'youtube.com') or str_contains($videoUrl, 'youtu.be')) {
         $videoUrl = str_replace(['www.youtube.com/watch?v=', 'youtu.be/'], 'www.youtube.com/embed/', $videoUrl);
     }
 
@@ -71,15 +78,14 @@ if (isset($_POST['form1'])) {
         // If previous image not found and user do not want to change the photo
         if ($previous_photo == '' && $path == '') {
             $statement = $pdo->prepare("UPDATE tbl_news SET news_title=?, news_content=?, news_date=?, media_type=?, video_url=?, category_id=?, publisher=?, meta_title=?, meta_keyword=?, meta_description=? WHERE news_id=?");
-            $statement->execute(array($_POST['news_title'], $_POST['news_content'], $_POST['news_date'], $_POST['media_type'], $videoUrl, $_POST['category_id'], $publisher, $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description'], $_REQUEST['id']));
+            $statement->execute([$_POST['news_title'], $_POST['news_content'], $_POST['news_date'], $_POST['media_type'], $videoUrl, $_POST['category_id'], $publisher, $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description'], $_REQUEST['id']]);
         }
 
         // If previous image found and user do not want to change the photo
         if ($previous_photo != '' && $path == '') {
             $statement = $pdo->prepare("UPDATE tbl_news SET news_title=?, news_content=?, news_date=?, media_type=?, video_url=?, category_id=?, publisher=?, meta_title=?, meta_keyword=?, meta_description=? WHERE news_id=?");
-            $statement->execute(array($_POST['news_title'], $_POST['news_content'], $_POST['news_date'], $_POST['media_type'], $videoUrl, $_POST['category_id'], $publisher, $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description'], $_REQUEST['id']));
+            $statement->execute([$_POST['news_title'], $_POST['news_content'], $_POST['news_date'], $_POST['media_type'], $videoUrl, $_POST['category_id'], $publisher, $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description'], $_REQUEST['id']]);
         }
-
 
         // If previous image not found and user want to change the photo
         if ($previous_photo == '' && $path != '') {
@@ -88,9 +94,8 @@ if (isset($_POST['form1'])) {
             move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
 
             $statement = $pdo->prepare("UPDATE tbl_news SET news_title=?, news_content=?, news_date=?, media_type=?, photo=?, video_url=?, category_id=?, publisher=?, meta_title=?, meta_keyword=?, meta_description=? WHERE news_id=?");
-            $statement->execute(array($_POST['news_title'], $_POST['news_content'], $_POST['news_date'], $_POST['media_type'], $final_name, $videoUrl, $_POST['category_id'], $publisher, $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description'], $_REQUEST['id']));
+            $statement->execute([$_POST['news_title'], $_POST['news_content'], $_POST['news_date'], $_POST['media_type'], $final_name, $videoUrl, $_POST['category_id'], $publisher, $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description'], $_REQUEST['id']]);
         }
-
 
         // If previous image found and user want to change the photo
         if ($previous_photo != '' && $path != '') {
@@ -101,7 +106,7 @@ if (isset($_POST['form1'])) {
             move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
 
             $statement = $pdo->prepare("UPDATE tbl_news SET news_title=?, news_content=?, news_date=?, media_type=?, photo=?, video_url=?, category_id=?, publisher=?, meta_title=?, meta_keyword=?, meta_description=? WHERE news_id=?");
-            $statement->execute(array($_POST['news_title'], $_POST['news_content'], $_POST['news_date'], $_POST['media_type'], $final_name, $videoUrl, $_POST['category_id'], $publisher, $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description'], $_REQUEST['id']));
+            $statement->execute([$_POST['news_title'], $_POST['news_content'], $_POST['news_date'], $_POST['media_type'], $final_name, $videoUrl, $_POST['category_id'], $publisher, $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description'], $_REQUEST['id']]);
         }
 
         $success_message = 'News is updated successfully!';
@@ -118,25 +123,42 @@ if (isset($_POST['form1'])) {
 
     $success_message = 'News is updated successfully!';
 }
-?>
 
-<?php
 if (!isset($_REQUEST['id'])) {
     header('location: logout.php');
     exit;
-} else {
-    // Check the id is valid or not
-    $statement = $pdo->prepare("SELECT * FROM tbl_news WHERE news_id=?");
-    $statement->execute(array($_REQUEST['id']));
-    $total = $statement->rowCount();
-    $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-    if ($total == 0) {
-        header('location: logout.php');
-        exit;
-    }
 }
-?>
 
+// Check the id is valid or not
+$statement = $pdo->prepare("SELECT * FROM tbl_news WHERE news_id=?");
+$statement->execute([$_REQUEST['id']]);
+$total = $statement->rowCount();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+if ($total == 0) {
+    header('location: logout.php');
+    exit;
+}
+
+$statement = $pdo->prepare("SELECT * FROM tbl_news WHERE news_id=?");
+$statement->execute([$_REQUEST['id']]);
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$news_title = $row['news_title'];
+$news_content = $row['news_content'];
+$news_date = $row['news_date'];
+$mediaType = $row['media_type'];
+$photo = $row['photo'];
+$videoURL = $row['video_url'];
+$category_id = $row['category_id'];
+$publisher = $row['publisher'];
+$meta_title = $row['meta_title'];
+$meta_keyword = $row['meta_keyword'];
+$meta_description = $row['meta_description'];
+
+$statement = $pdo->prepare("SELECT * FROM tbl_category ORDER BY category_name ASC");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+?>
     <section class="content-header">
         <div class="content-header-left">
             <h1>Edit News</h1>
@@ -146,25 +168,6 @@ if (!isset($_REQUEST['id'])) {
         </div>
     </section>
 
-<?php
-$statement = $pdo->prepare("SELECT * FROM tbl_news WHERE news_id=?");
-$statement->execute(array($_REQUEST['id']));
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $news_title = $row['news_title'];
-    $news_content = $row['news_content'];
-    $news_date = $row['news_date'];
-    $mediaType = $row['media_type'];
-    $photo = $row['photo'];
-    $videoURL = $row['video_url'];
-    $category_id = $row['category_id'];
-    $publisher = $row['publisher'];
-    $meta_title = $row['meta_title'];
-    $meta_keyword = $row['meta_keyword'];
-    $meta_description = $row['meta_description'];
-}
-?>
-
     <section class="content">
 
         <div class="row">
@@ -172,17 +175,13 @@ foreach ($result as $row) {
 
                 <?php if ($error_message): ?>
                     <div class="callout callout-danger">
-
-                        <p>
-                            <?php echo $error_message; ?>
-                        </p>
+                        <p><?= $error_message ?></p>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($success_message): ?>
                     <div class="callout callout-success">
-
-                        <p><?php echo $success_message; ?></p>
+                        <p><?= $success_message ?></p>
                     </div>
                 <?php endif; ?>
 
@@ -190,26 +189,27 @@ foreach ($result as $row) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>News Title
+                                <label for="news_title" class="col-sm-2 control-label text-right"><strong>News Title
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
-                                    <input type="text" class="form-control" name="news_title"
-                                           value="<?php echo $news_title; ?>">
+                                    <input type="text" class="form-control" id="news_title" name="news_title"
+                                           value="<?= $news_title ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>News Content
+                                <label for="editor1" class="col-sm-2 control-label text-right"><strong>News Content
                                         <span>*</span></strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" name="news_content"
-                                              id="editor1"><?php echo $news_content; ?></textarea>
+                                              id="editor1"><?= $news_content ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>News Publish Date <span>*</span></strong></label>
+                                <label for="datepicker" class="col-sm-2 control-label text-right"><strong>News Publish
+                                        Date <span>*</span></strong></label>
                                 <div class="col-sm-2">
                                     <input type="text" class="form-control" name="news_date" id="datepicker"
-                                           value="<?php echo $news_date; ?>">(Format: dd-mm-yyyy)
+                                           value="<?= $news_date ?>">(Format: dd-mm-yyyy)
                                 </div>
                             </div>
                         </div>
@@ -219,12 +219,12 @@ foreach ($result as $row) {
                             <div class="col-sm-2">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="media_type" id="media_type_image"
-                                           value="Image" <?= $mediaType === 'Image' ? ' checked' : ''; ?>>
+                                           value="Image"<?= $mediaType === 'Image' ? ' checked' : '' ?>>
                                     <label class="form-check-label" for="media_type_image">Image</label>
                                 </div>
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="media_type" id="media_type_video"
-                                           value="Video" <?= $mediaType === 'Video' ? ' checked' : ''; ?>>
+                                           value="Video"<?= $mediaType === 'Video' ? ' checked' : '' ?>>
                                     <label class="form-check-label" for="media_type_video">Video</label>
                                 </div>
                             </div>
@@ -233,21 +233,20 @@ foreach ($result as $row) {
                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing Featured
                                     Photo</strong></label>
                             <div class="col-sm-6" style="padding-top:6px;">
-                                <?php
-                                if ($photo == '') {
-                                    echo 'No photo found';
-                                } else {
-                                    echo '<img src="../assets/uploads/' . $photo . '" class="existing-photo" style="width:200px;">';
-                                }
-                                ?>
-                                <input type="hidden" name="previous_photo" value="<?php echo $photo; ?>">
+                                <?php if (is_file('../assets/uploads/' . $photo)): ?>
+                                    <img src="../assets/uploads/<?= $photo ?>" class="existing-photo"
+                                         style="width:200px;" alt="">
+                                <?php else: ?>
+                                    <img src="../assets/uploads/no-photo.jpg" style="width:200px;" alt="">
+                                <?php endif; ?>
+                                <input type="hidden" name="previous_photo" value="<?= $photo ?>">
                             </div>
                         </div>
                         <div class="form-group row">
                             <div class="col offset-2">
                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                        name="form_delete_photo" <?= strlen($photo) > 0 ? '' : 'disabled'; ?>>Delete
-                                    existing photo
+                                        name="form_delete_photo"<?= strlen($photo ?? '') > 0 ? '' : ' disabled' ?>>
+                                    Delete existing photo
                                 </button>
                             </div>
                         </div>
@@ -259,66 +258,56 @@ foreach ($result as $row) {
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="" class="col-sm-2 control-label text-right"><strong>Change Video
+                            <label for="video_url" class="col-sm-2 control-label text-right"><strong>Change Video
                                     URL (YouTube)</strong></label>
                             <div class="col-sm-6" style="padding-top:6px;">
-                                <input type="text" name="video_url" class="form-control"
-                                       value="<?php echo $videoURL; ?>">
+                                <input type="text" id="video_url" name="video_url" class="form-control"
+                                       value="<?= $videoURL ?>">
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="" class="col-sm-2 control-label text-right"><strong>Categories
+                            <label for="category_id" class="col-sm-2 control-label text-right"><strong>Categories
                                     <span>*</span></strong></label>
                             <div class="col-sm-3">
-                                <select class="form-control select2" name="category_id">
-                                    <?php
-                                    $i = 0;
-                                    $statement = $pdo->prepare("SELECT * FROM tbl_category ORDER BY category_name ASC");
-                                    $statement->execute();
-                                    $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                                    foreach ($result as $row) {
-                                        ?>
-                                        <option value="<?php echo $row['category_id']; ?>" <?php if ($row['category_id'] == $category_id) {
-                                            echo 'selected';
-                                        } ?>><?php echo $row['category_name']; ?></option>
-                                        <?php
-                                    }
-                                    ?>
+                                <select class="form-control select2" id="category_id" name="category_id">
+                                    <?php foreach ($result as $row): ?>
+                                        <option value="<?= $row['category_id'] ?>"<?= $row['category_id'] == $category_id ? ' selected' : '' ?>><?= $row['category_name'] ?></option>
+                                    <?php endforeach; ?>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for=""
+                            <label for="publisher"
                                    class="col-sm-2 control-label text-right"><strong>Publisher</strong></label>
                             <div class="col-sm-6">
-                                <input type="text" class="form-control" name="publisher"
-                                       value="<?php echo $publisher; ?>"> (If you keep this blank, logged user will
+                                <input type="text" class="form-control" id="publisher" name="publisher"
+                                       value="<?= $publisher ?>"> (If you keep this blank, logged user will
                                 be treated as the publisher)
                             </div>
                         </div>
                         <h3 class="seo-info">SEO Information</h3>
                         <div class="form-group row">
-                            <label for="" class="col-sm-2 control-label text-right"><strong>Meta
+                            <label for="meta_title" class="col-sm-2 control-label text-right"><strong>Meta
                                     Title</strong></label>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control" name="meta_title"
-                                       value="<?php echo $meta_title; ?>">
+                                <input type="text" class="form-control" id="meta_title" name="meta_title"
+                                       value="<?= $meta_title ?>">
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="" class="col-sm-2 control-label text-right"><strong>Meta
+                            <label for="meta_keyword" class="col-sm-2 control-label text-right"><strong>Meta
                                     Keywords</strong></label>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control" name="meta_keyword"
-                                       value="<?php echo $meta_keyword; ?>">
+                                <input type="text" class="form-control" id="meta_keyword" name="meta_keyword"
+                                       value="<?= $meta_keyword ?>">
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="" class="col-sm-2 control-label text-right"><strong>Meta
+                            <label for="meta_description" class="col-sm-2 control-label text-right"><strong>Meta
                                     Description</strong></label>
                             <div class="col-sm-9">
-                                    <textarea class="form-control" name="meta_description"
-                                              style="height:200px;"><?php echo $meta_description; ?></textarea>
+                                <textarea class="form-control" id="meta_description" name="meta_description"
+                                          style="height: 200px;"><?= $meta_description ?></textarea>
                             </div>
                         </div>
                         <div class="form-group row">
@@ -328,9 +317,8 @@ foreach ($result as $row) {
                             </div>
                         </div>
                     </div>
+                </form>
             </div>
-            </form>
-        </div>
         </div>
 
     </section>

@@ -1,4 +1,15 @@
-<?php require_once('header.php'); ?>
+<?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$statement = $pdo->prepare("SELECT * FROM tbl_deficiency ORDER BY FIELD(id, 0, id), name ASC");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+?>
 
     <section class="content-header">
         <div class="content-header-left">
@@ -15,7 +26,6 @@
         <div class="row">
             <div class="col">
 
-
                 <div class="box box-info">
 
                     <div class="box-body table-responsive">
@@ -23,38 +33,31 @@
                             <thead class="thead-dark">
                             <tr>
                                 <th scope="col">SL</th>
-                                <th scope="col" width="100%">Deficiency Name</th>
+                                <th scope="col" style="width: 100%;">Deficiency Name</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Action</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <?php
-                            $i = 0;
-                            $statement = $pdo->prepare("SELECT * FROM tbl_deficiency ORDER BY FIELD(id, 0, id), name ASC");
-                            $statement->execute();
-                            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                            foreach ($result as $row) {
-                                $i++;
-                                ?>
+                            <?php foreach ($result as $i => $row): ?>
                                 <tr>
-                                    <th scope="row" class="text-right"><?php echo $i; ?></th>
-                                    <td><?php echo $row['name']; ?></td>
+                                    <th scope="row" class="text-right"><?= $i + 1 ?></th>
+                                    <td><?= $row['name'] ?></td>
                                     <td class="text-nowrap">
-                                        <a href="deficiency-edit.php?id=<?php echo $row['id']; ?>"
+                                        <a href="deficiency-edit.php?id=<?= $row['id'] ?>"
                                            class="btn btn-primary btn-sm">Edit</a>
                                         <a href="#" class="btn btn-danger btn-sm"
-                                           data-href="deficiency-delete.php?id=<?php echo $row['id']; ?>"
+                                           data-href="deficiency-delete.php?id=<?= $row['id'] ?>"
                                            data-toggle="modal" data-target="#confirm-delete">Delete</a>
                                     </td>
                                 </tr>
-                                <?php
-                            }
-                            ?>
+                            <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
+            </div>
+        </div>
 
     </section>
 
@@ -80,6 +83,5 @@
             </div>
         </div>
     </div>
-
 
 <?php require_once('footer.php'); ?>

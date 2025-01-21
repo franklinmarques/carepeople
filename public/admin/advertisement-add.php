@@ -1,6 +1,12 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$success_message = $error_message = '';
 
 $locations = [
     'Home Page (Below What We Do)' => 'Home Page (Below What We Do)',
@@ -10,9 +16,9 @@ $locations = [
     'Search Page (Bottom of Page)' => 'Search Page (Bottom of Page)'
 ];
 
-
 if (isset($_POST['form1'])) {
     $valid = 1;
+    $path = $path_tmp = $ext = '';
     if ($_POST['adv_type'] == 'Image Advertisement') {
         $path = $_FILES['photo']['name'];
         $path_tmp = $_FILES['photo']['tmp_name'];
@@ -67,7 +73,6 @@ if (isset($_POST['form1'])) {
 
         $success_message = 'Advertisement is added successfully.';
     }
-
 }
 
 $statement = $pdo->prepare('SELECT state_id, state_code FROM tbl_states ORDER BY state_code ASC');
@@ -93,17 +98,13 @@ $states = $statement->fetchAll();
 
                 <?php if ($error_message): ?>
                     <div class="callout callout-danger">
-
-                        <p>
-                            <?php echo $error_message; ?>
-                        </p>
+                        <p><?= $error_message ?></p>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($success_message): ?>
                     <div class="callout callout-success">
-
-                        <p><?php echo $success_message; ?></p>
+                        <p><?= $success_message ?></p>
                     </div>
                 <?php endif; ?>
 
@@ -111,47 +112,41 @@ $states = $statement->fetchAll();
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for=""
+                                <label for="adv_location"
                                        class="col-sm-3 control-label text-right"><strong>Location</strong></label>
                                 <div class="col-sm-6" style="width:auto;">
-                                    <select name="adv_location" class="form-control">
-                                        <option value="Home Page (Below What We Do)">Home Page (Below What We Do)
-                                        </option>
-                                        <option value="Home Page (Below Company Section)">Home Page (Below Super Offers
-                                            Section)
-                                        </option>
-                                        <option value="Home Page (Below Category Section)">Home Page (Below Vacancies by
-                                            Category Section)
-                                        </option>
-                                        <option value="Search Page (Top of Page)">Search Page (Top of Page)</option>
-                                        <option value="Search Page (Bottom of Page)">Search Page (Bottom of Page)
-                                        </option>
+                                    <select id="adv_location" name="adv_location" class="form-control">
+                                        <?php foreach ($locations as $location => $locationName): ?>
+                                            <option value="<?= $location ?>"><?= $locationName ?></option>
+                                        <?php endforeach; ?>
                                     </select>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-3 control-label text-right"><strong>Type</strong></label>
+                                <label for="adv_type"
+                                       class="col-sm-3 control-label text-right"><strong>Type</strong></label>
                                 <div class="col-sm-6" style="width:auto;">
-                                    <select name="adv_type" class="form-control" onchange="funcTab4(this)">
+                                    <select id="adv_type" name="adv_type" class="form-control"
+                                            onchange="funcTab4(this)">
                                         <option value="Image Advertisement">Image Advertisement</option>
                                         <option value="Adsense Code">Adsense Code</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label class="col-sm-3 control-label text-right"><strong>State</strong></label>
+                                <label for="state_id"
+                                       class="col-sm-3 control-label text-right"><strong>State</strong></label>
                                 <div class="col-sm-2">
                                     <select id="state_id" name="state_id" class="form-control"
                                             onchange="change_adv_companies()">
                                         <option value="">None</option>
-                                        <?php
-                                        foreach ($states as $state) {
-                                            echo '<option value="' . $state['state_id'] . '">' . $state['state_code'] . '</option>';
-                                        }
-                                        ?>
+                                        <?php foreach ($states as $state): ?>
+                                            <option value="<?= $state['state_id'] ?>"><?= $state['state_code'] ?></option>
+                                        <?php endforeach; ?>
                                     </select>
                                 </div>
-                                <label class="col-sm-1 control-label text-right"><strong>City</strong></label>
+                                <label for="city_id"
+                                       class="col-sm-1 control-label text-right"><strong>City</strong></label>
                                 <div class="col-sm-5">
                                     <select id="city_id" name="city_id" class="form-control"
                                             onchange="change_adv_companies()">
@@ -160,7 +155,7 @@ $states = $statement->fetchAll();
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label class="col-sm-3 control-label text-right"><strong>Advertiser
+                                <label for="company_id" class="col-sm-3 control-label text-right"><strong>Advertiser
                                         Company</strong></label>
                                 <div class="col-sm-6">
                                     <select id="company_id" name="company_id" class="form-control">
@@ -176,23 +171,26 @@ $states = $statement->fetchAll();
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label class="col-sm-3 control-label text-right"><strong>URL</strong></label>
+                                <label for="adv_url"
+                                       class="col-sm-3 control-label text-right"><strong>URL</strong></label>
                                 <div class="col-sm-5">
-                                    <input type="text" name="adv_url" class="form-control" value="">
+                                    <input type="text" id="adv_url" name="adv_url" class="form-control" value="">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label class="col-sm-3 control-label text-right"><strong>Adsense
+                                <label for="adv_adsense_code" class="col-sm-3 control-label text-right"><strong>Adsense
                                         Code</strong></label>
                                 <div class="col-sm-8">
-                                        <textarea name="adv_adsense_code" class="form-control" cols="30" rows="10"
+                                        <textarea id="adv_adsense_code" name="adv_adsense_code" class="form-control"
+                                                  cols="30" rows="10"
                                                   style="height:280px;"></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label class="col-sm-3 control-label text-right"><strong>Status</strong></label>
+                                <label for="adv_status"
+                                       class="col-sm-3 control-label text-right"><strong>Status</strong></label>
                                 <div class="col-sm-2">
-                                    <select name="adv_status" class="form-control">
+                                    <select id="adv_status" name="adv_status" class="form-control">
                                         <option value="Active">Active</option>
                                         <option value="Inactive">Inactive</option>
                                     </select>
@@ -208,7 +206,6 @@ $states = $statement->fetchAll();
                     </div>
                 </form>
 
-
             </div>
         </div>
 
@@ -216,25 +213,25 @@ $states = $statement->fetchAll();
 
     <script>
         function change_adv_companies() {
-            var state_text = $('#state_id option:selected').text();
+            const state_text = $('#state_id option:selected').text();
 
             $.ajax({
-                'url': '<?php echo BASE_URL . 'admin/Ajax.php/searchAdvCompanies'; ?>',
-                'data': {
-                    'uf': $('#state_id').val(),
-                    'city': $('#city_id').val(),
-                    'company': $('#company_id').val()
+                url: '<?= BASE_URL . 'admin/Ajax.php/searchAdvCompanies' ?>',
+                data: {
+                    uf: $('#state_id').val(),
+                    city: $('#city_id').val(),
+                    company: $('#company_id').val()
                 },
-                'type': 'GET',
-                'dataType': 'json',
-                'beforeSend': function () {
+                type: 'GET',
+                dataType: 'json',
+                beforeSend: () => {
                     $('#state_id, #city_id, #company_id').prop('disabled', true).find('option:selected').text('Wait...');
                 },
-                'success': function (json) {
-                    $('#city_id').html(json.cities);
-                    $('#company_id').html(json.companies);
+                success: ({cities, companies}) => {
+                    $('#city_id').html(cities);
+                    $('#company_id').html(companies);
                 },
-                'complete': function () {
+                complete: () => {
                     $('#state_id option:selected').text(state_text);
                     $('#state_id, #city_id, #company_id').prop('disabled', false);
                 }

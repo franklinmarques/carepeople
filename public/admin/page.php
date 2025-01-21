@@ -1,6 +1,12 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$success_message = $error_message = '';
 
 if (isset($_POST['form_about'])) {
     $valid = 1;

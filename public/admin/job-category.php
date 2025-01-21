@@ -1,4 +1,15 @@
-<?php require_once('header.php'); ?>
+<?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$statement = $pdo->prepare("SELECT * FROM tbl_job_category ORDER BY category_id ASC");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+?>
 
     <section class="content-header">
         <div class="content-header-left">
@@ -9,12 +20,10 @@
         </div>
     </section>
 
-
     <section class="content">
 
         <div class="row">
             <div class="col">
-
 
                 <div class="box box-info">
 
@@ -23,44 +32,37 @@
                             <thead class="thead-dark">
                             <tr>
                                 <th scope="col">SL</th>
-                                <th scope="col" width="100%">Category Name</th>
+                                <th scope="col" style="width: 100%;">Category Name</th>
                                 <th scope="col" data-searchable="false" data-orderable="false" nowrap>Category Icon</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Action</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <?php
-                            $i = 0;
-                            $statement = $pdo->prepare("SELECT * FROM tbl_job_category ORDER BY category_id ASC");
-                            $statement->execute();
-                            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                            foreach ($result as $row) {
-                                $i++;
-                                ?>
+                            <?php foreach ($result as $i => $row): ?>
                                 <tr>
-                                    <th scope="row" class="text-right"><?php echo $i; ?></th>
-                                    <td><?php echo $row['category_name']; ?></td>
-                                    <td class="text-center"><i class="<?php echo $row['category_icon']; ?>" style="font-size:20px;"></i>
+                                    <th scope="row" class="text-right"><?= $i + 1 ?></th>
+                                    <td><?= $row['category_name'] ?></td>
+                                    <td class="text-center"><i class="<?= $row['category_icon'] ?>"
+                                                               style="font-size:20px;"></i>
                                     </td>
                                     <td class="text-nowrap">
-                                        <a href="job-category-edit.php?id=<?php echo $row['category_id']; ?>"
+                                        <a href="job-category-edit.php?id=<?= $row['category_id'] ?>"
                                            class="btn btn-primary btn-sm">Edit</a>
                                         <a href="#" class="btn btn-danger btn-sm"
-                                           data-href="job-category-delete.php?id=<?php echo $row['category_id']; ?>"
+                                           data-href="job-category-delete.php?id=<?= $row['category_id'] ?>"
                                            data-toggle="modal" data-target="#confirm-delete">Delete</a>
                                     </td>
                                 </tr>
-                                <?php
-                            }
-                            ?>
+                            <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
+            </div>
+        </div>
 
     </section>
-
 
     <div class="modal fade" id="confirm-delete" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
@@ -83,6 +85,5 @@
             </div>
         </div>
     </div>
-
 
 <?php require_once('footer.php'); ?>

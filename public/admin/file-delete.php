@@ -1,39 +1,38 @@
-<?php require_once('header.php'); ?>
-
 <?php
-if(!isset($_REQUEST['id'])) {
-	header('location: logout.php');
-	exit;
-} else {
-	// Check the id is valid or not
-	$statement = $pdo->prepare("SELECT * FROM tbl_file WHERE file_id=?");
-	$statement->execute(array($_REQUEST['id']));
-	$total = $statement->rowCount();
-	if( $total == 0 ) {
-		header('location: logout.php');
-		exit;
-	}
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+if (!isset($_REQUEST['id'])) {
+    header('location: logout.php');
+    exit;
 }
-?>
 
-<?php
-	
-	// Getting photo ID to unlink from folder
-	$statement = $pdo->prepare("SELECT * FROM tbl_file WHERE file_id=?");
-	$statement->execute(array($_REQUEST['id']));
-	$result = $statement->fetchAll(PDO::FETCH_ASSOC);							
-	foreach ($result as $row)  {
-		$file_name = $row['file_name'];
-	}
+// Check the id is valid or not
+$statement = $pdo->prepare("SELECT * FROM tbl_file WHERE file_id=?");
+$statement->execute([$_REQUEST['id']]);
+$total = $statement->rowCount();
+if ($total == 0) {
+    header('location: logout.php');
+    exit;
+}
 
-	// Unlink the photo
-	if($file_name!='') {
-		unlink('../assets/uploads/'.$file_name);	
-	}
+// Getting photo ID to unlink from folder
+$statement = $pdo->prepare("SELECT * FROM tbl_file WHERE file_id=?");
+$statement->execute([$_REQUEST['id']]);
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$file_name = $row['file_name'] ?? '';
 
-	// Delete from tbl_photo
-	$statement = $pdo->prepare("DELETE FROM tbl_file WHERE file_id=?");
-	$statement->execute(array($_REQUEST['id']));
+// Unlink the photo
+if (is_file('../assets/uploads/' . $file_name)) {
+    unlink('../assets/uploads/' . $file_name);
+}
 
-	header('location: file.php');
-?>
+// Delete from tbl_photo
+$statement = $pdo->prepare("DELETE FROM tbl_file WHERE file_id=?");
+$statement->execute([$_REQUEST['id']]);
+
+header('location: file.php');

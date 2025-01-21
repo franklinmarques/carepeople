@@ -1,15 +1,15 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
 
 /**
  * @var PDO $pdo
  */
 
-$locationName = $_REQUEST['location'] ?? null;
-$stateCode = $_REQUEST['state'] ?? null;
-$cityName = $_REQUEST['city'] ?? null;
-$companyName = $_REQUEST['company'] ?? null;
+$locationName = $_REQUEST['location'] ?? '';
+$stateCode = $_REQUEST['state'] ?? '';
+$cityName = $_REQUEST['city'] ?? '';
+$companyName = $_REQUEST['company'] ?? '';
 
 $locations = [
     'Home Page (Below What We Do)' => 'Home Page (Below What We Do)',
@@ -45,6 +45,23 @@ $statement = $pdo->prepare("SELECT b.name
                                       ORDER BY b.name");
 $statement->execute([$locationName, $stateCode, $cityName]);
 $companies = $statement->fetchAll();
+
+$statement = $pdo->prepare("SELECT a.*, 
+                                         b.name AS company_name,
+                                         c.state_name,
+                                         d.city_name
+                                  FROM tbl_advertisement a 
+                                  LEFT JOIN tbl_user b ON b.id = a.company_id
+                                  LEFT JOIN tbl_states c ON c.state_id = a.state_id
+                                  LEFT JOIN tbl_cities d ON d.city_id = a.city_id
+                                  WHERE (a.adv_location=? OR CHAR_LENGTH('$locationName') = 0) 
+                                        AND (b.name=? OR CHAR_LENGTH('$companyName') = 0)
+                                        AND (c.state_code=? OR CHAR_LENGTH('$stateCode') = 0)
+                                        AND (d.city_name=? OR CHAR_LENGTH('$cityName') = 0)
+                                  ORDER BY a.adv_id");
+$statement->execute([$locationName, $companyName, $stateCode, $cityName]);
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 
     <section class="content-header">
@@ -64,19 +81,16 @@ $companies = $statement->fetchAll();
         <div class="row">
             <div class="col">
 
-
                 <div class="box box-info">
 
                     <div class="form-group row">
                         <label for="location" class="col-sm-3 control-label text-right"><strong>Search Location</strong></label>
                         <div class="col-sm-6">
                             <select id="location" class="form-control" onchange="filter_advertiser();">
-                                <?php
-                                echo '<option value=""' . (strlen($locationName) == 0 ? 'selected' : '') . '>All</option>';
-                                foreach ($locations as $location => $locationName2) {
-                                    echo '<option value="' . $location . '"' . ($locationName == $location ? 'selected' : '') . '>' . $locationName2 . '</option>';
-                                }
-                                ?>
+                                <option value=""<?= strlen($locationName) == 0 ? ' selected' : '' ?>>All</option>
+                                <?php foreach ($locations as $location => $name): ?>
+                                    <option value="<?= $location ?>"<?= $locationName == $location ? ' selected' : '' ?>><?= $name ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
                     </div>
@@ -85,23 +99,20 @@ $companies = $statement->fetchAll();
                                 State/City</strong></label>
                         <div class="col-sm-2">
                             <select id="state_id" class="form-control" onchange="filter_advertiser();">
-                                <?php
-                                echo '<option value=""' . (strlen($stateCode) == 0 ? 'selected' : '') . '>All</option>';
-                                foreach ($states as $state) {
-                                    echo '<option value="' . $state['state_code'] . '"' . ($stateCode == $state['state_code'] ? 'selected' : '') . ' translate="no">' . $state['state_code'] . '</option>';
-                                }
-                                ?>
+                                <option value=""<?= strlen($stateCode) == 0 ? ' selected' : '' ?>>All</option>
+                                <?php foreach ($states as $state): ?>
+                                    <option value="<?= $state['state_code'] ?>"<?= $stateCode == $state['state_code'] ? ' selected' : '' ?>
+                                            translate="no"><?= $state['state_code'] ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
                         <div class="col-sm-5">
                             <label for="city_id" class="d-none"></label>
                             <select id="city_id" class="form-control" onchange="filter_advertiser();">
-                                <?php
-                                echo '<option value=""' . (strlen($cityName) == 0 ? 'selected' : '') . '>All</option>';
-                                foreach ($cities as $city) {
-                                    echo '<option value="' . $city['city_name'] . '"' . ($cityName == $city['city_name'] ? 'selected' : '') . '>' . $city['city_name'] . '</option>';
-                                }
-                                ?>
+                                <option value=""<?= strlen($cityName) == 0 ? ' selected' : '' ?>>All</option>
+                                <?php foreach ($cities as $city): ?>
+                                    <option value="<?= $city['city_name'] ?>"<?= $cityName == $city['city_name'] ? ' selected' : '' ?>><?= $city['city_name'] ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
                     </div>
@@ -110,12 +121,10 @@ $companies = $statement->fetchAll();
                                 Company</strong></label>
                         <div class="col-sm-6">
                             <select id="company_id" class="form-control" onchange="filter_advertiser();">
-                                <?php
-                                echo '<option value=""' . (strlen($companyName) == 0 ? 'selected' : '') . '>All</option>';
-                                foreach ($companies as $company) {
-                                    echo '<option value="' . $company['name'] . '"' . ($companyName == $company['name'] ? 'selected' : '') . '>' . $company['name'] . '</option>';
-                                }
-                                ?>
+                                <option value=""<?= strlen($companyName) == 0 ? ' selected' : '' ?>>All</option>
+                                <?php foreach ($companies as $company): ?>
+                                    <option value="<?= $company['name'] ?>"<?= $companyName == $company['name'] ? ' selected' : '' ?>><?= $company['name'] ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
                     </div>
@@ -136,59 +145,38 @@ $companies = $statement->fetchAll();
                             </tr>
                             </thead>
                             <tbody>
-                            <?php
-                            $i = 0;
-                            $statement = $pdo->prepare("SELECT a.*, 
-                                                                         b.name AS company_name,
-                                                                         c.state_name,
-                                                                         d.city_name
-                                                                  FROM tbl_advertisement a 
-                                                                  LEFT JOIN tbl_user b ON b.id = a.company_id
-                                                                  LEFT JOIN tbl_states c ON c.state_id = a.state_id
-                                                                  LEFT JOIN tbl_cities d ON d.city_id = a.city_id
-                                                                  WHERE (a.adv_location=? OR CHAR_LENGTH('$locationName') = 0) 
-                                                                        AND (b.name=? OR CHAR_LENGTH('$companyName') = 0)
-                                                                        AND (c.state_code=? OR CHAR_LENGTH('$stateCode') = 0)
-                                                                        AND (d.city_name=? OR CHAR_LENGTH('$cityName') = 0)
-                                                                  ORDER BY a.adv_id");
-                            $statement->execute([$locationName, $companyName, $stateCode, $cityName]);
-                            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                            foreach ($result as $row) {
-                                $i++;
-                                ?>
+                            <?php foreach ($result as $i => $row): ?>
                                 <tr>
-                                    <th scope="row" class="text-right"><?php echo $i; ?></th>
-                                    <td><?php echo $row['adv_location']; ?></td>
-                                    <td><?php echo $row['adv_type']; ?></td>
-                                    <td><?php echo $row['company_name']; ?></td>
-                                    <td><?php echo $row['state_name']; ?></td>
-                                    <td><?php echo $row['city_name']; ?></td>
+                                    <th scope="row" class="text-right"><?= $i + 1 ?></th>
+                                    <td><?= $row['adv_location'] ?></td>
+                                    <td><?= $row['adv_type'] ?></td>
+                                    <td><?= $row['company_name'] ?></td>
+                                    <td><?= $row['state_name'] ?></td>
+                                    <td><?= $row['city_name'] ?></td>
                                     <td>
-                                        <?php
-                                        if ($row['adv_photo'] == '') {
-                                            echo '<img src="../assets/uploads/no-photo1.jpg" alt="" style="width:180px;">';
-                                        } else {
-                                            echo '<img src="../assets/uploads/' . $row['adv_photo'] . '" alt="' . $row['company_name'] . ' - ' . $row['adv_location'] . '" style="width:180px;">';
-                                        }
-                                        ?>
+                                        <?php if ($row['adv_photo'] == ''): ?>
+                                            <img src="../assets/uploads/no-photo1.jpg" alt="" style="width:180px;">
+                                        <?php else: ?>
+                                            <img src="../assets/uploads/<?= $row['adv_photo'] ?>"
+                                                 alt="<?= $row['company_name'] ?> - <?= $row['adv_location'] ?>"
+                                                 style="width:180px;">
+                                        <?php endif; ?>
                                     </td>
                                     <td class="text-nowrap">
-                                        <a href="advertisement-edit.php?id=<?php echo $row['adv_id']; ?>"
+                                        <a href="advertisement-edit.php?id=<?= $row['adv_id'] ?>"
                                            class="btn btn-primary btn-sm">Edit</a>
                                         <a href="#" class="btn btn-danger btn-sm"
-                                           data-href="advertisement-delete.php?id=<?php echo $row['adv_id']; ?>"
+                                           data-href="advertisement-delete.php?id=<?= $row['adv_id'] ?>"
                                            data-toggle="modal" data-target="#confirm-delete">Delete</a>
                                     </td>
                                 </tr>
-                                <?php
-                            }
-                            ?>
+                            <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
                 </div>
-
-
+            </div>
+        </div>
     </section>
 
 
@@ -239,12 +227,10 @@ $companies = $statement->fetchAll();
 
     <script>
         function filter_advertiser() {
-            const host = window.location.hostname;
-            const path = window.location.pathname;
-            const location = document.getElementById('location').value.replace(' ', '+');
-            const state_id = document.getElementById('state_id').value.replace(' ', '+');
-            const city_id = document.getElementById('city_id').value.replace(' ', '+');
-            const company_id = document.getElementById('company_id').value.replace(' ', '+');
+            const location = document.getElementById('location')['value'];
+            const state_id = document.getElementById('state_id')['value'];
+            const city_id = document.getElementById('city_id')['value'];
+            const company_id = document.getElementById('company_id')['value'];
 
             const q = [];
             let request = '';
@@ -262,10 +248,10 @@ $companies = $statement->fetchAll();
                 q.push('company=' + company_id);
             }
             if (q.length > 0) {
-                request = '?' + q.join('&');
+                request = '?' + q.join('&').replace('_', '+');
             }
 
-            window.location = 'https://' + host + path + request;
+            window.location = window.location.href + request;
         }
     </script>
 

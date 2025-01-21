@@ -1,11 +1,16 @@
 <?php
+
 ob_start();
-include("inc/config.php");
-include("inc/CSRF_Protect.php");
+include('inc/config.php');
+include('inc/CSRF_Protect.php');
 CSRF_Protect::setSession();
-$error_message = '';
-?>
-<?php
+
+/**
+ * @var PDO $pdo
+ */
+
+$success_message = $error_message = '';
+
 if (isset($_POST['form1'])) {
 
     $valid = 1;
@@ -19,7 +24,7 @@ if (isset($_POST['form1'])) {
             $error_message .= 'Email address must be valid.<br>';
         } else {
             $statement = $pdo->prepare("SELECT * FROM tbl_user WHERE email=?");
-            $statement->execute(array($_POST['email']));
+            $statement->execute([$_POST['email']]);
             $total = $statement->rowCount();
             if (!$total) {
                 $valid = 0;
@@ -40,7 +45,7 @@ if (isset($_POST['form1'])) {
         }
 
         $statement = $pdo->prepare("UPDATE tbl_user SET token=? WHERE email=?");
-        $statement->execute(array($token, $_POST['email']));
+        $statement->execute([$token, $_POST['email']]);
 
         $message = '<p>To reset your password, please <a href="' . BASE_URL . 'admin/reset-password.php?email=' . $_POST['email'] . '&token=' . $token . '">click here</a> and enter a new password';
 
@@ -57,9 +62,17 @@ if (isset($_POST['form1'])) {
         $success_message = 'An email is sent to your email address. Please follow instruction in there.';
     }
 }
+
+$statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+$statement->execute();
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$color_back_end = $row['color_back_end'];
+$logo_admin = $row['logo_admin'];
+$login_bg = $row['login_bg'];
+
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="pt-bt">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -76,31 +89,20 @@ if (isset($_POST['form1'])) {
     <link rel="stylesheet" href="css/dataTables.bootstrap.css">
     <link rel="stylesheet" href="css/AdminLTE.min.css">
     <link rel="stylesheet" href="css/_all-skins.min.css">
-
     <link rel="stylesheet" href="style.css">
-    <?php
-    $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
-    $statement->execute();
-    $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-    foreach ($result as $row) {
-        $color_back_end = $row['color_back_end'];
-        $logo_admin = $row['logo_admin'];
-        $login_bg = $row['login_bg'];
-    }
-    ?>
     <style>
 
         .login-page {
-            background-image: url(../assets/uploads/<?php echo $login_bg; ?>) !important;
+            background-image: url(<?= '../assets/uploads/' . $login_bg ?>) !important;
         }
 
         input[type=submit].btn-block {
-            background: # <?php echo $color_back_end; ?> !important;
+            background: <?= '#' . $color_back_end ?> !important;
         }
 
         input[type=submit].btn-block,
         .form-control:focus {
-            border-color: # <?php echo $color_back_end; ?> !important;
+            border-color: <?= '#' . $color_back_end ?> !important;
         }
     </style>
 
@@ -110,25 +112,25 @@ if (isset($_POST['form1'])) {
 
 <div class="login-box">
     <div class="login-logo">
-        <b><img src="../assets/uploads/<?php echo $logo_admin; ?>" alt="" style="max-width: 100%;"></b>
+        <b><img src="../assets/uploads/<?= $logo_admin ?>" alt="" style="max-width: 100%;"></b>
     </div>
     <div class="login-box-body">
         <h4 class="login-box-msg">Reset Password</h4>
 
-        <?php
-        if ((isset($error_message)) && ($error_message != '')):
-            echo '<div class="error">' . $error_message . '</div>';
-        endif;
+        <?php if ($error_message): ?>
+            <div class="error"><?= $error_message ?></div>
+        <?php endif; ?>
 
-        if ((isset($success_message)) && ($success_message != '')):
-            echo '<div class="success">' . $success_message . '</div>';
-        endif;
-        ?>
+        <?php if ($success_message): ?>
+            <div class="success"><?= $success_message ?></div>
+        <?php endif; ?>
 
         <form action="" method="post">
             <div class="form-group has-feedback">
-                <input class="form-control" placeholder="Email address" name="email" type="email" autocomplete="off"
-                       autofocus>
+                <label>
+                    <input class="form-control" placeholder="Email address" name="email" type="email" autocomplete="off"
+                           autofocus>
+                </label>
             </div>
             <div class="row">
                 <div class="col-8" style="padding-top:7px;"><a href="login.php" style="color:red;">back to login

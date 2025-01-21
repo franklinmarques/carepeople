@@ -6,7 +6,7 @@ require_once('header.php');
  * @var PDO $pdo
  */
 
-$success_message = $error_message = $ext = '';
+$success_message = $error_message = '';
 
 if (isset($_POST['form1'])) {
     $valid = 1;
@@ -18,6 +18,7 @@ if (isset($_POST['form1'])) {
 
     $path = $_FILES['photo']['name'];
     $path_tmp = $_FILES['photo']['tmp_name'];
+    $ext = '';
 
     if ($path != '') {
         $ext = pathinfo($path, PATHINFO_EXTENSION);
@@ -65,7 +66,7 @@ if (isset($_POST['form1'])) {
 
 
         $statement = $pdo->prepare("INSERT INTO tbl_partner (name,url,type,state_id,city_id,photo,is_standard,is_active) VALUES (?,?,?,?,?,?,?)");
-        $statement->execute(array($_POST['name'], $_POST['url'], $type, $stateId, $cityId, $final_name, $isStandard, $_POST['is_active'] ?? 0));
+        $statement->execute([$_POST['name'], $_POST['url'], $type, $stateId, $cityId, $final_name, $isStandard, $_POST['is_active'] ?? 0]);
 
         $success_message = 'Partner is added successfully!';
 
@@ -78,8 +79,8 @@ $statement = $pdo->prepare("SELECT * FROM tbl_states ORDER BY state_code ASC");
 $statement->execute();
 $result = $statement->fetchAll();
 $states = array_column($result, 'state_code', 'state_id');
-?>
 
+?>
     <section class="content-header">
         <div class="content-header-left">
             <h1>Add Partner</h1>
@@ -97,15 +98,13 @@ $states = array_column($result, 'state_code', 'state_id');
 
                 <?php if ($error_message): ?>
                     <div class="callout callout-danger">
-                        <p>
-                            <?php echo $error_message; ?>
-                        </p>
+                        <p><?= $error_message ?></p>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($success_message): ?>
                     <div class="callout callout-success">
-                        <p><?php echo $success_message; ?></p>
+                        <p><?= $success_message ?></p>
                     </div>
                 <?php endif; ?>
 
@@ -197,23 +196,23 @@ $states = array_column($result, 'state_code', 'state_id');
 
     <script>
         function change_cities() {
-            var state_text = $('#state_id option:selected').text();
+            const state_text = $('#state_id option:selected').text();
 
             $.ajax({
-                'url': '<?php echo BASE_URL . 'admin/Ajax.php/searchCities'; ?>',
-                'data': {
-                    'uf': $('#state_id').val(),
-                    'city': $('#city_id').val()
+                url: '<?= BASE_URL . 'admin/Ajax.php/searchCities' ?>',
+                data: {
+                    uf: $('#state_id').val(),
+                    city: $('#city_id').val()
                 },
-                'type': 'GET',
-                'dataType': 'json',
-                'beforeSend': function () {
+                type: 'GET',
+                dataType: 'json',
+                beforeSend: function () {
                     $('#state_id, #city_id').prop('disabled', true).find('option:selected').text('Wait...');
                 },
-                'success': function (json) {
-                    $('#city_id').html(json.cities);
+                success: function ({cities}) {
+                    $('#city_id').html(cities);
                 },
-                'complete': function () {
+                complete: function () {
                     $('#state_id option:selected').text(state_text);
                     $('#state_id, #city_id').prop('disabled', false);
                 }

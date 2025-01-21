@@ -1,4 +1,12 @@
-<?php require_once('header.php'); ?>
+<?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+?>
 
     <section class="content-header">
         <div class="content-header-left">

@@ -1,6 +1,13 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$success_message = $error_message = '';
+
 if (isset($_POST['form1'])) {
     $valid = 1;
 
@@ -16,7 +23,6 @@ if (isset($_POST['form1'])) {
 
     if ($valid == 1) {
 
-
         // updating into the database
         $statement = $pdo->prepare("UPDATE tbl_deficiency SET name=? WHERE id=?");
         $statement->execute([$_POST['name'], $_REQUEST['id']]);
@@ -24,23 +30,23 @@ if (isset($_POST['form1'])) {
         $success_message = 'Deficiency is updated successfully.';
     }
 }
-?>
 
-<?php
 if (!isset($_REQUEST['id'])) {
     header('location: logout.php');
     exit;
-} else {
-    // Check the id is valid or not
-    $statement = $pdo->prepare("SELECT * FROM tbl_deficiency WHERE id=?");
-    $statement->execute([$_REQUEST['id']]);
-    $total = $statement->rowCount();
-    $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-    if ($total == 0) {
-        header('location: logout.php');
-        exit;
-    }
 }
+
+// Check the id is valid or not
+$statement = $pdo->prepare("SELECT * FROM tbl_deficiency WHERE id=?");
+$statement->execute([$_REQUEST['id']]);
+$total = $statement->rowCount();
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+if ($total == 0) {
+    header('location: logout.php');
+    exit;
+}
+$name = $row['name'];
+
 ?>
 
     <section class="content-header">
@@ -52,13 +58,6 @@ if (!isset($_REQUEST['id'])) {
         </div>
     </section>
 
-
-<?php
-foreach ($result as $row) {
-    $name = $row['name'];
-}
-?>
-
     <section class="content">
 
         <div class="row">
@@ -66,29 +65,26 @@ foreach ($result as $row) {
 
                 <?php if ($error_message): ?>
                     <div class="callout callout-danger">
-
-                        <p>
-                            <?php echo $error_message; ?>
-                        </p>
+                        <p><?= $error_message ?></p>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($success_message): ?>
                     <div class="callout callout-success">
-
-                        <p><?php echo $success_message; ?></p>
+                        <p><?= $success_message ?></p>
                     </div>
                 <?php endif; ?>
 
                 <form class="form-horizontal" action="" method="post">
 
                     <div class="box box-info">
-
                         <div class="box-body">
+
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Deficiency Name <span>*</span></strong></label>
+                                <label for="name" class="col-sm-2 control-label text-right"><strong>Deficiency Name
+                                        <span>*</span></strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="name" value="<?php echo $name; ?>">
+                                    <input type="text" class="form-control" id="name" name="name" value="<?= $name ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
@@ -99,11 +95,9 @@ foreach ($result as $row) {
                             </div>
 
                         </div>
-
                     </div>
 
                 </form>
-
 
             </div>
         </div>

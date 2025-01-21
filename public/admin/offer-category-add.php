@@ -1,6 +1,13 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$success_message = $error_message = '';
+
 if (isset($_POST['form1'])) {
     $valid = 1;
 
@@ -10,7 +17,7 @@ if (isset($_POST['form1'])) {
     } else {
         // Duplicate Category checking
         $statement = $pdo->prepare("SELECT * FROM tbl_offer_category WHERE offer_category_name=?");
-        $statement->execute(array($_POST['offer_category_name']));
+        $statement->execute([$_POST['offer_category_name']]);
         $total = $statement->rowCount();
         if ($total) {
             $valid = 0;
@@ -18,18 +25,16 @@ if (isset($_POST['form1'])) {
         }
     }
 
-
     if ($valid == 1) {
-
         // saving into the database
         $statement = $pdo->prepare("INSERT INTO tbl_offer_category (offer_category_name) VALUES (?)");
-        $statement->execute(array($_POST['offer_category_name']));
+        $statement->execute([$_POST['offer_category_name']]);
 
         $success_message = 'Offer Category is added successfully.';
     }
 }
-?>
 
+?>
     <section class="content-header">
         <div class="content-header-left">
             <h1>Add Offer Category</h1>
@@ -39,7 +44,6 @@ if (isset($_POST['form1'])) {
         </div>
     </section>
 
-
     <section class="content">
 
         <div class="row">
@@ -47,17 +51,13 @@ if (isset($_POST['form1'])) {
 
                 <?php if ($error_message): ?>
                     <div class="callout callout-danger">
-
-                        <p>
-                            <?php echo $error_message; ?>
-                        </p>
+                        <p><?= $error_message ?></p>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($success_message): ?>
                     <div class="callout callout-success">
-
-                        <p><?php echo $success_message; ?></p>
+                        <p><?= $success_message ?></p>
                     </div>
                 <?php endif; ?>
 
@@ -66,11 +66,11 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="" class="col-sm-3 control-label text-right"><strong>Offer Category Name
-                                        <span>*</span></strong></label>
+                                <label for="offer_category_name" class="col-sm-3 control-label text-right"><strong>Offer
+                                        Category Name <span>*</span></strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="offer_category_name"
-                                           autocomplete="off">
+                                    <input type="text" class="form-control" id="offer_category_name"
+                                           name="offer_category_name" autocomplete="off">
                                 </div>
                             </div>
                             <div class="form-group row">
@@ -83,7 +83,6 @@ if (isset($_POST['form1'])) {
                     </div>
 
                 </form>
-
 
             </div>
         </div>

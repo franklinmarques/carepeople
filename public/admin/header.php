@@ -1,13 +1,16 @@
 <?php
+
 ob_start();
-include("inc/config.php");
-include("inc/functions.php");
-include("inc/CSRF_Protect.php");
+include('inc/config.php');
+include('inc/functions.php');
+include('inc/CSRF_Protect.php');
+
+/**
+ * @var PDO $pdo
+ */
+
 $csrf = new CSRF_Protect();
-$error_message = '';
-$success_message = '';
-$error_message1 = '';
-$success_message1 = '';
+$error_message = $success_message = $error_message1 = $success_message1 = '';
 
 // Check if the user is logged in or not
 if (!isset($_SESSION['user']) or (isset($_SESSION['user']['role']) and $_SESSION['user']['role'] != 'Admin')) {
@@ -18,26 +21,26 @@ if (!isset($_SESSION['user']) or (isset($_SESSION['user']['role']) and $_SESSION
 // Getting data from the website settings table
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $favicon = $row['favicon'];
-    $receive_email = $row['receive_email'];
-    $color_back_end = $row['color_back_end'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$favicon = $row['favicon'] ?? '';
+$receive_email = $row['receive_email'] ?? '';
+$color_back_end = $row['color_back_end'] ?? '';
 
 // Current Page Access Level check for all pages
 $cur_page = substr($_SERVER["SCRIPT_NAME"], strrpos($_SERVER["SCRIPT_NAME"], "/") + 1);
 
-if ($_SESSION['user']['role'] == 'Admin') {
+//if ($_SESSION['user']['role'] == 'Admin') {
 //    if ($cur_page == 'user.php' || $cur_page == 'user-add.php' || $cur_page == 'user-edit.php' || $cur_page == 'user-delete.php') {
 //        header('location: index.php');
 //        exit;
 //    }
-}
-?>
+//}
 
+$cur_page = substr($_SERVER["SCRIPT_NAME"], strrpos($_SERVER["SCRIPT_NAME"], "/") + 1);
+
+?>
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -45,7 +48,7 @@ if ($_SESSION['user']['role'] == 'Admin') {
 
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
 
-    <link href="<?php echo BASE_URL; ?>assets/uploads/<?php echo $favicon; ?>" rel="shortcut icon" type="image/png">
+    <link href="<?= BASE_URL . 'assets/uploads/' . $favicon ?>" rel="shortcut icon" type="image/png">
 
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/font-awesome.min.css">
@@ -75,23 +78,23 @@ if ($_SESSION['user']['role'] == 'Admin') {
         .skin-blue .main-sidebar,
         .content-header .content-header-right a,
         .content .form-horizontal .btn-success {
-            background-color: # <?php echo $color_back_end; ?> !important;
+            background-color: <?= '#' . $color_back_end; ?> !important;
         }
 
         .content-header .content-header-right a,
         .content .form-horizontal .btn-success {
-            border-color: # <?php echo $color_back_end; ?> !important;
+            border-color: <?= '#' . $color_back_end; ?> !important;
         }
 
         .content-header > h1,
         .content-header .content-header-left h1,
         h3 {
-            color: # <?php echo $color_back_end; ?> !important;
+            color: <?= '#' . $color_back_end; ?> !important;
         }
 
         .box.box-info,
         .nav-tabs-custom > .nav-tabs > li.active {
-            border-top-color: # <?php echo $color_back_end; ?> !important;
+            border-top-color: <?= '#' . $color_back_end; ?> !important;
         }
 
         .skin-blue .sidebar a {
@@ -128,17 +131,16 @@ if ($_SESSION['user']['role'] == 'Admin') {
                 <span style="float:left;line-height:45px;color:#fff;padding-left:15px;font-size:18px;">Admin Panel</span>
             </div>
 
-
             <div class="navbar-custom-menu">
                 <ul class="nav justify-content-end align-items-center">
                     <li class="nav-item">
-                        <a class="nav-link" href="<?php echo BASE_URL; ?>" target="_blank">Visit Website</a>
+                        <a class="nav-link" href="<?= BASE_URL ?>" target="_blank">Visit Website</a>
                     </li>
                     <li class="nav-item dropdown user user-menu">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
-                            <img src="../assets/uploads/<?php echo $_SESSION['user']['photo']; ?>"
+                            <img src="../assets/uploads/<?= $_SESSION['user']['photo'] ?>"
                                  class="user-image rounded-circle rounded-sm" alt="User Image">
-                            <span class="hidden-xs"><?php echo 'Admin'; ?></span>
+                            <span class="hidden-xs">Admin</span>
                         </a>
                         <div class="dropdown-menu" style="padding: 10px;">
                             <!-- <div class="dropdown-item"> -->
@@ -156,43 +158,30 @@ if ($_SESSION['user']['role'] == 'Admin') {
         </nav>
     </header>
 
-    <?php $cur_page = substr($_SERVER["SCRIPT_NAME"], strrpos($_SERVER["SCRIPT_NAME"], "/") + 1); ?>
-
     <aside class="main-sidebar">
         <section class="sidebar">
 
             <ul class="sidebar-menu">
 
-                <li class="treeview <?php if ($cur_page == 'index.php') {
-                    echo 'active';
-                } ?>">
+                <li class="treeview <?= $cur_page == 'index.php' ? 'active' : '' ?>">
                     <a href="index.php">
                         <i class="fa fa-hand-o-right"></i> <span>Dashboard</span>
                     </a>
                 </li>
 
-
-                <li class="treeview <?php if (($cur_page == 'settings.php')) {
-                    echo 'active';
-                } ?>">
+                <li class="treeview <?= $cur_page == 'settings.php' ? 'active' : '' ?>">
                     <a href="settings.php">
                         <i class="fa fa-hand-o-right"></i> <span>Settings</span>
                     </a>
                 </li>
 
-
-                <li class="treeview <?php if (($cur_page == 'page-add.php') || ($cur_page == 'page.php') || ($cur_page == 'page-edit.php')) {
-                    echo 'active';
-                } ?>">
+                <li class="treeview <?= in_array($cur_page, ['page-add.php', 'page.php', 'page-edit.php']) ? 'active' : '' ?>">
                     <a href="page.php">
                         <i class="fa fa-hand-o-right"></i> <span>Page</span>
                     </a>
                 </li>
 
-
-                <li class="treeview <?php if (($cur_page == 'job-category.php') || ($cur_page == 'job-category-add.php') || ($cur_page == 'job-category-edit.php') || ($cur_page == 'company.php') || ($cur_page == 'company-add.php') || ($cur_page == 'company-edit.php')) {
-                    echo 'active';
-                } ?>">
+                <li class="treeview <?= in_array($cur_page, ['job-category.php', 'job-category-add.php', 'job-category-edit.php', 'company.php', 'company-add.php', 'company-edit.php']) ? 'active' : '' ?>">
                     <a href="#">
                         <i class="fa fa-hand-o-right"></i>
                         <span>Job Section</span>
@@ -206,10 +195,7 @@ if ($_SESSION['user']['role'] == 'Admin') {
                     </ul>
                 </li>
 
-
-                <li class="treeview <?php if (($cur_page == 'category-add.php') || ($cur_page == 'category.php') || ($cur_page == 'category-edit.php') || ($cur_page == 'news-add.php') || ($cur_page == 'news.php') || ($cur_page == 'news-edit.php') || ($cur_page == 'comment.php')) {
-                    echo 'active';
-                } ?>">
+                <li class="treeview <?= in_array($cur_page, ['category-add.php', 'category.php', 'category-edit.php', 'news-add.php', 'news.php', 'news-edit.php', 'comment.php']) ? 'active' : '' ?>">
                     <a href="#">
                         <i class="fa fa-hand-o-right"></i>
                         <span>News Section</span>
@@ -224,36 +210,25 @@ if ($_SESSION['user']['role'] == 'Admin') {
                     </ul>
                 </li>
 
-
-                <li class="treeview <?php if (($cur_page == 'testimonial-add.php') || ($cur_page == 'testimonial.php') || ($cur_page == 'testimonial-edit.php')) {
-                    echo 'active';
-                } ?>">
+                <li class="treeview <?= in_array($cur_page, ['testimonial-add.php', 'testimonial.php', 'testimonial-edit.php']) ? 'active' : '' ?>">
                     <a href="testimonial.php">
                         <i class="fa fa-hand-o-right"></i> <span>Testimonial Section</span>
                     </a>
                 </li>
 
-
-                <li class="treeview <?php if (($cur_page == 'service-add.php') || ($cur_page == 'service.php') || ($cur_page == 'service-edit.php')) {
-                    echo 'active';
-                } ?>">
+                <li class="treeview <?= in_array($cur_page, ['service-add.php', 'service.php', 'service-edit.php']) ? 'active' : '' ?>">
                     <a href="service.php">
                         <i class="fa fa-hand-o-right"></i> <span>Service/Product Section</span>
                     </a>
                 </li>
 
-                <li class="treeview <?php if (($cur_page == 'partner-add.php') || ($cur_page == 'partner.php') || ($cur_page == 'partner-edit.php')) {
-                    echo 'active';
-                } ?>">
+                <li class="treeview <?= in_array($cur_page, ['partner-add.php', 'partner.php', 'partner-edit.php']) ? 'active' : '' ?>">
                     <a href="partner.php">
                         <i class="fa fa-hand-o-right"></i> <span>Partners/Advertisers</span>
                     </a>
                 </li>
 
-
-                <li class="treeview <?php if (($cur_page == 'faq-category-add.php') || ($cur_page == 'faq-category.php') || ($cur_page == 'faq-category-edit.php') || ($cur_page == 'faq-add.php') || ($cur_page == 'faq.php') || ($cur_page == 'faq-edit.php')) {
-                    echo 'active';
-                } ?>">
+                <li class="treeview <?= in_array($cur_page, ['faq-category-add.php', 'faq-category.php', 'faq-category-edit.php', 'faq-add.php', 'faq.php', 'faq-edit.php']) ? 'active' : '' ?>">
                     <a href="#">
                         <i class="fa fa-hand-o-right"></i>
                         <span>FAQ Section</span>
@@ -267,17 +242,13 @@ if ($_SESSION['user']['role'] == 'Admin') {
                     </ul>
                 </li>
 
-                <li class="treeview <?php if (($cur_page == 'offer-category-add.php') || ($cur_page == 'offer-category.php') || ($cur_page == 'offer-category-edit.php')) {
-                    echo 'active';
-                } ?>">
+                <li class="treeview <?= in_array($cur_page, ['offer-category-add.php', 'offer-category.php', 'offer-category-edit.php']) ? 'active' : '' ?>">
                     <a href="offer-category.php">
                         <i class="fa fa-hand-o-right"></i> <span>Offer Category</span>
                     </a>
                 </li>
 
-                <li class="treeview <?php if (in_array($cur_page, ['course-knowledge-area-add.php', 'course-knowledge-area.php', 'course-knowledge-area-edit.php', 'course-specialization-add.php', 'course-specialization.php', 'course-specialization-edit.php',])) {
-                    echo 'active';
-                } ?>">
+                <li class="treeview <?= in_array($cur_page, ['course-knowledge-area-add.php', 'course-knowledge-area.php', 'course-knowledge-area-edit.php', 'course-specialization-add.php', 'course-specialization.php', 'course-specialization-edit.php']) ? 'active' : '' ?>">
                     <a href="#">
                         <i class="fa fa-hand-o-right"></i>
                         <span>Course Section</span>
@@ -292,42 +263,31 @@ if ($_SESSION['user']['role'] == 'Admin') {
                     </ul>
                 </li>
 
-
-                <li class="treeview <?php if (($cur_page == 'advertisement-add.php') || ($cur_page == 'advertisement.php') || ($cur_page == 'advertisement-edit.php')) {
-                    echo 'active';
-                } ?>">
+                <li class="treeview <?= in_array($cur_page, ['advertisement-add.php', 'advertisement.php', 'advertisement-edit.php']) ? 'active' : '' ?>">
                     <a href="advertisement.php">
                         <i class="fa fa-hand-o-right"></i> <span>Advertisement</span>
                     </a>
                 </li>
 
-                <li class="treeview <?php if (($cur_page == 'file-add.php') || ($cur_page == 'file.php') || ($cur_page == 'file-edit.php')) {
-                    echo 'active';
-                } ?>">
+                <li class="treeview <?= in_array($cur_page, ['file-add.php', 'file.php', 'file-edit.php']) ? 'active' : '' ?>">
                     <a href="file.php">
                         <i class="fa fa-hand-o-right"></i> <span>File Upload (Media)</span>
                     </a>
                 </li>
 
-                <li class="treeview <?php if (($cur_page == 'social-media.php')) {
-                    echo 'active';
-                } ?>">
+                <li class="treeview <?= $cur_page == 'social-media.php' ? 'active' : '' ?>">
                     <a href="social-media.php">
                         <i class="fa fa-hand-o-right"></i> <span>Social Media</span>
                     </a>
                 </li>
 
-                <li class="treeview <?php if (($cur_page == 'subscriber.php') || ($cur_page == 'subscriber-csv.php')) {
-                    echo 'active';
-                } ?>">
+                <li class="treeview <?= in_array($cur_page, ['subscriber.php', 'subscriber-csv.php']) ? 'active' : '' ?>">
                     <a href="subscriber.php">
                         <i class="fa fa-hand-o-right"></i> <span>Subscriber</span>
                     </a>
                 </li>
 
-                <li class="treeview <?php if (in_array($cur_page, ['curriculum-vitae.php', 'user.php', 'user-edit.php', 'user-delete.php', 'segment.php', 'segment-add.php', 'segment-edit.php', 'segment-delete.php'])) {
-                    echo 'active';
-                } ?>">
+                <li class="treeview <?= in_array($cur_page, ['curriculum-vitae.php', 'user.php', 'user-edit.php', 'user-delete.php', 'segment.php', 'segment-add.php', 'segment-edit.php', 'segment-delete.php']) ? 'active' : '' ?>">
                     <a href="#">
                         <i class="fa fa-hand-o-right"></i>
                         <span>User Section</span>

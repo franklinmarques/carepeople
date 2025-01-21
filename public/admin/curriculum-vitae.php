@@ -1,17 +1,35 @@
-<?php require_once('header.php'); ?>
+<?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$sql = "SELECT a.user_id, CONCAT(a.name, ' ', a.last_name) AS full_name, a.cpf,
+               DATE_FORMAT(a.birth_date, '%d/%m/%Y') AS birthday,
+               (CASE a.gender WHEN 'M' THEN 'Masculino' WHEN 'F' THEN 'Feminino' END) AS gender,
+               CONCAT_WS('\n', a.phone_number, a.cell_phone_number) AS phone,
+               a.photo, b.email, c.name AS deficiency_name
+        FROM tbl_curriculum_vitae a
+        INNER JOIN tbl_user b ON b.id = a.user_id
+        LEFT JOIN tbl_deficiency c ON c.id = a.deficiency_id
+        ORDER BY a.name ASC, a.last_name ASC";
+$statement = $pdo->prepare($sql);
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+?>
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>View Professionals's Curriculum Vitae</h1>
+            <h1>View Professional's Curriculum Vitae</h1>
         </div>
     </section>
-
 
     <section class="content">
 
         <div class="row">
             <div class="col">
-
 
                 <div class="box box-info">
 
@@ -32,49 +50,33 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <?php
-                            $i = 0;
-                            $sql = "SELECT a.user_id, CONCAT(a.name, ' ', a.last_name) AS full_name, a.cpf,
-                                           DATE_FORMAT(a.birth_date, '%d/%m/%Y') AS birthday,
-                                           (CASE a.gender WHEN 'M' THEN 'Masculino' WHEN 'F' THEN 'Feminino' END) AS gender,
-                                           CONCAT_WS('\n', a.phone_number, a.cell_phone_number) AS phone,
-                                           a.photo, b.email, c.name AS deficiency_name
-            	                    FROM tbl_curriculum_vitae a
-            	                    INNER JOIN tbl_user b ON b.id = a.user_id
-            	                    LEFT JOIN tbl_deficiency c ON c.id = a.deficiency_id
-            	                    ORDER BY a.name ASC, a.last_name ASC";
-                            $statement = $pdo->prepare($sql);
-                            $statement->execute();
-                            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                            foreach ($result as $row) {
-                                $i++;
-                                ?>
+                            <?php foreach ($result as $i => $row): ?>
                                 <tr>
-                                    <th scope="row" class="text-right"><?php echo $i; ?></th>
-                                    <td><?php echo $row['full_name']; ?></td>
-                                    <td><?php echo $row['cpf']; ?></td>
-                                    <td><?php echo $row['birthday']; ?></td>
-                                    <td><?php echo $row['gender']; ?></td>
-                                    <td><?php echo $row['deficiency_name']; ?></td>
-                                    <td><?php echo $row['phone']; ?></td>
-                                    <td><?php echo $row['email']; ?></td>
-                                    <td><?php echo $row['photo']; ?></td>
+                                    <th scope="row" class="text-right"><?= $i + 1 ?></th>
+                                    <td><?= $row['full_name'] ?></td>
+                                    <td><?= $row['cpf'] ?></td>
+                                    <td><?= $row['birthday'] ?></td>
+                                    <td><?= $row['gender'] ?></td>
+                                    <td><?= $row['deficiency_name'] ?></td>
+                                    <td><?= $row['phone'] ?></td>
+                                    <td><?= $row['email'] ?></td>
+                                    <td><?= $row['photo'] ?></td>
                                     <td>
                                         <div class="btn-block">
                                             <a href="#" class="btn btn-danger btn-sm"
-                                               data-href="curriculum-vitae-delete.php?id=<?php echo $row['user_id']; ?>"
+                                               data-href="curriculum-vitae-delete.php?id=<?= $row['user_id'] ?>"
                                                data-toggle="modal" data-target="#confirm-delete">Delete</a>
                                         </div>
                                     </td>
                                 </tr>
-                                <?php
-                            }
-                            ?>
+                            <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
+            </div>
+        </div>
 
     </section>
 

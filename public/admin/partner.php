@@ -1,5 +1,19 @@
-<?php require_once('header.php'); ?>
+<?php
 
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$statement = $pdo->prepare("SELECT a.id, a.name, a.url, a.photo, b.state_name, c.city_name, a.is_standard, a.is_active 
+                                  FROM tbl_partner a
+                                  LEFT JOIN tbl_states b ON b.state_id = a.state_id
+                                  LEFT JOIN tbl_cities c ON c.city_id = a.city_id");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+?>
     <section class="content-header">
         <div class="content-header-left">
             <h1>View Partners</h1>
@@ -19,50 +33,38 @@
                             <tr>
                                 <th scope="col">SL</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Photo</th>
-                                <th scope="col" width="25%">Name</th>
-                                <th scope="col" width="25%">State</th>
-                                <th scope="col" width="25%">City</th>
-                                <th scope="col" width="25%">URL</th>
+                                <th scope="col" style="width: 25%;">Name</th>
+                                <th scope="col" style="width: 25%;">State</th>
+                                <th scope="col" style="width: 25%;">City</th>
+                                <th scope="col" style="width: 25%;">URL</th>
                                 <th scope="col">Standard</th>
                                 <th scope="col">Active</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Action</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <?php
-                            $i = 0;
-                            $statement = $pdo->prepare("SELECT a.id, a.name, a.url, a.photo, b.state_name, c.city_name, a.is_standard, a.is_active 
-                                                                  FROM tbl_partner a
-                                                                  LEFT JOIN tbl_states b ON b.state_id = a.state_id
-                                                                  LEFT JOIN tbl_cities c ON c.city_id = a.city_id");
-                            $statement->execute();
-                            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                            foreach ($result as $row) {
-                                $i++;
-                                ?>
+                            <?php foreach ($result as $i => $row): ?>
                                 <tr>
-                                    <th scope="row" class="text-right"><?php echo $i; ?></th>
+                                    <th scope="row" class="text-right"><?= $i + 1 ?></th>
                                     <td style="width:130px;"><img
-                                                src="<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>"
-                                                alt="<?php echo $row['name']; ?>" style="width:120px;"></td>
-                                    <td><?php echo $row['name']; ?></td>
-                                    <td><?php echo $row['state_name']; ?></td>
-                                    <td><?php echo $row['city_name']; ?></td>
-                                    <td><a href="<?php echo $row['url']; ?>"
-                                           target="_blank"><?php echo $row['url']; ?></a></td>
-                                    <td class="text-center"><?php echo $row['is_standard'] ? '<i class="fa fa-check text-success" style="font-size: 2em;"></i>' : ''; ?></td>
-                                    <td class="text-center"><?php echo $row['is_active'] ? '<i class="fa fa-check text-success" style="font-size: 2em;"></i>' : ''; ?></td>
+                                                src="<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>"
+                                                alt="<?= $row['name'] ?>" style="width:120px;"></td>
+                                    <td><?= $row['name'] ?></td>
+                                    <td><?= $row['state_name'] ?></td>
+                                    <td><?= $row['city_name'] ?></td>
+                                    <td><a href="<?= $row['url'] ?>"
+                                           target="_blank"><?= $row['url'] ?></a></td>
+                                    <td class="text-center"><?= $row['is_standard'] ? '<i class="fa fa-check text-success" style="font-size: 2em;"></i>' : '' ?></td>
+                                    <td class="text-center"><?= $row['is_active'] ? '<i class="fa fa-check text-success" style="font-size: 2em;"></i>' : '' ?></td>
                                     <td class="text-nowrap">
-                                        <a href="partner-edit.php?id=<?php echo $row['id']; ?>"
+                                        <a href="partner-edit.php?id=<?= $row['id'] ?>"
                                            class="btn btn-primary btn-sm">Edit</a>
                                         <a href="#" class="btn btn-danger btn-sm"
-                                           data-href="partner-delete.php?id=<?php echo $row['id']; ?>"
+                                           data-href="partner-delete.php?id=<?= $row['id'] ?>"
                                            data-toggle="modal" data-target="#confirm-delete">Delete</a>
                                     </td>
                                 </tr>
-                                <?php
-                            }
-                            ?>
+                            <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
@@ -70,9 +72,7 @@
             </div>
         </div>
 
-
     </section>
-
 
     <div class="modal fade" id="confirm-delete" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
@@ -94,6 +94,5 @@
             </div>
         </div>
     </div>
-
 
 <?php require_once('footer.php'); ?>

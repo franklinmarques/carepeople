@@ -1,13 +1,15 @@
-<?php require_once('header.php'); ?>
-
 <?php
-if ((bool)$_REQUEST) {
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+if ($_REQUEST) {
     header('location: logout.php');
     exit;
 }
-?>
-
-<?php
 
 // Getting photo ID to unlink from folder
 $statement = $pdo->prepare('SELECT * FROM tbl_advertisement WHERE company_id IS NULL');
@@ -22,4 +24,3 @@ $statement = $pdo->prepare('DELETE FROM tbl_advertisement WHERE company_id IS NU
 $statement->execute();
 
 header('location: advertisement.php');
-?>

@@ -9,49 +9,25 @@ require_once('header.php');
 $success_message = $error_message = '';
 
 if (isset($_POST['form1'])) {
-    $valid = 1;
+    $data = [
+        $_SESSION['user']['id'],
+        $_POST['knowledge_area_id'],
+        $_POST['specialization_id'],
+        strlen($_POST['type']) > 0 ? $_POST['type'] : null,
+        strlen($_POST['keywords']) > 0 ? $_POST['keywords'] : null,
+        strlen($_POST['course_load']) > 0 ? $_POST['course_load'] : null,
+        strlen($_POST['email']) > 0 ? $_POST['email'] : null,
+        strlen($_POST['description']) > 0 ? $_POST['description'] : null,
+        strlen($_POST['educational_institution']) > 0 ? $_POST['educational_institution'] : null,
+        strlen($_POST['price']) > 0 ? $_POST['price'] : null,
+        strlen($_POST['website']) > 0 ? $_POST['website'] : null,
+        $_REQUEST['id'],
+    ];
+    // updating into the database
+    $statement = $pdo->prepare("UPDATE tbl_courses SET company_id=?, knowledge_area_id=?, specialization_id=?, type=?, keywords=?, course_load=?, email=?, description=?, educational_institution=?, price=?, website=? WHERE id=?");
+    $statement->execute($data);
 
-    /*if (empty($_POST['type'])) {
-        $valid = 0;
-        $error_message .= "Tipo não pode ficar vazio<br>";
-    }
-
-    if (empty($_POST['keywords'])) {
-        $valid = 0;
-        $error_message .= "Palavras-chave não pode ficar vazia<br>";
-    }
-
-    if (empty($_POST['course_load'])) {
-        $valid = 0;
-        $error_message .= "Carga horária (horas) não pode ficar vazia<br>";
-    }
-
-    if (empty($_POST['email'])) {
-        $valid = 0;
-        $error_message .= "Email não pode ficar vazio<br>";
-    }*/
-
-    if ($valid == 1) {
-        $data = [
-            $_SESSION['user']['id'],
-            $_POST['knowledge_area_id'],
-            $_POST['specialization_id'],
-            strlen($_POST['type']) > 0 ? $_POST['type'] : null,
-            strlen($_POST['keywords']) > 0 ? $_POST['keywords'] : null,
-            strlen($_POST['course_load']) > 0 ? $_POST['course_load'] : null,
-            strlen($_POST['email']) > 0 ? $_POST['email'] : null,
-            strlen($_POST['description']) > 0 ? $_POST['description'] : null,
-            strlen($_POST['educational_institution']) > 0 ? $_POST['educational_institution'] : null,
-            strlen($_POST['price']) > 0 ? $_POST['price'] : null,
-            strlen($_POST['website']) > 0 ? $_POST['website'] : null,
-            $_REQUEST['id'],
-        ];
-        // updating into the database
-        $statement = $pdo->prepare("UPDATE tbl_courses SET company_id=?, knowledge_area_id=?, specialization_id=?, type=?, keywords=?, course_load=?, email=?, description=?, educational_institution=?, price=?, website=? WHERE id=?");
-        $statement->execute($data);
-
-        $success_message = 'Course is updated successfully.';
-    }
+    $success_message = 'Course is updated successfully.';
 }
 
 if (!isset($_REQUEST['id'])) {
@@ -68,18 +44,6 @@ if ($total == 0) {
     header('location: logout.php');
     exit;
 }
-?>
-
-<section class="content-header">
-    <div class="content-header-left">
-        <h1>Edit Course</h1>
-    </div>
-    <div class="content-header-right">
-        <a href="course-free.php" class="btn btn-primary btn-sm">View All</a>
-    </div>
-</section>
-
-<?php
 
 $knowledgeAreaId = $result['knowledge_area_id'];
 $specializationId = $result['specialization_id'];
@@ -108,6 +72,15 @@ $coursesSpecializationList = array_column($result3, 'name', 'id');
 
 ?>
 
+<section class="content-header">
+    <div class="content-header-left">
+        <h1>Edit Course</h1>
+    </div>
+    <div class="content-header-right">
+        <a href="course-free.php" class="btn btn-primary btn-sm">View All</a>
+    </div>
+</section>
+
 
 <section class="content">
 
@@ -116,9 +89,7 @@ $coursesSpecializationList = array_column($result3, 'name', 'id');
 
             <?php if ($error_message): ?>
                 <div class="callout callout-danger">
-                    <p>
-                        <?= $error_message ?>
-                    </p>
+                    <p><?= $error_message ?></p>
                 </div>
             <?php endif; ?>
 
@@ -138,14 +109,11 @@ $coursesSpecializationList = array_column($result3, 'name', 'id');
                             <div class="col-sm-4">
                                 <select id="knowledge_area_id" name="knowledge_area_id" class="form-control"
                                         onchange="filter_course_specialization(this);">
-                                    <option value="" <?= empty($knowledgeAreaId) ? 'selected' : ''; ?>>Selecione...
+                                    <option value=""<?= empty($knowledgeAreaId) ? ' selected' : ''; ?>>Selecione...
                                     </option>
-                                    <?php
-                                    foreach ($coursesKnowledgeAreasList as $id => $name) {
-                                        $selected = $knowledgeAreaId == $id ? ' selected' : '';
-                                        echo '<option value="' . $id . '"' . $selected . '>' . $name . '</option>';
-                                    }
-                                    ?>
+                                    <?php foreach ($coursesKnowledgeAreasList as $id => $name): ?>
+                                        <option value="<?= $id ?>"<?= $knowledgeAreaId == $id ? ' selected' : '' ?>><?= $name ?></option>
+                                    <?php endforeach; ?>
                                 </select>
                             </div>
                         </div>
@@ -155,14 +123,11 @@ $coursesSpecializationList = array_column($result3, 'name', 'id');
                             </label>
                             <div class="col-sm-4">
                                 <select id="specialization_id" name="specialization_id" class="form-control">
-                                    <option value="" <?= empty($specializationId) ? 'selected' : ''; ?>>Selecione...
+                                    <option value=""<?= empty($specializationId) ? ' selected' : '' ?>>Selecione...
                                     </option>
-                                    <?php
-                                    foreach ($coursesSpecializationList as $id => $name) {
-                                        $selected = $specializationId == $id ? ' selected' : '';
-                                        echo '<option value="' . $id . '"' . $selected . '>' . $name . '</option>';
-                                    }
-                                    ?>
+                                    <?php foreach ($coursesSpecializationList as $id => $name): ?>
+                                        <option value="<?= $id ?>"<?= $specializationId == $id ? ' selected' : '' ?>><?= $name ?></option>
+                                    <?php endforeach; ?>
                                 </select>
                             </div>
                         </div>
@@ -172,14 +137,13 @@ $coursesSpecializationList = array_column($result3, 'name', 'id');
                             </label>
                             <div class="col-sm-4">
                                 <select id="type" name="type" class="form-control">
-                                    <option value="Presencial" <?= $type === 'Presencial' ? 'selected' : ''; ?>>
+                                    <option value="Presencial" <?= $type === 'Presencial' ? 'selected' : '' ?>>
                                         Presencial
                                     </option>
-                                    <option value="À distancia (EAD)" <?= $type === 'À distancia (EAD)' ? 'selected' : ''; ?>>
-                                        À distancia
-                                        (EAD)
+                                    <option value="À distancia (EAD)" <?= $type === 'À distancia (EAD)' ? 'selected' : '' ?>>
+                                        À distancia (EAD)
                                     </option>
-                                    <option value="Semi-presencial" <?= $type === 'Semi-presencial' ? 'selected' : ''; ?>>
+                                    <option value="Semi-presencial" <?= $type === 'Semi-presencial' ? 'selected' : '' ?>>
                                         Semi-presencial
                                     </option>
                                 </select>
@@ -190,7 +154,7 @@ $coursesSpecializationList = array_column($result3, 'name', 'id');
                                    class="col-sm-3 control-label text-right"><strong>Palavras-chave</strong></label>
                             <div class="col-sm-4">
                                 <input id="course_keywords" type="text" name="keywords"
-                                       class="form-control tagsinput" value="<?= $keywords; ?>">
+                                       class="form-control tagsinput" value="<?= $keywords ?>">
                             </div>
                         </div>
                         <div class="form-group row">
@@ -198,13 +162,13 @@ $coursesSpecializationList = array_column($result3, 'name', 'id');
                                     (horas)</strong></label>
                             <div class="col-sm-4">
                                 <input type="text" name="course_load" id="course_load"
-                                       class="form-control" value="<?= $courseLoad; ?>">
+                                       class="form-control" value="<?= $courseLoad ?>">
                             </div>
                         </div>
                         <div class="form-group row">
                             <label for="email" class="col-sm-3 control-label text-right"><strong>Email</strong></label>
                             <div class="col-sm-4">
-                                <input type="text" name="email" id="email" class="form-control" value="<?= $email; ?>">
+                                <input type="text" name="email" id="email" class="form-control" value="<?= $email ?>">
                             </div>
                         </div>
                         <div class="form-group row">
@@ -212,7 +176,7 @@ $coursesSpecializationList = array_column($result3, 'name', 'id');
                                    class="col-sm-3 control-label text-right"><strong>Descrição</strong></label>
                             <div class="col-sm-4">
                                 <textarea name="description" id="description" class="form-control"
-                                          rows="5"><?= $description; ?></textarea>
+                                          rows="5"><?= $description ?></textarea>
                             </div>
                         </div>
                         <div class="form-group row">
@@ -220,13 +184,14 @@ $coursesSpecializationList = array_column($result3, 'name', 'id');
                                     de ensino</strong></label>
                             <div class="col-sm-4">
                                 <input type="text" name="educational_institution" id="educational_institution"
-                                       class="form-control" value="<?= $educational_institution; ?>">
+                                       class="form-control" value="<?= $educational_institution ?>">
                             </div>
                         </div>
                         <div class="form-group row">
                             <label for="price" class="col-sm-3 control-label text-right"><strong>Preço</strong></label>
                             <div class="col-sm-4">
-                                <input type="text" name="price" id="price" class="form-control" value="<?= $price; ?>">
+                                <input type="text" name="price" id="price" class="form-control money"
+                                       value="<?= $price ?>">
                             </div>
                         </div>
                         <div class="form-group row">
@@ -234,7 +199,7 @@ $coursesSpecializationList = array_column($result3, 'name', 'id');
                                    class="col-sm-3 control-label text-right"><strong>Website</strong></label>
                             <div class="col-sm-4">
                                 <input type="text" name="website" id="website" class="form-control"
-                                       value="<?= $website; ?>">
+                                       value="<?= $website ?>">
                             </div>
                         </div>
                         <div class="form-group row">
@@ -251,19 +216,4 @@ $coursesSpecializationList = array_column($result3, 'name', 'id');
 
 </section>
 
-<script>
-    $('.money').inputmask({
-        'mask': '(.999){+|1},00',
-        'positionCaretOnClick': 'radixFocus',
-        'radixPoint': ',',
-        '_radixDance': true,
-        'numericInput': true,
-        'placeholder': '0',
-        'definitions': {
-            '0': {
-                'validator': '[0-9\uFF11-\uFF19]'
-            }
-        }
-    });
-</script>
 <?php require_once('footer.php'); ?>

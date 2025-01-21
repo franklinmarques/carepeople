@@ -1,4 +1,16 @@
-<?php require_once('header.php'); ?>
+<?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$statement = $pdo->prepare("SELECT company_id, company_name, company_logo FROM tbl_company");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+?>
 
     <section class="content-header">
         <div class="content-header-left">
@@ -15,7 +27,6 @@
         <div class="row">
             <div class="col">
 
-
                 <div class="box box-info">
 
                     <div class="box-body table-responsive">
@@ -24,49 +35,32 @@
                             <tr>
                                 <th scope="col">SL</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Logo</th>
-                                <th scope="col" width="100%">Name</th>
+                                <th scope="col" style="width: 100%;">Name</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Action</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <?php
-                            $i = 0;
-                            $statement = $pdo->prepare("SELECT
-
-														company_id,
-														company_name,
-														company_logo
-
-							                           	FROM tbl_company
-							                           	");
-                            $statement->execute();
-                            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                            foreach ($result as $row) {
-                                $i++;
-                                ?>
+                            <?php foreach ($result as $i => $row): ?>
                                 <tr>
-                                    <th scope="row" class="text-right"><?php echo $i; ?></th>
+                                    <th scope="row" class="text-right"><?= $i; ?></th>
                                     <td>
-                                        <?php
-                                        if ($row['company_logo'] == '') {
-                                            echo '<img src="../assets/uploads/no-photo1.jpg" alt="" style="width:180px;">';
-                                        } else {
-                                            echo '<img src="../assets/uploads/' . $row['company_logo'] . '" alt="' . $row['company_name'] . '" style="width:180px;">';
-                                        }
-                                        ?>
+                                        <?php if ($row['company_logo'] == ''): ?>
+                                            <img src="../assets/uploads/no-photo1.jpg" alt="" style="width:180px;">
+                                        <?php else: ?>
+                                            <img src="../assets/uploads/<?= $row['company_logo'] ?>"
+                                                 alt="<?= $row['company_name'] ?>" style="width:180px;">
+                                        <?php endif; ?>
                                     </td>
-                                    <td><?php echo $row['company_name']; ?></td>
+                                    <td><?= $row['company_name']; ?></td>
                                     <td class="text-nowrap">
-                                        <a href="company-edit.php?id=<?php echo $row['company_id']; ?>"
+                                        <a href="company-edit.php?id=<?= $row['company_id'] ?>"
                                            class="btn btn-primary btn-sm">Edit</a>
                                         <a href="#" class="btn btn-danger btn-sm"
-                                           data-href="company-delete.php?id=<?php echo $row['company_id']; ?>"
+                                           data-href="company-delete.php?id=<?= $row['company_id'] ?>"
                                            data-toggle="modal" data-target="#confirm-delete">Delete</a>
                                     </td>
                                 </tr>
-                                <?php
-                            }
-                            ?>
+                            <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
@@ -74,9 +68,7 @@
             </div>
         </div>
 
-
     </section>
-
 
     <div class="modal fade" id="confirm-delete" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">

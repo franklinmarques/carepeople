@@ -2,6 +2,12 @@
 
 require_once('header.php');
 
+/**
+ * @var PDO $pdo
+ */
+
+$success_message = $error_message = '';
+
 if (isset($_POST['form1'])) {
 
     unset($_POST['form1']);
@@ -26,7 +32,7 @@ if (isset($_POST['form1'])) {
             ];
 
             if (strlen($post['id']) > 0) {
-                array_push($data, $post['id']);
+                $data[] = $post['id'];
                 $statement = $pdo->prepare("UPDATE tbl_plans 
                                                  SET plan_category=?, 
                                                      plan_description=?,
@@ -50,7 +56,6 @@ if (isset($_POST['form1'])) {
         $pdo->rollBack();
         $error_message = 'Plans can not be updated';
     }
-
 }
 
 $statement = $pdo->prepare("SELECT * FROM tbl_plans ORDER BY plan_id ASC");
@@ -88,102 +93,103 @@ $titles = [
 ];
 
 ?>
-
-<section class="content-header">
-    <div class="content-header-left">
-        <h1>Planos</h1>
-    </div>
-</section>
-
-<section class="content" style="min-height:auto;margin-bottom: -30px;">
-    <div class="row">
-        <div class="col">
-            <?php if ($error_message): ?>
-                <div class="callout callout-danger">
-
-                    <p>
-                        <?php echo $error_message; ?>
-                    </p>
-                </div>
-            <?php endif; ?>
-
-            <?php if ($success_message): ?>
-                <div class="callout callout-success">
-
-                    <p><?php echo $success_message; ?></p>
-                </div>
-            <?php endif; ?>
+    <section class="content-header">
+        <div class="content-header-left">
+            <h1>Planos</h1>
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="content">
-    <div class="row">
-        <div class="col">
-            <form class="form-horizontal" action="" method="post">
-                <div class="box box-info">
-                    <div class="box-body">
+    <section class="content" style="min-height:auto;margin-bottom: -30px;">
+        <div class="row">
+            <div class="col">
+                <?php if ($error_message): ?>
+                    <div class="callout callout-danger">
+                        <p><?= $error_message ?></p>
+                    </div>
+                <?php endif; ?>
 
-                        <?php foreach ($titles as $id => $title): ?>
+                <?php if ($success_message): ?>
+                    <div class="callout callout-success">
+                        <p><?= $success_message ?></p>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </section>
 
-                            <h6><?= $plan_id[$id] ?? $id; ?> - <?= $title ?></h6>
-                            <br>
-                            <div class="form-group row">
-                                <input type="hidden" name="id[<?= $id ?>]" value="<?= $plan_id[$id]; ?>">
-                                <label class="col-sm-2 control-label text-right"><strong>Categoria</strong></label>
-                                <div class="col-sm-3">
-                                    <select name="category[<?= $id ?>]" class="form-control">
-                                        <option value="" <?= empty($plan_category[$id]) ? 'selected' : ''; ?>>
-                                            selecione...
-                                        </option>
-                                        <option value="Recrutamento - Seleção" <?= $plan_category[$id] == 'Recrutamento - Seleção' ? 'selected' : ''; ?>>
-                                            Recrutamento - Seleção
-                                        </option>
-                                        <option value="Publicidade" <?= $plan_category[$id] == 'Publicidade' ? 'selected' : ''; ?>>
-                                            Publicidade
-                                        </option>
-                                    </select>
-                                </div>
-                                <label class="col-sm-1 control-label text-nowrap"><strong>Valor (R$)</strong></label>
-                                <div class="col-sm-2">
-                                    <input name="value[<?= $id ?>]" type="text" class="form-control money"
-                                           value="<?= $plan_value[$id]; ?>">
-                                </div>
-                                <div class="col-sm-3">
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox"
-                                               id="plan_has_view_counter_<?= $id ?>" name="has_view_counter[<?= $id ?>]"
-                                               value="1" <?= $plan_has_view_counter[$id] == '1' ? 'checked' : ''; ?>>
-                                        <label class="form-check-label" for="plan_has_view_counter_<?= $id ?>">Possui
-                                            total de visualizações</label>
+    <section class="content">
+        <div class="row">
+            <div class="col">
+                <form class="form-horizontal" action="" method="post">
+                    <div class="box box-info">
+                        <div class="box-body">
+
+                            <?php foreach ($titles as $id => $title): ?>
+
+                                <h6><?= $plan_id[$id] ?? $id ?> - <?= $title ?></h6>
+                                <br>
+                                <div class="form-group row">
+                                    <input type="hidden" name="id[<?= $id ?>]" value="<?= $plan_id[$id] ?>">
+                                    <label for="category_<?= $id ?>" class="col-sm-2 control-label text-right"><strong>Categoria</strong></label>
+                                    <div class="col-sm-3">
+                                        <select id="category_<?= $id ?>" name="category[<?= $id ?>]"
+                                                class="form-control">
+                                            <option value="" <?= empty($plan_category[$id]) ? 'selected' : '' ?>>
+                                                selecione...
+                                            </option>
+                                            <option value="Recrutamento - Seleção" <?= $plan_category[$id] == 'Recrutamento - Seleção' ? 'selected' : '' ?>>
+                                                Recrutamento - Seleção
+                                            </option>
+                                            <option value="Publicidade" <?= $plan_category[$id] == 'Publicidade' ? 'selected' : '' ?>>
+                                                Publicidade
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <label for="value_<?= $id ?>" class="col-sm-1 control-label text-nowrap"><strong>Valor
+                                            (R$)</strong></label>
+                                    <div class="col-sm-2">
+                                        <input id="value_<?= $id ?>" name="value[<?= $id ?>]" type="text"
+                                               class="form-control money"
+                                               value="<?= $plan_value[$id] ?>">
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox"
+                                                   id="plan_has_view_counter_<?= $id ?>"
+                                                   name="has_view_counter[<?= $id ?>]"
+                                                   value="1" <?= $plan_has_view_counter[$id] == '1' ? 'checked' : '' ?>>
+                                            <label class="form-check-label" for="plan_has_view_counter_<?= $id ?>">Possui
+                                                total de visualizações</label>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="form-group row">
-                                <label class="col-sm-2 control-label text-right"><strong>Descrição</strong></label>
-                                <div class="col-sm-9">
-                                    <input name="description[<?= $id ?>]" type="text" class="form-control"
-                                           value="<?= $plan_description[$id]; ?>">
+                                <div class="form-group row">
+                                    <label for="description_<?= $id ?>"
+                                           class="col-sm-2 control-label text-right"><strong>Descrição</strong></label>
+                                    <div class="col-sm-9">
+                                        <input id="description_<?= $id ?>" name="description[<?= $id ?>]" type="text"
+                                               class="form-control"
+                                               value="<?= $plan_description[$id] ?>">
+                                    </div>
                                 </div>
-                            </div>
 
-                            <hr>
+                                <hr>
 
-                        <?php endforeach; ?>
+                            <?php endforeach; ?>
 
-                        <div class="form-group row">
-                            <label for="" class="col-sm-2 control-label"></label>
-                            <div class="col-sm-6">
-                                <button type="submit" class="btn btn-success pull-left" name="form1">Update
-                                </button>
+                            <div class="form-group row">
+                                <label for="" class="col-sm-2 control-label"></label>
+                                <div class="col-sm-6">
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Update
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
-    </div>
 
-</section>
+    </section>
 
 <?php require_once('footer.php'); ?>

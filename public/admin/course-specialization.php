@@ -1,4 +1,18 @@
-<?php require_once('header.php'); ?>
+<?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$statement = $pdo->prepare("SELECT a.*, b.name AS knowledge_area 
+                                  FROM tbl_courses_specializations a 
+                                  INNER JOIN tbl_courses_knowledge_areas b ON b.id = a.knowledge_area_id
+                                  ORDER BY a.id ASC");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+?>
 
 <section class="content-header">
     <div class="content-header-left">
@@ -22,42 +36,33 @@
                         <thead class="thead-dark">
                         <tr>
                             <th scope="col">SL</th>
-                            <th scope="col" width="50%">Knowledge Area</th>
-                            <th scope="col" width="50%">Course Specialization</th>
+                            <th scope="col" style="width: 50%;">Knowledge Area</th>
+                            <th scope="col" style="width: 50%;">Course Specialization</th>
                             <th scope="col" data-searchable="false" data-orderable="false">Action</th>
                         </tr>
                         </thead>
                         <tbody>
-                        <?php
-                        $i = 0;
-                        $statement = $pdo->prepare("SELECT a.*, b.name AS knowledge_area 
-                                                              FROM tbl_courses_specializations a 
-                                                              INNER JOIN tbl_courses_knowledge_areas b ON b.id = a.knowledge_area_id
-                                                              ORDER BY a.id ASC");
-                        $statement->execute();
-                        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                        foreach ($result as $row) {
-                            $i++;
-                            ?>
+                        <?php foreach ($result as $i => $row) : ?>
                             <tr>
-                                <th scope="row" class="text-right"><?php echo $i; ?></th>
-                                <td><?php echo $row['knowledge_area']; ?></td>
-                                <td><?php echo $row['name']; ?></td>
+                                <th scope="row" class="text-right"><?= $i + 1 ?></th>
+                                <td><?= $row['knowledge_area'] ?></td>
+                                <td><?= $row['name'] ?></td>
                                 <td class="text-nowrap">
-                                    <a href="course-specialization-edit.php?id=<?php echo $row['id']; ?>"
+                                    <a href="course-specialization-edit.php?id=<?= $row['id'] ?>"
                                        class="btn btn-primary btn-sm">Edit</a>
                                     <a href="#" class="btn btn-danger btn-sm"
-                                       data-href="course-specialization-delete.php?id=<?php echo $row['id']; ?>"
+                                       data-href="course-specialization-delete.php?id=<?= $row['id'] ?>"
                                        data-toggle="modal" data-target="#confirm-delete">Delete</a>
                                 </td>
                             </tr>
-                            <?php
-                        }
-                        ?>
+                        <?php endforeach; ?>
                         </tbody>
                     </table>
                 </div>
             </div>
+
+        </div>
+    </div>
 
 </section>
 
@@ -83,6 +88,5 @@
         </div>
     </div>
 </div>
-
 
 <?php require_once('footer.php'); ?>

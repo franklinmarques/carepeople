@@ -1,9 +1,16 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$success_message = $error_message = '';
 
 if (isset($_POST['form1'])) {
     $valid = 1;
+    $path = $path_tmp = $ext = '';
     if ($_POST['adv_type'] == 'Image Advertisement') {
         $path = $_FILES['photo']['name'];
         $path_tmp = $_FILES['photo']['tmp_name'];
@@ -40,12 +47,12 @@ if (isset($_POST['form1'])) {
             }
 
             $statement = $pdo->prepare("UPDATE tbl_advertisement SET adv_location=?,adv_type=?, state_id=?, city_id=?, company_id=?, adv_photo=?, adv_url=?,adv_adsense_code=? WHERE adv_id=?");
-            $statement->execute(array($_POST['adv_location'], $_POST['adv_type'], $_POST['state_id'], $_POST['city_id'], $_POST['company_id'], '', '', $_POST['adv_adsense_code'], $_REQUEST['id']));
+            $statement->execute([$_POST['adv_location'], $_POST['adv_type'], $_POST['state_id'], $_POST['city_id'], $_POST['company_id'], '', '', $_POST['adv_adsense_code'], $_REQUEST['id']]);
         } else {
             if ($path == '') {
                 // updating into the database
                 $statement = $pdo->prepare("UPDATE tbl_advertisement SET adv_location=?,adv_type=?, state_id=?, city_id=?, company_id=?, adv_url=?,adv_adsense_code=? WHERE adv_id=?");
-                $statement->execute(array($_POST['adv_location'], $_POST['adv_type'], $_POST['state_id'], $_POST['city_id'], $_POST['company_id'], $_POST['adv_url'], '', $_REQUEST['id']));
+                $statement->execute([$_POST['adv_location'], $_POST['adv_type'], $_POST['state_id'], $_POST['city_id'], $_POST['company_id'], $_POST['adv_url'], '', $_REQUEST['id']]);
             } else {
                 if (isset($_POST['previous_photo'])) {
                     unlink('../assets/uploads/' . $_POST['previous_photo']);
@@ -56,7 +63,7 @@ if (isset($_POST['form1'])) {
 
                 // updating into the database
                 $statement = $pdo->prepare("UPDATE tbl_advertisement SET adv_location=?, adv_type=?, state_id=?, city_id=?, company_id=?, adv_photo=?, adv_url=?,adv_adsense_code=? WHERE adv_id=?");
-                $statement->execute(array($_POST['adv_location'], $_POST['adv_type'], $_POST['state_id'], $_POST['city_id'], $_POST['company_id'], $final_name, $_POST['adv_url'], '', $_REQUEST['id']));
+                $statement->execute([$_POST['adv_location'], $_POST['adv_type'], $_POST['state_id'], $_POST['city_id'], $_POST['company_id'], $final_name, $_POST['adv_url'], '', $_REQUEST['id']]);
             }
         }
 
@@ -75,47 +82,31 @@ if (isset($_POST['form1'])) {
 
     $success_message = 'Advertisement is updated successfully.';
 }
-?>
 
-<?php
 if (!isset($_REQUEST['id'])) {
     header('location: logout.php');
     exit;
-} else {
-    // Check the id is valid or not
-    $statement = $pdo->prepare("SELECT * FROM tbl_advertisement WHERE adv_id=?");
-    $statement->execute(array($_REQUEST['id']));
-    $total = $statement->rowCount();
-    $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-    if ($total == 0) {
-        header('location: logout.php');
-        exit;
-    }
 }
-?>
 
-    <section class="content-header">
-        <div class="content-header-left">
-            <h1>Edit Advertisement</h1>
-        </div>
-        <div class="content-header-right">
-            <a href="advertisement.php" class="btn btn-primary btn-sm">View All</a>
-        </div>
-    </section>
-
-
-<?php
-foreach ($result as $row) {
-    $adv_location = $row['adv_location'];
-    $adv_type = $row['adv_type'];
-    $state_id = $row['state_id'];
-    $city_id = $row['city_id'];
-    $company_id = $row['company_id'];
-    $adv_photo = $row['adv_photo'];
-    $adv_url = $row['adv_url'];
-    $adv_adsense_code = $row['adv_adsense_code'];
-    $adv_status = $row['adv_status'];
+// Check the id is valid or not
+$statement = $pdo->prepare("SELECT * FROM tbl_advertisement WHERE adv_id=?");
+$statement->execute([$_REQUEST['id']]);
+$total = $statement->rowCount();
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+if ($total == 0) {
+    header('location: logout.php');
+    exit;
 }
+
+$adv_location = $row['adv_location'];
+$adv_type = $row['adv_type'];
+$state_id = $row['state_id'];
+$city_id = $row['city_id'];
+$company_id = $row['company_id'];
+$adv_photo = $row['adv_photo'];
+$adv_url = $row['adv_url'];
+$adv_adsense_code = $row['adv_adsense_code'];
+$adv_status = $row['adv_status'];
 
 $locations = [
     'Home Page (Below What We Do)' => 'Home Page (Below What We Do)',
@@ -142,8 +133,16 @@ $statement = $pdo->prepare("SELECT id, name FROM tbl_user WHERE role = 'Company'
 $statement->execute([$state_id, $city_id]);
 $companies = $statement->fetchAll();
 
-
 ?>
+
+    <section class="content-header">
+        <div class="content-header-left">
+            <h1>Edit Advertisement</h1>
+        </div>
+        <div class="content-header-right">
+            <a href="advertisement.php" class="btn btn-primary btn-sm">View All</a>
+        </div>
+    </section>
 
     <section class="content">
 
@@ -152,17 +151,13 @@ $companies = $statement->fetchAll();
 
                 <?php if ($error_message): ?>
                     <div class="callout callout-danger">
-
-                        <p>
-                            <?php echo $error_message; ?>
-                        </p>
+                        <p><?= $error_message ?></p>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($success_message): ?>
                     <div class="callout callout-success">
-
-                        <p><?php echo $success_message; ?></p>
+                        <p><?= $success_message ?></p>
                     </div>
                 <?php endif; ?>
 
@@ -170,79 +165,68 @@ $companies = $statement->fetchAll();
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for=""
+                                <label for="adv_location"
                                        class="col-sm-3 control-label text-right"><strong>Location</strong></label>
                                 <div class="col-sm-6" style="width:auto;">
-                                    <select name="adv_location" class="form-control">
-                                        <?php
-                                        foreach ($locations as $location => $locationName) {
-                                            $selected = $location === $adv_location ? ' selected' : '';
-                                            echo '<option value="' . $location . '"' . $selected . '>' . $locationName . '</option>';
-                                        }
-                                        ?>
+                                    <select id="adv_location" name="adv_location" class="form-control">
+                                        <?php foreach ($locations as $location => $locationName): ?>
+                                            <option value="<?= $location ?>"<?= $location === $adv_location ? ' selected' : '' ?>><?= $locationName ?></option>
+                                        <?php endforeach; ?>
                                     </select>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-3 control-label text-right"><strong>Type</strong></label>
+                                <label for="adv_type"
+                                       class="col-sm-3 control-label text-right"><strong>Type</strong></label>
                                 <div class="col-sm-6" style="width:auto;">
-                                    <select name="adv_type" class="form-control" onchange="funcTab4(this)">
-                                        <?php
-                                        if ($adv_type == 'Image Advertisement') {
-                                            ?>
+                                    <select id="adv_type" name="adv_type" class="form-control"
+                                            onchange="funcTab4(this)">
+                                        <?php if ($adv_type == 'Image Advertisement'): ?>
                                             <option value="Image Advertisement" selected>Image Advertisement</option>
                                             <option value="Adsense Code">Adsense Code</option>
-                                            <?php
-                                        } else {
-                                            ?>
+                                        <?php else: ?>
                                             <option value="Image Advertisement">Image Advertisement</option>
                                             <option value="Adsense Code" selected>Adsense Code</option>
-                                            <?php
-                                        }
-                                        ?>
+                                        <?php endif; ?>
                                     </select>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label class="col-sm-3 control-label text-right"><strong>State</strong></label>
+                                <label for="state_id"
+                                       class="col-sm-3 control-label text-right"><strong>State</strong></label>
                                 <div class="col-sm-2">
                                     <select id="state_id" name="state_id" class="form-control"
                                             onchange="change_adv_companies()">
-                                        <option value="">None</option>
-                                        <?php
-                                        foreach ($states as $state) {
-                                            $selected = ($state['state_id'] === $state_id ? ' selected' : '');
-                                            echo '<option value="' . $state['state_id'] . '"' . $selected . '>' . $state['state_code'] . '</option>';
-                                        }
-                                        ?>
+                                        <option value=""<?= strlen($state_id ?? '') == 0 ? ' selected' : '' ?>>None
+                                        </option>
+                                        <?php foreach ($states as $state): ?>
+                                            <option value="<?= $state['state_id'] ?>"<?= $state['state_id'] === $state_id ? ' selected' : '' ?>><?= $state['state_code'] ?></option>
+                                        <?php endforeach; ?>
                                     </select>
                                 </div>
-                                <label class="col-sm-1 control-label text-right"><strong>City</strong></label>
+                                <label for="city_id"
+                                       class="col-sm-1 control-label text-right"><strong>City</strong></label>
                                 <div class="col-sm-5">
                                     <select id="city_id" name="city_id" class="form-control"
                                             onchange="change_adv_companies()">
-                                        <option value="">None</option>
-                                        <?php
-                                        foreach ($cities as $city) {
-                                            $selected = ($city['city_id'] === $city_id ? ' selected' : '');
-                                            echo '<option value="' . $city['city_id'] . '"' . $selected . '>' . $city['city_name'] . '</option>';
-                                        }
-                                        ?>
+                                        <option value=""<?= strlen($city_id ?? '') == 0 ? ' selected' : '' ?>>None
+                                        </option>
+                                        <?php foreach ($cities as $city): ?>
+                                            <option value="<?= $city['city_id'] ?>"<?= $city['city_id'] === $city_id ? ' selected' : '' ?>><?= $city['city_name'] ?></option>
+                                        <?php endforeach; ?>
                                     </select>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label class="col-sm-3 control-label text-right"><strong>Advertiser
+                                <label for="company_id" class="col-sm-3 control-label text-right"><strong>Advertiser
                                         Company</strong></label>
                                 <div class="col-sm-6">
                                     <select id="company_id" name="company_id" class="form-control">
-                                        <option value="">None</option>
-                                        <?php
-                                        foreach ($companies as $company) {
-                                            $selected = ($company['id'] === $company_id ? ' selected' : '');
-                                            echo '<option value="' . $company['id'] . '"' . $selected . '>' . $company['name'] . '</option>';
-                                        }
-                                        ?>
+                                        <option value=""<?= strlen($company_id ?? '') == 0 ? ' selected' : '' ?>>None
+                                        </option>
+                                        <?php foreach ($companies as $company): ?>
+                                            <option value="<?= $company['id'] ?>"<?= $company['id'] === $company_id ? ' selected' : '' ?>><?= $company['name'] ?></option>
+                                        <?php endforeach; ?>
                                     </select>
                                 </div>
                             </div>
@@ -251,16 +235,19 @@ $companies = $statement->fetchAll();
                                     <label class="col-sm-3 control-label text-right"><strong>Existing
                                             Photo</strong></label>
                                     <div class="col-sm-5" style="padding-top:5px;">
-                                        <img src="../assets/uploads/<?php echo $adv_photo; ?>" style="width:400px;">
-                                        <input type="hidden" name="previous_photo" value="<?php echo $adv_photo; ?>">
+                                        <?php if ($adv_photo): ?>
+                                            <img src="../assets/uploads/<?= $adv_photo ?>" style="width:400px;" alt="">
+                                        <?php else: ?>
+                                            <img src="../assets/uploads/no-photo.jpg" style="width:400px;" alt="">
+                                        <?php endif; ?>
+                                        <input type="hidden" name="previous_photo" value="<?= $adv_photo ?>">
                                     </div>
                                 </div>
                                 <div class="form-group row">
                                     <div class="col offset-3">
                                         <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                name="form_delete_photo" <?= strlen($adv_photo) > 0 ? '' : 'disabled'; ?>>
-                                            Delete
-                                            existing photo
+                                                name="form_delete_photo" <?= strlen($adv_photo ?? '') > 0 ? '' : 'disabled' ?>>
+                                            Delete existing photo
                                         </button>
                                     </div>
                                 </div>
@@ -273,37 +260,34 @@ $companies = $statement->fetchAll();
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label class="col-sm-3 control-label text-right"><strong>URL</strong></label>
+                                <label for="adv_url"
+                                       class="col-sm-3 control-label text-right"><strong>URL</strong></label>
                                 <div class="col-sm-5">
-                                    <input type="text" name="adv_url" class="form-control"
-                                           value="<?php echo $adv_url; ?>">
+                                    <input type="text" id="adv_url" name="adv_url" class="form-control"
+                                           value="<?= $adv_url ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label class="col-sm-3 control-label text-right"><strong>Adsense
+                                <label for="adv_adsense_code" class="col-sm-3 control-label text-right"><strong>Adsense
                                         Code</strong></label>
                                 <div class="col-sm-8">
-                                        <textarea name="adv_adsense_code" class="form-control" cols="30" rows="10"
-                                                  style="height:280px;"><?php echo $adv_adsense_code; ?></textarea>
+                                        <textarea id="adv_adsense_code" name="adv_adsense_code" class="form-control"
+                                                  cols="30" rows="10"
+                                                  style="height:280px;"><?= $adv_adsense_code ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label class="col-sm-3 control-label text-right"><strong>Status</strong></label>
+                                <label for="adv_status"
+                                       class="col-sm-3 control-label text-right"><strong>Status</strong></label>
                                 <div class="col-sm-2">
-                                    <select name="adv_status" class="form-control">
-                                        <?php
-                                        if ($adv_status == 'Inactive') {
-                                            ?>
+                                    <select id="adv_status" name="adv_status" class="form-control">
+                                        <?php if ($adv_status == 'Inactive'): ?>
                                             <option value="Active">Active</option>
                                             <option value="Inactive" selected>Inactive</option>
-                                            <?php
-                                        } else {
-                                            ?>
+                                        <?php else: ?>
                                             <option value="Active" selected>Active</option>
                                             <option value="Inactive">Inactive</option>
-                                            <?php
-                                        }
-                                        ?>
+                                        <?php endif; ?>
                                     </select>
                                 </div>
                             </div>
@@ -317,7 +301,6 @@ $companies = $statement->fetchAll();
                     </div>
                 </form>
 
-
             </div>
         </div>
 
@@ -325,31 +308,30 @@ $companies = $statement->fetchAll();
 
     <script>
         function change_adv_companies() {
-            var state_text = $('#state_id option:selected').text();
+            const state_text = $('#state_id option:selected').text();
 
             $.ajax({
-                'url': '<?php echo BASE_URL . 'admin/Ajax.php/searchAdvCompanies'; ?>',
-                'data': {
-                    'uf': $('#state_id').val(),
-                    'city': $('#city_id').val(),
-                    'company': $('#company_id').val()
+                url: '<?= BASE_URL . 'admin/Ajax.php/searchAdvCompanies' ?>',
+                data: {
+                    uf: $('#state_id').val(),
+                    city: $('#city_id').val(),
+                    company: $('#company_id').val()
                 },
-                'type': 'GET',
-                'dataType': 'json',
-                'beforeSend': function () {
+                type: 'GET',
+                dataType: 'json',
+                beforeSend: () => {
                     $('#state_id, #city_id, #company_id').prop('disabled', true).find('option:selected').text('Wait...');
                 },
-                'success': function (json) {
-                    $('#city_id').html(json.cities);
-                    $('#company_id').html(json.companies);
+                success: ({cities, companies}) => {
+                    $('#city_id').html(cities);
+                    $('#company_id').html(companies);
                 },
-                'complete': function () {
+                complete: () => {
                     $('#state_id option:selected').text(state_text);
                     $('#state_id, #city_id, #company_id').prop('disabled', false);
                 }
             });
         }
     </script>
-
 
 <?php require_once('footer.php'); ?>
