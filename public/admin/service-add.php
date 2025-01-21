@@ -1,26 +1,36 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$success_message = $error_message = '';
+$name = $category = $short_des = $des = '';
+
 if (isset($_POST['form1'])) {
     $valid = 1;
+    $category = $_POST['category'];
 
-    if (empty($_POST['name'])) {
+    if (empty($name = $_POST['name'])) {
         $valid = 0;
         $error_message .= 'Name can not be empty<br>';
     }
 
-    if (empty($_POST['short_des'])) {
+    if (empty($short_des = $_POST['short_des'])) {
         $valid = 0;
         $error_message .= 'Short Description can not be empty<br>';
     }
 
-    if (empty($_POST['des'])) {
+    if (empty($des = $_POST['des'])) {
         $valid = 0;
         $error_message .= 'Description can not be empty<br>';
     }
 
     $path = $_FILES['photo']['name'];
     $path_tmp = $_FILES['photo']['tmp_name'];
+    $ai_id = $ext = '';
 
     if ($path != '') {
         $ext = pathinfo($path, PATHINFO_EXTENSION);
@@ -50,7 +60,7 @@ if (isset($_POST['form1'])) {
 
 
         $statement = $pdo->prepare("INSERT INTO tbl_service (name,category,short_des,des,photo) VALUES (?,?,?,?,?)");
-        $statement->execute(array($_POST['name'], $_POST['category'], $_POST['short_des'], $_POST['des'], $final_name));
+        $statement->execute([$_POST['name'], $_POST['category'], $_POST['short_des'], $_POST['des'], $final_name]);
 
         $success_message = 'Service is added successfully!';
 
@@ -78,15 +88,13 @@ if (isset($_POST['form1'])) {
 
                 <?php if ($error_message): ?>
                     <div class="callout callout-danger">
-                        <p>
-                            <?php echo $error_message; ?>
-                        </p>
+                        <p><?= $error_message ?></p>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($success_message): ?>
                     <div class="callout callout-success">
-                        <p><?php echo $success_message; ?></p>
+                        <p><?= $success_message ?></p>
                     </div>
                 <?php endif; ?>
 
@@ -94,58 +102,52 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Name
+                                <label for="name" class="col-sm-2 control-label text-right"><strong>Name
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
-                                    <input type="text" autocomplete="off" class="form-control" name="name"
-                                           value="<?php if (isset($_POST['name'])) {
-                                               echo $_POST['name'];
-                                           } ?>">
+                                    <input type="text" autocomplete="off" class="form-control" id="name" name="name"
+                                           value="<?= $name ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Category
+                                <label for="category" class="col-sm-2 control-label text-right"><strong>Category
                                         <span>*</span></strong></label>
                                 <div class="col-sm-3">
-                                    <select name="category" class="form-control">
-                                        <option value="Service"<?= (isset($_POST['category']) and $_POST['category'] == 'Service') ? ' selected' : ''; ?>>
+                                    <select id="category" name="category" class="form-control">
+                                        <option value="Service"<?= $category == 'Service' ? ' selected' : ''; ?>>
                                             Service
                                         </option>
-                                        <option value="Product"<?= (isset($_POST['category']) and $_POST['category'] == 'Product') ? ' selected' : ''; ?>>
+                                        <option value="Product"<?= $category == 'Product' ? ' selected' : ''; ?>>
                                             Product
                                         </option>
-                                        <option value="Company/Supplier"<?= (isset($_POST['category']) and $_POST['category'] == 'Company/Supplier') ? ' selected' : ''; ?>>
+                                        <option value="Company/Supplier"<?= $category == 'Company/Supplier' ? ' selected' : ''; ?>>
                                             Company/Supplier
                                         </option>
-                                        <option value="Professional"<?= (isset($_POST['category']) and $_POST['category'] == 'Professional') ? ' selected' : ''; ?>>
+                                        <option value="Professional"<?= $category == 'Professional' ? ' selected' : ''; ?>>
                                             Professional
                                         </option>
                                     </select>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Short Description <span>*</span></strong></label>
+                                <label for="short_des" class="col-sm-2 control-label text-right"><strong>Short
+                                        Description <span>*</span></strong></label>
                                 <div class="col-sm-9">
-                                    <textarea class="form-control" name="short_des"
-                                              style="height:120px;"><?php if (isset($_POST['short_des'])) {
-                                            echo $_POST['short_des'];
-                                        } ?></textarea>
+                                    <textarea class="form-control" id="short_des" name="short_des"
+                                              style="height: 120px;"><?= $short_des ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Description
+                                <label for="editor1" class="col-sm-2 control-label text-right"><strong>Description
                                         <span>*</span></strong></label>
                                 <div class="col-sm-9">
-                                    <textarea class="form-control" name="des"
-                                              id="editor1"><?php if (isset($_POST['des'])) {
-                                            echo $_POST['des'];
-                                        } ?></textarea>
+                                    <textarea class="form-control" name="des" id="editor1"><?= $des ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Photo
                                         <span>*</span></strong></label>
-                                <div class="col-sm-9" style="padding-top:5px">
+                                <div class="col-sm-9" style="padding-top: 5px;">
                                     <input type="file" name="photo">(Only jpg, jpeg, gif and png are allowed)
                                 </div>
                             </div>

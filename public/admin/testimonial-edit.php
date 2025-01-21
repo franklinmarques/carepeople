@@ -1,20 +1,28 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$success_message = $error_message = '';
+$name = $designation = $company = $comment = '';
+
 if (isset($_POST['form1'])) {
     $valid = 1;
 
-    if (empty($_POST['name'])) {
+    if (empty($name = $_POST['name'])) {
         $valid = 0;
         $error_message .= 'Name can not be empty<br>';
     }
 
-    if (empty($_POST['designation'])) {
+    if (empty($designation = $_POST['designation'])) {
         $valid = 0;
         $error_message .= 'Designation can not be empty<br>';
     }
 
-    if (empty($_POST['company'])) {
+    if (empty($company = $_POST['company'])) {
         $valid = 0;
         $error_message .= 'Company Name can not be empty<br>';
     }
@@ -22,6 +30,7 @@ if (isset($_POST['form1'])) {
 
     $path = $_FILES['photo']['name'];
     $path_tmp = $_FILES['photo']['tmp_name'];
+    $ai_id = $ext = '';
 
     if ($path != '') {
         $ext = pathinfo($path, PATHINFO_EXTENSION);
@@ -32,7 +41,7 @@ if (isset($_POST['form1'])) {
         }
     }
 
-    if (empty($_POST['comment'])) {
+    if (empty($comment = $_POST['comment'])) {
         $valid = 0;
         $error_message .= 'Comment can not be empty<br>';
     }
@@ -41,7 +50,7 @@ if (isset($_POST['form1'])) {
 
         if ($path == '') {
             $statement = $pdo->prepare("UPDATE tbl_testimonial SET name=?, designation=?, company=?, comment=? WHERE id=?");
-            $statement->execute(array($_POST['name'], $_POST['designation'], $_POST['company'], $_POST['comment'], $_REQUEST['id']));
+            $statement->execute([$_POST['name'], $_POST['designation'], $_POST['company'], $_POST['comment'], $_REQUEST['id']]);
         } else {
 
             unlink('../assets/uploads/' . $_POST['current_photo']);
@@ -50,7 +59,7 @@ if (isset($_POST['form1'])) {
             move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
 
             $statement = $pdo->prepare("UPDATE tbl_testimonial SET name=?, designation=?, company=?, photo=?, comment=? WHERE id=?");
-            $statement->execute(array($_POST['name'], $_POST['designation'], $_POST['company'], $final_name, $_POST['comment'], $_REQUEST['id']));
+            $statement->execute([$_POST['name'], $_POST['designation'], $_POST['company'], $final_name, $_POST['comment'], $_REQUEST['id']]);
         }
 
         $success_message = 'Testimonial is updated successfully!';
@@ -67,25 +76,32 @@ if (isset($_POST['form1'])) {
 
     $success_message = 'Testimonial is updated successfully!';
 }
-?>
 
-<?php
 if (!isset($_REQUEST['id'])) {
     header('location: logout.php');
     exit;
-} else {
-    // Check the id is valid or not
-    $statement = $pdo->prepare("SELECT * FROM tbl_testimonial WHERE id=?");
-    $statement->execute(array($_REQUEST['id']));
-    $total = $statement->rowCount();
-    $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-    if ($total == 0) {
-        header('location: logout.php');
-        exit;
-    }
 }
-?>
 
+// Check the id is valid or not
+$statement = $pdo->prepare("SELECT * FROM tbl_testimonial WHERE id=?");
+$statement->execute([$_REQUEST['id']]);
+$total = $statement->rowCount();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+if ($total == 0) {
+    header('location: logout.php');
+    exit;
+}
+
+$statement = $pdo->prepare("SELECT * FROM tbl_testimonial WHERE id=?");
+$statement->execute([$_REQUEST['id']]);
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$name = $row['name'];
+$designation = $row['designation'];
+$company = $row['company'];
+$photo = $row['photo'];
+$comment = $row['comment'];
+
+?>
     <section class="content-header">
         <div class="content-header-left">
             <h1>Edit Testimonial</h1>
@@ -95,19 +111,6 @@ if (!isset($_REQUEST['id'])) {
         </div>
     </section>
 
-<?php
-$statement = $pdo->prepare("SELECT * FROM tbl_testimonial WHERE id=?");
-$statement->execute(array($_REQUEST['id']));
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $name = $row['name'];
-    $designation = $row['designation'];
-    $company = $row['company'];
-    $photo = $row['photo'];
-    $comment = $row['comment'];
-}
-?>
-
     <section class="content">
 
         <div class="row">
@@ -115,58 +118,61 @@ foreach ($result as $row) {
 
                 <?php if ($error_message): ?>
                     <div class="callout callout-danger">
-                        <p>
-                            <?php echo $error_message; ?>
-                        </p>
+                        <p><?= $error_message ?></p>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($success_message): ?>
                     <div class="callout callout-success">
-                        <p><?php echo $success_message; ?></p>
+                        <p><?= $success_message ?></p>
                     </div>
                 <?php endif; ?>
 
                 <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
-                    <input type="hidden" name="current_photo" value="<?php echo $photo; ?>">
+                    <input type="hidden" name="current_photo" value="<?= $photo ?>">
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Name
+                                <label for="name" class="col-sm-2 control-label text-right"><strong>Name
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
-                                    <input type="text" autocomplete="off" class="form-control" name="name"
-                                           value="<?php echo $name; ?>">
+                                    <input type="text" autocomplete="off" class="form-control" id="name" name="name"
+                                           value="<?= $name ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Designation
+                                <label for="designation" class="col-sm-2 control-label text-right"><strong>Designation
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
-                                    <input type="text" autocomplete="off" class="form-control" name="designation"
-                                           value="<?php echo $designation; ?>">
+                                    <input type="text" autocomplete="off" class="form-control" id="designation"
+                                           name="designation" value="<?= $designation ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Company
+                                <label for="company" class="col-sm-2 control-label text-right"><strong>Company
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
-                                    <input type="text" autocomplete="off" class="form-control" name="company"
-                                           value="<?php echo $company; ?>">
+                                    <input type="text" autocomplete="off" class="form-control" id="company"
+                                           name="company" value="<?= $company ?>">
                                 </div>
                             </div>
                             <div class="form-group row mb-2">
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Existing Photo</strong></label>
                                 <div class="col-sm-9" style="padding-top:5px">
-                                    <img src="<?php echo BASE_URL; ?>assets/uploads/<?php echo $photo; ?>"
-                                         alt="Slider Photo" style="width:180px;">
+                                    <?php if (is_file(BASE_URL . 'assets/uploads/' . $photo)) : ?>
+                                        <img src="<?= BASE_URL . 'assets/uploads/' . $photo ?>" alt="Slider Photo"
+                                             style="width: 180px;">
+                                    <?php else: ?>
+                                        <img src="<?= BASE_URL . 'assets/uploads/no-photo.jpg' ?>" alt="Slider Photo"
+                                             style="width: 180px;">
+                                    <?php endif; ?>
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <div class="col offset-2">
                                     <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                            name="form_delete_photo" <?= strlen($photo) > 0 ? '' : 'disabled'; ?>>Delete
-                                        existing photo
+                                            name="form_delete_photo"<?= strlen($photo ?? '') > 0 ? '' : ' disabled'; ?>>
+                                        Delete existing photo
                                     </button>
                                 </div>
                             </div>
@@ -177,11 +183,11 @@ foreach ($result as $row) {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Comment
+                                <label for="comment" class="col-sm-2 control-label text-right"><strong>Comment
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
-                                    <textarea class="form-control" name="comment"
-                                              style="height:140px;"><?php echo $comment; ?></textarea>
+                                    <textarea class="form-control" id="comment" name="comment"
+                                              style="height:140px;"><?= $comment ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">

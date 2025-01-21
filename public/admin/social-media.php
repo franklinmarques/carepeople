@@ -1,68 +1,66 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$success_message = $error_message = '';
+
 if (isset($_POST['form1'])) {
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute(array($_POST['facebook'], 'Facebook'));
+    $statement->execute([$_POST['facebook'], 'Facebook']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute(array($_POST['twitter'], 'Twitter'));
+    $statement->execute([$_POST['twitter'], 'Twitter']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute(array($_POST['linkedin'], 'LinkedIn'));
+    $statement->execute([$_POST['linkedin'], 'LinkedIn']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute(array($_POST['googleplus'], 'Google Plus'));
+    $statement->execute([$_POST['googleplus'], 'Google Plus']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute(array($_POST['pinterest'], 'Pinterest'));
+    $statement->execute([$_POST['pinterest'], 'Pinterest']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute(array($_POST['youtube'], 'YouTube'));
+    $statement->execute([$_POST['youtube'], 'YouTube']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute(array($_POST['instagram'], 'Instagram'));
+    $statement->execute([$_POST['instagram'], 'Instagram']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute(array($_POST['tumblr'], 'Tumblr'));
+    $statement->execute([$_POST['tumblr'], 'Tumblr']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute(array($_POST['flickr'], 'Flickr'));
+    $statement->execute([$_POST['flickr'], 'Flickr']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute(array($_POST['reddit'], 'Reddit'));
+    $statement->execute([$_POST['reddit'], 'Reddit']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute(array($_POST['snapchat'], 'Snapchat'));
+    $statement->execute([$_POST['snapchat'], 'Snapchat']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute(array($_POST['whatsapp'], 'WhatsApp'));
+    $statement->execute([$_POST['whatsapp'], 'WhatsApp']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute(array($_POST['quora'], 'Quora'));
+    $statement->execute([$_POST['quora'], 'Quora']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute(array($_POST['stumbleupon'], 'StumbleUpon'));
+    $statement->execute([$_POST['stumbleupon'], 'StumbleUpon']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute(array($_POST['delicious'], 'Delicious'));
+    $statement->execute([$_POST['delicious'], 'Delicious']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute(array($_POST['digg'], 'Digg'));
+    $statement->execute([$_POST['digg'], 'Digg']);
 
     $success_message = 'Social Media URLs are updated successfully.';
-
 }
-?>
 
-    <section class="content-header">
-        <div class="content-header-left">
-            <h1>Social Media</h1>
-        </div>
-    </section>
-
-<?php
 $statement = $pdo->prepare("SELECT * FROM tbl_social");
 $statement->execute();
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
@@ -132,7 +130,13 @@ foreach ($result as $row) {
         $digg = $row['social_url'];
     }
 }
+
 ?>
+    <section class="content-header">
+        <div class="content-header-left">
+            <h1>Social Media</h1>
+        </div>
+    </section>
 
     <section class="content">
         <div class="row">
@@ -144,122 +148,128 @@ foreach ($result as $row) {
                                 page, just leave the input field blank.</p>
 
                             <div class="form-group row">
-                                <label for=""
+                                <label for="facebook"
                                        class="col-sm-2 control-label text-right"><strong>Facebook</strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="facebook"
-                                           value="<?php echo $facebook; ?>">
+                                    <input type="text" class="form-control" id="facebook" name="facebook"
+                                           value="<?= $facebook ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Twitter</strong></label>
+                                <label for="twitter" class="col-sm-2 control-label text-right"><strong>Twitter</strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="twitter"
-                                           value="<?php echo $twitter; ?>">
+                                    <input type="text" class="form-control" id="twitter" name="twitter"
+                                           value="<?= $twitter ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for=""
+                                <label for="linkedin"
                                        class="col-sm-2 control-label text-right"><strong>LinkedIn</strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="linkedin"
-                                           value="<?php echo $linkedin; ?>">
+                                    <input type="text" class="form-control" id="linkedin" name="linkedin"
+                                           value="<?= $linkedin ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Google
+                                <label for="googleplus" class="col-sm-2 control-label text-right"><strong>Google
                                         Plus</strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="googleplus"
-                                           value="<?php echo $googleplus; ?>">
+                                    <input type="text" class="form-control" id="googleplus" name="googleplus"
+                                           value="<?= $googleplus ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for=""
+                                <label for="pinterest"
                                        class="col-sm-2 control-label text-right"><strong>Pinterest</strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="pinterest"
-                                           value="<?php echo $pinterest; ?>">
+                                    <input type="text" class="form-control" id="pinterest" name="pinterest"
+                                           value="<?= $pinterest ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>YouTube</strong></label>
+                                <label for="youtube" class="col-sm-2 control-label text-right"><strong>YouTube</strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="youtube"
-                                           value="<?php echo $youtube; ?>">
+                                    <input type="text" class="form-control" id="youtube" name="youtube"
+                                           value="<?= $youtube ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for=""
+                                <label for="instagram"
                                        class="col-sm-2 control-label text-right"><strong>Instagram</strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="instagram"
-                                           value="<?php echo $instagram; ?>">
+                                    <input type="text" class="form-control" id="instagram" name="instagram"
+                                           value="<?= $instagram ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Tumblr</strong></label>
+                                <label for="tumblr"
+                                       class="col-sm-2 control-label text-right"><strong>Tumblr</strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="tumblr"
-                                           value="<?php echo $tumblr; ?>">
+                                    <input type="text" class="form-control" id="tumblr" name="tumblr"
+                                           value="<?= $tumblr ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Flickr</strong></label>
+                                <label for="flickr"
+                                       class="col-sm-2 control-label text-right"><strong>Flickr</strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="flickr"
-                                           value="<?php echo $flickr; ?>">
+                                    <input type="text" class="form-control" id="flickr" name="flickr"
+                                           value="<?= $flickr ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Reddit</strong></label>
+                                <label for="reddit"
+                                       class="col-sm-2 control-label text-right"><strong>Reddit</strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="reddit"
-                                           value="<?php echo $reddit; ?>">
+                                    <input type="text" class="form-control" id="reddit" name="reddit"
+                                           value="<?= $reddit ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for=""
+                                <label for="snapchat"
                                        class="col-sm-2 control-label text-right"><strong>Snapchat</strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="snapchat"
-                                           value="<?php echo $snapchat; ?>">
+                                    <input type="text" class="form-control" id="snapchat" name="snapchat"
+                                           value="<?= $snapchat ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for=""
+                                <label for="whatsapp"
                                        class="col-sm-2 control-label text-right"><strong>WhatsApp</strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="whatsapp"
-                                           value="<?php echo $whatsapp; ?>">
+                                    <input type="text" class="form-control" id="whatsapp" name="whatsapp"
+                                           value="<?= $whatsapp ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Quora</strong></label>
+                                <label for="quora"
+                                       class="col-sm-2 control-label text-right"><strong>Quora</strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="quora" value="<?php echo $quora; ?>">
+                                    <input type="text" class="form-control" id="quora" name="quora"
+                                           value="<?= $quora ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for=""
+                                <label for="stumbleupon"
                                        class="col-sm-2 control-label text-right"><strong>StumbleUpon</strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="stumbleupon"
-                                           value="<?php echo $stumbleupon; ?>">
+                                    <input type="text" class="form-control" id="stumbleupon" name="stumbleupon"
+                                           value="<?= $stumbleupon ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for=""
+                                <label for="delicious"
                                        class="col-sm-2 control-label text-right"><strong>Delicious</strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="delicious"
-                                           value="<?php echo $delicious; ?>">
+                                    <input type="text" class="form-control" id="delicious" name="delicious"
+                                           value="<?= $delicious ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Digg</strong></label>
+                                <label for="digg"
+                                       class="col-sm-2 control-label text-right"><strong>Digg</strong></label>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control" name="digg" value="<?php echo $digg; ?>">
+                                    <input type="text" class="form-control" id="digg" name="digg" value="<?= $digg ?>">
                                 </div>
                             </div>
                             <div class="form-group row">

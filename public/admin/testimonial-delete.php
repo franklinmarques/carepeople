@@ -1,39 +1,38 @@
-<?php require_once('header.php'); ?>
-
 <?php
-if(!isset($_REQUEST['id'])) {
-	header('location: logout.php');
-	exit;
-} else {
-	// Check the id is valid or not
-	$statement = $pdo->prepare("SELECT * FROM tbl_testimonial WHERE id=?");
-	$statement->execute(array($_REQUEST['id']));
-	$total = $statement->rowCount();
-	if( $total == 0 ) {
-		header('location: logout.php');
-		exit;
-	}
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+if (!isset($_REQUEST['id'])) {
+    header('location: logout.php');
+    exit;
 }
-?>
 
-<?php
+// Check the id is valid or not
+$statement = $pdo->prepare("SELECT * FROM tbl_testimonial WHERE id=?");
+$statement->execute([$_REQUEST['id']]);
+$total = $statement->rowCount();
+if ($total == 0) {
+    header('location: logout.php');
+    exit;
+}
 
-	// Getting photo ID to unlink from folder
-	$statement = $pdo->prepare("SELECT * FROM tbl_testimonial WHERE id=?");
-	$statement->execute(array($_REQUEST['id']));
-	$result = $statement->fetchAll(PDO::FETCH_ASSOC);							
-	foreach ($result as $row) {
-		$photo = $row['photo'];
-	}
+// Getting photo ID to unlink from folder
+$statement = $pdo->prepare("SELECT * FROM tbl_testimonial WHERE id=?");
+$statement->execute([$_REQUEST['id']]);
+$row = $statement->fetchAll(PDO::FETCH_ASSOC);
+$photo = $row['photo'];
 
-	// Unlink the photo
-	if($photo!='') {
-		unlink('../assets/uploads/'.$photo);	
-	}
+// Unlink the photo
+if (is_file('../assets/uploads/' . $photo)) {
+    unlink('../assets/uploads/' . $photo);
+}
 
-	// Delete from tbl_testimonial
-	$statement = $pdo->prepare("DELETE FROM tbl_testimonial WHERE id=?");
-	$statement->execute(array($_REQUEST['id']));
+// Delete from tbl_testimonial
+$statement = $pdo->prepare("DELETE FROM tbl_testimonial WHERE id=?");
+$statement->execute([$_REQUEST['id']]);
 
-	header('location: testimonial.php');
-?>
+header('location: testimonial.php');

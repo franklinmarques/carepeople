@@ -1,9 +1,14 @@
 <?php
 
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-require_once('header.php');
 
 //require '../phpmailer/src/Exception.php';
 //require '../phpmailer/src/PHPMailer.php';
@@ -14,11 +19,9 @@ if (!isset($_REQUEST['id'])) {
     exit;
 }
 
-
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
 $settings = $statement->fetch(PDO::FETCH_ASSOC);
-
 
 $statement = $pdo->prepare("SELECT name, email FROM tbl_user WHERE id=?");
 $statement->execute([$_REQUEST['id']]);

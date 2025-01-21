@@ -1,5 +1,16 @@
-<?php require_once('header.php'); ?>
+<?php
 
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
+
+$statement = $pdo->prepare("SELECT * FROM tbl_subscriber WHERE subs_active=1");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+?>
     <section class="content-header">
         <div class="content-header-left">
             <h1>Subscriber</h1>
@@ -10,7 +21,6 @@
         </div>
     </section>
 
-
     <section class="content">
         <div class="row">
             <div class="col">
@@ -20,36 +30,29 @@
                             <thead class="thead-dark">
                             <tr>
                                 <th scope="col">SL</th>
-                                <th scope="col" width="100%">Subscriber Email</th>
+                                <th scope="col" style="width: 100%;">Subscriber Email</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Action</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <?php
-                            $i = 0;
-                            $statement = $pdo->prepare("SELECT * FROM tbl_subscriber WHERE subs_active=1");
-                            $statement->execute();
-                            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                            foreach ($result as $row) {
-                                $i++;
-                                ?>
+                            <?php foreach ($result as $i => $row): ?>
                                 <tr>
-                                    <th scope="row" class="text-right"><?php echo $i; ?></th>
-                                    <td><?php echo $row['subs_email']; ?></td>
+                                    <th scope="row" class="text-right"><?= $i + 1 ?></th>
+                                    <td><?= $row['subs_email'] ?></td>
                                     <td>
                                         <a href="#" class="btn btn-danger btn-sm"
-                                           data-href="subscriber-delete.php?id=<?php echo $row['subs_id']; ?>"
+                                           data-href="subscriber-delete.php?id=<?= $row['subs_id'] ?>"
                                            data-toggle="modal" data-target="#confirm-delete">Delete</a>
                                     </td>
                                 </tr>
-                                <?php
-                            }
-                            ?>
+                            <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
+            </div>
+        </div>
 
     </section>
 

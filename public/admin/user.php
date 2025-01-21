@@ -1,6 +1,10 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ */
 
 $uf = $_REQUEST['uf'] ?? null;
 $lc = $_REQUEST['lc'] ?? null;
@@ -32,16 +36,12 @@ $statement->execute([$uf, $lc]);
 $result = $statement->fetchAll();
 $roles = array_column($result, 'role', 'role');
 
-
-
 ?>
-
     <section class="content-header">
         <div class="content-header-left">
             <h1>View Users</h1>
         </div>
     </section>
-
 
     <section class="content">
 
