@@ -154,6 +154,12 @@ switch ($function) {
     case 'deleteJobBanner':
         echo deleteJobBanner($pdo);
         break;
+    case 'hirePlan':
+        echo hirePlan($pdo);
+        break;
+    case 'activatePlan':
+        echo activatePlan($pdo);
+        break;
     default:
         die('A função "' . $function . '" não foi encontrada.');
 }
@@ -2243,5 +2249,21 @@ function deleteJobBanner($pdo)
         exit(json_encode(['erro' => 'Nenhum registro foi excluído, tente mais tarde.']));
     }
 
+    return json_encode(['status' => true]);
+}
+
+//==========================================================================
+
+
+function hirePlan($pdo): false|string
+{
+    return json_encode(['status' => true]);
+}
+
+//==========================================================================
+
+
+function activatePlan($pdo): false|string
+{
     return json_encode(['status' => true]);
 }

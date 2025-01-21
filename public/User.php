@@ -1014,6 +1014,8 @@ function savePersonalData($pdo): false|string
     $zipCode = $_POST['zip_code'] ?? null;
     $companyUrl = $_POST['company_url'] ?? null;
     $email = $_POST['email'] ?? null;
+    $professionalRegistration = $_POST['professional_registration'] ?? null;
+    $regulatoryBody = $_POST['regulatory_body'] ?? null;
 
     $response = [];
 
@@ -1048,12 +1050,15 @@ function savePersonalData($pdo): false|string
         $zipCode,
         $companyUrl,
         $email,
+        $professionalRegistration,
+        $regulatoryBody,
         $id
     ];
 
     $statement2 = $pdo->prepare("SELECT name, cnpj, phone, rg, expedition_date, emitter_organ, 
                                         emitter_state_id, mother_name, address, address_number, 
-                                        neighborhood, city_id, state_id, zip_code, company_url, email
+                                        neighborhood, city_id, state_id, zip_code, company_url, 
+                                        email, professional_registration, regulatory_body
                                  FROM tbl_user WHERE id=?");
     $statement2->execute([$id]);
     $oldUser = array_values($statement2->fetch(PDO::FETCH_ASSOC));
@@ -1068,7 +1073,8 @@ function savePersonalData($pdo): false|string
 
     $statement1 = $pdo->prepare("UPDATE tbl_user SET name=?, cnpj=?, phone=?, rg=?, expedition_date=?, 
                     emitter_organ=?, emitter_state_id=?, mother_name=?, address=?, address_number=?, neighborhood=?, 
-                    city_id=?, state_id=?, zip_code=?, company_url=?, email=?, updated_at=NOW() WHERE id=?");
+                    city_id=?, state_id=?, zip_code=?, company_url=?, email=?, professional_registration=?, 
+                    regulatory_body=?, updated_at=NOW() WHERE id=?");
     $statement1->execute($data);
 
     $statement2 = $pdo->prepare("SELECT * FROM tbl_user WHERE id=?");

@@ -87,6 +87,12 @@ switch ($function) {
     case 'sendEmailToSupplier':
         echo sendEmailToSupplier($pdo);
         break;
+    case 'hirePlan':
+        echo hirePlan($pdo);
+        break;
+    case 'activatePlan':
+        echo activatePlan($pdo);
+        break;
     default:
         die('A função "' . $function . '" não foi encontrada.');
 }
@@ -856,5 +862,22 @@ Obrigado por utilizar a CarePeople";
         return json_encode(['status' => $status, 'message' => $status ? $message : $phpMailer->ErrorInfo]);
     } catch (Exception $e) {
         return json_encode(['error' => $e->getMessage()]);
+    }
+
+
+//==========================================================================
+
+
+    function hirePlan($pdo): false|string
+    {
+        return json_encode(['status' => true]);
+    }
+
+//==========================================================================
+
+
+    function activatePlan($pdo): false|string
+    {
+        return json_encode(['status' => true]);
     }
 }

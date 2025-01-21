@@ -5,6 +5,7 @@ require_once('header.php');
 /**
  * @var PDO $pdo
  * @var CSRF_Protect $csrf
+ * @var string $color_front_end
  */
 
 $tab = $_GET['tab'] ?? '1';
@@ -474,6 +475,18 @@ $statement->execute([$_SESSION['user']['id'] ?? null]);
 $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 
+$statement = $pdo->prepare("SELECT investment_value, investment_value_company  FROM tbl_settings WHERE id=1");
+$statement->execute();
+$result = $statement->fetch();
+$investmentValue = '';
+if (strlen($result['investment_value']) > 0) {
+    $investmentValue = number_format($result['investment_value'], 2, ',', '.');
+}
+$investmentValueCompany = '';
+if (strlen($result['investment_value_company']) > 0) {
+    $investmentValueCompany = number_format($result['investment_value_company'], 2, ',', '.');
+}
+
 ?>
 
     <style>
@@ -570,6 +583,13 @@ $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         div.single-cv small {
             font-size: 12px;
+            font-weight: bold;
+            color: <?= '#' . $color_front_end ?>;
+        }
+
+        #title_plans,
+        #title_plano_ouro,
+        #individual_return_on_investment {
             font-weight: bold;
             color: <?= '#' . $color_front_end ?>;
         }
@@ -729,7 +749,7 @@ $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
                                     <!--                                    </div>-->
                                     <form action="#" id="form_personal_data" class="form-horizontal" autocomplete="off">
                                         <div class="row">
-                                            <div class="col">
+                                            <div class="col mb-3">
                                                 <label for="form_personal_data_name">Nome</label>
                                                 <input type="text" id="form_personal_data_name" class="form-control"
                                                        name="name"
@@ -737,12 +757,12 @@ $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
-                                        <div class="row">
+                                        <!--<div class="row">
                                             <div class="col-12 col-md">
                                                 <label for="form_personal_data_rg">RG (somente números)</label>
                                                 <input type="text" id="form_personal_data_rg" name="rg"
                                                        class="form-control rg"
-                                                       value="<?= $_SESSION['user']['rg'] ?>">
+                                                       value="<?php /*= $_SESSION['user']['rg'] */ ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md">
@@ -751,7 +771,7 @@ $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                 <input type="text" id="form_personal_data_expedition_date"
                                                        name="expedition_date"
                                                        class="form-control text-center date" placeholder="dd/mm/aaaa"
-                                                       value="<?= !empty($_SESSION['user']['expedition_date']) ? date('d/m/Y', strtotime($_SESSION['user']['expedition_date'])) : '' ?>">
+                                                       value="<?php /*= !empty($_SESSION['user']['expedition_date']) ? date('d/m/Y', strtotime($_SESSION['user']['expedition_date'])) : '' */ ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col">
@@ -759,30 +779,67 @@ $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                 <input type="text" id="form_personal_data_emitter_organ"
                                                        name="emitter_organ"
                                                        class="form-control"
-                                                       value="<?= $_SESSION['user']['emitter_organ'] ?>">
+                                                       value="<?php /*= $_SESSION['user']['emitter_organ'] */ ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-3">
                                                 <label for="form_personal_data_emitter_state_id">Estado emissor</label>
                                                 <select id="form_personal_data_emitter_state_id" name="emitter_state_id"
                                                         class="form-control">
-                                                    <option value=""<?= empty($_SESSION['user']['emitter_state_id']) ? ' selected' : '' ?>>
+                                                    <option value=""<?php /*= empty($_SESSION['user']['emitter_state_id']) ? ' selected' : '' */ ?>>
                                                         Estado
                                                     </option>
-                                                    <?php foreach ($states as $stateId => $stateCode): ?>
-                                                        <option value="<?= $stateId ?>"<?= $_SESSION['user']['emitter_state_id'] == $stateId ? ' selected' : '' ?>><?= $stateCode ?></option>
-                                                    <?php endforeach; ?>
+                                                    <?php /*foreach ($states as $stateId => $stateCode): */ ?>
+                                                        <option value="<?php /*= $stateId */ ?>"<?php /*= $_SESSION['user']['emitter_state_id'] == $stateId ? ' selected' : '' */ ?>><?php /*= $stateCode */ ?></option>
+                                                    <?php /*endforeach; */ ?>
                                                 </select>
                                                 <span class="help-block text-danger"></span>
                                             </div>
-                                        </div>
-                                        <div class="row">
+                                        </div>-->
+                                        <!--<div class="row">
                                             <div class="col">
                                                 <label for="form_personal_data_mother_name">Nome da mãe</label>
                                                 <input type="text" id="form_personal_data_mother_name"
                                                        name="mother_name"
                                                        class="form-control"
-                                                       value="<?= $_SESSION['user']['mother_name'] ?>">
+                                                       value="<?php /*= $_SESSION['user']['mother_name'] */ ?>">
+                                                <span class="help-block text-danger"></span>
+                                            </div>
+                                        </div>-->
+                                        <div class="row">
+                                            <div class="col-6 mb-3">
+                                                <label for="form_personal_data_professional_registration">Registro
+                                                    profissional</label>
+                                                <input type="text" id="form_personal_data_professional_registration"
+                                                       name="professional_registration" class="form-control"
+                                                       value="<?= $_SESSION['user']['professional_registration'] ?? '' ?>">
+                                                <span class="help-block text-danger"></span>
+                                            </div>
+                                            <div class="col mb-3">
+                                                <label for="form_personal_data_regulatory_body">Órgão
+                                                    regulamentador</label>
+                                                <select id="form_personal_data_regulatory_body" name="regulatory_body"
+                                                        class="form-control">
+                                                    <?php
+                                                    $regulartoryBodies = [
+                                                        '' => 'selecione...',
+                                                        'COREN' => 'COREN',
+                                                        'CRP' => 'CRP',
+                                                        'CRO' => 'CRO',
+                                                        'CRM' => 'CRM',
+                                                        'CREFITO' => 'CREFITO',
+                                                        'CRF' => 'CRF',
+                                                    ];
+                                                    foreach ($regulartoryBodies as $value => $name): ?>
+                                                        <option value="<?= $value ?>"<?= $value == $_SESSION['user']['regulatory_body'] ? ' selected' : '' ?>><?= $name ?></option>
+                                                    <?php endforeach; ?>
+                                                </select>
+                                                <span class="help-block text-danger"></span>
+                                            </div>
+                                            <div class="col mb-3">
+                                                <label for="form_personal_data_phone">Telefone/WhatsApp</label>
+                                                <input type="text" id="form_personal_data_phone" class="form-control"
+                                                       name="phone" value="<?= $_SESSION['user']['phone'] ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
@@ -803,7 +860,7 @@ $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
                                         </div>
                                         <div class="row">-->
                                         <div class="row">
-                                            <div class="col-auto">
+                                            <div class="col-auto mb-3">
                                                 <label for="form_personal_data_state_id">Estado</label>
                                                 <select id="form_personal_data_state_id" name="state_id"
                                                         class="form-control"
@@ -817,7 +874,7 @@ $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                 </select>
                                                 <span class="help-block text-danger"></span>
                                             </div>
-                                            <div class="col">
+                                            <div class="col mb-3">
                                                 <label for="form_personal_data_city_id">Cidade</label>
                                                 <select id="form_personal_data_city_id" name="city_id"
                                                         class="form-control">
@@ -832,7 +889,7 @@ $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="col">
+                                            <div class="col mb-3">
                                                 <label for="form_personal_data_neighborhood">Bairro</label>
                                                 <input type="text" id="form_personal_data_neighborhood"
                                                        name="neighborhood"
@@ -840,7 +897,7 @@ $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                        value="<?= $_SESSION['user']['neighborhood'] ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
-                                            <div class="col-12 col-md-4">
+                                            <div class="col-12 col-md-4 mb-3">
                                                 <label for="form_personal_data_zip_code">CEP (somente números)</label>
                                                 <input type="text" id="form_personal_data_zip_code" name="zip_code"
                                                        class="form-control zip_code"
@@ -1819,62 +1876,61 @@ $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><span id="welcome_username" class="text-primary uppercase">Planos</span>
+                    <h4 class="modal-title"><span id="title_plans" class="text-primary uppercase">PLANOS</span>
                     </h4>
                 </div>
                 <div class="modal-body">
-                    <p style="font-size: 18px;">Aqui você encontra:</p>
-                    <ul>
-                        <li>
-                            Profissionais das áreas da saúde e cuidados pessoais;
-                        </li>
-                    </ul>
-                    <ul>
-                        <li>
-                            Produtos de saúde;
-                        </li>
-                    </ul>
-                    <ul>
-                        <li>
-                            Cadastra plantões e encontra vagas de plantões;
-                        </li>
-                    </ul>
-                    <ul>
-                        <li>
-                            Cadastra vagas e encontra vagas de emprego;
-                        </li>
-                    </ul>
-                    <ul>
-                        <li>
-                            Encontra dicas de especialistas em saúde;
-                        </li>
-                    </ul>
-                    <ul>
-                        <li>
-                            Encontra cursos gratuitos;
-                        </li>
-                    </ul>
-                    <ul>
-                        <li>
-                            E muito mais.
-                        </li>
-                    </ul>
-                    <p style="font-size: 18px;">Para acessar os serviços, basta se cadastrar e entrar.</p>
-                </div>
-                <div class="modal-footer">
-                    <div class="row">
-                        <div class="col">
-                            <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                                    data-toggle="modal" data-target="#modal_register">Cadastre-se gratuitamente
-                            </button>
-                        </div>
-                        <div class="col">
-                            <button id="welcome_role" type="button" class="btn btn-default" data-dismiss="modal">
-                                Fechar
-                            </button>
-                            <br>
-                        </div>
-                    </div>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                        <tr>
+                            <th class="text-primary"><h4>Serviços</h4></th>
+                            <th class="text-center">Bronze (grátis)</th>
+                            <th class="text-center">Ouro (R$ <?= $investmentValue ?>)</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>Encontrar vagas de emprego</td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Encontrar cursos gratuitos</td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Receber solicitação de clientes</td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Encontrar plantões</td>
+                            <td></td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Enviar currículo para clientes</td>
+                            <td></td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                        </tr>
+                        </tbody>
+                        <tfooter>
+                            <tr>
+                                <td class="text-center" colspan="2">
+                                    <button id="welcome_role" type="button" class="btn btn-default"
+                                            data-dismiss="modal">
+                                        Fechar
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-primary btn-block text-nowrap"
+                                            onclick="contratarPlano();">Contratar
+                                    </button>
+                                </td>
+                            </tr>
+                        </tfooter>
+                    </table>
                 </div>
             </div>
         </div>
@@ -1884,7 +1940,7 @@ $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><span id="welcome_username" class="text-primary uppercase">Plano ouro</span>
+                    <h4 class="modal-title"><span id="title_plano_ouro" class="uppercase">PLANO OURO</span>
                     </h4>
                 </div>
                 <div class="modal-body">
@@ -1892,64 +1948,68 @@ $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
                     <form id="form_plano_ouro">
                         <div class="row">
                             <div class="col-12 col-lg-6">
-                                <label class="form-label">Selecione o seu valor/hora</label>
-                                <div class="input-group mb-3">
+                                <label for="average_value" class="form-label">Selecione o seu valor por hora</label>
+                                <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <label class="input-group-text" for="inputGroupSelect01">$</label>
+                                        <label class="input-group-text">R$</label>
                                     </div>
-                                    <select class="custom-select" id="inputGroupSelect01">
-                                        <option value="">selecione...</option>
+                                    <select id="average_value" class="form-control" autocomplete="off">
+                                        <option value="">Selecione...</option>
+                                        <?php for ($i = 10; $i <= 200; $i += 5): ?>
+                                            <option value="<?= $i ?>"><?= $i ?>,00</option>
+                                        <?php endfor; ?>
                                     </select>
                                 </div>
                             </div>
                             <div class="col-12 col-lg-6">
-                                <label class="form-label">Quantidade de horas/cliente</label>
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <label class="input-group-text" for="inputGroupSelect01">$</label>
-                                    </div>
-                                    <select class="custom-select" id="inputGroupSelect01">
-                                        <option value="">selecione...</option>
-                                    </select>
-                                </div>
+                                <label for="hours_per_month" class="form-label">Quantidade de horas/cliente</label>
+                                <select id="hours_per_month" class="form-control" autocomplete="off">
+                                    <option value="">Selecione...</option>
+                                    <option value="4">4 horas</option>
+                                    <option value="8">8 horas</option>
+                                    <option value="12">12 horas</option>
+                                    <option value="16">16 horas</option>
+                                    <option value="20">20 horas</option>
+                                    <option value="24">24 horas</option>
+                                </select>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-12 col-lg-6 offset-lg-3">
-                                <label class="form-label">Você ganha por cliente</label>
-                                <div class="input-group mb-3">
+                                <label for="monthly_revenue" class="form-label">Você ganha por cliente</label>
+                                <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <span class="input-group-text" id="basic-addon1">$</span>
+                                        <span class="input-group-text">R$</span>
                                     </div>
-                                    <input type="text" class="form-control" placeholder="Username" aria-label="Username"
-                                           aria-describedby="basic-addon1">
+                                    <input type="text" class="form-control" id="monthly_revenue"
+                                           autocomplete="off" readonly>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-12 col-lg-6 offset-lg-3">
                                 <label class="form-label">Você paga para divulgar apenas</label>
-                                <div class="input-group mb-3">
+                                <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <span class="input-group-text" id="basic-addon1">$</span>
+                                        <span class="input-group-text">R$</span>
                                     </div>
-                                    <input type="text" class="form-control" placeholder="Username" aria-label="Username"
-                                           aria-describedby="basic-addon1">
+                                    <label for="investment"></label>
+                                    <input type="text" id="investment" class="form-control money"
+                                           value="<?= $investmentValue ?>" autocomplete="off" readonly>
                                 </div>
                             </div>
                         </div>
                     </form>
                     <div class="text-center">
-                        <p style="font-size: 18px;">Com o que você ganha com apenas um cliente, você para sua
-                            mensalidade e
-                            ainda te sobra</p>
-                        <h3><strong>R$ <span id="sobra">0,00</span></strong></h3>
+                        <p style="font-size: 22px;">Com o que você ganha com apenas um cliente, você paga sua
+                            mensalidade e ainda te sobra</p>
+                        <h3><span id="individual_return_on_investment">R$ 0,00</span></h3>
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="row">
                         <div class="col">
-                            <button type="button" class="btn btn-primary text-nowrap" data-dismiss="modal">
+                            <button type="button" class="btn btn-primary text-nowrap" onclick="ativarPlano();">
                                 Ativar plano
                             </button>
                         </div>
@@ -3295,6 +3355,70 @@ $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
                     }
                 });
             }
+        }
+
+
+        function contratarPlano() {
+            $.ajax({
+                url: '<?= BASE_URL . 'Professional.php/hirePlan' ?>',
+                type: 'POST',
+                data: $('#form_planos').serialize(),
+                // beforeSend: function () {
+                //     $('#st2, #ct2').prop('disabled', true);
+                // },
+                success: function (json) {
+                    $('#modal_planos').modal('hide')
+                },
+                // complete: function () {
+                //     $('#st2, #ct2').prop('disabled', false);
+                // }
+            });
+        }
+
+
+        $('#average_value, #hours_per_month, #investment').on('change', function () {
+            let average_value = parseInt($('#average_value').val());
+            let hours_per_month = parseInt($('#hours_per_month').val());
+            let monthly_revenue = average_value * hours_per_month;
+            if (isNaN(monthly_revenue)) {
+                monthly_revenue = null;
+                $('#monthly_revenue').val('');
+            } else {
+                $('#monthly_revenue').val((monthly_revenue).toLocaleString('pt-BR', {
+                    'minimumFractionDigits': 2,
+                    'maximumFractionDigits': 2
+                }));
+            }
+
+            let investment = parseFloat($('#investment').val().replace('.', '').replace(',', '.'));
+            let individual_return_on_investment = Math.max(0, monthly_revenue - investment);
+            if (isNaN(individual_return_on_investment)) {
+                individual_return_on_investment = null;
+                $('#individual_return_on_investment').val('');
+            } else {
+                $('#individual_return_on_investment').html('R$ ' + (individual_return_on_investment).toLocaleString('pt-BR', {
+                    'minimumFractionDigits': 2,
+                    'maximumFractionDigits': 2
+                }));
+            }
+        });
+
+
+        function ativarPlano() {
+            $.ajax({
+                url: '<?= BASE_URL . 'Professional.php/activatePlan' ?>',
+                type: 'POST',
+                data: $('#form_plano_ouro').serialize(),
+                // beforeSend: function () {
+                //     $('#st2, #ct2').prop('disabled', true);
+                // },
+                success: function (json) {
+                    $('#modal_plano_ouro').modal('hide')
+                },
+                // complete: function () {
+                //     $('#st2, #ct2').prop('disabled', false);
+                // }
+            });
         }
 
     </script>

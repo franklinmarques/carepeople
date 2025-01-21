@@ -428,6 +428,19 @@ foreach ($professionalCoursesResult as $professionalCourseResult) {
     ];
 }
 
+
+$statement = $pdo->prepare("SELECT investment_value, investment_value_company  FROM tbl_settings WHERE id=1");
+$statement->execute();
+$result = $statement->fetch();
+$investmentValue = '';
+if (strlen($result['investment_value']) > 0) {
+    $investmentValue = number_format($result['investment_value'], 2, ',', '.');
+}
+$investmentValueCompany = '';
+if (strlen($result['investment_value_company']) > 0) {
+    $investmentValueCompany = number_format($result['investment_value_company'], 2, ',', '.');
+}
+
 ?>
 
     <style>
@@ -539,6 +552,13 @@ foreach ($professionalCoursesResult as $professionalCourseResult) {
             border-radius: 0;
         }
 
+        #title_plans,
+        #title_plano_ouro,
+        #individual_return_on_investment {
+            font-weight: bold;
+            color: <?= '#' . $color_front_end ?>;
+        }
+
         .checkbox-inline input[type="checkbox"], .radio-inline input[type="radio"] {
             margin: -10px 0 0 -20px;
         }
@@ -573,6 +593,12 @@ foreach ($professionalCoursesResult as $professionalCourseResult) {
                     <h4>Área do fornecedor</h4>
                 </div>
                 <div class="col-auto align-self-start text-right mb-2">
+                    <button type="button" class="btn btn-sm btn-primary" data-toggle="modal"
+                            data-target="#modal_planos">Planos
+                    </button>
+                    <button type="button" class="btn btn-sm btn-primary" data-toggle="modal"
+                            data-target="#modal_plano_ouro">$
+                    </button>
                     <button id="btn_delete_user_account" type="button"
                             class="btn btn-sm btn-danger"
                             onclick="delete_user_account();">Excluir conta
@@ -1670,6 +1696,181 @@ foreach ($professionalCoursesResult as $professionalCourseResult) {
         </div>
     </div>
 
+    <div id="modal_planos" class="modal fade" tabindex="-1" data-backdrop="static" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title"><span id="title_plans" class="text-primary uppercase">PLANOS</span>
+                    </h4>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                        <tr>
+                            <th class="text-primary"><h4>Serviços gratuitos</h4></th>
+                            <th class="text-center">Bronze (grátis)</th>
+                            <th class="text-center">Ouro (R$ <?= $investmentValue ?>)</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>Divulgação de produtos</td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Divulgação de serviços</td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Divulgação de plantões</td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Divulgação de vagas</td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                        </tr>
+                        <tr>
+                            <th role="row" colspan="3" class="text-primary"><h4>Serviços pagos</h4></th>
+                        </tr>
+                        <tr>
+                            <td>Receber solicitação de orçamento</td>
+                            <td></td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Divulgar produtos via e-mais</td>
+                            <td></td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Divulgar serviços via e-mais</td>
+                            <td></td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Divulgar banner na página inicial</td>
+                            <td></td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Divulgar empresa na página de busca</td>
+                            <td></td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                        </tr>
+                        </tbody>
+                        <tfooter>
+                            <tr>
+                                <td class="text-center" colspan="2">
+                                    <button id="welcome_role" type="button" class="btn btn-default"
+                                            data-dismiss="modal">
+                                        Fechar
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-primary btn-block text-nowrap"
+                                            onclick="contratarPlano();">Contratar
+                                    </button>
+                                </td>
+                            </tr>
+                        </tfooter>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal_plano_ouro" class="modal fade" tabindex="-1" data-backdrop="static" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title"><span id="title_plano_ouro" class="uppercase">PLANO OURO</span>
+                    </h4>
+                </div>
+                <div class="modal-body">
+                    <p style="font-size: 18px;" class="text-center">Veja quanto você ganha com esse plano</p>
+                    <form id="form_plano_ouro">
+                        <div class="row">
+                            <div class="col-12 col-lg-6">
+                                <label for="average_value" class="form-label">Valor médio de lucro/produto</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <label class="input-group-text">R$</label>
+                                    </div>
+                                    <select id="average_value" class="form-control" autocomplete="off">
+                                        <option value="">Selecione...</option>
+                                        <?php for ($i = 10; $i <= 200; $i += 5): ?>
+                                            <option value="<?= $i ?>"><?= $i ?>,00</option>
+                                        <?php endfor; ?>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <label for="hours_per_month" class="form-label">Produtos vendidos por semana</label>
+                                <select id="hours_per_month" class="form-control" autocomplete="off">
+                                    <option value="">Selecione...</option>
+                                    <option value="4">4 horas</option>
+                                    <option value="8">8 horas</option>
+                                    <option value="12">12 horas</option>
+                                    <option value="16">16 horas</option>
+                                    <option value="20">20 horas</option>
+                                    <option value="24">24 horas</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-lg-6 offset-lg-3">
+                                <label for="monthly_revenue" class="form-label">Você ganha com esses produtos</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">R$</span>
+                                    </div>
+                                    <input type="text" class="form-control" id="monthly_revenue"
+                                           autocomplete="off" readonly>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-lg-6 offset-lg-3">
+                                <label for="investment" class="form-label">Você paga por sua divulgação</label>
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" id="basic-addon1">R$</span>
+                                    </div>
+                                    <input type="text" id="investment" class="form-control money"
+                                           value="<?= $investmentValueCompany ?>" autocomplete="off" readonly>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="text-center">
+                        <p style="font-size: 22px;">Com o que você ganha com apenas um cliente, você paga sua
+                            mensalidade e ainda te sobra</p>
+                        <h3><span id="individual_return_on_investment">R$ 0,00</span></h3>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="col">
+                            <button type="button" class="btn btn-primary text-nowrap" onclick="ativarPlano();">
+                                Ativar plano
+                            </button>
+                        </div>
+                        <div class="col">
+                            <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">
+                                Fechar
+                            </button>
+                            <br>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 <?php require_once('scripts_js.php'); ?>
 
     <script src="<?= BASE_URL ?>js/jquery.inputmask.js"></script>
@@ -2477,6 +2678,70 @@ foreach ($professionalCoursesResult as $professionalCourseResult) {
             let ct = $('#ct2').val();
             let lc = $('#lc2').val();
             window.location.href = '<?= BASE_URL ?>' + 'search-exchange.php?kw=' + kw + '&st=' + st + '&ct=' + ct + '&lc=' + lc + '&p=1';
+        }
+
+
+        function contratarPlano() {
+            $.ajax({
+                url: '<?= BASE_URL . 'Company.php/hirePlan' ?>',
+                type: 'POST',
+                data: $('#form_planos').serialize(),
+                // beforeSend: function () {
+                //     $('#st2, #ct2').prop('disabled', true);
+                // },
+                success: function (json) {
+                    $('#modal_planos').modal('hide')
+                },
+                // complete: function () {
+                //     $('#st2, #ct2').prop('disabled', false);
+                // }
+            });
+        }
+
+
+        $('#average_value, #hours_per_month, #investment').on('change', function () {
+            let average_value = parseInt($('#average_value').val());
+            let hours_per_month = parseInt($('#hours_per_month').val());
+            let monthly_revenue = average_value * hours_per_month;
+            if (isNaN(monthly_revenue)) {
+                monthly_revenue = null;
+                $('#monthly_revenue').val('');
+            } else {
+                $('#monthly_revenue').val((monthly_revenue).toLocaleString('pt-BR', {
+                    'minimumFractionDigits': 2,
+                    'maximumFractionDigits': 2
+                }));
+            }
+
+            let investment = parseFloat($('#investment').val().replace('.', '').replace(',', '.'));
+            let individual_return_on_investment = Math.max(0, monthly_revenue - investment);
+            if (isNaN(individual_return_on_investment)) {
+                individual_return_on_investment = null;
+                $('#individual_return_on_investment').val('');
+            } else {
+                $('#individual_return_on_investment').html('R$ ' + (individual_return_on_investment).toLocaleString('pt-BR', {
+                    'minimumFractionDigits': 2,
+                    'maximumFractionDigits': 2
+                }));
+            }
+        });
+
+
+        function ativarPlano() {
+            $.ajax({
+                url: '<?= BASE_URL . 'Company.php/activatePlan' ?>',
+                type: 'POST',
+                data: $('#form_plano_ouro').serialize(),
+                // beforeSend: function () {
+                //     $('#st2, #ct2').prop('disabled', true);
+                // },
+                success: function (json) {
+                    $('#modal_plano_ouro').modal('hide')
+                },
+                // complete: function () {
+                //     $('#st2, #ct2').prop('disabled', false);
+                // }
+            });
         }
 
     </script>

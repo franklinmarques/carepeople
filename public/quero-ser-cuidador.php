@@ -102,9 +102,9 @@ if (strlen($result['investment_value_company']) > 0) {
     }
 
     .form-group label:not(.input-group-text) {
-            font-size: .9rem;
-            margin-bottom: .1rem;
-        }
+        font-size: .9rem;
+        margin-bottom: .1rem;
+    }
 
     .nav-tabs {
         border-bottom: 1px solid<?= '#' . $color_front_end ?>;
@@ -121,13 +121,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
     <!--<div class="row">
         <div class="col text-center">
-            <h5 class="d-block d-md-none" style="font-weight: bold; color: <?php /*= '#' . $color_front_end */?>;">Faça parte da
+            <h5 class="d-block d-md-none" style="font-weight: bold; color: <?php /*= '#' . $color_front_end */ ?>;">Faça parte da
                 CarePeople e conquiste novos clientes</h5>
-            <h2 class="d-none d-md-block" style="font-weight: bold; color: <?php /*= '#' . $color_front_end */?>;">Faça parte da
+            <h2 class="d-none d-md-block" style="font-weight: bold; color: <?php /*= '#' . $color_front_end */ ?>;">Faça parte da
                 CarePeople e conquiste novos clientes</h2>
         </div>
     </div>-->
-    
+
     <!--<div class="banner-slider"
         style="background-image: url(<?php /*echo BASE_URL; */ ?>assets/uploads/<?php /*echo $banner; */ ?>)">
         <div class="bg"></div>
@@ -147,7 +147,7 @@ if (strlen($result['investment_value_company']) > 0) {
             </div>
             <div class="col-12 col-sm text-right d-block d-md-none" id="btn_activate_your_plan">
                 <?php /*if ($userPage): */ ?>
-                <!--<a href="<?php /*= BASE_URL */?>pagamentos.php" class="btn btn-sm btn-danger">
+                <!--<a href="<?php /*= BASE_URL */ ?>pagamentos.php" class="btn btn-sm btn-danger">
                     Ative o seu plano
                 </a>-->
                 <?php /*endif; */ ?>
@@ -163,7 +163,7 @@ if (strlen($result['investment_value_company']) > 0) {
 
         <!--<div class="card">
             <div class="card-body">
-                <ul style="list-style-type: disc; color: <?php /*echo '#' . $color_front_end; */?>">
+                <ul style="list-style-type: disc; color: <?php /*echo '#' . $color_front_end; */ ?>">
                     <li>
                         <h6 class="card-title d-block d-md-none" style="font-weight: 600;"><strong>1</strong> Cadastre-se;</h6>
                         <h6 class="card-title d-none d-md-block" style="font-weight: 600;"><strong>Passo 1:</strong> Cadastre-se;</h6>
@@ -186,8 +186,10 @@ if (strlen($result['investment_value_company']) > 0) {
 
 
         <div class="card center-block">
-            <h4 id="i_want_to_be_a_caregiver_calc" class="text-center text-danger d-block d-md-none" style="font-weight: bold;">Calcule o<br>quanto você ganha com a CarePeople</h4>
-            <h4 id="i_want_to_be_a_caregiver_calc" class="text-center text-danger d-none d-md-block" style="font-weight: bold;">Calcule o quanto você ganha com a CarePeople</h4>
+            <h4 id="i_want_to_be_a_caregiver_calc" class="text-center text-danger d-block d-md-none"
+                style="font-weight: bold;">Calcule o<br>quanto você ganha com a CarePeople</h4>
+            <h4 id="i_want_to_be_a_caregiver_calc" class="text-center text-danger d-none d-md-block"
+                style="font-weight: bold;">Calcule o quanto você ganha com a CarePeople</h4>
 
             <!--<div class="text-center text-danger p0">
                 <h6 style="font-weight: bold;">(Selecione o seu perfil - Profissional ou Empresa)</h6>
@@ -206,7 +208,8 @@ if (strlen($result['investment_value_company']) > 0) {
                     </a>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <a class="nav-link<?= $cat == 'disclosure' ? ' active' : ''; ?> py-1" id="company-tab" data-toggle="tab"
+                    <a class="nav-link<?= $cat == 'disclosure' ? ' active' : ''; ?> py-1" id="company-tab"
+                       data-toggle="tab"
                        href="#company" role="tab" aria-controls="company" aria-selected="false">
                         <h6 class="d-block d-sm-none"><strong>Sou empresa</strong></h6>
                         <h4 class="d-none d-sm-block"><strong>Sou empresa</strong></h4>
@@ -290,6 +293,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text">R$</span>
                                             </div>
+                                            <label for="investment"></label>
                                             <input type="text" id="investment" class="form-control money"
                                                    value="<?= $investmentValue ?>" autocomplete="off" readonly>
                                         </div>
@@ -302,8 +306,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                 <div class="col-12 col-md-auto">
                                     <div class="form-group mb-0">
                                         <label id="i_want_to_be_a_caregiver_desc" for="individual_return_on_investment"
-                                               class="text-danger">COM O QUE VOCÊ LUCRA COM UM CLIENTE, VOCÊ PAGA SUA 
-                                               DIVULGAÇÃO DE UM MÊS E AINDA TE SOBRA...</label>
+                                               class="text-danger">COM O QUE VOCÊ LUCRA COM UM CLIENTE, VOCÊ PAGA SUA
+                                            DIVULGAÇÃO DE UM MÊS E AINDA TE SOBRA...</label>
                                     </div>
                                 </div>
                             </div>
@@ -403,6 +407,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text">R$</span>
                                             </div>
+                                            <label for="investment_2"></label>
                                             <input type="text" id="investment_2" class="form-control money"
                                                    value="<?= $investmentValueCompany ?>" autocomplete="off" readonly>
                                         </div>
@@ -416,7 +421,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     <div class="form-group mb-0">
                                         <label id="i_want_to_be_a_caregiver_desc_2"
                                                for="individual_return_on_investment_2" class="text-danger">COM O QUE
-                                            VOCÊ LUCRA COM ESSE PRODUTO, VOCÊ PAGA SUA DIVULGAÇÃO DE UM MÊS E 
+                                            VOCÊ LUCRA COM ESSE PRODUTO, VOCÊ PAGA SUA DIVULGAÇÃO DE UM MÊS E
                                             AINDA TE SOBRA...</label>
                                     </div>
                                 </div>
