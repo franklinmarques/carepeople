@@ -508,6 +508,9 @@ $advertisers = $q->fetchAll();
         max-height: 100px;
     }
 
+    #modal_view_profile .nav-link {
+        padding: .5rem .7rem;
+    }
 </style>
 
 <hr style="margin: 0; border: 1px solid <?= '#' . $color_front_end ?>">
@@ -997,8 +1000,7 @@ $advertisers = $q->fetchAll();
                 </button>
             </div>
             <div class="modal-body">
-                <div class="row d-none d-md-block">
-                    <div class="col">
+                <div class="d-none d-md-block">
                         <div class="row">
                             <div class="col">
                                 <div class="card h-100 mb-3 bg-transparent border-0 align-items-center">
@@ -1011,7 +1013,13 @@ $advertisers = $q->fetchAll();
                         </div>
                         <ul class="nav nav-tabs" id="myTab" role="tablist">
                             <li class="nav-item" role="presentation">
-                                <button class="nav-link active" id="nav_contact_tab" data-toggle="tab"
+                                <button class="nav-link active" id="nav_personal_data_tab" data-toggle="tab"
+                                        data-target="#nav_personal_data" type="button" role="tab"
+                                        aria-controls="nav_personal_data" aria-selected="true">Dados pessoais
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="nav_contact_tab" data-toggle="tab"
                                         data-target="#nav_contact" type="button" role="tab" aria-controls="nav_contact"
                                         aria-selected="true">Contato
                                 </button>
@@ -1040,7 +1048,7 @@ $advertisers = $q->fetchAll();
                                 <button class="nav-link" id="nav_experiences_tab" data-toggle="tab"
                                         data-target="#nav_experiences" type="button" role="tab"
                                         aria-controls="nav_experiences"
-                                        aria-selected="false">Experiência/Vivências
+                                        aria-selected="false">Vivências
                                 </button>
                             </li>
                             <li class="nav-item" role="presentation">
@@ -1052,11 +1060,53 @@ $advertisers = $q->fetchAll();
                             </li>
                         </ul>
                         <div class="tab-content" id="myTabContent">
-                            <div class="tab-pane fade show active" id="nav_contact" role="tabpanel"
+                            <div class="tab-pane fade show active" id="nav_personal_data" role="tabpanel"
+                                 aria-labelledby="nav_personal_data_tab">
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <span class="card-text"
+                                              style="word-break: break-all;">Registro profissional: <span
+                                                    id="profile_professional_registration"
+                                                    class="profile_input"></span>
+                                        </span>
+                                        <br>
+                                        <span class="card-text"
+                                              style="word-break: break-all;">Órgão regulamentador: <span
+                                                    id="profile_regulatory_body"
+                                                    class="profile_input"></span>
+                                        </span>
+                                        <br>
+                                        <span class="card-text" style="word-break: break-all;">Estado: <span
+                                                    id="profile_state"
+                                                    class="profile_input"></span>
+                                        </span>
+                                        <br>
+                                        <span class="card-text" style="word-break: break-all;">Cidade: <span
+                                                    id="profile_city"
+                                                    class="profile_input"></span>
+                                        </span>
+                                        <br>
+                                        <span class="card-text" style="word-break: break-all;">Bairro: <span
+                                                    id="profile_neighborhood"
+                                                    class="profile_input"></span>
+                                        </span>
+                                        <br>
+                                        <span class="card-text" style="word-break: break-all;">CEP: <span
+                                                    id="profile_zip_code"
+                                                    class="profile_input"></span>
+                                        </span>
+                                        <br>
+                                        <span class="card-text" style="word-break: break-all;">ID: <span
+                                                    id="profile_id" class="profile_input"></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="nav_contact" role="tabpanel"
                                  aria-labelledby="nav_contact_tab">
                                 <div class="card mb-3">
                                     <div class="card-body">
-                                <span class="card-text" style="word-break: break-all;">Telefone: <span
+                                <span class="card-text" style="word-break: break-all;">Telefone (WhatsApp): <span
                                             id="profile_phone_2"
                                             class="profile_input"></span>
                                 </span>
@@ -1138,7 +1188,6 @@ $advertisers = $q->fetchAll();
                                 </div>
                             </div>
                         </div>
-                    </div>
                 </div>
 
                 <div class="d-block d-md-none">
@@ -1151,6 +1200,47 @@ $advertisers = $q->fetchAll();
                                              class="card-img rounded-circle border img-fluid"
                                              alt="assets/uploads/no-photo.jpg"
                                              style="width: 10rem; height: 10rem; object-fit: cover; border-color: #17435E !important;">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-3 mb-3 d-md-none">
+                                    <div class="card h-100 rounded mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Dados pessoais</h5>
+                                            <span class="card-text" style="word-break: break-all;">Registro profissional: <span
+                                                    id="profile_professional_registration_2"
+                                                    class="profile_input"></span>
+                                            </span>
+                                            <br>
+                                            <span class="card-text" style="word-break: break-all;">Órgão regulamentador: <span
+                                                    id="profile_regulatory_body_2"
+                                                    class="profile_input"></span>
+                                            </span>
+                                            <br>
+                                            <span class="card-text" style="word-break: break-all;">Estado: <span
+                                                    id="profile_state_2"
+                                                    class="profile_input"></span>
+                                            </span>
+                                            <br>
+                                            <span class="card-text" style="word-break: break-all;">Cidade: <span
+                                                    id="profile_city_2"
+                                                    class="profile_input"></span>
+                                            </span>
+                                            <br>
+                                            <span class="card-text" style="word-break: break-all;">Bairro: <span
+                                                    id="profile_neighborhood_2"
+                                                    class="profile_input"></span>
+                                            </span>
+                                            <br>
+                                            <span class="card-text" style="word-break: break-all;">CEP: <span
+                                                    id="profile_zip_code_2"
+                                                    class="profile_input"></span>
+                                            </span>
+                                            <br>
+                                            <span class="card-text" style="word-break: break-all;">ID: <span
+                                                    id="profile_id_2"
+                                                    class="profile_input"></span>
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-3 d-none d-md-block">
@@ -1171,7 +1261,7 @@ $advertisers = $q->fetchAll();
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-12 col-md-3 d-md-none">
+                                <div class="col-12 col-md-3 mb-3 d-md-none">
                                     <div class="card h-100 rounded mb-3">
                                         <div class="card-body">
                                             <h5 class="card-title">Dados para contato</h5>
@@ -1189,7 +1279,7 @@ $advertisers = $q->fetchAll();
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-12 col-md-3">
+                                <div class="col-12 col-md-3 mb-3">
                                     <div class="card h-100 rounded mb-3">
                                         <div class="card-body">
                                             <h5 class="card-title">Preferências</h5>
@@ -1292,7 +1382,7 @@ $advertisers = $q->fetchAll();
                                 <div class="col-12">
                                     <div class="card rounded mb-3">
                                         <div class="card-body">
-                                            <h5 class="card-title">Experiência/Vivências</h5>
+                                            <h5 class="card-title">Vivências</h5>
                                             <p class="card-text profile_input" id="profile_experiences_2">Nossos entes
                                                 idosos merecem toda nossa atenção, carinho, cuidado e atenção.</p>
                                         </div>
@@ -1456,6 +1546,13 @@ $advertisers = $q->fetchAll();
                 // $('#profile_whatsapp, #profile_whatsapp_2').html(json.whatsapp);
                 $('#profile_phone, #profile_phone_2').html(json.phone);
                 $('#profile_email, #profile_email_2').html(json.email);
+                $('#profile_professional_registration, #profile_professional_registration_2').html(json.professional_registration);
+                $('#profile_regulatory_body, #profile_regulatory_body_2').html(json.regulatory_body);
+                $('#profile_city, #profile_city_2').html(json.city_name);
+                $('#profile_state, #profile_state_2').html(json.state_name);
+                $('#profile_neighborhood, #profile_neighborhood_2').html(json.neighborhood);
+                $('#profile_zip_code, #profile_zip_code_2').html(json.zip_code);
+                $('#profile_id, #profile_id_2').html(json.id);
 
                 if (json.restrictions) {
                     $('#profile_restrictions, #profile_restrictions_2').html(json.restrictions);

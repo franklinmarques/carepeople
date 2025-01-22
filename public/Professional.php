@@ -674,9 +674,13 @@ function getAvailableProfessional($pdo)
 {
     $arrUserId = [$_GET['id'] ?? null];
 
-    $statement = $pdo->prepare("SELECT name, photo, video, phone, email 
-                                FROM tbl_user
-                                WHERE id = ?");
+    $statement = $pdo->prepare("SELECT a.id, a.name, a.photo, a.video, a.phone, a.email,
+                                        a.professional_registration, a.regulatory_body, 
+                                        b.state_name, c.city_name, a.neighborhood, a.zip_code
+                                FROM tbl_user a
+                                LEFT JOIN tbl_states b ON b.state_id = a.state_id
+                                LEFT JOIN tbl_cities c ON c.city_id = a.city_id
+                                WHERE a.id = ?");
     $statement->execute($arrUserId);
     $data = $statement->fetch(PDO::FETCH_ASSOC);
     if (empty($data)) {

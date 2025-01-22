@@ -1709,7 +1709,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         <tr>
                             <th class="text-primary"><h4>Serviços gratuitos</h4></th>
                             <th class="text-center">Bronze (grátis)</th>
-                            <th class="text-center">Ouro (R$ <?= $investmentValue ?>)</th>
+                            <th class="text-center">Ouro (R$ <?= $investmentValueCompany ?>)</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -1812,18 +1812,15 @@ if (strlen($result['investment_value_company']) > 0) {
                                 <label for="hours_per_month" class="form-label">Produtos vendidos por semana</label>
                                 <select id="hours_per_month" class="form-control" autocomplete="off">
                                     <option value="">Selecione...</option>
-                                    <option value="4">4 horas</option>
-                                    <option value="8">8 horas</option>
-                                    <option value="12">12 horas</option>
-                                    <option value="16">16 horas</option>
-                                    <option value="20">20 horas</option>
-                                    <option value="24">24 horas</option>
+                                    <?php for ($i = 2; $i <= 20; $i += 2): ?>
+                                        <option value="<?= $i ?>"><?= $i ?></option>
+                                    <?php endfor; ?>
                                 </select>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-12 col-lg-6 offset-lg-3">
-                                <label for="monthly_revenue" class="form-label">Você ganha com esses produtos</label>
+                                <label for="monthly_revenue" class="form-label text-nowrap">Você ganha com esses produtos</label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text">R$</span>
