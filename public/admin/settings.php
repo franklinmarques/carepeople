@@ -6,7 +6,7 @@ require_once('header.php');
  * @var PDO $pdo
  */
 
-$success_message = $error_message = '';
+$success_message = $error_message = $ext = '';
 
 if (isset($_POST['form_logo'])) {
     $valid = 1;
@@ -30,10 +30,10 @@ if (isset($_POST['form_logo'])) {
         // removing the existing photo
         $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
         $statement->execute();
-        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-        foreach ($result as $row) {
-            $logo = $row['logo'];
-            @unlink('../assets/uploads/' . $logo);
+        $row = $statement->fetch(PDO::FETCH_ASSOC);
+        $logo = $row['logo'];
+        if (is_file('../assets/uploads/' . $logo)) {
+            unlink('../assets/uploads/' . $logo);
         }
 
         // updating the data
@@ -42,10 +42,9 @@ if (isset($_POST['form_logo'])) {
 
         // updating the database
         $statement = $pdo->prepare("UPDATE tbl_settings SET logo=? WHERE id=1");
-        $statement->execute(array($final_name));
+        $statement->execute([$final_name]);
 
         $success_message = 'Logo is updated successfully.';
-
     }
 }
 
@@ -71,10 +70,10 @@ if (isset($_POST['form_logo_admin'])) {
         // removing the existing photo
         $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
         $statement->execute();
-        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-        foreach ($result as $row) {
-            $logo_admin = $row['logo_admin'];
-            @unlink('../assets/uploads/' . $logo_admin);
+        $row = $statement->fetch(PDO::FETCH_ASSOC);
+        $logo_admin = $row['logo_admin'];
+        if (is_file('../assets/uploads/' . $logo_admin)) {
+            unlink('../assets/uploads/' . $logo_admin);
         }
 
         // updating the data
@@ -83,10 +82,9 @@ if (isset($_POST['form_logo_admin'])) {
 
         // updating the database
         $statement = $pdo->prepare("UPDATE tbl_settings SET logo_admin=? WHERE id=1");
-        $statement->execute(array($final_name));
+        $statement->execute([$final_name]);
 
         $success_message = 'Admin Logo is updated successfully.';
-
     }
 }
 
@@ -112,10 +110,10 @@ if (isset($_POST['form2'])) {
         // removing the existing photo
         $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
         $statement->execute();
-        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-        foreach ($result as $row) {
-            $favicon = $row['favicon'];
-            @unlink('../assets/uploads/' . $favicon);
+        $row = $statement->fetch(PDO::FETCH_ASSOC);
+        $favicon = $row['favicon'];
+        if (is_file('../assets/uploads/' . $favicon)) {
+            unlink('../assets/uploads/' . $favicon);
         }
 
         // updating the data
@@ -124,10 +122,9 @@ if (isset($_POST['form2'])) {
 
         // updating the database
         $statement = $pdo->prepare("UPDATE tbl_settings SET favicon=? WHERE id=1");
-        $statement->execute(array($final_name));
+        $statement->execute([$final_name]);
 
         $success_message = 'Favicon is updated successfully.';
-
     }
 }
 
@@ -155,10 +152,11 @@ if (isset($_POST['form_login_bg'])) {
         // removing the existing photo
         $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
         $statement->execute();
-        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-        foreach ($result as $row) {
-            $login_bg = $row['login_bg'];
-            @unlink('../assets/uploads/' . $login_bg);
+        $row = $statement->fetch(PDO::FETCH_ASSOC);
+        $login_bg = $row['login_bg'];
+        $favicon = $row['favicon'];
+        if (is_file('../assets/uploads/' . $login_bg)) {
+            unlink('../assets/uploads/' . $login_bg);
         }
 
         // updating the data
@@ -167,7 +165,7 @@ if (isset($_POST['form_login_bg'])) {
 
         // updating the database
         $statement = $pdo->prepare("UPDATE tbl_settings SET login_bg=? WHERE id=1");
-        $statement->execute(array($final_name));
+        $statement->execute([$final_name]);
 
         $success_message = 'Login Background is updated successfully.';
 
@@ -178,7 +176,7 @@ if (isset($_POST['form3'])) {
 
     // updating the database
     $statement = $pdo->prepare("UPDATE tbl_settings SET footer_copyright=?, contact_address=?, contact_email=?, contact_phone=?, contact_map_iframe=? WHERE id=1");
-    $statement->execute(array($_POST['footer_copyright'], $_POST['contact_address'], $_POST['contact_email'], $_POST['contact_phone'], $_POST['contact_map_iframe']));
+    $statement->execute([$_POST['footer_copyright'], $_POST['contact_address'], $_POST['contact_email'], $_POST['contact_phone'], $_POST['contact_map_iframe']]);
 
     $success_message = 'Footer and Contact settings is updated successfully.';
 
@@ -187,7 +185,7 @@ if (isset($_POST['form3'])) {
 if (isset($_POST['form4'])) {
     // updating the database
     $statement = $pdo->prepare("UPDATE tbl_settings SET receive_email=?, receive_email_subject=?,receive_email_thank_you_message=? WHERE id=1");
-    $statement->execute(array($_POST['receive_email'], $_POST['receive_email_subject'], $_POST['receive_email_thank_you_message']));
+    $statement->execute([$_POST['receive_email'], $_POST['receive_email_subject'], $_POST['receive_email_thank_you_message']]);
 
     $success_message = 'Contact form email settings is updated successfully.';
 }
@@ -196,14 +194,14 @@ if (isset($_POST['form4'])) {
 if (isset($_POST['form5'])) {
     // updating the database
     $statement = $pdo->prepare("UPDATE tbl_settings SET total_recent_news_footer=?, total_popular_news_footer=?, total_recent_news_sidebar=?, total_popular_news_sidebar=?, total_recent_news_home_page=? WHERE id=1");
-    $statement->execute(array($_POST['total_recent_news_footer'], $_POST['total_popular_news_footer'], $_POST['total_recent_news_sidebar'], $_POST['total_popular_news_sidebar'], $_POST['total_recent_news_home_page']));
+    $statement->execute([$_POST['total_recent_news_footer'], $_POST['total_popular_news_footer'], $_POST['total_recent_news_sidebar'], $_POST['total_popular_news_sidebar'], $_POST['total_recent_news_home_page']]);
 
     $success_message = 'Sidebar settings is updated successfully.';
 }
 
 if (isset($_POST['form_option'])) {
     $statement = $pdo->prepare("UPDATE tbl_settings SET affiliate_id=?, how_many_result_per_page=?, default_location=? WHERE id=1");
-    $statement->execute(array($_POST['affiliate_id'], $_POST['how_many_result_per_page'], $_POST['default_location']));
+    $statement->execute([$_POST['affiliate_id'], $_POST['how_many_result_per_page'], $_POST['default_location']]);
 
     $success_message = 'Site Option is updated successfully.';
 }
@@ -228,10 +226,10 @@ if (isset($_POST['form6'])) {
         // removing the existing photo
         $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
         $statement->execute();
-        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-        foreach ($result as $row) {
-            $backgroundMusic = $row['background_music'];
-            @unlink('../assets/uploads/' . $backgroundMusic);
+        $row = $statement->fetch(PDO::FETCH_ASSOC);
+        $backgroundMusic = $row['background_music'];
+        if (is_file('../assets/uploads/' . $backgroundMusic)) {
+            unlink('../assets/uploads/' . $backgroundMusic);
         }
 
         // updating the data
@@ -243,7 +241,7 @@ if (isset($_POST['form6'])) {
         }
 
         $statement = $pdo->prepare("UPDATE tbl_settings SET meta_title_home=?, meta_keyword_home=?, meta_description_home=?,portal_mission=?, investment_value=?, investment_value_company=?,background_music=?  WHERE id=1");
-        $statement->execute(array($_POST['meta_title_home'], $_POST['meta_keyword_home'], $_POST['meta_description_home'], $_POST['portal_mission'], $_POST['investment_value'], $_POST['investment_value_company'], $final_name));
+        $statement->execute([$_POST['meta_title_home'], $_POST['meta_keyword_home'], $_POST['meta_description_home'], $_POST['portal_mission'], $_POST['investment_value'], $_POST['investment_value_company'], $final_name]);
 
         $success_message = 'Home Meta settings is updated successfully.';
     }
@@ -251,42 +249,42 @@ if (isset($_POST['form6'])) {
 
 if (isset($_POST['form_what_we_do'])) {
     $statement = $pdo->prepare("UPDATE tbl_settings SET what_we_do_title=?, what_we_do_title_2=?, what_we_do_status=? WHERE id=1");
-    $statement->execute(array($_POST['what_we_do_title'], $_POST['what_we_do_title_2'], $_POST['what_we_do_status']));
+    $statement->execute([$_POST['what_we_do_title'], $_POST['what_we_do_title_2'], $_POST['what_we_do_status']]);
 
     $success_message = 'What We Do Section is updated successfully.';
 }
 
 if (isset($_POST['form_job_by_company'])) {
     $statement = $pdo->prepare("UPDATE tbl_settings SET job_by_company_title=?, job_by_company_status=? WHERE id=1");
-    $statement->execute(array($_POST['job_by_company_title'], $_POST['job_by_company_status']));
+    $statement->execute([$_POST['job_by_company_title'], $_POST['job_by_company_status']]);
 
     $success_message = 'Job by Company Section is updated successfully.';
 }
 
 if (isset($_POST['form_job_by_category'])) {
     $statement = $pdo->prepare("UPDATE tbl_settings SET job_by_category_title=?, job_by_category_status=? WHERE id=1");
-    $statement->execute(array($_POST['job_by_category_title'], $_POST['job_by_category_status']));
+    $statement->execute([$_POST['job_by_category_title'], $_POST['job_by_category_status']]);
 
     $success_message = 'Job by Category Section is updated successfully.';
 }
 
 if (isset($_POST['form_latest_news'])) {
     $statement = $pdo->prepare("UPDATE tbl_settings SET latest_news_title=?, latest_news_status=? WHERE id=1");
-    $statement->execute(array($_POST['latest_news_title'], $_POST['latest_news_status']));
+    $statement->execute([$_POST['latest_news_title'], $_POST['latest_news_status']]);
 
     $success_message = 'Latest News Section is updated successfully.';
 }
 
 if (isset($_POST['form_partner'])) {
     $statement = $pdo->prepare("UPDATE tbl_settings SET partner_title=?, partner_status=? WHERE id=1");
-    $statement->execute(array($_POST['partner_title'], $_POST['partner_status']));
+    $statement->execute([$_POST['partner_title'], $_POST['partner_status']]);
 
     $success_message = 'Partner Section is updated successfully.';
 }
 
 if (isset($_POST['form_top'])) {
     $statement = $pdo->prepare("UPDATE tbl_settings SET top_bar_phone=?, top_bar_email=? WHERE id=1");
-    $statement->execute(array($_POST['top_bar_phone'], $_POST['top_bar_email']));
+    $statement->execute([$_POST['top_bar_phone'], $_POST['top_bar_email']]);
 
     $success_message = 'Top Section is updated successfully.';
 }
@@ -350,15 +348,14 @@ if (isset($_POST['form6_1'])) {
 
     if ($valid == 1) {
 
-
         if ($path != '') {
             // removing the existing photo
             $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
             $statement->execute();
-            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-            foreach ($result as $row) {
-                $search_photo = $row['search_photo'];
-                @unlink('../assets/uploads/' . $search_photo);
+            $row = $statement->fetch(PDO::FETCH_ASSOC);
+            $search_photo = $row['search_photo'];
+            if (is_file('../assets/uploads/' . $search_photo)) {
+                unlink('../assets/uploads/' . $search_photo);
             }
 
             // updating the data
@@ -367,21 +364,21 @@ if (isset($_POST['form6_1'])) {
 
             // updating the database
             $statement = $pdo->prepare("UPDATE tbl_settings SET search_title=?, search_transition=?, search_photo=?, duration_photo=? WHERE id=1");
-            $statement->execute(array($_POST['search_title'], $_POST['search_transition'], $final_name, $_POST['duration_photo']));
+            $statement->execute([$_POST['search_title'], $_POST['search_transition'], $final_name, $_POST['duration_photo']]);
         } else {
             // updating the database
             $statement = $pdo->prepare("UPDATE tbl_settings SET search_title=?, search_transition=?, duration_photo=? WHERE id=1");
-            $statement->execute(array($_POST['search_title'], $_POST['search_transition'], $_POST['duration_photo']));
+            $statement->execute([$_POST['search_title'], $_POST['search_transition'], $_POST['duration_photo']]);
         }
 
         if ($path2 != '') {
             // removing the existing second photo
             $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
             $statement->execute();
-            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-            foreach ($result as $row) {
-                $search_second_photo = $row['search_second_photo'];
-                @unlink('../assets/uploads/' . $search_second_photo);
+            $row = $statement->fetch(PDO::FETCH_ASSOC);
+            $search_second_photo = $row['search_second_photo'];
+            if (is_file('../assets/uploads/' . $search_second_photo)) {
+                unlink('../assets/uploads/' . $search_second_photo);
             }
 
             // updating the data
@@ -397,10 +394,10 @@ if (isset($_POST['form6_1'])) {
             // removing the existing third photo
             $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
             $statement->execute();
-            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-            foreach ($result as $row) {
-                $search_third_photo = $row['search_third_photo'];
-                @unlink('../assets/uploads/' . $search_third_photo);
+            $row = $statement->fetch(PDO::FETCH_ASSOC);
+            $search_third_photo = $row['search_third_photo'];
+            if (is_file('../assets/uploads/' . $search_third_photo)) {
+                unlink('../assets/uploads/' . $search_third_photo);
             }
 
             // updating the data
@@ -416,10 +413,10 @@ if (isset($_POST['form6_1'])) {
             // removing the existing third photo
             $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
             $statement->execute();
-            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-            foreach ($result as $row) {
-                $search_background_image = $row['search_background_image'];
-                @unlink('../assets/uploads/' . $search_background_image);
+            $row = $statement->fetch(PDO::FETCH_ASSOC);
+            $search_background_image = $row['search_background_image'];
+            if (is_file('../assets/uploads/' . $search_background_image)) {
+                unlink('../assets/uploads/' . $search_background_image);
             }
 
             // updating the data
@@ -464,10 +461,10 @@ if (isset($_POST['form_testimonial'])) {
             // removing the existing photo
             $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
             $statement->execute();
-            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-            foreach ($result as $row) {
-                $testimonial_photo = $row['testimonial_photo'];
-                @unlink('../assets/uploads/' . $testimonial_photo);
+            $row = $statement->fetch(PDO::FETCH_ASSOC);
+            $testimonial_photo = $row['testimonial_photo'];
+            if (is_file('../assets/uploads/' . $testimonial_photo)) {
+                unlink('../assets/uploads/' . $testimonial_photo);
             }
 
             // updating the data
@@ -476,12 +473,12 @@ if (isset($_POST['form_testimonial'])) {
 
             // updating the database
             $statement = $pdo->prepare("UPDATE tbl_settings SET testimonial_title=?,testimonial_photo=?,testimonial_status=? WHERE id=1");
-            $statement->execute(array($_POST['testimonial_title'], $final_name, $_POST['testimonial_status']));
+            $statement->execute([$_POST['testimonial_title'], $final_name, $_POST['testimonial_status']]);
 
         } else {
             // updating the database
             $statement = $pdo->prepare("UPDATE tbl_settings SET testimonial_title=?,testimonial_status=? WHERE id=1");
-            $statement->execute(array($_POST['testimonial_title'], $_POST['testimonial_status']));
+            $statement->execute([$_POST['testimonial_title'], $_POST['testimonial_status']]);
         }
 
         $success_message = 'Testimonial Data is updated successfully.';
@@ -512,10 +509,10 @@ if (isset($_POST['form_newsletter'])) {
             // removing the existing photo
             $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
             $statement->execute();
-            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-            foreach ($result as $row) {
-                $newsletter_photo = $row['newsletter_photo'];
-                @unlink('../assets/uploads/' . $newsletter_photo);
+            $row = $statement->fetch(PDO::FETCH_ASSOC);
+            $newsletter_photo = $row['newsletter_photo'];
+            if (is_file('../assets/uploads/' . $newsletter_photo)) {
+                unlink('../assets/uploads/' . $newsletter_photo);
             }
 
             // updating the data
@@ -524,12 +521,12 @@ if (isset($_POST['form_newsletter'])) {
 
             // updating the database
             $statement = $pdo->prepare("UPDATE tbl_settings SET newsletter_title=?,newsletter_text=?,newsletter_photo=?,newsletter_status=? WHERE id=1");
-            $statement->execute(array($_POST['newsletter_title'], $_POST['newsletter_text'], $final_name, $_POST['newsletter_status']));
+            $statement->execute([$_POST['newsletter_title'], $_POST['newsletter_text'], $final_name, $_POST['newsletter_status']]);
 
         } else {
             // updating the database
             $statement = $pdo->prepare("UPDATE tbl_settings SET newsletter_title=?,newsletter_text=?,newsletter_status=? WHERE id=1");
-            $statement->execute(array($_POST['newsletter_title'], $_POST['newsletter_text'], $_POST['newsletter_status']));
+            $statement->execute([$_POST['newsletter_title'], $_POST['newsletter_text'], $_POST['newsletter_status']]);
         }
 
         $success_message = 'Newsletter Data is updated successfully.';
@@ -560,10 +557,10 @@ if (isset($_POST['form_banner_service'])) {
         // removing the existing photo
         $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
         $statement->execute();
-        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-        foreach ($result as $row) {
-            $banner_service = $row['banner_service'];
-            @unlink('../assets/uploads/' . $banner_service);
+        $row = $statement->fetch(PDO::FETCH_ASSOC);
+        $banner_service = $row['banner_service'];
+        if (is_file('../assets/uploads/' . $banner_service)) {
+            unlink('../assets/uploads/' . $banner_service);
         }
 
         // updating the data
@@ -572,31 +569,28 @@ if (isset($_POST['form_banner_service'])) {
 
         // updating the database
         $statement = $pdo->prepare("UPDATE tbl_settings SET banner_service=? WHERE id=1");
-        $statement->execute(array($final_name));
+        $statement->execute([$final_name]);
 
         $success_message = 'Service Page Banner is updated successfully.';
 
     }
 }
 
-
 if (isset($_POST['form_color'])) {
     // updating the database
     $statement = $pdo->prepare("UPDATE tbl_settings SET color_front_end=?, color_back_end=? WHERE id=1");
-    $statement->execute(array($_POST['color_front_end'], $_POST['color_back_end']));
+    $statement->execute([$_POST['color_front_end'], $_POST['color_back_end']]);
 
     $success_message = 'Color settings is updated successfully.';
 }
 
-
 if (isset($_POST['form_search_result_page'])) {
     // updating the database
     $statement = $pdo->prepare("UPDATE tbl_settings SET meta_title_search_result_page=?, meta_keyword_search_result_page=?, meta_description_search_result_page=? WHERE id=1");
-    $statement->execute(array($_POST['meta_title_search_result_page'], $_POST['meta_keyword_search_result_page'], $_POST['meta_description_search_result_page']));
+    $statement->execute([$_POST['meta_title_search_result_page'], $_POST['meta_keyword_search_result_page'], $_POST['meta_description_search_result_page']]);
 
     $success_message = 'Search Result Page settings is updated successfully.';
 }
-
 
 $formDeletePhoto = [
     'form_delete_photo_logo',
@@ -618,12 +612,12 @@ foreach ($formDeletePhoto as $row) {
             $photo = 'photo';
         }
 
-        $statement = $pdo->prepare("SELECT {$photo} AS delete_photo FROM tbl_settings WHERE id=1");
+        $statement = $pdo->prepare("SELECT $photo AS delete_photo FROM tbl_settings WHERE id=1");
         $statement->execute();
-        $result = $statement->fetchAll();
-        foreach ($result as $row2) {
-            $deletePhoto = $row2['delete_photo'];
-            @unlink('../assets/uploads/' . $deletePhoto);
+        $row2 = $statement->fetch();
+        $deletePhoto = $row2['delete_photo'];
+        if (is_file('../assets/uploads/' . $deletePhoto)) {
+            unlink('../assets/uploads/' . $deletePhoto);
         }
 
         $statement = $pdo->prepare("UPDATE tbl_settings SET {$photo}=null WHERE id=1");
@@ -633,212 +627,94 @@ foreach ($formDeletePhoto as $row) {
     }
 }
 
+$statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+$statement->execute();
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+
+$logo = $row['logo'] ?? '';
+$logo_admin = $row['logo_admin'] ?? '';
+$favicon = $row['favicon'] ?? '';
+$login_bg = $row['login_bg'] ?? '';
+$footer_about = $row['footer_about'] ?? '';
+$footer_copyright = $row['footer_copyright'] ?? '';
+$contact_address = $row['contact_address'] ?? '';
+$contact_email = $row['contact_email'] ?? '';
+$contact_phone = $row['contact_phone'] ?? '';
+$contact_map_iframe = $row['contact_map_iframe'] ?? '';
+$receive_email = $row['receive_email'] ?? '';
+$receive_email_subject = $row['receive_email_subject'] ?? '';
+$receive_email_thank_you_message = $row['receive_email_thank_you_message'] ?? '';
+$total_recent_news_footer = $row['total_recent_news_footer'] ?? '';
+$total_popular_news_footer = $row['total_popular_news_footer'] ?? '';
+$total_recent_news_sidebar = $row['total_recent_news_sidebar'] ?? '';
+$total_popular_news_sidebar = $row['total_popular_news_sidebar'] ?? '';
+$total_recent_news_home_page = $row['total_recent_news_home_page'] ?? '';
+$meta_title_home = $row['meta_title_home'] ?? '';
+$meta_keyword_home = $row['meta_keyword_home'] ?? '';
+$meta_description_home = $row['meta_description_home'] ?? '';
+$portal_mission = $row['portal_mission'] ?? '';
+$investment_value = str_replace('.', ',', $row['investment_value']) ?? '';
+$investment_value_company = str_replace('.', ',', $row['investment_value_company']) ?? '';
+$background_music = $row['background_music'] ?? '';
+$banner_service = $row['banner_service'] ?? '';
+$search_title = $row['search_title'] ?? '';
+$search_transition = $row['search_transition'] ?? '';
+$search_photo = $row['search_photo'] ?? '';
+$duration_photo = $row['duration_photo'] ?? '';
+$search_second_photo = $row['search_second_photo'] ?? '';
+$duration_second_photo = $row['duration_second_photo'] ?? '';
+$search_third_photo = $row['search_third_photo'] ?? '';
+$search_background_image = $row['search_background_image'] ?? '';
+$enable_background_image = $row['enable_background_image'] ?? '';
+$duration_third_photo = $row['duration_third_photo'] ?? '';
+$testimonial_title = $row['testimonial_title'] ?? '';
+$testimonial_photo = $row['testimonial_photo'] ?? '';
+$testimonial_status = $row['testimonial_status'] ?? '';
+$newsletter_title = $row['newsletter_title'] ?? '';
+$newsletter_text = $row['newsletter_text'] ?? '';
+$newsletter_photo = $row['newsletter_photo'] ?? '';
+$newsletter_status = $row['newsletter_status'] ?? '';
+$affiliate_id = $row['affiliate_id'] ?? '';
+$how_many_result_per_page = $row['how_many_result_per_page'] ?? '';
+$default_location = $row['default_location'] ?? '';
+$what_we_do_title = $row['what_we_do_title'] ?? '';
+$what_we_do_title_2 = $row['what_we_do_title_2'] ?? '';
+$what_we_do_status = $row['what_we_do_status'] ?? '';
+$job_by_company_title = $row['job_by_company_title'] ?? '';
+$job_by_company_status = $row['job_by_company_status'] ?? '';
+$job_by_category_title = $row['job_by_category_title'] ?? '';
+$job_by_category_status = $row['job_by_category_status'] ?? '';
+$latest_news_title = $row['latest_news_title'] ?? '';
+$latest_news_status = $row['latest_news_status'] ?? '';
+$partner_title = $row['partner_title'] ?? '';
+$partner_status = $row['partner_status'] ?? '';
+$color_front_end = $row['color_front_end'] ?? '';
+$color_back_end = $row['color_back_end'] ?? '';
+$meta_title_search_result_page = $row['meta_title_search_result_page'] ?? '';
+$meta_keyword_search_result_page = $row['meta_keyword_search_result_page'] ?? '';
+$meta_description_search_result_page = $row['meta_description_search_result_page'] ?? '';
+$top_bar_phone = $row['top_bar_phone'] ?? '';
+$top_bar_email = $row['top_bar_email'] ?? '';
 
 ?>
-
     <section class="content-header">
         <div class="content-header-left">
             <h1>Settings</h1>
         </div>
     </section>
 
-<?php
-$statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
-$statement->execute();
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $logo = $row['logo'];
-    $logo_admin = $row['logo_admin'];
-    $favicon = $row['favicon'];
-    $login_bg = $row['login_bg'];
-    $footer_about = $row['footer_about'];
-    $footer_copyright = $row['footer_copyright'];
-    $contact_address = $row['contact_address'];
-    $contact_email = $row['contact_email'];
-    $contact_phone = $row['contact_phone'];
-    $contact_map_iframe = $row['contact_map_iframe'];
-    $receive_email = $row['receive_email'];
-    $receive_email_subject = $row['receive_email_subject'];
-    $receive_email_thank_you_message = $row['receive_email_thank_you_message'];
-    $total_recent_news_footer = $row['total_recent_news_footer'];
-    $total_popular_news_footer = $row['total_popular_news_footer'];
-    $total_recent_news_sidebar = $row['total_recent_news_sidebar'];
-    $total_popular_news_sidebar = $row['total_popular_news_sidebar'];
-    $total_recent_news_home_page = $row['total_recent_news_home_page'];
-    $meta_title_home = $row['meta_title_home'];
-    $meta_keyword_home = $row['meta_keyword_home'];
-    $meta_description_home = $row['meta_description_home'];
-    $portal_mission = $row['portal_mission'];
-    $investment_value = str_replace('.', ',', $row['investment_value']);
-    $investment_value_company = str_replace('.', ',', $row['investment_value_company']);
-    $background_music = $row['background_music'];
-    $banner_service = $row['banner_service'];
-    $search_title = $row['search_title'];
-    $search_transition = $row['search_transition'];
-    $search_photo = $row['search_photo'];
-    $duration_photo = $row['duration_photo'];
-    $search_second_photo = $row['search_second_photo'];
-    $duration_second_photo = $row['duration_second_photo'];
-    $search_third_photo = $row['search_third_photo'];
-    $search_background_image = $row['search_background_image'];
-    $enable_background_image = $row['enable_background_image'];
-    $duration_third_photo = $row['duration_third_photo'];
-    $testimonial_title = $row['testimonial_title'];
-    $testimonial_photo = $row['testimonial_photo'];
-    $testimonial_status = $row['testimonial_status'];
-    $newsletter_title = $row['newsletter_title'];
-    $newsletter_text = $row['newsletter_text'];
-    $newsletter_photo = $row['newsletter_photo'];
-    $newsletter_status = $row['newsletter_status'];
-    $affiliate_id = $row['affiliate_id'];
-    $how_many_result_per_page = $row['how_many_result_per_page'];
-    $default_location = $row['default_location'];
-    $what_we_do_title = $row['what_we_do_title'];
-    $what_we_do_title_2 = $row['what_we_do_title_2'];
-    $what_we_do_status = $row['what_we_do_status'];
-    $job_by_company_title = $row['job_by_company_title'];
-    $job_by_company_status = $row['job_by_company_status'];
-    $job_by_category_title = $row['job_by_category_title'];
-    $job_by_category_status = $row['job_by_category_status'];
-    $latest_news_title = $row['latest_news_title'];
-    $latest_news_status = $row['latest_news_status'];
-    $partner_title = $row['partner_title'];
-    $partner_status = $row['partner_status'];
-    $color_front_end = $row['color_front_end'];
-    $color_back_end = $row['color_back_end'];
-    $meta_title_search_result_page = $row['meta_title_search_result_page'];
-    $meta_keyword_search_result_page = $row['meta_keyword_search_result_page'];
-    $meta_description_search_result_page = $row['meta_description_search_result_page'];
-    $top_bar_phone = $row['top_bar_phone'];
-    $top_bar_email = $row['top_bar_email'];
-}
-
-/*$transitions = [
-    'Attention Seekers' => [
-        'bounce' => 'bounce',
-        'flash' => 'flash',
-        'pulse' => 'pulse',
-        'rubberBand' => 'rubberBand',
-        'shake' => 'shake',
-        'swing' => 'swing',
-        'tada' => 'tada',
-        'wobble' => 'wobble',
-        'jello' => 'jello',
-        'heartBeat' => 'heartBeat'
-    ],
-    'Bouncing Entrances' => [
-        'bounceIn' => 'bounceIn',
-        'bounceInDown' => 'bounceInDown',
-        'bounceInLeft' => 'bounceInLeft',
-        'bounceInRight' => 'bounceInRight',
-        'bounceInUp' => 'bounceInUp'
-    ],
-    'Bouncing Exits' => [
-        'bounceOut' => 'bounceOut',
-        'bounceOutDown' => 'bounceOutDown',
-        'bounceOutLeft' => 'bounceOutLeft',
-        'bounceOutRight' => 'bounceOutRight',
-        'bounceOutUp' => 'bounceOutUp'
-    ],
-    'Fading Entrances' => [
-        'fadeIn' => 'fadeIn',
-        'fadeInDown' => 'fadeInDown',
-        'fadeInDownBig' => 'fadeInDownBig',
-        'fadeInLeft' => 'fadeInLeft',
-        'fadeInLeftBig' => 'fadeInLeftBig',
-        'fadeInRight' => 'fadeInRight',
-        'fadeInRightBig' => 'fadeInRightBig',
-        'fadeInUp' => 'fadeInUp',
-        'fadeInUpBig' => 'fadeInUpBig'
-    ],
-    'Fading Exits' => [
-        'fadeOut' => 'fadeOut',
-        'fadeOutDown' => 'fadeOutDown',
-        'fadeOutDownBig' => 'fadeOutDownBig',
-        'fadeOutLeft' => 'fadeOutLeft',
-        'fadeOutLeftBig' => 'fadeOutLeftBig',
-        'fadeOutRight' => 'fadeOutRight',
-        'fadeOutRightBig' => 'fadeOutRightBig',
-        'fadeOutUp' => 'fadeOutUp',
-        'fadeOutUpBig' => 'fadeOutUpBig'
-    ],
-    'Flippers' => [
-        'flip' => 'flip',
-        'flipInX' => 'flipInX',
-        'flipInY' => 'flipInY',
-        'flipOutX' => 'flipOutX',
-        'flipOutY' => 'flipOutY'
-    ],
-    'Lightspeed' => [
-        'lightSpeedIn' => 'lightSpeedIn',
-        'lightSpeedOut' => 'lightSpeedOut'
-    ],
-    'Rotating Entrances' => [
-        'rotateIn' => 'rotateIn',
-        'rotateInDownLeft' => 'rotateInDownLeft',
-        'rotateInDownRight' => 'rotateInDownRight',
-        'rotateInUpLeft' => 'rotateInUpLeft',
-        'rotateInUpRight' => 'rotateInUpRight'
-    ],
-    'Rotating Exits' => [
-        'rotateOut' => 'rotateOut',
-        'rotateOutDownLeft' => 'rotateOutDownLeft',
-        'rotateOutDownRight' => 'rotateOutDownRight',
-        'rotateOutUpLeft' => 'rotateOutUpLeft',
-        'rotateOutUpRight' => 'rotateOutUpRight'
-    ],
-    'Sliding Entrances' => [
-        'slideInUp' => 'slideInUp',
-        'slideInDown' => 'slideInDown',
-        'slideInLeft' => 'slideInLeft',
-        'slideInRight' => 'slideInRight'
-    ],
-    'Sliding Exits' => [
-        'slideOutUp' => 'slideOutUp',
-        'slideOutDown' => 'slideOutDown',
-        'slideOutLeft' => 'slideOutLeft',
-        'slideOutRight' => 'slideOutRight'
-    ],
-    'Zoom Entrances' => [
-        'zoomIn' => 'zoomIn',
-        'zoomInDown' => 'zoomInDown',
-        'zoomInLeft' => 'zoomInLeft',
-        'zoomInRight' => 'zoomInRight',
-        'zoomInUp' => 'zoomInUp'
-    ],
-    'Zoom Exits' => [
-        'zoomOut' => 'zoomOut',
-        'zoomOutDown' => 'zoomOutDown',
-        'zoomOutLeft' => 'zoomOutLeft',
-        'zoomOutRight' => 'zoomOutRight',
-        'zoomOutUp' => 'zoomOutUp'
-    ],
-    'Specials' => [
-        'hinge' => 'hinge',
-        'jackInTheBox' => 'jackInTheBox',
-        'rollIn' => 'rollIn',
-        'rollOut' => 'rollOut'
-    ]
-];*/
-?>
-
-
     <section class="content" style="min-height:auto;margin-bottom: -30px;">
         <div class="row">
             <div class="col">
                 <?php if ($error_message): ?>
                     <div class="callout callout-danger">
-
-                        <p>
-                            <?php echo $error_message; ?>
-                        </p>
+                        <p><?= $error_message ?></p>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($success_message): ?>
                     <div class="callout callout-success">
-
-                        <p><?php echo $success_message; ?></p>
+                        <p><?= $success_message ?></p>
                     </div>
                 <?php endif; ?>
             </div>
@@ -877,17 +753,21 @@ foreach ($result as $row) {
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Photo</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
-                                                <img src="../assets/uploads/<?php echo $logo; ?>" class="existing-photo"
-                                                     style="height:80px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
+                                                <?php if (is_file('../assets/uploads/' . $logo)) : ?>
+                                                    <img src="../assets/uploads/<?= $logo ?>" class="existing-photo"
+                                                         style="height: 80px;" alt="">
+                                                <?php else: ?>
+                                                    <img src="../assets/uploads/no-photo.jpg" style="height: 80px;"
+                                                         alt="">
+                                                <?php endif; ?>
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <div class="col offset-2">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                        name="form_delete_photo_logo" <?= strlen($logo ?? '') > 0 ? '' : 'disabled'; ?>>
-                                                    Delete
-                                                    existing photo
+                                                        name="form_delete_photo_logo"<?= strlen($logo) > 0 ? '' : ' disabled'; ?>>
+                                                    Delete existing photo
                                                 </button>
                                             </div>
                                         </div>
@@ -920,16 +800,20 @@ foreach ($result as $row) {
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Photo</strong></label>
                                             <div class="col-sm-6" style="padding-top:6px;background: #f2f2f2;">
-                                                <img src="../assets/uploads/<?php echo $logo_admin; ?>"
-                                                     class="existing-photo" style="height:80px;">
+                                                <?php if (is_file('../assets/uploads/' . $logo_admin)) : ?>
+                                                    <img src="../assets/uploads/<?= $logo_admin ?>"
+                                                         class="existing-photo" style="height: 80px;" alt="">
+                                                <?php else: ?>
+                                                    <img src="../assets/uploads/no-photo.jpg" style="height: 80px;"
+                                                         alt="">
+                                                <?php endif; ?>
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <div class="col offset-2">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                        name="form_delete_photo_logo_admin" <?= strlen($logo_admin ?? '') > 0 ? '' : 'disabled'; ?>>
-                                                    Delete
-                                                    existing photo
+                                                        name="form_delete_photo_logo_admin"<?= strlen($logo_admin) > 0 ? '' : ' disabled' ?>>
+                                                    Delete existing photo
                                                 </button>
                                             </div>
                                         </div>
@@ -953,7 +837,6 @@ foreach ($result as $row) {
                             </form>
                         </div>
 
-
                         <div class="tab-pane" id="tab_2">
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
                                 <div class="box box-info">
@@ -962,16 +845,20 @@ foreach ($result as $row) {
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Photo</strong></label>
                                             <div class="col-sm-6" style="padding-top:6px;">
-                                                <img src="../assets/uploads/<?php echo $favicon; ?>"
-                                                     class="existing-photo" style="height:40px;">
+                                                <?php if (is_file('../assets/uploads/' . $favicon)) : ?>
+                                                    <img src="../assets/uploads/<?= $favicon ?>" class="existing-photo"
+                                                         style="height: 40px;" alt="">
+                                                <?php else: ?>
+                                                    <img src="../assets/uploads/no-photo.jpg" style="height: 40px;"
+                                                         alt="">
+                                                <?php endif; ?>
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <div class="col offset-2">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                        name="form_delete_photo_favicon" <?= strlen($favicon ?? '') > 0 ? '' : 'disabled'; ?>>
-                                                    Delete
-                                                    existing photo
+                                                        name="form_delete_photo_favicon"<?= strlen($favicon) > 0 ? '' : ' disabled' ?>>
+                                                    Delete existing photo
                                                 </button>
                                             </div>
                                         </div>
@@ -1003,16 +890,20 @@ foreach ($result as $row) {
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Photo</strong></label>
                                             <div class="col-sm-6" style="padding-top:6px;">
-                                                <img src="../assets/uploads/<?php echo $login_bg; ?>"
-                                                     class="existing-photo" style="height:250px;max-width:100%;">
+                                                <?php if (is_file('../assets/uploads/' . $login_bg)) : ?>
+                                                    <img src="../assets/uploads/<?= $login_bg ?>" class="existing-photo"
+                                                         style="height: 250px; max-width: 100%;" alt="">
+                                                <?php else: ?>
+                                                    <img src="../assets/uploads/no-photo.jpg"
+                                                         style="height: 250px; max-width: 100%;" alt="">
+                                                <?php endif; ?>
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <div class="col offset-2">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                        name="form_delete_login_bg" <?= strlen($login_bg ?? '') > 0 ? '' : 'disabled'; ?>>
-                                                    Delete
-                                                    existing photo
+                                                        name="form_delete_login_bg"<?= strlen($login_bg ?? '') > 0 ? '' : ' disabled' ?>>
+                                                    Delete existing photo
                                                 </button>
                                             </div>
                                         </div>
@@ -1043,43 +934,50 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Footer -
+                                            <label for="footer_copyright"
+                                                   class="col-sm-3 control-label text-right"><strong>Footer -
                                                     Copyright </strong></label>
                                             <div class="col-sm-6">
-                                                <input class="form-control" type="text" name="footer_copyright"
-                                                       value="<?php echo $footer_copyright; ?>">
+                                                <input class="form-control" type="text" id="footer_copyright"
+                                                       name="footer_copyright" value="<?= $footer_copyright ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Contact Page
+                                            <label for="contact_address"
+                                                   class="col-sm-3 control-label text-right"><strong>Contact Page
                                                     Address </strong></label>
                                             <div class="col-sm-6">
-                                                <textarea class="form-control" name="contact_address"
-                                                          style="height:100px;"><?php echo $contact_address; ?></textarea>
+                                                <textarea class="form-control" id="contact_address"
+                                                          name="contact_address"
+                                                          style="height:100px;"><?= $contact_address ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Contact Page
+                                            <label for="contact_email"
+                                                   class="col-sm-3 control-label text-right"><strong>Contact Page
                                                     Email </strong></label>
                                             <div class="col-sm-6">
-                                                <textarea class="form-control" name="contact_email"
-                                                          style="height:100px;"><?php echo $contact_email; ?></textarea>
+                                                <textarea class="form-control" id="contact_email" name="contact_email"
+                                                          style="height:100px;"><?= $contact_email ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Contact Page
+                                            <label for="contact_phone"
+                                                   class="col-sm-3 control-label text-right"><strong>Contact Page
                                                     Phone Number </strong></label>
                                             <div class="col-sm-6">
-                                                <textarea class="form-control" name="contact_phone"
-                                                          style="height:100px;"><?php echo $contact_phone; ?></textarea>
+                                                <textarea class="form-control" id="contact_phone" name="contact_phone"
+                                                          style="height:100px;"><?= $contact_phone ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Contact Page
+                                            <label for="contact_map_iframe"
+                                                   class="col-sm-3 control-label text-right"><strong>Contact Page
                                                     Map iFrame </strong></label>
                                             <div class="col-sm-8">
-                                                <textarea class="form-control" name="contact_map_iframe"
-                                                          style="height:200px;"><?php echo $contact_map_iframe; ?></textarea>
+                                                <textarea class="form-control" id="contact_map_iframe"
+                                                          name="contact_map_iframe"
+                                                          style="height:200px;"><?= $contact_map_iframe ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
@@ -1103,28 +1001,33 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Contact
-                                                    Email Address</strong></label>
+                                            <label for="receive_email"
+                                                   class="col-sm-3 control-label text-right"><strong>Contact Email
+                                                    Address</strong></label>
                                             <div class="col-sm-4">
-                                                <input type="text" class="form-control" name="receive_email"
-                                                       value="<?php echo $receive_email; ?>"> (Visitor's Email will be
+                                                <input type="text" class="form-control" id="receive_email"
+                                                       name="receive_email" value="<?= $receive_email ?>"> (Visitor's
+                                                Email will be
                                                 sent to this email address)
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Contact
+                                            <label for="receive_email_subject"
+                                                   class="col-sm-3 control-label text-right"><strong>Contact
                                                     Email Subject</strong></label>
                                             <div class="col-sm-8">
-                                                <input type="text" class="form-control" name="receive_email_subject"
-                                                       value="<?php echo $receive_email_subject; ?>">
+                                                <input type="text" class="form-control" id="receive_email_subject"
+                                                       name="receive_email_subject"
+                                                       value="<?= $receive_email_subject ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Contact
+                                            <label for="receive_email_thank_you_message"
+                                                   class="col-sm-3 control-label text-right"><strong>Contact
                                                     Email Thank you message</strong></label>
                                             <div class="col-sm-8">
-                                                <textarea class="form-control"
-                                                          name="receive_email_thank_you_message"><?php echo $receive_email_thank_you_message; ?></textarea>
+                                                <textarea class="form-control" id="receive_email_thank_you_message"
+                                                          name="receive_email_thank_you_message"><?= $receive_email_thank_you_message ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
@@ -1149,19 +1052,21 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Top Bar
+                                            <label for="top_bar_phone"
+                                                   class="col-sm-3 control-label text-right"><strong>Top Bar
                                                     Phone</strong></label>
                                             <div class="col-sm-4">
-                                                <input type="text" class="form-control" name="top_bar_phone"
-                                                       value="<?php echo $top_bar_phone; ?>">
+                                                <input type="text" class="form-control" id="top_bar_phone"
+                                                       name="top_bar_phone" value="<?= $top_bar_phone ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Top Bar
+                                            <label for="top_bar_email"
+                                                   class="col-sm-3 control-label text-right"><strong>Top Bar
                                                     Email</strong></label>
                                             <div class="col-sm-4">
-                                                <input type="text" class="form-control" name="top_bar_email"
-                                                       value="<?php echo $top_bar_email; ?>">
+                                                <input type="text" class="form-control" id="top_bar_email"
+                                                       name="top_bar_email" value="<?= $top_bar_email ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
@@ -1186,45 +1091,53 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-4 control-label text-right"><strong>Footer (How
-                                                    many recent news?)<span>*</span></strong></label>
+                                            <label for="total_recent_news_footer"
+                                                   class="col-sm-4 control-label text-right"><strong>Footer (How many
+                                                    recent news?)<span>*</span></strong></label>
                                             <div class="col-sm-2">
-                                                <input type="text" class="form-control" name="total_recent_news_footer"
-                                                       value="<?php echo $total_recent_news_footer; ?>">
+                                                <input type="text" class="form-control" id="total_recent_news_footer"
+                                                       name="total_recent_news_footer"
+                                                       value="<?= $total_recent_news_footer ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-4 control-label text-right"><strong>Footer (How
-                                                    many popular news?)<span>*</span></strong></label>
+                                            <label for="total_popular_news_footer"
+                                                   class="col-sm-4 control-label text-right"><strong>Footer (How many
+                                                    popular news?)<span>*</span></strong></label>
                                             <div class="col-sm-2">
-                                                <input type="text" class="form-control" name="total_popular_news_footer"
-                                                       value="<?php echo $total_popular_news_footer; ?>">
+                                                <input type="text" class="form-control" id="total_popular_news_footer"
+                                                       name="total_popular_news_footer"
+                                                       value="<?= $total_popular_news_footer ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-4 control-label text-right"><strong>Sidebar (How
-                                                    many recent news?)<span>*</span></strong></label>
+                                            <label for="total_recent_news_sidebar"
+                                                   class="col-sm-4 control-label text-right"><strong>Sidebar (How many
+                                                    recent news?)<span>*</span></strong></label>
                                             <div class="col-sm-2">
-                                                <input type="text" class="form-control" name="total_recent_news_sidebar"
-                                                       value="<?php echo $total_recent_news_sidebar; ?>">
+                                                <input type="text" class="form-control" id="total_recent_news_sidebar"
+                                                       name="total_recent_news_sidebar"
+                                                       value="<?= $total_recent_news_sidebar ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-4 control-label text-right"><strong>Sidebar (How
-                                                    many popular news?)<span>*</span></strong></label>
+                                            <label for="total_popular_news_sidebar"
+                                                   class="col-sm-4 control-label text-right"><strong>Sidebar (How many
+                                                    popular news?)<span>*</span></strong></label>
                                             <div class="col-sm-2">
-                                                <input type="text" class="form-control"
+                                                <input type="text" class="form-control" id="total_popular_news_sidebar"
                                                        name="total_popular_news_sidebar"
-                                                       value="<?php echo $total_popular_news_sidebar; ?>">
+                                                       value="<?= $total_popular_news_sidebar ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-4 control-label text-right"><strong>Home Page
-                                                    (How many recent news?)<span>*</span></strong></label>
+                                            <label for="total_recent_news_home_page"
+                                                   class="col-sm-4 control-label text-right"><strong>Home Page (How many
+                                                    recent news?)<span>*</span></strong></label>
                                             <div class="col-sm-2">
-                                                <input type="text" class="form-control"
+                                                <input type="text" class="form-control" id="total_recent_news_home_page"
                                                        name="total_recent_news_home_page"
-                                                       value="<?php echo $total_recent_news_home_page; ?>">
+                                                       value="<?= $total_recent_news_home_page ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
@@ -1250,52 +1163,60 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Meta
+                                            <label for="meta_title_home"
+                                                   class="col-sm-2 control-label text-right"><strong>Meta
                                                     Title</strong></label>
                                             <div class="col-sm-9">
-                                                <input type="text" name="meta_title_home" class="form-control"
-                                                       value="<?php echo $meta_title_home ?>">
+                                                <input type="text" id="meta_title_home" name="meta_title_home"
+                                                       class="form-control" value="<?= $meta_title_home ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Meta
+                                            <label for="meta_keyword_home"
+                                                   class="col-sm-2 control-label text-right"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-9">
-                                                <textarea class="form-control" name="meta_keyword_home"
-                                                          style="height:100px;"><?php echo $meta_keyword_home ?></textarea>
+                                                <textarea class="form-control" id="meta_keyword_home"
+                                                          name="meta_keyword_home"
+                                                          style="height: 100px;"><?= $meta_keyword_home ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Meta
+                                            <label for="meta_description_home"
+                                                   class="col-sm-2 control-label text-right"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-9">
-                                                <textarea class="form-control" name="meta_description_home"
-                                                          style="height:200px;"><?php echo $meta_description_home ?></textarea>
+                                                <textarea class="form-control" id="meta_description_home"
+                                                          name="meta_description_home"
+                                                          style="height: 200px;"><?= $meta_description_home ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Portal
+                                            <label for="portal_mission"
+                                                   class="col-sm-2 control-label text-right"><strong>Portal
                                                     Mission</strong></label>
                                             <div class="col-sm-9">
-                                                <input type="text" class="form-control" name="portal_mission"
-                                                       value="<?php echo $portal_mission ?>">
+                                                <input type="text" class="form-control" id="portal_mission"
+                                                       name="portal_mission" value="<?= $portal_mission ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Investment
+                                            <label for="investment_value"
+                                                   class="col-sm-2 control-label text-right"><strong>Investment
                                                     value</strong></label>
                                             <div class="col-sm-3">
-                                                <input type="text" class="form-control money" name="investment_value"
-                                                       value="<?php echo $investment_value ?>">
+                                                <input type="text" class="form-control money" id="investment_value"
+                                                       name="investment_value" value="<?= $investment_value ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Investment
+                                            <label for="investment_value_company"
+                                                   class="col-sm-2 control-label text-right"><strong>Investment
                                                     value (company)</strong></label>
                                             <div class="col-sm-3">
                                                 <input type="text" class="form-control money"
-                                                       name="investment_value_company"
-                                                       value="<?php echo $investment_value_company ?>">
+                                                       id="investment_value_company" name="investment_value_company"
+                                                       value="<?= $investment_value_company ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
@@ -1308,7 +1229,7 @@ foreach ($result as $row) {
                                         <div class="form-group row">
                                             <div class="col offset-2">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                        name="form_delete_background_music" <?= strlen($background_music ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                        name="form_delete_background_music" <?= strlen($background_music) > 0 ? '' : 'disabled' ?>>
                                                     Delete existing audio
                                                 </button>
                                             </div>
@@ -1331,16 +1252,17 @@ foreach ($result as $row) {
                                     <div class="box-body">
 
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Search
+                                            <label for="search_title" class="col-sm-2 control-label text-right"><strong>Search
                                                     Section Title<span>*</span></strong></label>
                                             <div class="col-sm-6">
-                                                <input type="text" class="form-control" name="search_title"
-                                                       value="<?php echo $search_title; ?>">
+                                                <input type="text" class="form-control" id="search_title"
+                                                       name="search_title" value="<?= $search_title ?>">
                                             </div>
-                                            <label for=""
+                                            <label for="search_transition"
                                                    class="col-sm-1 control-label text-right"><strong>Transition</strong></label>
                                             <div class="col-sm-2" style="padding-top:6px;">
-                                                <select class="form-control" name="search_transition">
+                                                <select class="form-control" id="search_transition"
+                                                        name="search_transition">
                                                     <option value=""<?= $search_transition === '' ? ' selected' : ''; ?>>
                                                         None
                                                     </option>
@@ -1357,14 +1279,19 @@ foreach ($result as $row) {
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Search Photo</strong></label>
                                             <div class="col-sm-6" style="padding-top:6px;">
-                                                <img src="../assets/uploads/<?php echo $search_photo . '?' . date('YmdHis');; ?>"
-                                                     class="existing-photo" style="height:80px;">
+                                                <?php if (is_file('../assets/uploads/' . $search_photo . '?' . date('YmdHis'))): ?>
+                                                    <img src="../assets/uploads/<?= $search_photo . '?' . date('YmdHis') ?>"
+                                                         class="existing-photo" style="height: 80px;" alt="">
+                                                <?php else: ?>
+                                                    <img src="../assets/uploads/no-photo.jpg" style="height: 80px;"
+                                                         alt="">
+                                                <?php endif; ?>
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <div class="col offset-2">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                        name="form_delete_search_photo" <?= strlen($search_photo ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                        name="form_delete_search_photo"<?= strlen($search_photo) > 0 ? '' : ' disabled' ?>>
                                                     Delete existing search photo
                                                 </button>
                                             </div>
@@ -1372,31 +1299,38 @@ foreach ($result as $row) {
                                         <div class="form-group row">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>New Search
                                                     Photo</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="search_photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Duration
+                                            <label for="duration_photo"
+                                                   class="col-sm-2 control-label text-right"><strong>Duration
                                                     (milliseconds)</strong></label>
-                                            <div class="col-sm-2" style="padding-top:6px;">
-                                                <input type="text" class="form-control number" name="duration_photo"
-                                                       value="<?php echo($duration_photo > 0 ? $duration_photo : 5000); ?>">
+                                            <div class="col-sm-2" style="padding-top: 6px;">
+                                                <input type="text" class="form-control number" id="duration_photo"
+                                                       name="duration_photo"
+                                                       value="<?= ($duration_photo > 0 ? $duration_photo : 5000) ?>">
                                             </div>
                                         </div>
                                         <hr>
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Search Photo 2</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
-                                                <img src="../assets/uploads/<?php echo $search_second_photo . '?' . date('YmdHis');; ?>"
-                                                     class="existing-photo" style="height:80px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
+                                                <?php if (is_file('../assets/uploads/' . $search_second_photo . '?' . date('YmdHis'))): ?>
+                                                    <img src="../assets/uploads/<?= $search_second_photo . '?' . date('YmdHis') ?>"
+                                                         class="existing-photo" style="height: 80px;" alt="">
+                                                <?php else: ?>
+                                                    <img src="../assets/uploads/no-photo.jpg" style="height: 80px;"
+                                                         alt="">
+                                                <?php endif; ?>
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <div class="col offset-2">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                        name="form_delete_search_second_photo" <?= strlen($search_second_photo ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                        name="form_delete_search_second_photo"<?= strlen($search_second_photo ?? '') > 0 ? '' : ' disabled' ?>>
                                                     Delete existing search photo
                                                 </button>
                                             </div>
@@ -1404,32 +1338,38 @@ foreach ($result as $row) {
                                         <div class="form-group row">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>New Search
                                                     Photo 2</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="search_second_photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Duration
+                                            <label for="duration_second_photo"
+                                                   class="col-sm-2 control-label text-right"><strong>Duration
                                                     (milliseconds)</strong></label>
-                                            <div class="col-sm-2" style="padding-top:6px;">
+                                            <div class="col-sm-2" style="padding-top: 6px;">
                                                 <input type="text" class="form-control number"
-                                                       name="duration_second_photo"
-                                                       value="<?php echo($duration_second_photo > 0 ? $duration_second_photo : 5000); ?>">
+                                                       id="duration_second_photo" name="duration_second_photo"
+                                                       value="<?= ($duration_second_photo > 0 ? $duration_second_photo : 5000) ?>">
                                             </div>
                                         </div>
                                         <hr>
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Search Photo 3</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
-                                                <img src="../assets/uploads/<?php echo $search_third_photo . '?' . date('YmdHis');; ?>"
-                                                     class="existing-photo" style="height:80px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
+                                                <?php if (is_file('../assets/uploads/' . $search_third_photo . '?' . date('YmdHis'))): ?>
+                                                    <img src="../assets/uploads/<?= $search_third_photo . '?' . date('YmdHis') ?>"
+                                                         class="existing-photo" style="height: 80px;" alt="">
+                                                <?php else: ?>
+                                                    <img src="../assets/uploads/no-photo.jpg" style="height: 80px;"
+                                                         alt="">
+                                                <?php endif; ?>
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <div class="col offset-2">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                        name="form_delete_search_third_photo" <?= strlen($search_third_photo ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                        name="form_delete_search_third_photo"<?= strlen($search_third_photo ?? '') > 0 ? '' : ' disabled' ?>>
                                                     Delete existing search photo
                                                 </button>
                                             </div>
@@ -1437,17 +1377,17 @@ foreach ($result as $row) {
                                         <div class="form-group row">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>New Search
                                                     Photo 3</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="search_third_photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Duration
+                                            <label for="duration_third_photo" class="col-sm-2 control-label text-right"><strong>Duration
                                                     (milliseconds)</strong></label>
-                                            <div class="col-sm-2" style="padding-top:6px;">
-                                                <input type="text" class="form-control number"
+                                            <div class="col-sm-2" style="padding-top: 6px;">
+                                                <input type="text" class="form-control number" id="duration_third_photo"
                                                        name="duration_third_photo"
-                                                       value="<?php echo($duration_third_photo > 0 ? $duration_third_photo : 5000); ?>">
+                                                       value="<?= ($duration_third_photo > 0 ? $duration_third_photo : 5000) ?>">
                                             </div>
                                         </div>
                                         <hr>
@@ -1455,14 +1395,19 @@ foreach ($result as $row) {
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Background image</strong></label>
                                             <div class="col-sm-6" style="padding-top:6px;">
-                                                <img src="../assets/uploads/<?php echo $search_background_image; ?>"
-                                                     class="existing-photo" style="height:80px;">
+                                                <?php if (is_file('../assets/uploads/' . $search_background_image)): ?>
+                                                    <img src="../assets/uploads/<?= $search_background_image ?>"
+                                                         class="existing-photo" style="height: 80px;" alt="">
+                                                <?php else: ?>
+                                                    <img src="../assets/uploads/no-photo.jpg" style="height: 80px;"
+                                                         alt="">
+                                                <?php endif; ?>
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <div class="col offset-2">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                        name="form_delete_search_background_image" <?= strlen($search_background_image ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                        name="form_delete_search_background_image"<?= strlen($search_background_image ?? '') > 0 ? '' : ' disabled' ?>>
                                                     Delete existing background image
                                                 </button>
                                             </div>
@@ -1470,7 +1415,7 @@ foreach ($result as $row) {
                                         <div class="form-group row">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>New
                                                     Background image</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="search_background_image">
                                             </div>
                                         </div>
@@ -1478,7 +1423,7 @@ foreach ($result as $row) {
                                             <div class="form-check col offset-2">
                                                 <input class="form-check-input" type="checkbox" value="1"
                                                        name="enable_background_image"
-                                                       id="enable_background_image" <?= strlen($enable_background_image ?? '') > 0 ? 'checked' : ''; ?>>
+                                                       id="enable_background_image"<?= strlen($enable_background_image ?? '') > 0 ? ' checked' : '' ?>>
                                                 <label class="form-check-label" for="enable_background_image">
                                                     Enable background image
                                                 </label>
@@ -1502,36 +1447,34 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for=""
+                                            <label for="what_we_do_title"
                                                    class="col-sm-2 control-label text-right"><strong>Service
                                                     Title</strong></label>
                                             <div class="col-sm-6">
-                                                <input type="text" name="what_we_do_title" class="form-control"
-                                                       value="<?php echo $what_we_do_title; ?>">
+                                                <input type="text" id="what_we_do_title" name="what_we_do_title"
+                                                       class="form-control" value="<?= $what_we_do_title ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for=""
+                                            <label for="what_we_do_title_2"
                                                    class="col-sm-2 control-label text-right"><strong>Product
                                                     Title</strong></label>
                                             <div class="col-sm-6">
-                                                <input type="text" name="what_we_do_title_2" class="form-control"
-                                                       value="<?php echo $what_we_do_title_2; ?>">
+                                                <input type="text" id="what_we_do_title_2" name="what_we_do_title_2"
+                                                       class="form-control" value="<?= $what_we_do_title_2 ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for=""
+                                            <label for="what_we_do_status"
                                                    class="col-sm-2 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="what_we_do_status" class="form-control"
-                                                        style="width:auto;">
-                                                    <option value="Show" <?php if ($what_we_do_status == 'Show') {
-                                                        echo 'selected';
-                                                    } ?>>Show
+                                                <select id="what_we_do_status" name="what_we_do_status"
+                                                        class="form-control" style="width: auto;">
+                                                    <option value="Show"<?= $what_we_do_status == 'Show' ? ' selected' : '' ?>>
+                                                        Show
                                                     </option>
-                                                    <option value="Hide" <?php if ($what_we_do_status == 'Hide') {
-                                                        echo 'selected';
-                                                    } ?>>Hide
+                                                    <option value="Hide"<?= $what_we_do_status == 'Hide' ? ' selected' : '' ?>>
+                                                        Hide
                                                     </option>
                                                 </select>
                                             </div>
@@ -1555,26 +1498,23 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for=""
-                                                   class="col-sm-2 control-label text-right"><strong>Title</strong></label>
+                                            <label for="job_by_company_title" class="col-sm-2 control-label text-right"><strong>Title</strong></label>
                                             <div class="col-sm-6">
-                                                <input type="text" name="job_by_company_title" class="form-control"
-                                                       value="<?php echo $job_by_company_title; ?>">
+                                                <input type="text" id="job_by_company_title" name="job_by_company_title"
+                                                       class="form-control" value="<?= $job_by_company_title ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for=""
+                                            <label for="job_by_company_status"
                                                    class="col-sm-2 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="job_by_company_status" class="form-control"
-                                                        style="width:auto;">
-                                                    <option value="Show" <?php if ($job_by_company_status == 'Show') {
-                                                        echo 'selected';
-                                                    } ?>>Show
+                                                <select id="job_by_company_status" name="job_by_company_status"
+                                                        class="form-control" style="width: auto;">
+                                                    <option value="Show"<?= $job_by_company_status == 'Show' ? ' selected' : '' ?>>
+                                                        Show
                                                     </option>
-                                                    <option value="Hide" <?php if ($job_by_company_status == 'Hide') {
-                                                        echo 'selected';
-                                                    } ?>>Hide
+                                                    <option value="Hide"<?= $job_by_company_status == 'Hide' ? ' selected' : '' ?>>
+                                                        Hide
                                                     </option>
                                                 </select>
                                             </div>
@@ -1598,26 +1538,25 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for=""
+                                            <label for="job_by_category_title"
                                                    class="col-sm-2 control-label text-right"><strong>Title</strong></label>
                                             <div class="col-sm-6">
-                                                <input type="text" name="job_by_category_title" class="form-control"
-                                                       value="<?php echo $job_by_category_title; ?>">
+                                                <input type="text" id="job_by_category_title"
+                                                       name="job_by_category_title" class="form-control"
+                                                       value="<?= $job_by_category_title ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for=""
+                                            <label for="job_by_category_status"
                                                    class="col-sm-2 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="job_by_category_status" class="form-control"
-                                                        style="width:auto;">
-                                                    <option value="Show" <?php if ($job_by_category_status == 'Show') {
-                                                        echo 'selected';
-                                                    } ?>>Show
+                                                <select id="job_by_category_status" name="job_by_category_status"
+                                                        class="form-control" style="width: auto;">
+                                                    <option value="Show"<?= $job_by_category_status == 'Show' ? ' selected' : '' ?>>
+                                                        Show
                                                     </option>
-                                                    <option value="Hide" <?php if ($job_by_category_status == 'Hide') {
-                                                        echo 'selected';
-                                                    } ?>>Hide
+                                                    <option value="Hide"<?= $job_by_category_status == 'Hide' ? ' selected' : '' ?>>
+                                                        Hide
                                                     </option>
                                                 </select>
                                             </div>
@@ -1640,26 +1579,24 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for=""
+                                            <label for="latest_news_title"
                                                    class="col-sm-2 control-label text-right"><strong>Title</strong></label>
                                             <div class="col-sm-6">
-                                                <input type="text" name="latest_news_title" class="form-control"
-                                                       value="<?php echo $latest_news_title; ?>">
+                                                <input type="text" id="latest_news_title" name="latest_news_title"
+                                                       class="form-control" value="<?= $latest_news_title ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for=""
+                                            <label for="latest_news_status"
                                                    class="col-sm-2 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="latest_news_status" class="form-control"
-                                                        style="width:auto;">
-                                                    <option value="Show" <?php if ($latest_news_status == 'Show') {
-                                                        echo 'selected';
-                                                    } ?>>Show
+                                                <select id="latest_news_status" name="latest_news_status"
+                                                        class="form-control" style="width: auto;">
+                                                    <option value="Show"<?= $latest_news_status == 'Show' ? ' selected' : '' ?>>
+                                                        Show
                                                     </option>
-                                                    <option value="Hide" <?php if ($latest_news_status == 'Hide') {
-                                                        echo 'selected';
-                                                    } ?>>Hide
+                                                    <option value="Hide"<?= $latest_news_status == 'Hide' ? ' selected' : '' ?>>
+                                                        Hide
                                                     </option>
                                                 </select>
                                             </div>
@@ -1681,25 +1618,24 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for=""
+                                            <label for="partner_title"
                                                    class="col-sm-2 control-label text-right"><strong>Title</strong></label>
                                             <div class="col-sm-6">
-                                                <input type="text" name="partner_title" class="form-control"
-                                                       value="<?php echo $partner_title; ?>">
+                                                <input type="text" id="partner_title" name="partner_title"
+                                                       class="form-control" value="<?= $partner_title ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for=""
+                                            <label for="partner_status"
                                                    class="col-sm-2 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="partner_status" class="form-control" style="width:auto;">
-                                                    <option value="Show" <?php if ($partner_status == 'Show') {
-                                                        echo 'selected';
-                                                    } ?>>Show
+                                                <select id="partner_status" name="partner_status" class="form-control"
+                                                        style="width: auto;">
+                                                    <option value="Show"<?= $partner_status == 'Show' ? ' selected' : '' ?>>
+                                                        Show
                                                     </option>
-                                                    <option value="Hide" <?php if ($partner_status == 'Hide') {
-                                                        echo 'selected';
-                                                    } ?>>Hide
+                                                    <option value="Hide"<?= $partner_status == 'Hide' ? ' selected' : '' ?>>
+                                                        Hide
                                                     </option>
                                                 </select>
                                             </div>
@@ -1722,25 +1658,30 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for=""
+                                            <label for="testimonial_title"
                                                    class="col-sm-2 control-label text-right"><strong>Title</strong></label>
                                             <div class="col-sm-6">
-                                                <input type="text" name="testimonial_title" class="form-control"
-                                                       value="<?php echo $testimonial_title; ?>">
+                                                <input type="text" id="testimonial_title" name="testimonial_title"
+                                                       class="form-control" value="<?= $testimonial_title ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Testimonial Background</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
-                                                <img src="../assets/uploads/<?php echo $testimonial_photo; ?>"
-                                                     class="existing-photo" style="height:80px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
+                                                <?php if (is_file('../assets/uploads/' . $testimonial_photo)): ?>
+                                                    <img src="../assets/uploads/<?= $testimonial_photo ?>"
+                                                         class="existing-photo" style="height: 80px;" alt="">
+                                                <?php else: ?>
+                                                    <img src="../assets/uploads/no-photo.jpg" style="height: 80px;"
+                                                         alt="">
+                                                <?php endif; ?>
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <div class="col offset-2">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                        name="form_delete_testimonial_photo" <?= strlen($testimonial_photo ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                        name="form_delete_testimonial_photo"<?= strlen($testimonial_photo) > 0 ? '' : ' disabled' ?>>
                                                     Delete existing testimonial background
                                                 </button>
                                             </div>
@@ -1748,23 +1689,21 @@ foreach ($result as $row) {
                                         <div class="form-group row">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>New
                                                     Testimonial Background</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="testimonial_photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for=""
+                                            <label for="testimonial_status"
                                                    class="col-sm-2 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="testimonial_status" class="form-control"
-                                                        style="width:auto;">
-                                                    <option value="Show" <?php if ($testimonial_status == 'Show') {
-                                                        echo 'selected';
-                                                    } ?>>Show
+                                                <select id="testimonial_status" name="testimonial_status"
+                                                        class="form-control" style="width: auto;">
+                                                    <option value="Show"<?= $testimonial_status == 'Show' ? ' selected' : '' ?>>
+                                                        Show
                                                     </option>
-                                                    <option value="Hide" <?php if ($testimonial_status == 'Hide') {
-                                                        echo 'selected';
-                                                    } ?>>Hide
+                                                    <option value="Hide"<?= $testimonial_status == 'Hide' ? ' selected' : '' ?>>
+                                                        Hide
                                                     </option>
                                                 </select>
                                             </div>
@@ -1787,34 +1726,40 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for=""
+                                            <label for="newsletter_title"
                                                    class="col-sm-2 control-label text-right"><strong>Title </strong></label>
                                             <div class="col-sm-6">
-                                                <input type="text" name="newsletter_title" class="form-control"
-                                                       value="<?php echo $newsletter_title; ?>">
+                                                <input type="text" id="newsletter_title" name="newsletter_title"
+                                                       class="form-control" value="<?= $newsletter_title ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Newsletter
+                                            <label for="newsletter_text"
+                                                   class="col-sm-2 control-label text-right"><strong>Newsletter
                                                     Text</strong></label>
                                             <div class="col-sm-8">
-                                                <textarea name="newsletter_text" class="form-control" cols="30"
-                                                          rows="10"
-                                                          style="height: 120px;"><?php echo $newsletter_text; ?></textarea>
+                                                <textarea id="newsletter_text" name="newsletter_text"
+                                                          class="form-control" cols="30" rows="10"
+                                                          style="height: 120px;"><?= $newsletter_text ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Newsletter Background</strong></label>
                                             <div class="col-sm-6" style="padding-top:6px;">
-                                                <img src="../assets/uploads/<?php echo $newsletter_photo; ?>"
-                                                     class="existing-photo" style="height:80px;">
+                                                <?php if (is_file('../assets/uploads/' . $newsletter_photo)): ?>
+                                                    <img src="../assets/uploads/<?= $newsletter_photo ?>"
+                                                         class="existing-photo" style="height: 80px;" alt="">
+                                                <?php else: ?>
+                                                    <img src="../assets/uploads/no-photo.jpg" style="height: 80px;"
+                                                         alt="">
+                                                <?php endif; ?>
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <div class="col offset-2">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                        name="form_delete_newsletter_photo" <?= strlen($newsletter_photo ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                        name="form_delete_newsletter_photo"<?= strlen($newsletter_photo) > 0 ? '' : ' disabled' ?>>
                                                     Delete existing newsletter background
                                                 </button>
                                             </div>
@@ -1822,23 +1767,22 @@ foreach ($result as $row) {
                                         <div class="form-group row">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>New
                                                     Newsletter Background</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="newsletter_photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for=""
+                                            <label for="newsletter_status"
                                                    class="col-sm-2 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="newsletter_status" class="form-control"
+                                                <select id="newsletter_status" name="newsletter_status"
+                                                        class="form-control"
                                                         style="width:auto;">
-                                                    <option value="Show" <?php if ($newsletter_status == 'Show') {
-                                                        echo 'selected';
-                                                    } ?>>Show
+                                                    <option value="Show"<?= $newsletter_status == 'Show' ? ' selected' : '' ?>>
+                                                        Show
                                                     </option>
-                                                    <option value="Hide" <?php if ($newsletter_status == 'Hide') {
-                                                        echo 'selected';
-                                                    } ?>>Hide
+                                                    <option value="Hide"<?= $newsletter_status == 'Hide' ? ' selected' : '' ?>>
+                                                        Hide
                                                     </option>
                                                 </select>
                                             </div>
@@ -1865,29 +1809,32 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Meta
-                                                    Title</strong></label>
+                                            <label for="meta_title_search_result_page"
+                                                   class="col-sm-2 control-label text-right"><strong>Meta Title</strong></label>
                                             <div class="col-sm-9">
-                                                <input type="text" name="meta_title_search_result_page"
-                                                       class="form-control"
-                                                       value="<?php echo $meta_title_search_result_page; ?>">
+                                                <input type="text" id="meta_title_search_result_page"
+                                                       name="meta_title_search_result_page" class="form-control"
+                                                       value="<?= $meta_title_search_result_page ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Meta
+                                            <label for="meta_keyword_search_result_page"
+                                                   class="col-sm-2 control-label text-right"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-9">
-                                                <textarea class="form-control" name="meta_keyword_search_result_page"
-                                                          style="height:100px;"><?php echo $meta_keyword_search_result_page ?></textarea>
+                                                <textarea class="form-control" id="meta_keyword_search_result_page"
+                                                          name="meta_keyword_search_result_page"
+                                                          style="height: 100px;"><?= $meta_keyword_search_result_page ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Meta
+                                            <label for="meta_description_search_result_page"
+                                                   class="col-sm-2 control-label text-right"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-9">
-                                                <textarea class="form-control"
+                                                <textarea class="form-control" id="meta_description_search_result_page"
                                                           name="meta_description_search_result_page"
-                                                          style="height:200px;"><?php echo $meta_description_search_result_page ?></textarea>
+                                                          style="height: 200px;"><?= $meta_description_search_result_page ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
@@ -1908,29 +1855,33 @@ foreach ($result as $row) {
 
                         <div class="tab-pane" id="tab_8">
 
-                            <table class="table table-bordered">
-
-                                <tr>
-                                    <form action="" method="post" enctype="multipart/form-data">
-                                        <td style="width:50%">
+                            <form action="" method="post" enctype="multipart/form-data">
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <td style="width: 50%">
                                             <h4>Existing Service Page Banner</h4>
                                             <p>
-                                                <img src="<?php echo BASE_URL . 'assets/uploads/' . $banner_service; ?>"
-                                                     alt="" style="width: 100%;height:auto;">
+                                                <?php if (is_file(BASE_URL . 'assets/uploads/' . $banner_service)): ?>
+                                                    <img src="<?= BASE_URL . 'assets/uploads/' . $banner_service ?>"
+                                                         style="width: 100%; height: auto;" alt="">
+                                                <?php else: ?>
+                                                    <img src="../assets/uploads/no-photo.jpg"
+                                                         style="width: 100%; height: auto;" alt="">
+                                                <?php endif; ?>
                                             </p>
                                         </td>
-                                        <td style="width:50%">
+                                        <td style="width: 50%">
                                             <h4>Change Service Page Banner</h4>
                                             Select Photo<input type="file" name="photo">
                                             <input type="submit" class="btn btn-success btn-sm" value="Update"
-                                                   style="margin-top:10px;" name="form_banner_service">
+                                                   style="margin-top: 10px;" name="form_banner_service">
                                             <input type="submit" class="btn btn-danger btn-sm" value="Delete"
-                                                   style="margin-top:10px;"
-                                                   name="form_delete_banner_service" <?= strlen($banner_service ?? '') > 0 ? '' : 'disabled'; ?>>
+                                                   style="margin-top: 10px;"
+                                                   name="form_delete_banner_service"<?= strlen($banner_service) > 0 ? '' : ' disabled' ?>>
                                         </td>
-                                    </form>
-                                </tr>
-                            </table>
+                                    </tr>
+                                </table>
+                            </form>
 
                         </div>
 
@@ -1941,30 +1892,33 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-4 control-label text-right"><strong>Affiliate
+                                            <label for="affiliate_id" class="col-sm-4 control-label text-right"><strong>Affiliate
                                                     Id</strong></label>
                                             <div class="col-sm-2">
-                                                <input type="text" class="form-control" name="affiliate_id"
-                                                       value="<?php echo $affiliate_id; ?>">
+                                                <input type="text" class="form-control" id="affiliate_id"
+                                                       name="affiliate_id" value="<?= $affiliate_id ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-4 control-label text-right"><strong>How many
-                                                    results per page?<span>*</span></strong></label>
+                                            <label for="how_many_result_per_page"
+                                                   class="col-sm-4 control-label text-right"><strong>How many results
+                                                    per page?<span>*</span></strong></label>
                                             <div class="col-sm-2">
-                                                <input type="text" class="form-control" name="how_many_result_per_page"
-                                                       value="<?php echo $how_many_result_per_page; ?>">
+                                                <input type="text" class="form-control" id="how_many_result_per_page"
+                                                       name="how_many_result_per_page"
+                                                       value="<?= $how_many_result_per_page ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-4 control-label text-right"><strong>Default
+                                            <label for="default_location"
+                                                   class="col-sm-4 control-label text-right"><strong>Default
                                                     Location<span>*</span></strong></label>
                                             <div class="col-sm-2">
-                                                <input type="text" class="form-control" name="default_location"
-                                                       value="<?php echo $default_location; ?>">
+                                                <input type="text" class="form-control" id="default_location"
+                                                       name="default_location" value="<?= $default_location ?>">
                                             </div>
                                         </div>
-                                        <div class="form-group row" style="margin-top:-10px;">
+                                        <div class="form-group row" style="margin-top: -10px;">
                                             <label for="" class="col-sm-4 control-label"></label>
                                             <div class="col-sm-8">
                                                 (When no location is selected by visitor, the result will be shown from
@@ -1992,22 +1946,24 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Front End
+                                            <label for="color_front_end"
+                                                   class="col-sm-2 control-label text-right"><strong>Front End
                                                     Color</strong></label>
                                             <div class="col-sm-2">
-                                                <input type="text" name="color_front_end" class="form-control jscolor"
-                                                       value="<?php echo $color_front_end; ?>">
+                                                <input type="text" id="color_front_end" name="color_front_end"
+                                                       class="form-control jscolor" value="<?= $color_front_end ?>">
                                             </div>
                                             <div class="col-sm-2">
                                                 <span class="help-block">Original: #358FDC</span>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Back End
+                                            <label for="color_back_end"
+                                                   class="col-sm-2 control-label text-right"><strong>Back End
                                                     Color</strong></label>
                                             <div class="col-sm-2">
-                                                <input type="text" name="color_back_end" class="form-control jscolor"
-                                                       value="<?php echo $color_back_end; ?>">
+                                                <input type="text" id="color_back_end" name="color_back_end"
+                                                       class="form-control jscolor" value="<?= $color_back_end ?>">
                                             </div>
                                             <div class="col-sm-2">
                                                 <span class="help-block">Original: #333333</span>
@@ -2026,12 +1982,9 @@ foreach ($result as $row) {
                             </form>
                         </div>
 
-
                     </div>
                 </div>
 
-
-                </form>
             </div>
         </div>
 

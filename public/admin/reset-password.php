@@ -51,9 +51,9 @@ if (isset($_POST['form1'])) {
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
 $row = $statement->fetch(PDO::FETCH_ASSOC);
-$color_back_end = $row['color_back_end'];
-$logo_admin = $row['logo_admin'];
-$login_bg = $row['login_bg'];
+$color_back_end = $row['color_back_end'] ?? '';
+$logo_admin = $row['logo_admin'] ?? '';
+$login_bg = $row['login_bg'] ?? '';
 
 ?>
 <!DOCTYPE html>

@@ -6,9 +6,9 @@ require_once('header.php');
  * @var PDO $pdo
  */
 
-$uf = $_REQUEST['uf'] ?? null;
-$lc = $_REQUEST['lc'] ?? null;
-$rl = $_REQUEST['role'] ?? null;
+$uf = $_REQUEST['uf'] ?? '';
+$lc = $_REQUEST['lc'] ?? '';
+$rl = $_REQUEST['role'] ?? '';
 
 $statement = $pdo->prepare('SELECT b.state_id, b.state_code FROM tbl_user a 
                                      INNER JOIN tbl_states b ON b.state_id = a.state_id 
@@ -36,6 +36,26 @@ $statement->execute([$uf, $lc]);
 $result = $statement->fetchAll();
 $roles = array_column($result, 'role', 'role');
 
+$sql = "SELECT a.*, d.city_name,
+               IF(a.created_at > 0, DATE_FORMAT(a.created_at, '%d/%m/%Y %H:%i:%s'), NULL) AS create_date, 
+               (CASE WHEN a.role IN ('Company', 'Customer') THEN a.cnpj
+                     WHEN a.role IN ('Professional', 'Purchaser') THEN a.cpf 
+                     END) AS document, 
+               b.segment_name,
+               FORMAT(e.total_value_per_month, 2, 'de_DE') AS total_value_per_month
+        FROM tbl_user a
+        LEFT JOIN tbl_segments b ON b.segment_id = a.segment_id
+        LEFT JOIN tbl_curriculum_vitae c ON c.user_id = a.id
+        LEFT JOIN tbl_cities d ON d.city_id = a.city_id
+        LEFT JOIN tbl_plan_management e ON e.user_id = a.id AND e.is_active = 1 
+        WHERE (a.state_id=? OR CHAR_LENGTH('$uf') = 0) AND 
+              (a.city_id=? OR CHAR_LENGTH('$lc') = 0) AND
+              (a.role=? OR CHAR_LENGTH('$rl') = 0)
+        ORDER BY a.created_at DESC";
+$statement = $pdo->prepare($sql);
+$statement->execute([$uf, $lc, $rl]);
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
     <section class="content-header">
         <div class="content-header-left">
@@ -48,41 +68,35 @@ $roles = array_column($result, 'role', 'role');
         <div class="row">
             <div class="col">
 
-
                 <div class="box box-info">
                     <form id="search_user" class="form" action="#" method="post" autocomplete="off">
                         <div class="form-group row">
-                            <label class="col-sm-1 control-label text-right"><strong>State</strong></label>
+                            <label for="state_id"
+                                   class="col-sm-1 control-label text-right"><strong>State</strong></label>
                             <div class="col-sm-2">
                                 <select id="state_id" class="form-control" onchange="filter_user();">
-                                    <?php
-                                    echo '<option value=""' . (strlen($uf) == 0 ? 'selected' : '') . '>All</option>';
-                                    foreach ($states as $stateId => $stateCode) {
-                                        echo '<option value="' . $stateId . '"' . ($stateId == $uf ? 'selected' : '') . '>' . $stateCode . '</option>';
-                                    }
-                                    ?>
+                                    <option value=""<?= strlen($uf) == 0 ? ' selected' : '' ?>>All</option>
+                                    <?php foreach ($states as $stateId => $stateCode): ?>
+                                        <option value="<?= $stateId ?>"<?= $stateId == $uf ? ' selected' : '' ?>><?= $stateCode ?></option>
+                                    <?php endforeach; ?>
                                 </select>
                             </div>
-                            <label class="col-sm-1 control-label text-right"><strong>City</strong></label>
+                            <label for="city_id" class="col-sm-1 control-label text-right"><strong>City</strong></label>
                             <div class="col-sm-4">
                                 <select id="city_id" class="form-control" onchange="filter_user();">
-                                    <?php
-                                    echo '<option value=""' . (strlen($lc) == 0 ? 'selected' : '') . '>All</option>';
-                                    foreach ($cities as $cityId => $cityName) {
-                                        echo '<option value="' . $cityId . '"' . ($cityId == $lc ? 'selected' : '') . '>' . $cityName . '</option>';
-                                    }
-                                    ?>
+                                    <option value=""<?= strlen($lc) == 0 ? ' selected' : '' ?>>All</option>
+                                    <?php foreach ($cities as $cityId => $cityName): ?>
+                                        <option value="<?= $cityId ?>"<?= $cityId == $lc ? ' selected' : '' ?>><?= $cityName ?></option>
+                                    <?php endforeach; ?>
                                 </select>
                             </div>
-                            <label class="col-sm-1 control-label text-right"><strong>Role</strong></label>
+                            <label for="role" class="col-sm-1 control-label text-right"><strong>Role</strong></label>
                             <div class="col-sm-2">
                                 <select id="role" class="form-control" onchange="filter_user();">
-                                    <?php
-                                    echo '<option value=""' . (strlen($rl) == 0 ? 'selected' : '') . '>All</option>';
-                                    foreach ($roles as $role) {
-                                        echo '<option value="' . $role . '"' . ($role == $rl ? 'selected' : '') . '>' . $role . '</option>';
-                                    }
-                                    ?>
+                                    <option value=""<?= strlen($rl) == 0 ? ' selected' : '' ?>>All</option>
+                                    <?php foreach ($roles as $role): ?>
+                                        <option value="<?= $role ?>"<?= $role == $rl ? ' selected' : '' ?>><?= $role ?></option>
+                                    <?php endforeach; ?>
                                 </select>
                             </div>
                         </div>
@@ -91,7 +105,7 @@ $roles = array_column($result, 'role', 'role');
                     <hr>
 
                     <div class="box-body table-responsive">
-                        <table id="example1" class="table table-bordered table-striped table-sm" width="100%">
+                        <table id="example1" class="table table-bordered table-striped table-sm" style="width: 100%;">
                             <thead class="thead-dark">
                             <tr>
                                 <th scope="col">SL</th>
@@ -104,76 +118,50 @@ $roles = array_column($result, 'role', 'role');
                                 <th scope="col">Segmento</th>
                                 <th scope="col">Valor mensal</th>
                                 <th scope="col">Criado em</th>
-                                <th scope="col" data-searchable="false" data-orderable="false">Acão</th>
+                                <th scope="col" data-searchable="false" data-orderable="false">Ação</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <?php
-                            $i = 0;
-                            $sql = "SELECT a.*, d.city_name,
-            	               IF(a.created_at > 0, DATE_FORMAT(a.created_at, '%d/%m/%Y %H:%i:%s'), NULL) AS create_date, 
-            	               (CASE WHEN a.role IN ('Company', 'Customer') THEN a.cnpj
-            	                     WHEN a.role IN ('Professional', 'Purchaser') THEN a.cpf 
-            	                     END) AS document, 
-            	               b.segment_name,
-            	               FORMAT(e.total_value_per_month, 2, 'de_DE') AS total_value_per_month
-            	        FROM tbl_user a
-            	        LEFT JOIN tbl_segments b ON b.segment_id = a.segment_id
-            	        LEFT JOIN tbl_curriculum_vitae c ON c.user_id = a.id
-            	        LEFT JOIN tbl_cities d ON d.city_id = a.city_id
-            	        LEFT JOIN tbl_plan_management e ON e.user_id = a.id AND e.is_active = 1 
-            	        WHERE (a.state_id=? OR CHAR_LENGTH('{$uf}') = 0) AND 
-                              (a.city_id=? OR CHAR_LENGTH('{$lc}') = 0) AND
-                              (a.role=? OR CHAR_LENGTH('{$rl}') = 0)
-            	        ORDER BY a.created_at DESC";
-                            $statement = $pdo->prepare($sql);
-                            $statement->execute([$uf, $lc, $rl]);
-                            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                            foreach ($result as $row) {
-                                $i++;
-                                ?>
+                            <?php foreach ($result as $i => $row): ?>
                                 <tr>
-                                    <th scope="row" class="text-right"><?php echo $i; ?></th>
-<!--                                    <td>--><?php //echo $row['role'] == 'Company' ? 'Advertiser' : $row['role']; ?><!--</td>-->
-                                    <td><?php echo $row['role']; ?></td>
-                                    <td><?php echo $row['status']; ?></td>
-                                    <td><?php echo $row['name']; ?></td>
-                                    <td><?php echo $row['email']; ?></td>
-                                    <td><?php echo $row['city_name']; ?></td>
-                                    <td><?php echo $row['document']; ?></td>
-                                    <td><?php echo $row['segment_name']; ?></td>
-                                    <td><?php echo $row['total_value_per_month']; ?></td>
-                                    <td><?php echo $row['create_date']; ?></td>
+                                    <th scope="row" class="text-right"><?= $i + 1 ?></th>
+                                    <td><?= $row['role'] ?></td>
+                                    <td><?= $row['status'] ?></td>
+                                    <td><?= $row['name'] ?></td>
+                                    <td><?= $row['email'] ?></td>
+                                    <td><?= $row['city_name'] ?></td>
+                                    <td><?= $row['document'] ?></td>
+                                    <td><?= $row['segment_name'] ?></td>
+                                    <td><?= $row['total_value_per_month'] ?></td>
+                                    <td><?= $row['create_date'] ?></td>
                                     <td class="text-nowrap">
                                         <div class="btn-block">
-                                            <a href="user-edit.php?id=<?php echo $row['id']; ?>"
-                                               class="btn btn-primary btn-sm">Edit</a>
-                                            <a href="user-issue-billet.php?id=<?php echo $row['id']; ?>"
+                                            <a href="user-edit.php?id=<?= $row['id'] ?>" class="btn btn-primary btn-sm">Edit</a>
+                                            <a href="user-issue-billet.php?id=<?= $row['id'] ?>"
                                                class="btn btn-primary btn-sm">Boleto</a>
                                             <?php if ($row['status'] == 'Active') : ?>
-                                                <a href="user-edit.php?id=<?php echo $row['id']; ?>"
+                                                <a href="user-edit.php?id=<?= $row['id'] ?>"
                                                    class="btn btn-warning btn-sm">Deactivate</a>
                                             <?php else: ?>
-                                                <a href="user-edit.php?id=<?php echo $row['id']; ?>"
+                                                <a href="user-edit.php?id=<?= $row['id'] ?>"
                                                    class="btn btn-success btn-sm">Activate</a>
                                             <?php endif; ?>
                                             <a href="#" class="btn btn-danger btn-sm"
-                                               data-href="user-delete.php?id=<?php echo $row['id']; ?>"
-                                               data-toggle="modal" data-target="#confirm-delete">Delete</a>
+                                               data-href="user-delete.php?id=<?= $row['id'] ?>" data-toggle="modal"
+                                               data-target="#confirm-delete">Delete</a>
                                         </div>
                                     </td>
                                 </tr>
-                                <?php
-                            }
-                            ?>
+                            <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
+            </div>
+        </div>
 
     </section>
-
 
     <div class="modal fade" id="confirm-delete" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
@@ -199,14 +187,12 @@ $roles = array_column($result, 'role', 'role');
 
     <script>
         function filter_user() {
-            var host = window.location.hostname;
-            var path = window.location.pathname;
-            var state_id = document.getElementById('state_id').value.replace(' ', '+');
-            var city_id = document.getElementById('city_id').value.replace(' ', '+');
-            var role = document.getElementById('role').value.replace(' ', '+');
+            const state_id = document.getElementById('state_id')['value'];
+            const city_id = document.getElementById('city_id')['value'];
+            const role = document.getElementById('role')['value'];
 
-            var q = new Array();
-            var request = '';
+            const q = [];
+            let request = '';
 
             if (state_id.length > 0) {
                 q.push('uf=' + state_id);
@@ -218,10 +204,10 @@ $roles = array_column($result, 'role', 'role');
                 q.push('role=' + role);
             }
             if (q.length > 0) {
-                request = '?' + q.join('&');
+                request = '?' + q.join('&').replace('_', '+');
             }
 
-            window.location = 'http://' + host + path + request;
+            window.location = window.location.href + request;
         }
     </script>
 

@@ -99,15 +99,15 @@ if ($total == 0) {
 $statement = $pdo->prepare("SELECT * FROM tbl_partner WHERE id=?");
 $statement->execute([$_REQUEST['id']]);
 $row = $statement->fetch(PDO::FETCH_ASSOC);
-$name = $row['name'] ?? null;
-$url = $row['url'] ?? null;
-$type = $row['type'] ?? null;
-$stateId = $row['state_id'] ?? null;
-$cityId = $row['city_id'] ?? null;
-$photo = $row['photo'] ?? null;
-$isStandard = $row['is_standard'] ?? null;
+$name = $row['name'] ?? '';
+$url = $row['url'] ?? '';
+$type = $row['type'] ?? '';
+$stateId = $row['state_id'] ?? '';
+$cityId = $row['city_id'] ?? '';
+$photo = $row['photo'] ?? '';
+$isStandard = $row['is_standard'] ?? '';
 $types = ['1' => 'Parceiro', '2' => 'Anunciante Pág. Home', '3' => 'Anunciante Pág. Pesquisa'];
-$isActive = $row['is_active'] ?? null;
+$isActive = $row['is_active'] ?? '';
 
 $statement = $pdo->prepare("SELECT * FROM tbl_states ORDER BY state_code ASC");
 $statement->execute();
@@ -220,15 +220,15 @@ $cities = $statement->fetchAll();
                             </div>
                             <div class="form-group row mb-2">
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Existing Photo</strong></label>
-                                <div class="col-sm-7" style="padding-top:5px">
+                                <div class="col-sm-7" style="padding-top: 5px">
                                     <img id="current_photo" src="<?= BASE_URL . 'assets/uploads/' . $photo ?>"
-                                         alt="Slider Photo" style="width:180px;">
+                                         alt="Slider Photo" style="width: 180px;">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <div class="col offset-2">
                                     <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                            name="form_delete_photo" <?= strlen($photo ?? '') > 0 ? '' : 'disabled' ?>>
+                                            name="form_delete_photo" <?= strlen($photo) > 0 ? '' : 'disabled' ?>>
                                         Delete existing photo
                                     </button>
                                 </div>

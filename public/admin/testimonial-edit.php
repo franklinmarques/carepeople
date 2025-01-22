@@ -95,11 +95,11 @@ if ($total == 0) {
 $statement = $pdo->prepare("SELECT * FROM tbl_testimonial WHERE id=?");
 $statement->execute([$_REQUEST['id']]);
 $row = $statement->fetch(PDO::FETCH_ASSOC);
-$name = $row['name'];
-$designation = $row['designation'];
-$company = $row['company'];
-$photo = $row['photo'];
-$comment = $row['comment'];
+$name = $row['name'] ?? '';
+$designation = $row['designation'] ?? '';
+$company = $row['company'] ?? '';
+$photo = $row['photo'] ?? '';
+$comment = $row['comment'] ?? '';
 
 ?>
     <section class="content-header">
@@ -171,7 +171,7 @@ $comment = $row['comment'];
                             <div class="form-group row">
                                 <div class="col offset-2">
                                     <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                            name="form_delete_photo"<?= strlen($photo ?? '') > 0 ? '' : ' disabled'; ?>>
+                                            name="form_delete_photo"<?= strlen($photo) > 0 ? '' : ' disabled'; ?>>
                                         Delete existing photo
                                     </button>
                                 </div>

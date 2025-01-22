@@ -19,10 +19,8 @@ if (isset($_POST['form1'])) {
         // current name that is in the database
         $statement = $pdo->prepare("SELECT * FROM tbl_faq_category WHERE faq_category_id=?");
         $statement->execute([$_REQUEST['id']]);
-        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-        foreach ($result as $row) {
-            $current_faq_category_name = $row['faq_category_name'];
-        }
+        $row = $statement->fetch(PDO::FETCH_ASSOC);
+        $current_faq_category_name = $row['faq_category_name'] ?? '';
 
         $statement = $pdo->prepare("SELECT * FROM tbl_faq_category WHERE faq_category_name=? and faq_category_name!=?");
         $statement->execute([$_POST['faq_category_name'], $current_faq_category_name]);
@@ -57,7 +55,7 @@ if ($total == 0) {
     header('location: logout.php');
     exit;
 }
-$faq_category_name = $row['faq_category_name'];
+$faq_category_name = $row['faq_category_name'] ?? '';
 
 ?>
 

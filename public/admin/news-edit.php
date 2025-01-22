@@ -142,17 +142,17 @@ if ($total == 0) {
 $statement = $pdo->prepare("SELECT * FROM tbl_news WHERE news_id=?");
 $statement->execute([$_REQUEST['id']]);
 $row = $statement->fetch(PDO::FETCH_ASSOC);
-$news_title = $row['news_title'];
-$news_content = $row['news_content'];
-$news_date = $row['news_date'];
-$mediaType = $row['media_type'];
-$photo = $row['photo'];
-$videoURL = $row['video_url'];
-$category_id = $row['category_id'];
-$publisher = $row['publisher'];
-$meta_title = $row['meta_title'];
-$meta_keyword = $row['meta_keyword'];
-$meta_description = $row['meta_description'];
+$news_title = $row['news_title'] ?? '';
+$news_content = $row['news_content'] ?? '';
+$news_date = $row['news_date'] ?? '';
+$mediaType = $row['media_type'] ?? '';
+$photo = $row['photo'] ?? '';
+$videoURL = $row['video_url'] ?? '';
+$category_id = $row['category_id'] ?? '';
+$publisher = $row['publisher'] ?? '';
+$meta_title = $row['meta_title'] ?? '';
+$meta_keyword = $row['meta_keyword'] ?? '';
+$meta_description = $row['meta_description'] ?? '';
 
 $statement = $pdo->prepare("SELECT * FROM tbl_category ORDER BY category_name ASC");
 $statement->execute();
@@ -245,7 +245,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                         <div class="form-group row">
                             <div class="col offset-2">
                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                        name="form_delete_photo"<?= strlen($photo ?? '') > 0 ? '' : ' disabled' ?>>
+                                        name="form_delete_photo"<?= strlen($photo) > 0 ? '' : ' disabled' ?>>
                                     Delete existing photo
                                 </button>
                             </div>

@@ -23,8 +23,8 @@ if ($total == 0) {
 // Getting photo ID to unlink from folder
 $statement = $pdo->prepare("SELECT * FROM tbl_testimonial WHERE id=?");
 $statement->execute([$_REQUEST['id']]);
-$row = $statement->fetchAll(PDO::FETCH_ASSOC);
-$photo = $row['photo'];
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$photo = $row['photo'] ?? '';
 
 // Unlink the photo
 if (is_file('../assets/uploads/' . $photo)) {

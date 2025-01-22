@@ -45,16 +45,16 @@ if ($total == 0) {
     exit;
 }
 
-$knowledgeAreaId = $result['knowledge_area_id'];
-$specializationId = $result['specialization_id'];
-$type = $result['type'];
-$keywords = $result['keywords'];
-$courseLoad = $result['course_load'];
-$email = $result['email'];
-$description = $result['description'];
-$educational_institution = $result['educational_institution'];
-$price = $result['price'];
-$website = $result['website'];
+$knowledgeAreaId = $result['knowledge_area_id'] ?? '';
+$specializationId = $result['specialization_id'] ?? '';
+$type = $result['type'] ?? '';
+$keywords = $result['keywords'] ?? '';
+$courseLoad = $result['course_load'] ?? '';
+$email = $result['email'] ?? '';
+$description = $result['description'] ?? '';
+$educational_institution = $result['educational_institution'] ?? '';
+$price = $result['price'] ?? '';
+$website = $result['website'] ?? '';
 
 
 $statement = $pdo->prepare("SELECT * FROM tbl_courses_knowledge_areas ORDER BY name ASC");
@@ -109,7 +109,8 @@ $coursesSpecializationList = array_column($result3, 'name', 'id');
                             <div class="col-sm-4">
                                 <select id="knowledge_area_id" name="knowledge_area_id" class="form-control"
                                         onchange="filter_course_specialization(this);">
-                                    <option value=""<?= empty($knowledgeAreaId) ? ' selected' : ''; ?>>Selecione...
+                                    <option value=""<?= strlen($knowledgeAreaId) == 0 ? ' selected' : ''; ?>>
+                                        Selecione...
                                     </option>
                                     <?php foreach ($coursesKnowledgeAreasList as $id => $name): ?>
                                         <option value="<?= $id ?>"<?= $knowledgeAreaId == $id ? ' selected' : '' ?>><?= $name ?></option>
@@ -123,7 +124,8 @@ $coursesSpecializationList = array_column($result3, 'name', 'id');
                             </label>
                             <div class="col-sm-4">
                                 <select id="specialization_id" name="specialization_id" class="form-control">
-                                    <option value=""<?= empty($specializationId) ? ' selected' : '' ?>>Selecione...
+                                    <option value=""<?= strlen($specializationId) == 0 ? ' selected' : '' ?>>
+                                        Selecione...
                                     </option>
                                     <?php foreach ($coursesSpecializationList as $id => $name): ?>
                                         <option value="<?= $id ?>"<?= $specializationId == $id ? ' selected' : '' ?>><?= $name ?></option>
