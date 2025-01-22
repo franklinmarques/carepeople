@@ -45,7 +45,7 @@ if ($total == 0) {
     header('location: logout.php');
     exit;
 }
-$name = $row['name'];
+$name = $row['name'] ?? '';
 
 ?>
 

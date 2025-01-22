@@ -674,14 +674,12 @@ if (strlen($result['investment_value_company']) > 0) {
                                 <a id="btn_collapse_1" href="#list-tab" data-toggle="collapse" role="button"
                                    aria-expanded="false"
                                    aria-controls="list-tab"><i class="fa fa-caret-down"></i></a>
-                                <!--                                <small class="form-text">Serviço: G - Gratuito; $ - Pago</small>-->
                                 <a id="btn_collapse_2" href="#list-tab" data-toggle="collapse" role="button"
                                    aria-expanded="false"
                                    aria-controls="list-tab"><i class="fa fa-caret-up"></i></a>
                             </div>
                         </div>
                         <div class="list-group collapse show list-group-flush" id="list-tab" role="tablist">
-                            <!--                            <span class="text-center text_perfil d-none d-md-block">&mdash; Serviços gratuitos &mdash;</span>-->
                             <a id="id_tab_1" role="tab" aria-controls="tab_1"
                                class="list-group-item list-group-item-action  <?= $tab === '1' ? 'active' : ''; ?>"
                                href="#tab_1"
@@ -691,48 +689,52 @@ if (strlen($result['investment_value_company']) > 0) {
                                class="list-group-item list-group-item-action <?= $tab === '2' ? 'active' : ''; ?>"
                                href="#tab_2"
                                data-toggle="list">2.
-                                Dados de acesso</a>
+                                Referências pessoais</a>
                             <a id="id_tab_3" role="tab" aria-controls="tab_3"
                                class="list-group-item list-group-item-action <?= $tab === '3' ? 'active' : ''; ?>"
                                href="#tab_3"
                                data-toggle="list">3.
+                                Dados de acesso</a>
+                            <a id="id_tab_4" role="tab" aria-controls="tab_4"
+                               class="list-group-item list-group-item-action <?= $tab === '4' ? 'active' : ''; ?>"
+                               href="#tab_4"
+                               data-toggle="list">4.
                                 Foto</a>
-                            <!--                            <a id="id_tab_4" role="tab" aria-controls="tab_4"-->
-                            <!--                               class="list-group-item list-group-item-action -->
-                            <?php //= $tab === '4' ? 'active' : ''; ?><!--"-->
-                            <!--                               href="#tab_4"-->
-                            <!--                               data-toggle="list">4.-->
-                            <!--                                Disponibilidade</a>-->
                             <a id="id_tab_5" role="tab" aria-controls="tab_5"
                                class="list-group-item list-group-item-action <?= $tab === '5' ? 'active' : ''; ?>"
                                href="#tab_5"
-                               data-toggle="list">4.
-                                Serviços</a>
+                               data-toggle="list">5.
+                                Área de Atuação</a>
                             <a id="id_tab_6" role="tab" aria-controls="tab_6"
                                class="list-group-item list-group-item-action <?= $tab === '6' ? 'active' : ''; ?>"
                                href="#tab_6"
-                               data-toggle="list">5.
-                                Cursos/Formação</a>
+                               data-toggle="list">6.
+                                Especialidades</a>
                             <a id="id_tab_7" role="tab" aria-controls="tab_7"
                                class="list-group-item list-group-item-action <?= $tab === '7' ? 'active' : ''; ?>"
                                href="#tab_7"
-                               data-toggle="list">6.
-                                Experiências/Vivências</a>
+                               data-toggle="list">7.
+                                Cursos/Formação</a>
                             <a id="id_tab_8" role="tab" aria-controls="tab_8"
                                class="list-group-item list-group-item-action <?= $tab === '8' ? 'active' : ''; ?>"
                                href="#tab_8"
-                               data-toggle="list">7.
-                                Preferências</a>
+                               data-toggle="list">8.
+                                Experiências/Vivências</a>
                             <a id="id_tab_9" role="tab" aria-controls="tab_9"
                                class="list-group-item list-group-item-action <?= $tab === '9' ? 'active' : ''; ?>"
                                href="#tab_9"
-                               data-toggle="list">8. Restrições</a>
-                            <a id="id_tab_10" aria-controls="tab_10"
+                               data-toggle="list">9.
+                                Preferências</a>
+                            <a id="id_tab_10" role="tab" aria-controls="tab_10"
                                class="list-group-item list-group-item-action <?= $tab === '10' ? 'active' : ''; ?>"
-                               href="<?= BASE_URL . 'privacy-policy.php?tab=1' ?>">9. <u>Central de plantões</u></a>
+                               href="#tab_10"
+                               data-toggle="list">10. Restrições</a>
                             <a id="id_tab_11" aria-controls="tab_11"
                                class="list-group-item list-group-item-action <?= $tab === '11' ? 'active' : ''; ?>"
-                               href="<?= BASE_URL . 'central-vagas.php?tab=1' ?>">10. <u>Central de vagas</u></a>
+                               href="<?= BASE_URL . 'privacy-policy.php?tab=1' ?>">11. <u>Central de plantões</u></a>
+                            <a id="id_tab_12" aria-controls="tab_12"
+                               class="list-group-item list-group-item-action <?= $tab === '12' ? 'active' : ''; ?>"
+                               href="<?= BASE_URL . 'central-vagas.php?tab=1' ?>">12. <u>Central de vagas</u></a>
                         </div>
                     </div>
                     <br>
@@ -744,9 +746,6 @@ if (strlen($result['investment_value_company']) > 0) {
                             <div class="tab-content">
 
                                 <div class="tab-pane <?= $tab === '1' ? 'active' : ''; ?>" id="tab_1">
-                                    <!--                                    <div class="row justify-content-between">-->
-                                    <!--                                        <h4 class="col">Dados pessoais</h4>-->
-                                    <!--                                    </div>-->
                                     <form action="#" id="form_personal_data" class="form-horizontal" autocomplete="off">
                                         <div class="row">
                                             <div class="col mb-3">
@@ -757,55 +756,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
-                                        <!--<div class="row">
-                                            <div class="col-12 col-md">
-                                                <label for="form_personal_data_rg">RG (somente números)</label>
-                                                <input type="text" id="form_personal_data_rg" name="rg"
-                                                       class="form-control rg"
-                                                       value="<?php /*= $_SESSION['user']['rg'] */ ?>">
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                            <div class="col-12 col-md">
-                                                <label for="form_personal_data_expedition_date">Data de
-                                                    expedição</label>
-                                                <input type="text" id="form_personal_data_expedition_date"
-                                                       name="expedition_date"
-                                                       class="form-control text-center date" placeholder="dd/mm/aaaa"
-                                                       value="<?php /*= !empty($_SESSION['user']['expedition_date']) ? date('d/m/Y', strtotime($_SESSION['user']['expedition_date'])) : '' */ ?>">
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                            <div class="col">
-                                                <label for="form_personal_data_emitter_organ">Órgão emissor</label>
-                                                <input type="text" id="form_personal_data_emitter_organ"
-                                                       name="emitter_organ"
-                                                       class="form-control"
-                                                       value="<?php /*= $_SESSION['user']['emitter_organ'] */ ?>">
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                            <div class="col-12 col-md-3">
-                                                <label for="form_personal_data_emitter_state_id">Estado emissor</label>
-                                                <select id="form_personal_data_emitter_state_id" name="emitter_state_id"
-                                                        class="form-control">
-                                                    <option value=""<?php /*= empty($_SESSION['user']['emitter_state_id']) ? ' selected' : '' */ ?>>
-                                                        Estado
-                                                    </option>
-                                                    <?php /*foreach ($states as $stateId => $stateCode): */ ?>
-                                                        <option value="<?php /*= $stateId */ ?>"<?php /*= $_SESSION['user']['emitter_state_id'] == $stateId ? ' selected' : '' */ ?>><?php /*= $stateCode */ ?></option>
-                                                    <?php /*endforeach; */ ?>
-                                                </select>
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                        </div>-->
-                                        <!--<div class="row">
-                                            <div class="col">
-                                                <label for="form_personal_data_mother_name">Nome da mãe</label>
-                                                <input type="text" id="form_personal_data_mother_name"
-                                                       name="mother_name"
-                                                       class="form-control"
-                                                       value="<?php /*= $_SESSION['user']['mother_name'] */ ?>">
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                        </div>-->
                                         <div class="row">
                                             <div class="col-6 mb-3">
                                                 <label for="form_personal_data_professional_registration">Registro
@@ -843,22 +793,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
-                                        <!--<div class="row">
-                                            <div class="col">
-                                                <label>Endereço</label>
-                                                <input type="text" id="address" name="address" class="form-control"
-                                                       value="<?php /*= $_SESSION['user']['address'] */ ?>">
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                            <div class="col-3">
-                                                <label>Número</label>
-                                                <input type="text" id="address_number" name="address_number"
-                                                       class="form-control"
-                                                       value="<?php /*= $_SESSION['user']['address_number'] */ ?>">
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                        </div>
-                                        <div class="row">-->
                                         <div class="row">
                                             <div class="col-auto mb-3">
                                                 <label for="form_personal_data_state_id">Estado</label>
@@ -918,10 +852,106 @@ if (strlen($result['investment_value_company']) > 0) {
                                 </div>
 
                                 <div class="tab-pane <?= $tab === '2' ? 'active' : ''; ?>" id="tab_2">
-                                    <!--                                    <div class="row justify-content-between">-->
-                                    <!--                                        <h4 class="col">Dados de acesso</h4>-->
-                                    <!--                                    </div>-->
-                                    <!--                                    <br>-->
+                                    <div class="row justify-content-between">
+                                        <div class="col">
+                                            <h6>Contato - Informe os dados de referência profissional</h6>
+                                        </div>
+                                    </div>
+                                    <form action="#" id="form_references" class="form-horizontal" autocomplete="off">
+                                        <div class="row">
+                                            <div class="col-12 col-md-6 mb-3">
+                                                <label for="form_personal_data_professional_registration">Nome para
+                                                    contato</label>
+                                                <input type="text" id="form_personal_data_professional_registration"
+                                                       name="professional_registration" class="form-control"
+                                                       value="">
+                                                <span class="help-block text-danger"></span>
+                                            </div>
+                                            <div class="col-12 col-md-6 mb-3">
+                                                <label for="form_personal_data_professional_registration">Telefone/WhatsApp</label>
+                                                <input type="text" id="form_personal_data_professional_registration"
+                                                       name="professional_registration" class="form-control"
+                                                       value="" placeholder="(DDD) 9xxxx-xxxx">
+                                                <span class="help-block text-danger"></span>
+                                            </div>
+                                            <div class="col-12 col-md-6 mb-3">
+                                                <label for="form_personal_data_professional_registration">E-mail</label>
+                                                <input type="text" id="form_personal_data_professional_registration"
+                                                       name="professional_registration" class="form-control"
+                                                       value="">
+                                                <span class="help-block text-danger"></span>
+                                            </div>
+                                            <div class="col-12 col-md-6 mb-3">
+                                                <label for="form_personal_data_professional_registration">Período de
+                                                    trabalho</label>
+                                                <input type="text" id="form_personal_data_professional_registration"
+                                                       name="professional_registration" class="form-control"
+                                                       value="">
+                                                <span class="help-block text-danger"></span>
+                                            </div>
+                                            <div class="col-12 mb-3">
+                                                <label for="form_personal_data_professional_registration">Descrição das
+                                                    atividades realizadas</label>
+                                                <textarea id="form_personal_data_professional_registration"
+                                                          name="professional_registration"
+                                                          class="form-control" rows="3"></textarea>
+                                                <span class="help-block text-danger"></span>
+                                            </div>
+                                        </div>
+                                        <hr style="border-width: .25rem;">
+                                        <div class="row">
+                                            <div class="col-12 col-md-6 mb-3">
+                                                <label for="form_personal_data_professional_registration">Nome para
+                                                    contato</label>
+                                                <input type="text" id="form_personal_data_professional_registration"
+                                                       name="professional_registration" class="form-control"
+                                                       value="">
+                                                <span class="help-block text-danger"></span>
+                                            </div>
+                                            <div class="col-12 col-md-6 mb-3">
+                                                <label for="form_personal_data_professional_registration">Telefone/WhatsApp</label>
+                                                <input type="text" id="form_personal_data_professional_registration"
+                                                       name="professional_registration" class="form-control"
+                                                       value="" placeholder="(DDD) 9xxxx-xxxx">
+                                                <span class="help-block text-danger"></span>
+                                            </div>
+                                            <div class="col-12 col-md-6 mb-3">
+                                                <label for="form_personal_data_professional_registration">E-mail</label>
+                                                <input type="text" id="form_personal_data_professional_registration"
+                                                       name="professional_registration" class="form-control"
+                                                       value="">
+                                                <span class="help-block text-danger"></span>
+                                            </div>
+                                            <div class="col-12 col-md-6 mb-3">
+                                                <label for="form_personal_data_professional_registration">Período de
+                                                    trabalho</label>
+                                                <input type="text" id="form_personal_data_professional_registration"
+                                                       name="professional_registration" class="form-control"
+                                                       value="">
+                                                <span class="help-block text-danger"></span>
+                                            </div>
+                                            <div class="col-12 mb-3">
+                                                <label for="form_personal_data_professional_registration">Descrição das
+                                                    atividades realizadas</label>
+                                                <textarea id="form_personal_data_professional_registration"
+                                                          name="professional_registration"
+                                                          class="form-control" rows="3"></textarea>
+                                                <span class="help-block text-danger"></span>
+                                            </div>
+                                        </div>
+                                        <hr style="border-width: .25rem;">
+                                        <div class="row">
+                                            <div class="col-auto form-group text-center">
+                                                <button id="btn_save_references" class="btn btn-success"
+                                                        type="button" onclick="save_references();">
+                                                    Salvar
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <div class="tab-pane <?= $tab === '3' ? 'active' : ''; ?>" id="tab_3">
                                     <form action="#" id="form_access_data" class="form-horizontal" autocomplete="off">
                                         <div class="row">
                                             <div class="col">
@@ -962,13 +992,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                                     </label>
                                                 </div>
                                             </div>
-                                            <!--                                            <div class="col-auto text-right">-->
-                                            <!--                                                <br>-->
-                                            <!--                                                <button id="btn_delete_user_account" type="button"-->
-                                            <!--                                                        class="btn btn-sm btn-danger"-->
-                                            <!--                                                        onclick="delete_user_account();">Excluir conta-->
-                                            <!--                                                </button>-->
-                                            <!--                                            </div>-->
                                         </div>
                                         <div class="row">
                                             <div class="col-auto form-group text-center">
@@ -981,10 +1004,9 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </form>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '3' ? 'active' : ''; ?>" id="tab_3">
+                                <div class="tab-pane <?= $tab === '4' ? 'active' : ''; ?>" id="tab_4">
                                     <div class="row justify-content-between">
                                         <div class="col">
-                                            <!--                                            <h4>Apresentação Foto/Vídeo</h4>-->
                                             <h6>Insira uma foto de apresentação</h6>
                                         </div>
                                     </div>
@@ -1008,29 +1030,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                                     </div>
                                                 </div>
                                             </div>
-                                            <!--<div class="col-12 col-md">
-                                                <div class="form-group">
-                                                    <label for="" class="col-sm-4 control-label">Vídeo Existente</label>
-                                                    <div class="col-sm-8">
-                                                        <?php /*if ($user['video']): */ ?>
-                                                            <video width="240" height="180" controls>
-                                                                <source src="assets/uploads/<?php /*= $user['video'] */ ?>">
-                                                                Your browser does not support the video tag.
-                                                            </video>
-                                                        <?php /*else: */ ?>
-                                                            <img src="assets/uploads/no-photo1.jpg"
-                                                                 class="existing-photo" style="height:80px;">
-                                                        <?php /*endif; */ ?>
-                                                    </div>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label for="" class="col-sm-4 control-label">Alterar vídeo</label>
-                                                    <div class="col-sm-8">
-                                                        <input type="file" name="video" accept="video/*">
-                                                        <span class="help-block text-danger"></span>
-                                                    </div>
-                                                </div>
-                                            </div>-->
                                         </div>
                                         <div class="row">
                                             <div class="col-auto form-group text-center">
@@ -1041,12 +1040,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                             </div>
                                         </div>
                                     </form>
-                                </div>
-
-                                <div class="tab-pane <?= $tab === '4' ? 'active' : ''; ?>" id="tab_4">
-                                    <!--                                    <div class="row justify-content-between">-->
-                                    <!--                                        <h4 class="col">Disponibilidade (dias/horários)</h4>-->
-                                    <!--                                    </div>-->
                                 </div>
 
                                 <div class="tab-pane <?= $tab === '5' ? 'active' : ''; ?>" id="tab_5">
@@ -1082,6 +1075,11 @@ if (strlen($result['investment_value_company']) > 0) {
                                             </form>
                                             <br>
                                         </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane <?= $tab === '6' ? 'active' : ''; ?>" id="tab_6">
+                                    <div class="row">
                                         <div class="col-12 col-md">
                                             <div class="row justify-content-between">
                                                 <div class="col">
@@ -1159,7 +1157,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '6' ? 'active' : ''; ?>" id="tab_6">
+                                <div class="tab-pane <?= $tab === '7' ? 'active' : ''; ?>" id="tab_7">
                                     <div class="row">
                                         <div class="col">
                                             <!--                                            <h4>Cursos/Formação</h4>-->
@@ -1250,7 +1248,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '7' ? 'active' : ''; ?>" id="tab_7">
+                                <div class="tab-pane <?= $tab === '8' ? 'active' : ''; ?>" id="tab_8">
                                     <div class="row justify-content-between">
                                         <div class="col">
                                             <!--                                            <h4>Experiências/Vivências</h4>-->
@@ -1306,14 +1304,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
-                                                        <!--<div class="row">
-                                                            <div class="col-12 col-md-2">
-                                                                <label for="">Ano</label>
-                                                                <input type="text" class="form-control year"
-                                                                       name="year">
-                                                                <span class="help-block text-danger"></span>
-                                                            </div>
-                                                        </div>-->
                                                     </form>
                                                 </div>
                                                 <div class="modal-footer">
@@ -1330,7 +1320,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '8' ? 'active' : ''; ?>" id="tab_8">
+                                <div class="tab-pane <?= $tab === '9' ? 'active' : ''; ?>" id="tab_9">
                                     <div class="row justify-content-between">
                                         <div class="col">
                                             <!--                                            <h4>Preferências</h4>-->
@@ -1402,7 +1392,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '9' ? 'active' : ''; ?>" id="tab_9">
+                                <div class="tab-pane <?= $tab === '10' ? 'active' : ''; ?>" id="tab_10">
                                     <div class="row justify-content-between">
                                         <div class="col">
                                             <!--                                            <h4>Restrições</h4>-->
@@ -1474,9 +1464,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '10' ? 'active' : ''; ?>" id="tab_10">
+                                <div class="tab-pane <?= $tab === '11' ? 'active' : ''; ?>" id="tab_11">
                                     <div class="row justify-content-between">
-                                        <!--                                        <h4 class="col">Cadastrar plantão</h4>-->
                                         <div class="col-auto">
                                             <button type="button" class="btn btn-outline-primary"
                                                     onclick="add_job_exchange();">
@@ -1488,7 +1477,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                     <div class="table-responsive">
                                         <table id="table_job_exchanges" class="table table-striped table-sm"
-                                               width="100%">
+                                               style="width: 100%;">
                                             <thead>
                                             <tr>
                                                 <th scope="col">Data de publicação</th>
@@ -1797,9 +1786,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '11' ? 'active' : ''; ?>" id="tab_11">
+                                <div class="tab-pane <?= $tab === '12' ? 'active' : ''; ?>" id="tab_12">
                                     <div class="row justify-content-between">
-                                        <!--                                        <h4 class="col">Encontre plantões</h4>-->
                                         <div class="col-auto">
                                             <button type="button" class="btn btn-outline-primary"
                                                     onclick="search_exchanges();">Procurar
@@ -2859,6 +2847,10 @@ if (strlen($result['investment_value_company']) > 0) {
                     $('#btn_save_personal_data').prop('disabled', false);
                 }
             });
+        }
+
+        function save_references() {
+
         }
 
         function save_access_data() {

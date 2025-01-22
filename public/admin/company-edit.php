@@ -84,8 +84,8 @@ if ($total == 0) {
 $statement = $pdo->prepare("SELECT * FROM tbl_company WHERE company_id=?");
 $statement->execute([$_REQUEST['id']]);
 $row = $statement->fetch(PDO::FETCH_ASSOC);
-$company_name = $row['company_name'];
-$company_logo = $row['company_logo'];
+$company_name = $row['company_name'] ?? '';
+$company_logo = $row['company_logo'] ?? '';
 ?>
 
     <section class="content-header">
@@ -141,7 +141,7 @@ $company_logo = $row['company_logo'];
                             <div class="form-group row">
                                 <div class="col offset-2">
                                     <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                            name="form_delete_photo"<?= strlen($company_logo ?? '') > 0 ? '' : ' disabled'; ?>>
+                                            name="form_delete_photo"<?= strlen($company_logo) > 0 ? '' : ' disabled'; ?>>
                                         Delete existing photo
                                     </button>
                                 </div>

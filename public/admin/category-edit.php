@@ -59,10 +59,10 @@ if ($total == 0) {
     exit;
 }
 
-$category_name = $row['category_name'];
-$meta_title = $row['meta_title'];
-$meta_keyword = $row['meta_keyword'];
-$meta_description = $row['meta_description'];
+$category_name = $row['category_name'] ?? '';
+$meta_title = $row['meta_title'] ?? '';
+$meta_keyword = $row['meta_keyword'] ?? '';
+$meta_description = $row['meta_description'] ?? '';
 ?>
 
     <section class="content-header">

@@ -51,9 +51,9 @@ if ($total == 0) {
     exit;
 }
 
-$faq_title = $row['faq_title'];
-$faq_content = $row['faq_content'];
-$faq_category_id = $row['faq_category_id'];
+$faq_title = $row['faq_title'] ?? '';
+$faq_content = $row['faq_content'] ?? '';
+$faq_category_id = $row['faq_category_id'] ?? '';
 
 $statement = $pdo->prepare("SELECT * FROM tbl_faq_category ORDER BY faq_category_id ASC");
 $statement->execute();

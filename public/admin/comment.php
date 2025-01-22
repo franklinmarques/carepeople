@@ -18,7 +18,7 @@ if (isset($_POST['form1'])) {
 $statement = $pdo->prepare("SELECT * FROM tbl_comment WHERE id=1");
 $statement->execute();
 $row = $statement->fetch(PDO::FETCH_ASSOC);
-$code_body = $row['code_body'];
+$code_body = $row['code_body'] ?? '';
 
 ?>
 

@@ -58,7 +58,7 @@ if ($total == 0) {
     header('location: logout.php');
     exit;
 }
-$name = $row['name'];
+$name = $row['name'] ?? '';
 ?>
 
     <section class="content-header">
@@ -93,8 +93,7 @@ $name = $row['name'];
                         <div class="box-body">
                             <div class="form-group row">
                                 <label for="name" class="col-sm-3 control-label text-right"><strong>Course Knowledge
-                                        Area
-                                        Name
+                                        Area Name
                                         <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="name" name="name" value="<?= $name ?>"

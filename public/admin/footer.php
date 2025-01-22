@@ -4,10 +4,8 @@
 
 <script src="js/jquery-3.4.1.min.js"></script>
 <script src="js/popper.min.js"></script>
-<!--<script src="js/bs-custom-file-input.min.js"></script>-->
 <script src="js/bootstrap.min.js"></script>
 <script src="js/datatables.min.js"></script>
-<!-- <script src="js/dataTables.bootstrap.min.js"></script> -->
 <script src="js/select2.full.min.js"></script>
 <script src="js/jquery.inputmask.js"></script>
 <script src="js/jquery.inputmask.date.extensions.js"></script>
@@ -31,10 +29,6 @@
 
 
 <script>
-
-    /*$(document).ready(function () {
-        bsCustomFileInput.init()
-    });*/
 
     $(function () {
 
@@ -68,17 +62,6 @@
             placeholder: '',
             clearIncomplete: false
         });
-        // $('.money').inputmask({
-        //     mask: '(.999){+|1},00',
-        //     positionCaretOnClick: 'radixFocus',
-        //     radixPoint: ',',
-        //     _radixDance: true,
-        //     numericInput: true,
-        //     placeholder: '0',
-        //     definitions: [{
-        //         validator: '[0-9\uFF11-\uFF19]'
-        //     }]
-        // });
         $('.money').maskMoney({
             decimal: ',',
             thousands: '.'
@@ -431,29 +414,7 @@
             items[24].style.display = 'block';
         }
     }
-
-    /*$('.delete_file').on('click', function () {
-        const name = this.id.replace('delete_', '');
-        // $('#current_' + name).prop('src', 'http://localhost/jobseeker/assets/uploads/partner-3.png');
-        $('input[type="file"][name="' + name + '"]').val('');
-        $('input[type="hidden"][name="' + name + '"]').prop('disabled', false);
-        bsCustomFileInput.destroy();
-        bsCustomFileInput.init();
-    });
-
-    $('.refresh_file').on('click', function () {
-        const label = this.value;
-        const name = this.id.replace('refresh_', '');
-        $('input[type="file"][name="' + name + '"]').val('');
-        $('input[type="hidden"][name="' + name + '"]').prop('disabled', true);
-        $('input[type="file"][name="' + name + '"] > label').html(label);
-        bsCustomFileInput.destroy();
-        bsCustomFileInput.init();
-    });
-
-    $('input[type="file"]').on('change', function () {
-        $('input[type="hidden"][name="' + this.name + '"]').prop('disabled', true);
-    });*/
+    
 
     $('#edit_password_profile').on('change', function (e) {
         if (e.target.checked) {

@@ -39,14 +39,14 @@ if (!isset($_REQUEST['id'])) {
 $statement = $pdo->prepare("SELECT * FROM tbl_job_category WHERE category_id=?");
 $statement->execute(array($_REQUEST['id']));
 $total = $statement->rowCount();
-$row = $statement->fetchAll(PDO::FETCH_ASSOC);
+$row = $statement->fetch(PDO::FETCH_ASSOC);
 if ($total == 0) {
     header('location: logout.php');
     exit;
 }
 
-$category_name = $row['category_name'];
-$category_icon = $row['category_icon'];
+$category_name = $row['category_name'] ?? '';
+$category_icon = $row['category_icon'] ?? '';
 
 ?>
 

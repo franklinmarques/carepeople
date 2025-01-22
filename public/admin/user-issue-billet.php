@@ -9,11 +9,6 @@ require_once('header.php');
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-
-//require '../phpmailer/src/Exception.php';
-//require '../phpmailer/src/PHPMailer.php';
-//require '../phpmailer/src/SMTP.php';
-
 if (!isset($_REQUEST['id'])) {
     header('location: logout.php');
     exit;
@@ -118,7 +113,7 @@ if (isset($_POST['form1']) or isset($_POST['form2'])) {
 
             $emailSend = $mail->send();
 
-            if ($emailSend == false) {
+            if (!$emailSend) {
                 throw new \Exception('Erro ao enviar o e-mail.');
             }
         }
@@ -132,86 +127,85 @@ if (isset($_POST['form1']) or isset($_POST['form2'])) {
 }
 
 ?>
+    <section class="content-header">
+        <div class="content-header-left">
+            <h1>Emitir boleto</h1>
+        </div>
+        <div class="content-header-right">
+            <a href="user.php" class="btn btn-primary btn-sm">View All</a>
+        </div>
+    </section>
 
-<section class="content-header">
-    <div class="content-header-left">
-        <h1>Emitir boleto</h1>
-    </div>
-    <div class="content-header-right">
-        <a href="user.php" class="btn btn-primary btn-sm">View All</a>
-    </div>
-</section>
+    <section class="content">
+        <div class="row">
+            <div class="col">
+                <?php if ($error_message): ?>
+                    <div class="callout callout-danger">
+                        <p><?= $error_message ?></p>
+                    </div>
+                <?php elseif ($success_message): ?>
+                    <div class="callout callout-success">
+                        <p><?= $success_message ?></p>
+                    </div>
+                <?php endif; ?>
 
-<section class="content">
-    <div class="row">
-        <div class="col">
-            <?php if ($error_message): ?>
-                <div class="callout callout-danger">
-                    <p><?= $error_message; ?></p>
-                </div>
-            <?php elseif ($success_message): ?>
-                <div class="callout callout-success">
-                    <p><?= $success_message; ?></p>
-                </div>
-            <?php endif; ?>
-
-            <form class="form-horizontal" action="" method="post" autocomplete="off">
-                <div class="box box-info">
-                    <div class="box-body">
-                        <div class="form-group row">
-                            <label for="" class="col-sm-3 control-label text-right"><strong>Usuário</strong></label>
-                            <div class="col-sm-4">
-                                <p class="form-control-static"><?= $user['name']; ?></p>
+                <form class="form-horizontal" action="" method="post" autocomplete="off">
+                    <div class="box box-info">
+                        <div class="box-body">
+                            <div class="form-group row">
+                                <label for="" class="col-sm-3 control-label text-right"><strong>Usuário</strong></label>
+                                <div class="col-sm-4">
+                                    <p class="form-control-static"><?= $user['name'] ?></p>
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for=""
-                                   class="col-sm-3 control-label text-right"><strong>Mês/ano<span>*</span></strong></label>
-                            <div class="col-sm-2">
-                                <select name="issue_month" class="form-control">
-                                    <?php
-                                    foreach ($months as $value => $name) {
-                                        $selected = $value == date('m') ? ' selected' : '';
-                                        echo '<option value="' . $value . '"' . $selected . '>' . $name . '</option>';
-                                    }
-                                    ?>
-                                </select>
+                            <div class="form-group row">
+                                <label for="issue_month"
+                                       class="col-sm-3 control-label text-right"><strong>Mês/ano<span>*</span></strong></label>
+                                <div class="col-sm-2">
+                                    <select id="issue_month" name="issue_month" class="form-control">
+                                        <?php foreach ($months as $value => $name): ?>
+                                            <option value="<?= $value ?>"<?= $value == date('m') ? ' selected' : '' ?>><?= $name ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                                <div class="col-sm-1">
+                                    <label for="issue_year"></label>
+                                    <input type="text" class="form-control" id="issue_year" name="issue_year"
+                                           value="<?= date('Y'); ?>">
+                                </div>
                             </div>
-                            <div class="col-sm-1">
-                                <input type="text" class="form-control" name="issue_year" value="<?= date('Y'); ?>">
+                            <div class="form-group row">
+                                <label for="generated_value" class="col-sm-3 control-label text-right"><strong>Valor
+                                        (R$)<span>*</span></strong></label>
+                                <div class="col-sm-2">
+                                    <input type="text" class="form-control money" id="generated_value"
+                                           name="generated_value" maxlength="13">
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for="" class="col-sm-3 control-label text-right"><strong>Valor
-                                    (R$)<span>*</span></strong></label>
-                            <div class="col-sm-2">
-                                <input type="text" class="form-control money" name="generated_value" maxlength="13">
+                            <div class="form-group row">
+                                <label for="due_date" class="col-sm-3 control-label text-right"><strong>Data de
+                                        vencimento<span>*</span></strong></label>
+                                <div class="col-sm-2">
+                                    <input type="text" class="form-control text-center date" id="due_date"
+                                           name="due_date" placeholder="dd/mm/aaaa">
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for="" class="col-sm-3 control-label text-right"><strong>Data de
-                                    vencimento<span>*</span></strong></label>
-                            <div class="col-sm-2">
-                                <input type="text" class="form-control text-center date" name="due_date"
-                                       placeholder="dd/mm/aaaa">
-                            </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for="" class="col-sm-3 control-label"></label>
-                            <div class="col-sm-9">
-                                <button type="submit" class="btn btn-sm btn-success" name="form1">Salvar boleto
-                                </button>
-                                <button type="submit" class="btn btn-sm btn-success" name="form2">Salvar boleto e
-                                    enviar por e-mail
-                                </button>
+                            <div class="form-group row">
+                                <label for="" class="col-sm-3 control-label"></label>
+                                <div class="col-sm-9">
+                                    <button type="submit" class="btn btn-sm btn-success" name="form1">Salvar boleto
+                                    </button>
+                                    <button type="submit" class="btn btn-sm btn-success" name="form2">Salvar boleto e
+                                        enviar por e-mail
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
-    </div>
 
-</section>
+    </section>
 
 <?php require_once('footer.php'); ?>

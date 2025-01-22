@@ -59,16 +59,16 @@ if (!isset($_REQUEST['id'])) {
 $statement = $pdo->prepare("SELECT * FROM tbl_file WHERE file_id=?");
 $statement->execute([$_REQUEST['id']]);
 $total = $statement->rowCount();
-$row = $statement->fetchAll(PDO::FETCH_ASSOC);
+$row = $statement->fetch(PDO::FETCH_ASSOC);
 if ($total == 0) {
     header('location: logout.php');
     exit;
 }
 
-$file_title = $row['file_title'];
-$file_name = $row['file_name'];
-?>
+$file_title = $row['file_title'] ?? '';
+$file_name = $row['file_name'] ?? '';
 
+?>
     <section class="content-header">
         <div class="content-header-left">
             <h1>Edit File</h1>
@@ -112,7 +112,7 @@ $file_name = $row['file_name'];
                                         File</strong></label>
                                 <div class="col-sm-6" style="padding-top:6px;">
                                     <?php $fn = explode('.', $file_name);
-                                    if ($fn[1] == 'jpg' || $fn[1] == 'jpeg' || $fn[1] == 'png' || $fn[1] == 'gif'): ?>
+                                    if (in_array($fn[1], ['jpg', 'jpeg', 'png', 'gif'])): ?>
                                         <img src="../assets/uploads/<?= $file_name; ?>" class="existing-photo"
                                              style="width:300px;" alt="">
                                     <?php else: echo $row['file_name']; endif; ?>
@@ -122,7 +122,7 @@ $file_name = $row['file_name'];
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Upload New File
                                         <span>*</span></strong></label>
-                                <div class="col-sm-4" style="padding-top:6px;">
+                                <div class="col-sm-4" style="padding-top: 6px;">
                                     <input type="file" name="file">
                                 </div>
                             </div>

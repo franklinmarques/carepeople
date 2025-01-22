@@ -98,15 +98,15 @@ if ($total == 0) {
     exit;
 }
 
-$adv_location = $row['adv_location'];
-$adv_type = $row['adv_type'];
-$state_id = $row['state_id'];
-$city_id = $row['city_id'];
-$company_id = $row['company_id'];
-$adv_photo = $row['adv_photo'];
-$adv_url = $row['adv_url'];
-$adv_adsense_code = $row['adv_adsense_code'];
-$adv_status = $row['adv_status'];
+$adv_location = $row['adv_location'] ?? '';
+$adv_type = $row['adv_type'] ?? '';
+$state_id = $row['state_id'] ?? '';
+$city_id = $row['city_id'] ?? '';
+$company_id = $row['company_id'] ?? '';
+$adv_photo = $row['adv_photo'] ?? '';
+$adv_url = $row['adv_url'] ?? '';
+$adv_adsense_code = $row['adv_adsense_code'] ?? '';
+$adv_status = $row['adv_status'] ?? '';
 
 $locations = [
     'Home Page (Below What We Do)' => 'Home Page (Below What We Do)',
@@ -197,7 +197,7 @@ $companies = $statement->fetchAll();
                                 <div class="col-sm-2">
                                     <select id="state_id" name="state_id" class="form-control"
                                             onchange="change_adv_companies()">
-                                        <option value=""<?= strlen($state_id ?? '') == 0 ? ' selected' : '' ?>>None
+                                        <option value=""<?= strlen($state_id) == 0 ? ' selected' : '' ?>>None
                                         </option>
                                         <?php foreach ($states as $state): ?>
                                             <option value="<?= $state['state_id'] ?>"<?= $state['state_id'] === $state_id ? ' selected' : '' ?>><?= $state['state_code'] ?></option>
@@ -209,7 +209,7 @@ $companies = $statement->fetchAll();
                                 <div class="col-sm-5">
                                     <select id="city_id" name="city_id" class="form-control"
                                             onchange="change_adv_companies()">
-                                        <option value=""<?= strlen($city_id ?? '') == 0 ? ' selected' : '' ?>>None
+                                        <option value=""<?= strlen($city_id) == 0 ? ' selected' : '' ?>>None
                                         </option>
                                         <?php foreach ($cities as $city): ?>
                                             <option value="<?= $city['city_id'] ?>"<?= $city['city_id'] === $city_id ? ' selected' : '' ?>><?= $city['city_name'] ?></option>
@@ -222,7 +222,7 @@ $companies = $statement->fetchAll();
                                         Company</strong></label>
                                 <div class="col-sm-6">
                                     <select id="company_id" name="company_id" class="form-control">
-                                        <option value=""<?= strlen($company_id ?? '') == 0 ? ' selected' : '' ?>>None
+                                        <option value=""<?= strlen($company_id) == 0 ? ' selected' : '' ?>>None
                                         </option>
                                         <?php foreach ($companies as $company): ?>
                                             <option value="<?= $company['id'] ?>"<?= $company['id'] === $company_id ? ' selected' : '' ?>><?= $company['name'] ?></option>
@@ -246,7 +246,7 @@ $companies = $statement->fetchAll();
                                 <div class="form-group row">
                                     <div class="col offset-3">
                                         <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                name="form_delete_photo" <?= strlen($adv_photo ?? '') > 0 ? '' : 'disabled' ?>>
+                                                name="form_delete_photo" <?= strlen($adv_photo) > 0 ? '' : 'disabled' ?>>
                                             Delete existing photo
                                         </button>
                                     </div>

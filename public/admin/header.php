@@ -29,13 +29,6 @@ $color_back_end = $row['color_back_end'] ?? '';
 // Current Page Access Level check for all pages
 $cur_page = substr($_SERVER["SCRIPT_NAME"], strrpos($_SERVER["SCRIPT_NAME"], "/") + 1);
 
-//if ($_SESSION['user']['role'] == 'Admin') {
-//    if ($cur_page == 'user.php' || $cur_page == 'user-add.php' || $cur_page == 'user-edit.php' || $cur_page == 'user-delete.php') {
-//        header('location: index.php');
-//        exit;
-//    }
-//}
-
 $cur_page = substr($_SERVER["SCRIPT_NAME"], strrpos($_SERVER["SCRIPT_NAME"], "/") + 1);
 
 ?>
@@ -128,7 +121,7 @@ $cur_page = substr($_SERVER["SCRIPT_NAME"], strrpos($_SERVER["SCRIPT_NAME"], "/"
                 <a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button">
                     <span class="sr-only">Toggle navigation</span>
                 </a>
-                <span style="float:left;line-height:45px;color:#fff;padding-left:15px;font-size:18px;">Admin Panel</span>
+                <span style="float: left; line-height: 45px; color: #fff; padding-left: 15px; font-size: 18px;">Admin Panel</span>
             </div>
 
             <div class="navbar-custom-menu">

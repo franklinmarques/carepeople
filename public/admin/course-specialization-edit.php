@@ -58,11 +58,20 @@ if (!isset($_REQUEST['id'])) {
 $statement = $pdo->prepare("SELECT * FROM tbl_courses_specializations WHERE id=?");
 $statement->execute([$_REQUEST['id']]);
 $total = $statement->rowCount();
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$row = $statement->fetch(PDO::FETCH_ASSOC);
 if ($total == 0) {
     header('location: logout.php');
     exit;
 }
+
+$knowledge_area_id = $row['knowledge_area_id'] ?? '';
+$name = $row['name'] ?? '';
+
+$statement = $pdo->prepare("SELECT * FROM tbl_courses_knowledge_areas ORDER BY name ASC");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$coursesKnowledgeAreasList = ['' => 'None'] + array_column($result, 'name', 'id');
+
 ?>
 
 <section class="content-header">
@@ -73,21 +82,6 @@ if ($total == 0) {
         <a href="course-specialization.php" class="btn btn-primary btn-sm">View All</a>
     </div>
 </section>
-
-<?php
-$knowledge_area_id = '';
-$name = '';
-foreach ($result as $row) {
-    $knowledge_area_id = $row['knowledge_area_id'];
-    $name = $row['name'];
-}
-
-$statement = $pdo->prepare("SELECT * FROM tbl_courses_knowledge_areas ORDER BY name ASC");
-$statement->execute();
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-$coursesKnowledgeAreasList = ['' => 'None'] + array_column($result, 'name', 'id');
-
-?>
 
 <section class="content">
 

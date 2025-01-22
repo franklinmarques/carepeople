@@ -89,11 +89,11 @@ if ($total == 0) {
 $statement = $pdo->prepare("SELECT * FROM tbl_service WHERE id=?");
 $statement->execute([$_REQUEST['id']]);
 $row = $statement->fetch(PDO::FETCH_ASSOC);
-$name = $row['name'];
-$category = $row['category'];
-$short_des = $row['short_des'];
-$des = $row['des'];
-$photo = $row['photo'];
+$name = $row['name'] ?? '';
+$category = $row['category'] ?? '';
+$short_des = $row['short_des'] ?? '';
+$des = $row['des'] ?? '';
+$photo = $row['photo'] ?? '';
 
 ?>
     <section class="content-header">
@@ -184,7 +184,7 @@ $photo = $row['photo'];
                             <div class="form-group row">
                                 <div class="col offset-2">
                                     <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                            name="form_delete_photo"<?= strlen($photo ?? '') > 0 ? '' : ' disabled' ?>>
+                                            name="form_delete_photo"<?= strlen($photo) > 0 ? '' : ' disabled' ?>>
                                         Delete existing photo
                                     </button>
                                 </div>

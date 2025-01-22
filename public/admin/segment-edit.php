@@ -38,12 +38,12 @@ if (!isset($_REQUEST['id'])) {
 $statement = $pdo->prepare("SELECT * FROM tbl_segments WHERE segment_id=?");
 $statement->execute([$_REQUEST['id']]);
 $total = $statement->rowCount();
-$row = $statement->fetchAll(PDO::FETCH_ASSOC);
+$row = $statement->fetch(PDO::FETCH_ASSOC);
 if ($total == 0) {
     header('location: logout.php');
     exit;
 }
-$segment_name = $row['segment_name'];
+$segment_name = $row['segment_name'] ?? '';
 
 ?>
     <section class="content-header">

@@ -51,12 +51,12 @@ if (!isset($_REQUEST['id'])) {
 $statement = $pdo->prepare("SELECT * FROM tbl_offer_category WHERE offer_category_id=?");
 $statement->execute([$_REQUEST['id']]);
 $total = $statement->rowCount();
-$row = $statement->fetchAll(PDO::FETCH_ASSOC);
+$row = $statement->fetch(PDO::FETCH_ASSOC);
 if ($total == 0) {
     header('location: logout.php');
     exit;
 }
-$offer_category_name = $row['offer_category_name'];
+$offer_category_name = $row['offer_category_name'] ?? '';
 
 ?>
     <section class="content-header">
