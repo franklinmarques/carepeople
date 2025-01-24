@@ -829,7 +829,16 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                             ; */
+
+
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                      ; */
         font-size: 1.3rem;
     }
 
@@ -962,7 +971,16 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                             ; */
+
+
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                      ; */
         font-size: 1.2rem;
     }
 
@@ -1283,7 +1301,16 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
 
 
 
-    <?php echo '#' . $color_front_end; ?>                                                                                                                             ; */
+
+
+
+
+
+
+
+
+
+    <?php echo '#' . $color_front_end; ?>                                                                                                                                      ; */
     }
 
 
@@ -1478,8 +1505,28 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
     Seu navegador não suporta o elemento de áudio.
 </audio>
 
-<!--<button id="btnAudioBoasVindas" class="btn btn-link" onclick="executarAudioBoasVindas();"><i-->
-<!--            class="fa fa-file-audio-o"></i></button>-->
+<div class="top-header">
+    <hr class="border-white my-0">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col">
+                <div class="top-header-left">
+                    <a href="javascript:void(0);" role="button" class="pr-2 text-white"
+                       onclick="exibirModalBoasVindas();">Quem somos</a>
+                    <a href="javascript:void(0);" class="pl-2 text-white">Divulgar serviços/produtos</a>
+                </div>
+            </div>
+            <div class="col-auto text-right">
+                <div class="top-header-right">
+                    <a href="javascript:void(0);" class="px-2">Afiliados</a>
+                    <a href="javascript:void(0);" class="px-2" onclick="executarAudioBoasVindas();">
+                        <i class="fa fa-volume-up text-white"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <?php
 
@@ -1492,13 +1539,7 @@ $q->execute();
 $advertisers = $q->fetchAll();
 
 ?>
-<div style="position: absolute; top: 128px; z-index: 1000; width: 100%">
-    <button id="btnModalBoasVindas" class="btn btn-sm btn-link" onclick="exibirModalBoasVindas();">
-        <i
-                class="fa fa-exclamation-circle"></i></button>
-    <button id="btnAudioBoasVindas" class="btn btn-sm btn-link float-right" onclick="executarAudioBoasVindas();"><i
-                class="fa fa-volume-up"></i></button>
-</div>
+
 <?php if (count($advertisers) > 0): ?>
     <div class="advertiser py-0">
         <div class="container">
@@ -1672,20 +1713,90 @@ foreach ($submenuPrivacy as $k => $submenu) {
     <div class="pt-1 container">
         <form id="search_opportunities" action="<?php echo BASE_URL . 'contratar-cuidador.php'; ?>"
               method="get">
-            <div class="row justify-content-center mt-0 searchbox">
+            <div class="row">
+                <div class="col-12 col-md-6 offset-md-3">
+                    <div class="row justify-content-center mt-0 searchbox">
+                        <div class="col-12 pb-3 col-md text-center">
+                            <h4>Encontrar</h4>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center mt-0 searchbox">
+                        <div class="col-4 pb-3 col-md text-center">
+                            <?php if (isset($_SESSION['user'])): ?>
+                                <a href="<?= BASE_URL . 'contratar-cuidador.php?cat=professional'; ?>"
+                                   class="btn-block text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                                    Profissionais
+                                </a>
+                            <?php else: ?>
+                                <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
+                                   data-redirect="contratar-cuidador.php?cat=professional" style="cursor: pointer;"
+                                   class="btn-block text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                                    Profissionais
+                                </a>
+                            <?php endif; ?>
+
+
+                            <div class="form-check">
+                                <label for="professional"></label>
+                                <input class="form-check-input category" type="radio" name="cat" id="professional" value="professional"<?= $cat == 'professional' ? 'checked' : '' ?>>
+                            </div>
+                        </div>
+                        <div class="col-4 pb-3 col-md text-center">
+                            <?php if (isset($_SESSION['user'])): ?>
+                                <a href="<?= BASE_URL . 'contratar-cuidador.php?cat=product'; ?>"
+                                   class="btn-block text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                                    Produtos
+                                </a>
+                            <?php else: ?>
+                                <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
+                                   style="cursor: pointer;" data-redirect="contratar-cuidador.php?cat=product"
+                                   class="btn-block text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                                    Produtos
+                                </a>
+                            <?php endif; ?>
+
+                            <div class="form-check">
+                                <label for="products"></label>
+                                <input class="form-check-input category" type="radio" name="cat" id="products" value="products"<?= $cat == 'products' ? 'checked' : '' ?>>
+                            </div>
+                        </div>
+                        <div class="col-4 pb-3 col-md text-center">
+                            <?php if (isset($_SESSION['user'])): ?>
+                                <a href="<?= BASE_URL . 'contratar-cuidador.php?cat=product'; ?>"
+                                   class="btn-block text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                                    Serviços
+                                </a>
+                            <?php else: ?>
+                                <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
+                                   style="cursor: pointer;" data-redirect="contratar-cuidador.php?cat=product"
+                                   class="btn-block text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                                    Serviços
+                                </a>
+                            <?php endif; ?>
+
+                            <div class="form-check">
+                                <label for="services"></label>
+                                <input class="form-check-input category" type="radio" name="cat" id="services" value="services"<?= $cat == 'services' ? ' checked' : '' ?>>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--<div class="row justify-content-center mt-0 searchbox">
                 <div class="col-auto pb-3 col-md text-center">
 
                     <h4>Sou cliente, quero</h4>
-                    <?php if (isset($_SESSION['user'])): ?>
-                        <a href="<?= BASE_URL . 'contratar-cuidador.php?cat=professional'; ?>"
+                    <?php /*if (isset($_SESSION['user'])): */?>
+                        <a href="<?php /*= BASE_URL . 'contratar-cuidador.php?cat=professional'; */?>"
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                             Contratar profissionais
                         </a>
-                        <a href="<?= BASE_URL . 'contratar-cuidador.php?cat=product'; ?>"
+                        <a href="<?php /*= BASE_URL . 'contratar-cuidador.php?cat=product'; */?>"
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                             Comprar produtos
                         </a>
-                    <?php else: ?>
+                    <?php /*else: */?>
                         <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
                            data-redirect="contratar-cuidador.php?cat=professional" style="cursor: pointer;"
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
@@ -1696,20 +1807,20 @@ foreach ($submenuPrivacy as $k => $submenu) {
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                             Comprar produtos
                         </a>
-                    <?php endif; ?>
+                    <?php /*endif; */?>
                 </div>
                 <div class="col-auto col-md text-center">
                     <h4>Sou anunciante, quero divulgar</h4>
-                    <?php if (isset($_SESSION['user'])): ?>
-                        <a href="<?= BASE_URL . 'quero-ser-cuidador.php?cat=profile'; ?>"
+                    <?php /*if (isset($_SESSION['user'])): */?>
+                        <a href="<?php /*= BASE_URL . 'quero-ser-cuidador.php?cat=profile'; */?>"
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                             Meus serviços
                         </a>
-                        <a href="<?= BASE_URL . 'quero-ser-cuidador.php?cat=disclosure'; ?>"
+                        <a href="<?php /*= BASE_URL . 'quero-ser-cuidador.php?cat=disclosure'; */?>"
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                             Meus produtos
                         </a>
-                    <?php else: ?>
+                    <?php /*else: */?>
                         <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
                            data-redirect="quero-ser-cuidador.php?cat=profile" style="cursor: pointer;"
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
@@ -1720,11 +1831,11 @@ foreach ($submenuPrivacy as $k => $submenu) {
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                             Meus produtos
                         </a>
-                    <?php endif; ?>
+                    <?php /*endif; */?>
                     <br>
                     <br>
                 </div>
-            </div>
+            </div>-->
         </form>
     </div>
 <?php endif; ?>
@@ -1754,21 +1865,20 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 </div>
             </div>
 
-            <div class="row">
+            <!--<div class="row">
                 <div class="col-md-12 text-center text-nowrap mb-3">
                     <div class="form-check form-check-inline">
                         <input class="form-check-input category" type="radio" name="cat" id="services"
-                               value="services"<?= $cat == 'services' ? ' checked' : '' ?>>
+                               value="services"<?php /*= $cat == 'services' ? ' checked' : '' */?>>
                         <label class="form-check-label" for="services"><strong>PROFISSIONAIS</strong>&emsp;</label>
                     </div>
-                    <!--                    <span class="d-none d-md-inline-block"><< VER >>&nbsp;&nbsp;&nbsp;</span>-->
                     <div class="form-check form-check-inline">
                         <input class="form-check-input category" type="radio" name="cat" id="products"
-                               value="products"<?= $cat == 'products' ? 'checked' : '' ?>>
+                               value="products"<?php /*= $cat == 'products' ? 'checked' : '' */?>>
                         <label class="form-check-label" for="products"><strong>PRODUTOS</strong>&nbsp;</label>
                     </div>
                 </div>
-            </div>
+            </div>-->
 
             <?php if ($cat == 'services' && $what_we_do_title != ''): ?>
                 <div class="row">

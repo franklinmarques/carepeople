@@ -434,7 +434,27 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
             height: 40px !important;
         }
 
+        .btn_home {
+            font-size: 1rem;
+            padding: 0 1px;
+            border-radius: 50%;
+            width: 26px;
+            text-align: center;
+        }
+
+        .btn_home i {
+            margin-right: 0 !important;
+        }
+
+        .btn_home i:hover {
+            color: <?= '#' . $color_front_end ?> !important;
+        }
+
         @media only screen and (max-width: 767px) {
+            .btn_home {
+                width: 18px;
+            }
+
             .slider-area .container .btn-group .service-item .desc p {
                 font-size: 11px;
             }
@@ -485,22 +505,6 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
 
         #modal_register .card {
             border-radius: 8px;
-        }
-
-        .btn_home {
-            font-size: 1rem;
-            padding: 0 1px;
-            border-radius: 50%;
-            width: 26px;
-            text-align: center;
-        }
-
-        .btn_home i {
-            margin-right: 0 !important;
-        }
-
-        .btn_home i:hover {
-            color: <?= '#' . $color_front_end ?> !important;
         }
 
         ul.main-menu li {
@@ -720,6 +724,7 @@ foreach ($result as $row) {
         </div>
     </div>
 </div>
+
 <?php if (false and isset($_SESSION['user'])): ?>
     <div class="container">
         <div class="row w-100">

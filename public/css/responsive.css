@@ -74,10 +74,11 @@
         float: none;
     } */
 
-    .top-header-right a {
+    .top-header-right a,
+    .top-header-left a {
         /* display: block; */
         margin-left: 0;
-        font-size: xx-small;
+        font-size: x-small;
     }
 
     .top-header-left p {
