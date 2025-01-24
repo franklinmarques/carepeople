@@ -1,19 +1,17 @@
 <?php
+
 ob_start();
-include("admin/inc/config.php");
-include("admin/inc/functions.php");
-include("admin/inc/CSRF_Protect.php");
+include('admin/inc/config.php');
+include('admin/inc/functions.php');
+include('admin/inc/CSRF_Protect.php');
 
 /**
  * @var PDO $pdo
  */
 
 $csrf = new CSRF_Protect();
-$error_message = '';
-$success_message = '';
-$error_message1 = '';
-$success_message1 = '';
-$og_slug = '';
+$error_message = $success_message = '';
+$error_message1 = $success_message1 = $og_slug = '';
 
 // Getting the basic data for the website from database
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
@@ -31,9 +29,9 @@ $top_bar_email = $result['top_bar_email'] ?? null;
 
 
 $statement = $pdo->prepare("SELECT b.*
-                                      FROM tbl_menu a 
-                                      JOIN tbl_menu b ON b.menu_parent = a.menu_id 
-                                      WHERE a.page_id=?");
+                                  FROM tbl_menu a 
+                                  JOIN tbl_menu b ON b.menu_parent = a.menu_id 
+                                  WHERE a.page_id=?");
 $statement->execute([1]);
 $submenuAbout = $statement->fetchAll(PDO::FETCH_ASSOC);
 
@@ -98,7 +96,7 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
     $meta_title = '';
 
     // Getting the current page URL
-    $cur_page = substr($_SERVER["SCRIPT_NAME"], strrpos($_SERVER["SCRIPT_NAME"], "/") + 1);
+    $cur_page = substr($_SERVER['SCRIPT_NAME'], strrpos($_SERVER['SCRIPT_NAME'], '/') + 1);
 
     if ($cur_page == 'about.php') {
         $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
@@ -197,7 +195,7 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
     <title><?= $meta_title ?></title>
 
     <!-- Favicon -->
-    <link href="<?= BASE_URL ?>assets/uploads/<?= $favicon ?>" rel="shortcut icon" type="image/png">
+    <link href="<?= BASE_URL . 'assets/uploads/' . $favicon ?>" rel="shortcut icon" type="image/png">
 
     <!-- Stylesheets -->
     <link rel="stylesheet" href="<?= BASE_URL ?>css/jquery-ui.css">
@@ -219,7 +217,7 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
         <meta property="og:type" content="website">
         <meta property="og:url" content="<?= BASE_URL . 'news.php?slug=' . $og_slug ?>">
         <meta property="og:description" content="<?= $og_description ?>">
-        <meta property="og:image" content="<?= BASE_URL ?>assets/uploads/<?= $og_photo ?>">
+        <meta property="og:image" content="<?= BASE_URL . 'assets/uploads/' . $og_photo ?>">
     <?php endif; ?>
 
     <!--<script type="text/javascript"
@@ -244,9 +242,9 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
             echo $scss->compile('@import "bootstrap.scss";');*/
         ?>
 
-        .menu-area .container {
-            /*height: 70px !important;*/
-        }
+        /*.menu-area .container {
+            height: 70px !important;
+        }*/
 
         .form-control:focus,
         .custom-file-input:focus ~ .custom-file-label {
@@ -303,8 +301,6 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
         }
 
         .modal-content {
-            /*background-color: #ffffffd9*/
-            /*background-color: #fffc*/
             background-color: rgba(255, 255, 255, 0.96);
             border-radius: .5rem;
         }
@@ -312,8 +308,6 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
         .modal .btn-primary {
             -webkit-transition: all 0.4s ease;
             transition: all 0.4s ease;
-            /*border-radius: 0;*/
-            /*padding: 10px 20px;*/
             background-color: <?= '#' . $color_front_end ?>;
             border-color: <?= '#' . $color_front_end ?>
         }
@@ -359,8 +353,6 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
         }
 
         .top-header .btn {
-            /*border: 1px solid #ffffff80;*/
-            /*border-radius: 0;*/
             font-weight: 700;
         }
 
@@ -552,32 +544,27 @@ foreach ($result as $row) {
                 <div class="top-header-left">
                     <div class="btn btn-link logo" style="box-shadow: none;">
                         <a href="<?= BASE_URL ?>"><img
-                                    src="<?= BASE_URL ?>assets/uploads/<?= $logo ?>" alt=""></a>
+                                    src="<?= BASE_URL . 'assets/uploads/' . $logo ?>" alt=""></a>
                     </div>
                     <span class="text-light">|</span>
                     <a class="btn btn-outline-light btn-sm rounded-circle text-center btn_home"
                        href="<?= BASE_URL ?>"><i class="fa fa-home text-light"></i></a>
                     <a class="btn btn-outline-light btn-sm rounded-circle text-center btn_home"
                        href="<?= BASE_URL ?>contact"><i class="fa fa-envelope text-light"></i></a>
-                    <!--<a class="btn btn-outline-light btn-sm mx-1 rounded-circle text-center btn_home"
-                       href="<?php /*echo BASE_URL; */ ?>como-funciona.php"><i
-                                class="fa fa-question text-light"></i></a>-->
                     <?php if (isset($_SESSION['user'])): ?>
                         <?php if ($_SESSION['user']['role'] == 'Admin'): ?>
-                            <a href="admin" target="_blank" style="color:#fff;"><u>Área do administrador</u></a>&emsp;
+                            <a href="admin" target="_blank" style="color: #fff;"><u>Área do administrador</u></a>&emsp;
                         <?php elseif ($_SESSION['user']['role'] == 'Company'): ?>
                             <!--                            <a href="area-da-empresa.php" style="color:#fff;"><u>Área da empresa</u></a>&emsp;-->
                         <?php elseif ($_SESSION['user']['role'] == 'Purchaser' or $_SESSION['user']['role'] == 'Customer'): ?>
-                            <a href="disclaimer" style="color:#fff;"><u>Área do comprador</u></a>&emsp;
+                            <a href="disclaimer" style="color: #fff;"><u>Área do comprador</u></a>&emsp;
                         <?php elseif ($_SESSION['user']['role'] == 'Professional'): ?>
                             <!--                            <a href="about.php" style="color:#fff;"><u>Área do profissional</u></a>&emsp;-->
                             <!--                            <a href="curriculum-vitae.php" style="color:#fff;"><u>Encontrar Plantões</u></a>-->
                         <?php endif; ?>
-                        <a href="privacy-policy?tab=1" class="mx-1" style="color:#fff;"><u>Plantões</u></a>&emsp;
-                        <a href="central-vagas?tab=1" style="color:#fff;"><u>Vagas</u></a>&emsp;
-                        <a href="cursos" class="mx-1" style="color:#fff;"><u>Cursos</u></a>
-                        <!--<a href="javascript:void(0)" data-toggle="modal" data-target="#modal_search_vacancies"
-                           style="color:#fff;"><u>Vagas</u></a>-->
+                        <a href="privacy-policy?tab=1" class="mx-1" style="color: #fff;"><u>Plantões</u></a>&emsp;
+                        <a href="central-vagas?tab=1" style="color: #fff;"><u>Vagas</u></a>&emsp;
+                        <a href="cursos" class="mx-1" style="color: #fff;"><u>Cursos</u></a>
                     <?php else: ?>
                         <a href="javascript:void(0)" class="mx-1" data-toggle="modal" data-target="#modal_unauthorized"
                            style="color:#fff;" data-redirect="privacy-policy?tab=1"><u>Plantões</u></a>&emsp;
@@ -586,17 +573,8 @@ foreach ($result as $row) {
                         <a href="javascript:void(0)" class="mx-1" data-toggle="modal" data-target="#modal_unauthorized"
                            style="color:#fff;" data-redirect="cursos"><u>Cursos</u></a>
                     <?php endif; ?>
-                    <!--<a href="javascript:void(0)" data-toggle="modal" data-target="#modal_unauthorized"
-                       style="color:#fff;"><u>Encontrar Plantões</u></a>-->
                 </div>
             </div>
-            <!--<div class="col-md-4 d-none d-md-block text-center">
-                <div class="top-header-left">
-                    <?php /*if (!empty($cities[$user['city_id']])): */ ?>
-                        <p style="color: #fff;"><?php /* = $cities[$user['city_id']] */ ?></p>
-                    <?php /*endif; */ ?>
-                </div>
-            </div>-->
             <div class="col-md-auto d-none d-md-block text-right">
                 <div class="top-header-right">
                     <?php if (isset($_SESSION['user'])): ?>
@@ -610,9 +588,6 @@ foreach ($result as $row) {
                                         <a class="dropdown-item" href="javascript:void(0)"
                                            onclick="set_profile();">Editar perfil</a>
                                         <a class="dropdown-item" href="contact.php">Fale conosco</a>
-                                        <!--                                    <a class="dropdown-item"-->
-                                        <!--                                       href="-->
-                                        <?php //echo BASE_URL . 'User.php/logout' ?><!--">Logout</a>-->
                                     </div>
                                 </div>
                             <?php elseif ($_SESSION['user']['role'] == 'Company'): ?>
@@ -666,8 +641,6 @@ foreach ($result as $row) {
                            style="color:#fff; font-size: 11px;"><u>Plantões</u></a>
                         <a href="central-vagas?tab=1" style="color:#fff; font-size: 11px;"><u>Vagas</u></a>
                         <a href="cursos.php" class="mx-1" style="color:#fff; font-size: 11px;"><u>Cursos</u></a>
-                        <!--<a href="javascript::void(0);" data-toggle="modal" data-target="#modal_search_vacancies"
-                           style="color:#fff; font-size: 11px;"><u>Vagas</u></a>-->
                     <?php else: ?>
                         <a href="privacy-policy?tab=1" data-toggle="modal" data-target="#modal_unauthorized"
                            style="color:#fff; font-size: 10px;" class="mx-1"
@@ -677,27 +650,12 @@ foreach ($result as $row) {
                         <a href="javascript::void(0);" data-toggle="modal" data-target="#modal_unauthorized"
                            style="color:#fff; font-size: 10px;" class="mx-1" data-redirect="cursos"><u>Cursos</u></a>
                     <?php endif; ?>
-                    <!--<a href="javascript:void(0)" data-toggle="modal" data-target="#modal_unauthorized"
-                       style="color:#fff; font-size: 11px;">
-                        <u>Cadastrar CV</u></a>-->
                 </div>
             </div>
             <div class="col d-block d-md-none" style="padding: 0 10px 0 0;">
                 <div class="top-header-right" style="text-align:right !important; line-height: 30px;">
                     <?php if (isset($_SESSION['user'])): ?>
                         <div class="form-inline">
-                            <!--<div id="menu_user" class="dropdown">
-                                <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink"
-                                   data-toggle="dropdown" aria-haspopup="true" style="color:#fff; font-size: 11px;"
-                                   aria-expanded="false"><u><?php /*echo mb_strimwidth($_SESSION['user']['name'], 0, 15, '...'); */ ?></u></a>
-                                <div class="dropdown-menu main-submenu" aria-labelledby="dropdownMenuButton">
-                                    <a class="dropdown-item" href="javascript:void(0)"
-                                       onclick="set_profile();">Editar perfil</a>
-                                    <a class="dropdown-item" href="contact.php">Fale conosco</a>
-                                    <a class="dropdown-item"
-                                       href="<?php /*echo BASE_URL . 'User.php/logout'; */ ?>">Logout</a>
-                                </div>
-                            </div>&emsp;-->
                             <?php if ($_SESSION['user']['role'] == 'Company'): ?>
                                 <a href="area-da-empresa.php" style="color:#fff; font-size: 11px;"><u>Área
                                         empresa</u></a>&emsp;
@@ -737,16 +695,6 @@ foreach ($result as $row) {
 
 <div class="container d-none">
     <div id="slicknav"></div>
-
-    <?php if (false and !empty($cities[$user['city_id']])): ?>
-        <div class="row d-block d-md-none pr-3" style="position: relative; top: -8px; height: 16px;">
-            <div class="col text-right">
-                <!--<small><strong><a href="javascript:void(0)"
-                onclick="set_profile();"><u><?php /*= $user['name'] */ ?></u></a></strong></small><br>-->
-                <!--            <small><strong>--><?php //= $cities[$user['city_id']] ?><!--</strong></small>-->
-            </div>
-        </div>
-    <?php endif; ?>
 </div>
 
 <!--Menu Start-->
@@ -754,10 +702,6 @@ foreach ($result as $row) {
     <div class="container">
         <div class="row justify-content-between">
             <div class="col-lg-auto d-none d-lg-block">
-                <!--<div class="logo">
-                    <a href="<?php /*echo BASE_URL; */ ?>"><img
-                                src="<?php /*echo BASE_URL; */ ?>assets/uploads/<?php /*echo $logo; */ ?>" alt=""></a>
-                </div>-->
                 <div class="localization">
                     <?php
                     $ch = curl_init();
@@ -1078,34 +1022,8 @@ foreach ($result as $row) {
                                 <label class="form-check-label" for="role_company">Fornecedor de produtos</label>
                             </div>
                         </div>
-                        <!--<div class="col-12 col-sm">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="user_type"
-                                       id="role_professional_contractor"
-                                       value="Professional-contractor">
-                                <label class="form-check-label" for="role_professional_contractor">Prestador de serviços
-                                    e Cliente</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="user_type"
-                                       id="role_professional_company"
-                                       value="Professional-company">
-                                <label class="form-check-label" for="role_professional_company">Prestador de serviços e
-                                    Fornecedor de produtos</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="user_type"
-                                       id="role_contractor_company"
-                                       value="Contractor-company">
-                                <label class="form-check-label" for="role_contractor_company">Cliente e Fornecedor de
-                                    produtos</label>
-                            </div>
-                        </div>-->
                     </div>
                     <hr>
-                    <!--<h6 id="label_company" class="text-danger" style="margin-bottom: .8rem; font-weight: bold;">Crie o
-                        cadastro básico de sua empresa aqui; faça login na plataforma e complemente seu cadastro em sua
-                        área de trabalho.</h6>-->
                     <div class="row">
                         <div class="col-12 col-md">
                             <label for="form_register_name">Nome *</label>
@@ -1121,49 +1039,7 @@ foreach ($result as $row) {
                         </div>
                     </div>
 
-                    <!--<div class="row">
-                        <div class="col-auto">
-                            <label for="form_register_state_id">Estado</label>
-                            <select name="state_id" id="form_register_state_id" class="form-control" onchange="search_cities_register()">
-                                <option value="">--</option>
-                                <?php
-                    /*                                foreach ($statesCode as $stateId => $stateCode) {
-                                                        echo '<option value="' . $stateId . '">' . $stateCode . '</option>';
-                                                    }
-                                                    */ ?>
-                            </select>
-                            <span class="help-block text-danger"></span>
-                        </div>
-
-                        <?php /*if (empty($_SESSION['user'])): */ ?>
-                            <div class="col">
-                                <label for="form_register_city_id">Cidade</label>
-                                <select name="city_id" id="form_register_city_id" class="form-control">
-                                    <option value="">Cidade</option>
-                                </select>
-                                <span class="help-block text-danger"></span>
-                            </div>
-                        <?php /*endif; */ ?>
-
-                        <div class="col-12 col-md">
-                            <label for="form_register_neighborhood">Bairro</label>
-                            <input type="text" class="form-control" name="neighborhood" id="form_register_neighborhood" placeholder="Bairro">
-                            <span class="help-block text-danger"></span>
-                        </div>
-                    </div>-->
-
                     <div class="row">
-                        <!--<div class="col-12 col-md register_rg">
-                            <label for="form_register_rg">RG (somente números)</label>
-                            <input type="text" class="form-control rg" name="rg" id="form_register_rg" placeholder="RG">
-                            <span class="help-block text-danger"></span>
-                        </div>
-
-                        <div class="col-12 col-md register_cnpj">
-                            <label for="form_register_cnpj">CNPJ</label>
-                            <input type="text" class="form-control cnpj" name="cnpj" id="form_register_cnpj" placeholder="CNPJ">
-                            <span class="help-block text-danger"></span>
-                        </div>-->
                         <div class="col-12 col-md">
                             <label for="form_register_phone">Telefone (WhatsApp)</label>
                             <input type="text" class="form-control" name="phone" id="form_register_phone"
@@ -1196,32 +1072,6 @@ foreach ($result as $row) {
                             <span class="help-block text-danger"></span>
                         </div>
                     </div>
-
-                    <!--<div class="row">
-                        <div class="col-12 col-md">
-                            <label for="form_register_phone">Telefone (WhatsApp)</label>
-                            <input type="text" class="form-control" name="phone" id="form_register_phone" placeholder="Telefone">
-                            <span class="help-block text-danger"></span>
-                        </div>
-
-                        <div class="col-12 col-md">
-                            <label for="form_register_source">Como ficou sabendo</label>
-                            <select class="form-control" name="source" id="form_register_source">
-                                <option value="Facebook">Facebook</option>
-                                <option value="Instagram">Instagram</option>
-                                <option value="Twitter">Twitter</option>
-                                <option value="Google">Google</option>
-                                <option value="YouTube">YouTube</option>
-                                <option value="Portal de notícias">Portal de notícias</option>
-                                <option value="Amigos">Amigos</option>
-                                <option value="Família">Família</option>
-                                <option value="TV">TV</option>
-                                <option value="Rádio">Rádio</option>
-                                <option value="Jornal">Jornal</option>
-                            </select>
-                            <span class="help-block text-danger"></span>
-                        </div>
-                    </div>-->
 
                     <div class="checkbox">
                         <br>
@@ -1260,18 +1110,6 @@ foreach ($result as $row) {
             </div>
             <div class="modal-body">
                 <p>Para usar os serviços gratuitos do portal, é necessário cadastrar-se ou fazer login.</p>
-                <!--<div class="row justify-content-around">
-                    <div class="col">
-                        <button type="button" class="btn btn-primary btn-block" data-dismiss="modal" data-toggle="modal"
-                                data-target="#modal_login">Já sou cadastrado - Entrar
-                        </button>
-                    </div>
-                    <div class="col">
-                        <button type="button" class="btn btn-primary btn-block" data-dismiss="modal" data-toggle="modal"
-                                data-target="#modal_register">Quero me cadastrar
-                        </button>
-                    </div>
-                </div>-->
 
                 <div class="row">
                     <div class="col-12 col-md-6">
@@ -1292,59 +1130,6 @@ foreach ($result as $row) {
     </div>
 </div>
 
-
-<!--<div id="modal_search_vacancies" class="modal fade" tabindex="-1" data-backdrop="static" role="dialog"
-     style="padding: 0 17px;">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content" style="border-radius: 1.2rem;">
-            <div class="modal-header">
-                <h4 class="modal-title text-center">
-                    <span id="welcome_username" class="text-primary">PORTAL DE VAGAS CAREPEOPLE</span>
-                </h4>
-            </div>
-            <div class="modal-body text-center">
-                <p style="font-size: 18px;">Preencha os campos para buscar sua nova colocação</p>
-                <form id="form_search_vacancies" class="form-horizontal">
-                    <div class="form-row">
-                        <div class="form-group col-12 col-md">
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                <span class="input-group-text bg-white">
-                                    <i class="fa fa-user"></i>
-                                </span>
-                                </div>
-                                <input autocomplete="off" type="text" name="kw" class="form-control" value="">
-                            </div>
-                        </div>
-                        <div class="form-group col-12 col-md">
-                            <div class="row">
-                                <div class="col">
-                                    <div class="input-group">
-                                        <div class="input-group-prepend">
-                                <span class="input-group-text bg-white">
-                                    <i class="fa fa-map-marker"></i>
-                                </span>
-                                        </div>
-                                        <input autocomplete="off" type="text" name="lc" class="form-control" value="">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button id="btn_search_vacancies" type="button" class="btn btn-primary" value=""
-                        onclick="search_vacancies();">
-                    Procurar oportunidades
-                </button>
-                <button type="button" class="btn btn-default" data-dismiss="modal">
-                    Cancelar
-                </button>
-            </div>
-        </div>
-    </div>
-</div>-->
 
 <div id="modal_welcome_new_user" class="modal fade" tabindex="-1" data-backdrop="static" role="dialog">
     <div class="modal-dialog modal-lg" role="document">
@@ -1474,12 +1259,6 @@ foreach ($result as $row) {
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <!--<div class="col-12 col-sm">
-                                        <label for="">Bairro</label>
-                                        <input type="text" class="form-control" name="neighborhood"
-                                               value="<?php /*echo $user['neighborhood']; */ ?>">
-                                        <span class="help-block text-danger"></span>
-                                    </div>-->
                                     <div class="col-12 col-md">
                                         <label for="form_user_info_source">Como ficou sabendo</label>
                                         <select class="form-control" name="source" id="form_user_info_source">
@@ -1598,11 +1377,6 @@ foreach ($result as $row) {
                                             </label>
                                         </div>
                                     </div>
-                                    <!--                                    <div class="col text-right d-block d-md-none">-->
-                                    <!--                                        <button id="btn_delete_user_account_2" type="button" class="btn btn-sm btn-primary"-->
-                                    <!--                                                onclick="delete_user_account();">Excluir minha conta e dados-->
-                                    <!--                                        </button>-->
-                                    <!--                                    </div>-->
                                 </div>
                                 <hr>
                                 <div class="row">
@@ -1625,10 +1399,10 @@ foreach ($result as $row) {
                                     <div class="col-sm-8">
                                         <?php if ($user['photo']): ?>
                                             <img src="assets/uploads/<?= $user['photo'] ?>" class="existing-photo"
-                                                 style="height:80px;" alt="">
+                                                 style="height: 80px;" alt="">
                                         <?php else: ?>
                                             <img src="assets/uploads/no-photo1.jpg" class="existing-photo"
-                                                 style="height:80px;" alt="">
+                                                 style="height: 80px;" alt="">
                                         <?php endif; ?>
                                     </div>
                                 </div>
@@ -1650,7 +1424,7 @@ foreach ($result as $row) {
                                             </video>
                                         <?php else: ?>
                                             <img src="assets/uploads/no-photo1.jpg"
-                                                 class="existing-photo" style="height:80px;" alt="">
+                                                 class="existing-photo" style="height: 80px;" alt="">
                                         <?php endif; ?>
                                     </div>
                                 </div>
@@ -1676,6 +1450,5 @@ foreach ($result as $row) {
 </div>
 
 <script>
-    var logo = '<a href="<?= BASE_URL ?>"><img src="<?= BASE_URL ?>assets/uploads/<?= $logo ?>" alt=""></a>';
+    var logo = '<a href="<?= BASE_URL ?>"><img src="<?= BASE_URL . 'assets/uploads/' . $logo ?>" alt=""></a>';
 </script>
-
