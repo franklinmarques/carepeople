@@ -167,7 +167,7 @@ $companies = $statement->fetchAll();
                             <div class="form-group row">
                                 <label for="adv_location"
                                        class="col-sm-3 control-label text-right"><strong>Location</strong></label>
-                                <div class="col-sm-6" style="width:auto;">
+                                <div class="col-sm-6" style="width: auto;">
                                     <select id="adv_location" name="adv_location" class="form-control">
                                         <?php foreach ($locations as $location => $locationName): ?>
                                             <option value="<?= $location ?>"<?= $location === $adv_location ? ' selected' : '' ?>><?= $locationName ?></option>
@@ -178,7 +178,7 @@ $companies = $statement->fetchAll();
                             <div class="form-group row">
                                 <label for="adv_type"
                                        class="col-sm-3 control-label text-right"><strong>Type</strong></label>
-                                <div class="col-sm-6" style="width:auto;">
+                                <div class="col-sm-6" style="width: auto;">
                                     <select id="adv_type" name="adv_type" class="form-control"
                                             onchange="funcTab4(this)">
                                         <?php if ($adv_type == 'Image Advertisement'): ?>
@@ -234,11 +234,11 @@ $companies = $statement->fetchAll();
                                 <div class="form-group row mb-2">
                                     <label class="col-sm-3 control-label text-right"><strong>Existing
                                             Photo</strong></label>
-                                    <div class="col-sm-5" style="padding-top:5px;">
+                                    <div class="col-sm-5" style="padding-top: 5px;">
                                         <?php if ($adv_photo): ?>
-                                            <img src="../assets/uploads/<?= $adv_photo ?>" style="width:400px;" alt="">
+                                            <img src="../assets/uploads/<?= $adv_photo ?>" style="width: 400px;" alt="">
                                         <?php else: ?>
-                                            <img src="../assets/uploads/no-photo.jpg" style="width:400px;" alt="">
+                                            <img src="../assets/uploads/no-photo.jpg" style="width: 400px;" alt="">
                                         <?php endif; ?>
                                         <input type="hidden" name="previous_photo" value="<?= $adv_photo ?>">
                                     </div>
@@ -254,8 +254,8 @@ $companies = $statement->fetchAll();
                             <?php endif; ?>
                             <div class="form-group row">
                                 <label class="col-sm-3 control-label text-right"><strong>New Photo<br><span
-                                                style="font-size:12px;font-weight:normal;">(Recommended Width: 1170 pixels and Height: any size)</span></strong></label>
-                                <div class="col-sm-5" style="padding-top:5px;">
+                                                style="font-size: 12px; font-weight: normal;">(Recommended Width: 1170 pixels and Height: any size)</span></strong></label>
+                                <div class="col-sm-5" style="padding-top: 5px;">
                                     <input type="file" name="photo">
                                 </div>
                             </div>
@@ -273,7 +273,7 @@ $companies = $statement->fetchAll();
                                 <div class="col-sm-8">
                                         <textarea id="adv_adsense_code" name="adv_adsense_code" class="form-control"
                                                   cols="30" rows="10"
-                                                  style="height:280px;"><?= $adv_adsense_code ?></textarea>
+                                                  style="height: 280px;"><?= $adv_adsense_code ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">

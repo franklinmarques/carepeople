@@ -92,7 +92,7 @@ if (isset($_POST['form1'])) {
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Upload File
                                         <span>*</span></strong></label>
-                                <div class="col-sm-4" style="padding-top:6px;">
+                                <div class="col-sm-4" style="padding-top: 6px;">
                                     <input type="file" name="file">
                                 </div>
                             </div>

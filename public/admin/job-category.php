@@ -43,7 +43,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                     <th scope="row" class="text-right"><?= $i + 1 ?></th>
                                     <td><?= $row['category_name'] ?></td>
                                     <td class="text-center"><i class="<?= $row['category_icon'] ?>"
-                                                               style="font-size:20px;"></i>
+                                                               style="font-size: 20px;"></i>
                                     </td>
                                     <td class="text-nowrap">
                                         <a href="job-category-edit.php?id=<?= $row['category_id'] ?>"

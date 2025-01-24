@@ -45,10 +45,10 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                     <th scope="row" class="text-right"><?= $i; ?></th>
                                     <td>
                                         <?php if ($row['company_logo'] == ''): ?>
-                                            <img src="../assets/uploads/no-photo1.jpg" alt="" style="width:180px;">
+                                            <img src="../assets/uploads/no-photo1.jpg" alt="" style="width: 180px;">
                                         <?php else: ?>
                                             <img src="../assets/uploads/<?= $row['company_logo'] ?>"
-                                                 alt="<?= $row['company_name'] ?>" style="width:180px;">
+                                                 alt="<?= $row['company_name'] ?>" style="width: 180px;">
                                         <?php endif; ?>
                                     </td>
                                     <td><?= $row['company_name']; ?></td>

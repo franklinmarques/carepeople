@@ -703,7 +703,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
         </div>
     </section>
 
-    <section class="content" style="min-height:auto;margin-bottom: -30px;">
+    <section class="content" style="min-height: auto; margin-bottom: -30px;">
         <div class="row">
             <div class="col">
                 <?php if ($error_message): ?>
@@ -746,7 +746,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                     <div class="tab-content">
                         <div class="tab-pane active" id="tab_1">
 
-                            <h3 style="font-size:18px;">Website Logo</h3>
+                            <h3 style="font-size: 18px;">Website Logo</h3>
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
                                 <div class="box box-info">
                                     <div class="box-body">
@@ -774,7 +774,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         <div class="form-group row">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>New
                                                     Photo</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="photo_logo">
                                             </div>
                                         </div>
@@ -791,7 +791,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                             </form>
 
 
-                            <h3 style="font-size:18px;">Admin Logo</h3>
+                            <h3 style="font-size: 18px;">Admin Logo</h3>
 
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
                                 <div class="box box-info">
@@ -799,7 +799,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         <div class="form-group row">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Photo</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;background: #f2f2f2;">
+                                            <div class="col-sm-6" style="padding-top: 6px; background: #f2f2f2;">
                                                 <?php if (is_file('../assets/uploads/' . $logo_admin)) : ?>
                                                     <img src="../assets/uploads/<?= $logo_admin ?>"
                                                          class="existing-photo" style="height: 80px;" alt="">
@@ -820,7 +820,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         <div class="form-group row">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>New
                                                     Photo</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="photo_logo_admin">
                                             </div>
                                         </div>
@@ -844,7 +844,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Photo</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $favicon)) : ?>
                                                     <img src="../assets/uploads/<?= $favicon ?>" class="existing-photo"
                                                          style="height: 40px;" alt="">
@@ -865,7 +865,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         <div class="form-group row">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>New
                                                     Photo</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="photo_favicon">
                                             </div>
                                         </div>
@@ -889,7 +889,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         <div class="form-group row">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Photo</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $login_bg)) : ?>
                                                     <img src="../assets/uploads/<?= $login_bg ?>" class="existing-photo"
                                                          style="height: 250px; max-width: 100%;" alt="">
@@ -910,7 +910,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         <div class="form-group row">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>New
                                                     Photo</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="login_bg">
                                             </div>
                                         </div>
@@ -949,7 +949,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" id="contact_address"
                                                           name="contact_address"
-                                                          style="height:100px;"><?= $contact_address ?></textarea>
+                                                          style="height: 100px;"><?= $contact_address ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
@@ -958,7 +958,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                                     Email </strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" id="contact_email" name="contact_email"
-                                                          style="height:100px;"><?= $contact_email ?></textarea>
+                                                          style="height: 100px;"><?= $contact_email ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
@@ -967,7 +967,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                                     Phone Number </strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" id="contact_phone" name="contact_phone"
-                                                          style="height:100px;"><?= $contact_phone ?></textarea>
+                                                          style="height: 100px;"><?= $contact_phone ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
@@ -977,7 +977,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" id="contact_map_iframe"
                                                           name="contact_map_iframe"
-                                                          style="height:200px;"><?= $contact_map_iframe ?></textarea>
+                                                          style="height: 200px;"><?= $contact_map_iframe ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
@@ -1222,7 +1222,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         <div class="form-group row">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>New
                                                     Audio</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="background_music" accept="audio/*">
                                             </div>
                                         </div>
@@ -1260,7 +1260,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                             <label for="search_transition"
                                                    class="col-sm-1 control-label text-right"><strong>Transition</strong></label>
-                                            <div class="col-sm-2" style="padding-top:6px;">
+                                            <div class="col-sm-2" style="padding-top: 6px;">
                                                 <select class="form-control" id="search_transition"
                                                         name="search_transition">
                                                     <option value=""<?= $search_transition === '' ? ' selected' : ''; ?>>
@@ -1278,7 +1278,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Search Photo</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $search_photo . '?' . date('YmdHis'))): ?>
                                                     <img src="../assets/uploads/<?= $search_photo . '?' . date('YmdHis') ?>"
                                                          class="existing-photo" style="height: 80px;" alt="">
@@ -1394,7 +1394,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Background image</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $search_background_image)): ?>
                                                     <img src="../assets/uploads/<?= $search_background_image ?>"
                                                          class="existing-photo" style="height: 80px;" alt="">
@@ -1746,7 +1746,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Newsletter Background</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $newsletter_photo)): ?>
                                                     <img src="../assets/uploads/<?= $newsletter_photo ?>"
                                                          class="existing-photo" style="height: 80px;" alt="">
@@ -1777,7 +1777,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             <div class="col-sm-2">
                                                 <select id="newsletter_status" name="newsletter_status"
                                                         class="form-control"
-                                                        style="width:auto;">
+                                                        style="width: auto;">
                                                     <option value="Show"<?= $newsletter_status == 'Show' ? ' selected' : '' ?>>
                                                         Show
                                                     </option>

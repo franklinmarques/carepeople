@@ -30,11 +30,12 @@ if (isset($_POST['form_about'])) {
             // Removing Photo
             $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=1");
             $statement->execute();
-            $result = $statement->fetchAll();
-            foreach ($result as $row) {
-                $banner = $row['banner'];
+            $row = $statement->fetch();
+            $banner = $row['banner'] ?? '';
+            if (is_file('../assets/uploads/' . $banner)) {
                 unlink('../assets/uploads/' . $banner);
             }
+
             // Uploading New Photo
             $final_name = 'page-banner-1' . '.' . $ext;
             move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
@@ -93,11 +94,12 @@ if (isset($_POST['form_faq'])) {
             // Removing Photo
             $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=3");
             $statement->execute();
-            $result = $statement->fetchAll();
-            foreach ($result as $row) {
-                $banner = $row['banner'];
+            $row = $statement->fetch();
+            $banner = $row['banner'] ?? '';
+            if (is_file('../assets/uploads/' . $banner)) {
                 unlink('../assets/uploads/' . $banner);
             }
+
             // Uploading New Photo
             $final_name = 'page-banner-3' . '.' . $ext;
             move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
@@ -138,11 +140,12 @@ if (isset($_POST['form_blog'])) {
             // Removing Photo
             $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=4");
             $statement->execute();
-            $result = $statement->fetchAll();
-            foreach ($result as $row) {
-                $banner = $row['banner'];
+            $row = $statement->fetch();
+            $banner = $row['banner'] ?? '';
+            if (is_file('../assets/uploads/' . $banner)) {
                 unlink('../assets/uploads/' . $banner);
             }
+
             // Uploading New Photo
             $final_name = 'page-banner-4' . '.' . $ext;
             move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
@@ -183,11 +186,12 @@ if (isset($_POST['form_testimonial'])) {
             // Removing Photo
             $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=5");
             $statement->execute();
-            $result = $statement->fetchAll();
-            foreach ($result as $row) {
-                $banner = $row['banner'];
+            $row = $statement->fetch();
+            $banner = $row['banner'] ?? '';
+            if (is_file('../assets/uploads/' . $banner)) {
                 unlink('../assets/uploads/' . $banner);
             }
+
             // Uploading New Photo
             $final_name = 'page-banner-5' . '.' . $ext;
             move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
@@ -228,11 +232,12 @@ if (isset($_POST['form_contact'])) {
             // Removing Photo
             $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=2");
             $statement->execute();
-            $result = $statement->fetchAll();
-            foreach ($result as $row) {
-                $banner = $row['banner'];
+            $row = $statement->fetch();
+            $banner = $row['banner'] ?? '';
+            if (is_file('../assets/uploads/' . $banner)) {
                 unlink('../assets/uploads/' . $banner);
             }
+
             // Uploading New Photo
             $final_name = 'page-banner-2' . '.' . $ext;
             move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
@@ -273,11 +278,12 @@ if (isset($_POST['form_term'])) {
             // Removing Photo
             $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=7");
             $statement->execute();
-            $result = $statement->fetchAll();
-            foreach ($result as $row) {
-                $banner = $row['banner'];
+            $row = $statement->fetch();
+            $banner = $row['banner'] ?? '';
+            if (is_file('../assets/uploads/' . $banner)) {
                 unlink('../assets/uploads/' . $banner);
             }
+
             // Uploading New Photo
             $final_name = 'page-banner-7' . '.' . $ext;
             move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
@@ -317,11 +323,12 @@ if (isset($_POST['form_privacy'])) {
             // Removing Photo
             $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=8");
             $statement->execute();
-            $result = $statement->fetchAll();
-            foreach ($result as $row) {
-                $banner = $row['banner'];
+            $row = $statement->fetch();
+            $banner = $row['banner'] ?? '';
+            if (is_file('../assets/uploads/' . $banner)) {
                 unlink('../assets/uploads/' . $banner);
             }
+
             // Uploading New Photo
             $final_name = 'page-banner-8' . '.' . $ext;
             move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
@@ -379,11 +386,12 @@ if (isset($_POST['form_disclaimer'])) {
             // Removing Photo
             $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=6");
             $statement->execute();
-            $result = $statement->fetchAll();
-            foreach ($result as $row) {
-                $banner = $row['banner'];
+            $row = $statement->fetch();
+            $banner = $row['banner'] ?? '';
+            if (is_file('../assets/uploads/' . $banner)) {
                 unlink('../assets/uploads/' . $banner);
             }
+
             // Uploading New Photo
             $final_name = 'page-banner-6' . '.' . $ext;
             move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
@@ -441,11 +449,12 @@ if (isset($_POST['form_plan'])) {
             // Removing Photo
             $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=9");
             $statement->execute();
-            $result = $statement->fetchAll();
-            foreach ($result as $row) {
-                $banner = $row['banner'];
+            $row = $statement->fetch();
+            $banner = $row['banner'] ?? '';
+            if (is_file('../assets/uploads/' . $banner)) {
                 unlink('../assets/uploads/' . $banner);
             }
+
             // Uploading New Photo
             $final_name = 'page-banner-9' . '.' . $ext;
             move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
@@ -503,11 +512,12 @@ if (isset($_POST['form_extra'])) {
             // Removing Photo
             $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=10");
             $statement->execute();
-            $result = $statement->fetchAll();
-            foreach ($result as $row) {
-                $banner = $row['banner'];
+            $row = $statement->fetch();
+            $banner = $row['banner'] ?? '';
+            if (is_file('../assets/uploads/' . $banner)) {
                 unlink('../assets/uploads/' . $banner);
             }
+
             // Uploading New Photo
             $final_name = 'page-banner-10' . '.' . $ext;
             move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
@@ -543,9 +553,7 @@ if (isset($_POST['form_extra'])) {
     }
 }
 
-/**
- * @todo Verificar rotina
- */
+
 $formDeletePhoto = [
     '1' => 'form_delete_photo_about',
     '3' => 'form_delete_photo_faq',
@@ -554,17 +562,15 @@ $formDeletePhoto = [
     '2' => 'form_delete_photo_contact',
     '7' => 'form_delete_photo_terms',
     '8' => 'form_delete_photo_privacy',
-    '6' => 'form_delete_photo_disclaimer'
+    '6' => 'form_delete_photo_disclaimer',
 ];
-
-if (in_array($_POST['banner'], $formDeletePhoto)) {
-    $id = array_search($_POST['banner'], $formDeletePhoto);
-
+$ids = array_keys(array_intersect($formDeletePhoto, $_POST));
+foreach ($ids as $id) {
     $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
     $statement->execute([$id]);
-    $result = $statement->fetchAll();
-    foreach ($result as $row) {
-        $banner = $row['banner'];
+    $row = $statement->fetch();
+    $banner = $row['banner'] ?? '';
+    if (is_file('../assets/uploads/' . $banner)) {
         unlink('../assets/uploads/' . $banner);
     }
 
@@ -574,34 +580,24 @@ if (in_array($_POST['banner'], $formDeletePhoto)) {
     $success_message = 'Data is updated successfully.';
 }
 
-?>
 
-    <section class="content-header">
-        <div class="content-header-left">
-            <h1>Page Settings</h1>
-        </div>
-    </section>
-
-<?php
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
 $statement->execute([1]);
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$page_name_about = $row['page_name'] ?? '';
+$page_content_about = $row['page_content'] ?? '';
+$meta_title_about = $row['meta_title'] ?? '';
+$meta_keyword_about = $row['meta_keyword'] ?? '';
+$meta_description_about = $row['meta_description'] ?? '';
+$banner_about = $row['banner'] ?? '';
+$status_about = $row['status'] ?? '';
 
-foreach ($result as $row) {
-    $page_name_about = $row['page_name'];
-    $page_content_about = $row['page_content'];
-    $meta_title_about = $row['meta_title'];
-    $meta_keyword_about = $row['meta_keyword'];
-    $meta_description_about = $row['meta_description'];
-    $banner_about = $row['banner'];
-    $status_about = $row['status'];
-}
 
 $statement = $pdo->prepare("SELECT menu_id FROM tbl_menu WHERE page_id=?");
 $statement->execute([1]);
 $result = $statement->fetch(PDO::FETCH_ASSOC);
+$menu_parent_about = $result['menu_id'] ?? '';
 
-$menu_parent_about = $result['menu_id'];
 
 $statement = $pdo->prepare("SELECT b.*
                                       FROM tbl_menu a 
@@ -609,7 +605,7 @@ $statement = $pdo->prepare("SELECT b.*
                                       WHERE a.menu_id=?");
 $statement->execute([$menu_parent_about]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-
+$menu_id_about = $menu_name_about = $menu_url_about = $menu_access_about = [];
 foreach ($result as $k => $row) {
     $menu_id_about[$k + 1] = $row['menu_id'];
     $menu_name_about[$k + 1] = $row['menu_name'];
@@ -621,8 +617,8 @@ foreach ($result as $k => $row) {
 $statement = $pdo->prepare("SELECT menu_id FROM tbl_menu WHERE page_id=?");
 $statement->execute([6]);
 $result = $statement->fetch(PDO::FETCH_ASSOC);
+$menu_parent_disclaimer = $result['menu_id'] ?? '';
 
-$menu_parent_disclaimer = $result['menu_id'];
 
 $statement = $pdo->prepare("SELECT b.*
                                       FROM tbl_menu a 
@@ -630,7 +626,7 @@ $statement = $pdo->prepare("SELECT b.*
                                       WHERE a.menu_id=?");
 $statement->execute([$menu_parent_disclaimer]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-
+$menu_id_disclaimer = $menu_name_disclaimer = $menu_url_disclaimer = $menu_access_disclaimer = [];
 foreach ($result as $k => $row) {
     $menu_id_disclaimer[$k + 1] = $row['menu_id'];
     $menu_name_disclaimer[$k + 1] = $row['menu_name'];
@@ -642,8 +638,8 @@ foreach ($result as $k => $row) {
 $statement = $pdo->prepare("SELECT menu_id FROM tbl_menu WHERE page_id=?");
 $statement->execute([8]);
 $result = $statement->fetch(PDO::FETCH_ASSOC);
+$menu_parent_privacy = $result['menu_id'] ?? '';
 
-$menu_parent_privacy = $result['menu_id'];
 
 $statement = $pdo->prepare("SELECT b.*
                                       FROM tbl_menu a 
@@ -651,7 +647,7 @@ $statement = $pdo->prepare("SELECT b.*
                                       WHERE a.menu_id=?");
 $statement->execute([$menu_parent_privacy]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-
+$menu_id_privacy = $menu_name_privacy = $menu_url_privacy = $menu_access_privacy = [];
 foreach ($result as $k => $row) {
     $menu_id_privacy[$k + 1] = $row['menu_id'];
     $menu_name_privacy[$k + 1] = $row['menu_name'];
@@ -662,124 +658,118 @@ foreach ($result as $k => $row) {
 
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
 $statement->execute([2]);
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $page_name_contact = $row['page_name'];
-    $page_content_contact = $row['page_content'];
-    $meta_title_contact = $row['meta_title'];
-    $meta_keyword_contact = $row['meta_keyword'];
-    $meta_description_contact = $row['meta_description'];
-    $banner_contact = $row['banner'];
-    $status_contact = $row['status'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$page_name_contact = $row['page_name'] ?? '';
+$page_content_contact = $row['page_content'] ?? '';
+$meta_title_contact = $row['meta_title'] ?? '';
+$meta_keyword_contact = $row['meta_keyword'] ?? '';
+$meta_description_contact = $row['meta_description'] ?? '';
+$banner_contact = $row['banner'] ?? '';
+$status_contact = $row['status'] ?? '';
+
 
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
 $statement->execute([3]);
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $page_name_faq = $row['page_name'];
-    $page_content_faq = $row['page_content'];
-    $meta_title_faq = $row['meta_title'];
-    $meta_keyword_faq = $row['meta_keyword'];
-    $meta_description_faq = $row['meta_description'];
-    $banner_faq = $row['banner'];
-    $status_faq = $row['status'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$page_name_faq = $row['page_name'] ?? '';
+$page_content_faq = $row['page_content'] ?? '';
+$meta_title_faq = $row['meta_title'] ?? '';
+$meta_keyword_faq = $row['meta_keyword'] ?? '';
+$meta_description_faq = $row['meta_description'] ?? '';
+$banner_faq = $row['banner'] ?? '';
+$status_faq = $row['status'] ?? '';
+
 
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
 $statement->execute([4]);
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $page_name_blog = $row['page_name'];
-    $page_content_blog = $row['page_content'];
-    $meta_title_blog = $row['meta_title'];
-    $meta_keyword_blog = $row['meta_keyword'];
-    $meta_description_blog = $row['meta_description'];
-    $banner_blog = $row['banner'];
-    $status_blog = $row['status'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$page_name_blog = $row['page_name'] ?? '';
+$page_content_blog = $row['page_content'] ?? '';
+$meta_title_blog = $row['meta_title'] ?? '';
+$meta_keyword_blog = $row['meta_keyword'] ?? '';
+$meta_description_blog = $row['meta_description'] ?? '';
+$banner_blog = $row['banner'] ?? '';
+$status_blog = $row['status'] ?? '';
+
 
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
 $statement->execute([5]);
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $page_name_testimonial = $row['page_name'];
-    $page_content_testimonial = $row['page_content'];
-    $meta_title_testimonial = $row['meta_title'];
-    $meta_keyword_testimonial = $row['meta_keyword'];
-    $meta_description_testimonial = $row['meta_description'];
-    $banner_testimonial = $row['banner'];
-    $status_testimonial = $row['status'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$page_name_testimonial = $row['page_name'] ?? '';
+$page_content_testimonial = $row['page_content'] ?? '';
+$meta_title_testimonial = $row['meta_title'] ?? '';
+$meta_keyword_testimonial = $row['meta_keyword'] ?? '';
+$meta_description_testimonial = $row['meta_description'] ?? '';
+$banner_testimonial = $row['banner'] ?? '';
+$status_testimonial = $row['status'] ?? '';
+
 
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
 $statement->execute([6]);
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $page_name_disclaimer = $row['page_name'];
-    $page_content_disclaimer = $row['page_content'];
-    $meta_title_disclaimer = $row['meta_title'];
-    $meta_keyword_disclaimer = $row['meta_keyword'];
-    $meta_description_disclaimer = $row['meta_description'];
-    $banner_disclaimer = $row['banner'];
-    $status_disclaimer = $row['status'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$page_name_disclaimer = $row['page_name'] ?? '';
+$page_content_disclaimer = $row['page_content'] ?? '';
+$meta_title_disclaimer = $row['meta_title'] ?? '';
+$meta_keyword_disclaimer = $row['meta_keyword'] ?? '';
+$meta_description_disclaimer = $row['meta_description'] ?? '';
+$banner_disclaimer = $row['banner'] ?? '';
+$status_disclaimer = $row['status'] ?? '';
+
 
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
 $statement->execute([7]);
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $page_name_term = $row['page_name'];
-    $page_content_term = $row['page_content'];
-    $meta_title_term = $row['meta_title'];
-    $meta_keyword_term = $row['meta_keyword'];
-    $meta_description_term = $row['meta_description'];
-    $banner_term = $row['banner'];
-    $status_term = $row['status'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$page_name_term = $row['page_name'] ?? '';
+$page_content_term = $row['page_content'] ?? '';
+$meta_title_term = $row['meta_title'] ?? '';
+$meta_keyword_term = $row['meta_keyword'] ?? '';
+$meta_description_term = $row['meta_description'] ?? '';
+$banner_term = $row['banner'] ?? '';
+$status_term = $row['status'] ?? '';
+
 
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
 $statement->execute([8]);
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $page_name_privacy = $row['page_name'];
-    $page_content_privacy = $row['page_content'];
-    $meta_title_privacy = $row['meta_title'];
-    $meta_keyword_privacy = $row['meta_keyword'];
-    $meta_description_privacy = $row['meta_description'];
-    $banner_privacy = $row['banner'];
-    $status_privacy = $row['status'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$page_name_privacy = $row['page_name'] ?? '';
+$page_content_privacy = $row['page_content'] ?? '';
+$meta_title_privacy = $row['meta_title'] ?? '';
+$meta_keyword_privacy = $row['meta_keyword'] ?? '';
+$meta_description_privacy = $row['meta_description'] ?? '';
+$banner_privacy = $row['banner'] ?? '';
+$status_privacy = $row['status'] ?? '';
+
 
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
 $statement->execute([9]);
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $page_name_plan = $row['page_name'];
-    $page_content_plan = $row['page_content'];
-    $meta_title_plan = $row['meta_title'];
-    $meta_keyword_plan = $row['meta_keyword'];
-    $meta_description_plan = $row['meta_description'];
-    $banner_plan = $row['banner'];
-    $status_plan = $row['status'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$page_name_plan = $row['page_name'] ?? '';
+$page_content_plan = $row['page_content'] ?? '';
+$meta_title_plan = $row['meta_title'] ?? '';
+$meta_keyword_plan = $row['meta_keyword'] ?? '';
+$meta_description_plan = $row['meta_description'] ?? '';
+$banner_plan = $row['banner'] ?? '';
+$status_plan = $row['status'] ?? '';
 
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
 $statement->execute([10]);
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $page_name_extra = $row['page_name'];
-    $page_content_extra = $row['page_content'];
-    $meta_title_extra = $row['meta_title'];
-    $meta_keyword_extra = $row['meta_keyword'];
-    $meta_description_extra = $row['meta_description'];
-    $banner_extra = $row['banner'];
-    $status_extra = $row['status'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$page_name_extra = $row['page_name'] ?? '';
+$page_content_extra = $row['page_content'] ?? '';
+$meta_title_extra = $row['meta_title'] ?? '';
+$meta_keyword_extra = $row['meta_keyword'] ?? '';
+$meta_description_extra = $row['meta_description'] ?? '';
+$banner_extra = $row['banner'] ?? '';
+$status_extra = $row['status'] ?? '';
+
 ?>
+    <section class="content-header">
+        <div class="content-header-left">
+            <h1>Page Settings</h1>
+        </div>
+    </section>
 
-
-    <section class="content" style="min-height:auto;margin-bottom: -30px;">
+    <section class="content" style="min-height: auto; margin-bottom: -30px;">
         <div class="row">
             <div class="col-md-12">
                 <?php if ($error_message): ?>
@@ -804,11 +794,14 @@ foreach ($result as $row) {
 
                 <div class="nav-tabs-custom">
                     <ul class="nav nav-tabs">
-                        <li class="nav-item"><a class="nav-link active" href="#tab_1" data-toggle="tab">Como Funciona</a>
+                        <li class="nav-item"><a class="nav-link active" href="#tab_1" data-toggle="tab">Como
+                                Funciona</a>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_2" data-toggle="tab">Contratar Cuidador</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#tab_2" data-toggle="tab">Contratar Cuidador</a>
+                        </li>
                         <li class="nav-item"><a class="nav-link" href="#tab_3" data-toggle="tab">Blog</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_4" data-toggle="tab">Quero Ser Cuidador</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#tab_4" data-toggle="tab">Quero Ser Cuidador</a>
+                        </li>
                         <li class="nav-item"><a class="nav-link" href="#tab_5" data-toggle="tab">Contact Us</a></li>
                         <li class="nav-item"><a class="nav-link" href="#tab_6" data-toggle="tab">Terms</a></li>
                         <li class="nav-item"><a class="nav-link" href="#tab_7" data-toggle="tab">Privacy</a></li>
@@ -824,18 +817,20 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="page_name" class="col-sm-3 control-label text-right"><strong>Page Name
+                                            <label for="page_name_about"
+                                                   class="col-sm-3 control-label text-right"><strong>Page Name
                                                     *</strong></label>
                                             <div class="col-sm-6">
-                                                <input class="form-control" type="text" id="page_name" name="page_name" value="<?= $page_name_about ?>">
+                                                <input class="form-control" type="text" name="page_name"
+                                                       id="page_name_about" value="<?= $page_name_about ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-3 control-label text-right"><strong>Existing
                                                     Banner</strong></label>
                                             <div class="col-sm-8">
-                                                <img src="<?= BASE_URL; ?>assets/uploads/<?= $banner_about ?>"
-                                                     alt="" style="height:100px;max-width:80%;">
+                                                <img src="<?= BASE_URL . 'assets/uploads/' . $banner_about ?>"
+                                                     alt="" style="height: 100px; max-width: 80%;">
                                             </div>
                                         </div>
                                         <div class="form-group row">
@@ -849,39 +844,47 @@ foreach ($result as $row) {
                                         <div class="form-group row">
                                             <label for=""
                                                    class="col-sm-3 control-label text-right"><strong>Banner</strong></label>
-                                            <div class="col-sm-8" style="padding-top:5px;">
+                                            <div class="col-sm-8" style="padding-top: 5px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_title" class="col-sm-3 control-label text-right"><strong>Meta
-                                                    Title</strong></label>
+                                            <label for="meta_title_about"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
-                                                <input class="form-control" type="text" id="meta_title" name="meta_title" value="<?= $meta_title_about ?>">
+                                                <input class="form-control" type="text" name="meta_title"
+                                                       id="meta_title_about" value="<?= $meta_title_about ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_keyword" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_keyword_about"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
-                                                <textarea class="form-control" id="meta_keyword" name="meta_keyword" style="height: 100px;"><?= $meta_keyword_about ?></textarea>
+                                                <textarea class="form-control" name="meta_keyword"
+                                                          id="meta_keyword_about"
+                                                          style="height: 100px;"><?= $meta_keyword_about ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_description" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_description_about"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
-                                                <textarea class="form-control" id="meta_description" name="meta_description" style="height: 100px;"><?= $meta_description_about ?></textarea>
+                                                <textarea class="form-control" name="meta_description"
+                                                          id="meta_description_about"
+                                                          style="height: 100px;"><?= $meta_description_about ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="status"
-                                                   class="col-sm-3 control-label text-right"><strong>Status</strong></label>
+                                            <label for="status_about" class="col-sm-3 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select id="status" name="status" class="form-control">
-                                                    <option value="Active"<?= $status_about == 'Active' ? ' selected': '' ?>>Active
+                                                <select name="status" id="status_about" class="form-control">
+                                                    <option value="Active"<?= $status_about == 'Active' ? ' selected' : '' ?>>
+                                                        Active
                                                     </option>
-                                                    <option value="Inactive"<?= $status_about == 'Inactive' ? ' selected' : '' ?>>Inactive
+                                                    <option value="Inactive"<?= $status_about == 'Inactive' ? ' selected' : '' ?>>
+                                                        Inactive
                                                     </option>
                                                 </select>
                                             </div>
@@ -906,17 +909,19 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="page_name" class="col-sm-3 control-label text-right"><strong>Page Name
+                                            <label for="page_name_faq"
+                                                   class="col-sm-3 control-label text-right"><strong>Page Name
                                                     *</strong></label>
                                             <div class="col-sm-6">
-                                                <input class="form-control" type="text" id="page_name" name="page_name" value="<?= $page_name_faq ?>">
+                                                <input class="form-control" type="text" id="page_name_faq"
+                                                       name="page_name" value="<?= $page_name_faq ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-3 control-label text-right"><strong>Existing
                                                     Banner</strong></label>
                                             <div class="col-sm-8">
-                                                <img src="<?= BASE_URL; ?>assets/uploads/<?= $banner_faq ?>"
+                                                <img src="<?= BASE_URL . 'assets/uploads/' . $banner_faq ?>"
                                                      alt="" style="height: 100px; max-width: 80%;">
                                             </div>
                                         </div>
@@ -936,34 +941,40 @@ foreach ($result as $row) {
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_title" class="col-sm-3 control-label text-right"><strong>Meta
-                                                    Title</strong></label>
+                                            <label for="meta_title_faq"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
-                                                <input class="form-control" type="text" id="meta_title" name="meta_title" value="<?= $meta_title_faq ?>">
+                                                <input class="form-control" type="text" name="meta_title"
+                                                       id="meta_title_faq" value="<?= $meta_title_faq ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_keyword" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_keyword_faq"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
-                                                <textarea class="form-control" id="meta_keyword" name="meta_keyword" style="height: 100px;"><?= $meta_keyword_faq ?></textarea>
+                                                <textarea class="form-control" name="meta_keyword" id="meta_keyword_faq"
+                                                          style="height: 100px;"><?= $meta_keyword_faq ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_description" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_description_faq" class="col-sm-3 control-label text-right"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
-                                                <textarea class="form-control" id="meta_description" name="meta_description" style="height: 100px;"><?= $meta_description_faq ?></textarea>
+                                                <textarea class="form-control" name="meta_description"
+                                                          id="meta_description_faq"
+                                                          style="height: 100px;"><?= $meta_description_faq ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="status"
-                                                   class="col-sm-3 control-label text-right"><strong>Status</strong></label>
+                                            <label for="status_faq" class="col-sm-3 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select id="status" name="status" class="form-control">
-                                                    <option value="Active"<?= $status_faq == 'Active'? ' selected' : '' ?>>Active
+                                                <select name="status" id="status_faq" class="form-control">
+                                                    <option value="Active"<?= $status_faq == 'Active' ? ' selected' : '' ?>>
+                                                        Active
                                                     </option>
-                                                    <option value="Inactive"<?= $status_faq == 'Inactive' ? ' selected' : '' ?>>Inactive
+                                                    <option value="Inactive"<?= $status_faq == 'Inactive' ? ' selected' : '' ?>>
+                                                        Inactive
                                                     </option>
                                                 </select>
                                             </div>
@@ -987,17 +998,19 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="page_name" class="col-sm-3 control-label text-right"><strong>Page Name
+                                            <label for="page_name_blog"
+                                                   class="col-sm-3 control-label text-right"><strong>Page Name
                                                     *</strong></label>
                                             <div class="col-sm-6">
-                                                <input class="form-control" type="text" id="page_name" name="page_name" value="<?= $page_name_blog ?>">
+                                                <input class="form-control" type="text" name="page_name"
+                                                       id="page_name_blog" value="<?= $page_name_blog ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-3 control-label text-right"><strong>Existing
                                                     Banner</strong></label>
                                             <div class="col-sm-8">
-                                                <img src="<?= BASE_URL; ?>assets/uploads/<?= $banner_blog ?>"
+                                                <img src="<?= BASE_URL . 'assets/uploads/' . $banner_blog ?>"
                                                      alt="" style="height: 100px; max-width: 80%;">
                                             </div>
                                         </div>
@@ -1017,34 +1030,42 @@ foreach ($result as $row) {
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_title" class="col-sm-3 control-label text-right"><strong>Meta
-                                                    Title</strong></label>
+                                            <label for="meta_title_blog"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
-                                                <input class="form-control" type="text" id="meta_title" name="meta_title" value="<?= $meta_title_blog ?>">
+                                                <input class="form-control" type="text" name="meta_title"
+                                                       id="meta_title_blog" value="<?= $meta_title_blog ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_keyword" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_keyword_blog"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
-                                                <textarea class="form-control" id="meta_keyword" name="meta_keyword" style="height: 100px;"><?= $meta_keyword_blog ?></textarea>
+                                                <textarea class="form-control" name="meta_keyword"
+                                                          id="meta_keyword_blog"
+                                                          style="height: 100px;"><?= $meta_keyword_blog ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_description" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_description_blog"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
-                                                <textarea class="form-control" id="meta_description" name="meta_description" style="height: 100px;"><?= $meta_description_blog ?></textarea>
+                                                <textarea class="form-control" name="meta_description"
+                                                          id="meta_description_blog"
+                                                          style="height: 100px;"><?= $meta_description_blog ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="status"
-                                                   class="col-sm-3 control-label text-right"><strong>Status</strong></label>
+                                            <label for="status_blog" class="col-sm-3 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select id="status" name="status" class="form-control">
-                                                    <option value="Active"<?= $status_blog == 'Active' ? ' selected' : '' ?>>Active
+                                                <select name="status" id="status_blog" class="form-control">
+                                                    <option value="Active"<?= $status_blog == 'Active' ? ' selected' : '' ?>>
+                                                        Active
                                                     </option>
-                                                    <option value="Inactive"<?= $status_blog == 'Inactive' ? ' selected' : '' ?>>Inactive
+                                                    <option value="Inactive"<?= $status_blog == 'Inactive' ? ' selected' : '' ?>>
+                                                        Inactive
                                                     </option>
                                                 </select>
                                             </div>
@@ -1068,10 +1089,12 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="page_name" class="col-sm-3 control-label text-right"><strong>Page Name
+                                            <label for="page_name_testimonial"
+                                                   class="col-sm-3 control-label text-right"><strong>Page Name
                                                     *</strong></label>
                                             <div class="col-sm-6">
-                                                <input class="form-control" type="text" id="page_name" name="page_name" value="<?= $page_name_testimonial ?>">
+                                                <input class="form-control" type="text" name="page_name"
+                                                       id="page_name_testimonial" value="<?= $page_name_testimonial ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
@@ -1093,39 +1116,49 @@ foreach ($result as $row) {
                                         <div class="form-group row">
                                             <label for=""
                                                    class="col-sm-3 control-label text-right"><strong>Banner</strong></label>
-                                            <div class="col-sm-8" style="padding-top:5px;">
+                                            <div class="col-sm-8" style="padding-top: 5px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_title" class="col-sm-3 control-label text-right"><strong>Meta
-                                                    Title</strong></label>
+                                            <label for="meta_title_testimonial"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
-                                                <input class="form-control" type="text" id="meta_title" name="meta_title" value="<?= $meta_title_testimonial ?>">
+                                                <input class="form-control" type="text" name="meta_title"
+                                                       id="meta_title_testimonial"
+                                                       value="<?= $meta_title_testimonial ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_keyword" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_keyword_testimonial"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
-                                                <textarea class="form-control" id="meta_keyword" name="meta_keyword" style="height: 100px;"><?= $meta_keyword_testimonial ?></textarea>
+                                                <textarea class="form-control" name="meta_keyword"
+                                                          id="meta_keyword_testimonial"
+                                                          style="height: 100px;"><?= $meta_keyword_testimonial ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_description" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_description_testimonial"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
-                                                <textarea class="form-control" id="meta_description"  name="meta_description" style="height: 100px;"><?= $meta_description_testimonial ?></textarea>
+                                                <textarea class="form-control" name="meta_description"
+                                                          id="meta_description_testimonial"
+                                                          style="height: 100px;"><?= $meta_description_testimonial ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="status"
+                                            <label for="status_testimonial"
                                                    class="col-sm-3 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select id="status" name="status" class="form-control">
-                                                    <option value="Active"<?= $status_testimonial == 'Active' ? ' selected' : '' ?>>Active
+                                                <select name="status" id="status_testimonial" class="form-control">
+                                                    <option value="Active"<?= $status_testimonial == 'Active' ? ' selected' : '' ?>>
+                                                        Active
                                                     </option>
-                                                    <option value="Inactive"<?= $status_testimonial == 'Inactive' ? ' selected' : '' ?>>Inactive
+                                                    <option value="Inactive"<?= $status_testimonial == 'Inactive' ? ' selected' : '' ?>>
+                                                        Inactive
                                                     </option>
                                                 </select>
                                             </div>
@@ -1149,10 +1182,12 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="page_name" class="col-sm-3 control-label text-right"><strong>Page Name
+                                            <label for="page_name_contact"
+                                                   class="col-sm-3 control-label text-right"><strong>Page Name
                                                     *</strong></label>
                                             <div class="col-sm-6">
-                                                <input class="form-control" type="text" id="page_name" name="page_name" value="<?= $page_name_contact ?>">
+                                                <input class="form-control" type="text" name="page_name"
+                                                       id="page_name_contact" value="<?= $page_name_contact ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
@@ -1174,39 +1209,47 @@ foreach ($result as $row) {
                                         <div class="form-group row">
                                             <label for=""
                                                    class="col-sm-3 control-label text-right"><strong>Banner</strong></label>
-                                            <div class="col-sm-8" style="padding-top:5px;">
+                                            <div class="col-sm-8" style="padding-top: 5px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_title" class="col-sm-3 control-label text-right"><strong>Meta
-                                                    Title</strong></label>
+                                            <label for="meta_title_contact"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
-                                                <input class="form-control" type="text" id="meta_title"  name="meta_title" value="<?= $meta_title_contact ?>">
+                                                <input class="form-control" type="text" name="meta_title"
+                                                       id="meta_title_contact" value="<?= $meta_title_contact ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_keyword" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_keyword_contact" class="col-sm-3 control-label text-right"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
-                                                <textarea class="form-control" id="meta_keyword"  name="meta_keyword" style="height: 100px;"><?= $meta_keyword_contact ?></textarea>
+                                                <textarea class="form-control" name="meta_keyword"
+                                                          id="meta_keyword_contact"
+                                                          style="height: 100px;"><?= $meta_keyword_contact ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_description" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_description_contact"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
-                                                <textarea class="form-control" id="meta_description" name="meta_description" style="height: 100px;"><?= $meta_description_contact ?></textarea>
+                                                <textarea class="form-control" name="meta_description"
+                                                          id="meta_description_contact"
+                                                          style="height: 100px;"><?= $meta_description_contact ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="status"
+                                            <label for="status_contact"
                                                    class="col-sm-3 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select id="status" name="status" class="form-control">
-                                                    <option value="Active"<?= $status_contact == 'Active' ? ' selected' : '' ?>>Active
+                                                <select name="status" id="status_contact" class="form-control">
+                                                    <option value="Active"<?= $status_contact == 'Active' ? ' selected' : '' ?>>
+                                                        Active
                                                     </option>
-                                                    <option value="Inactive"<?= $status_contact == 'Inactive' ? ' selected' : '' ?>>Inactive
+                                                    <option value="Inactive"<?= $status_contact == 'Inactive' ? ' selected' : '' ?>>
+                                                        Inactive
                                                     </option>
                                                 </select>
                                             </div>
@@ -1230,17 +1273,20 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="page_name" class="col-sm-3 control-label text-right"><strong>Page Name
+                                            <label for="page_name_term"
+                                                   class="col-sm-3 control-label text-right"><strong>Page Name
                                                     *</strong></label>
                                             <div class="col-sm-6">
-                                                <input class="form-control" type="text" id="page_name" name="page_name" value="<?= $page_name_term ?>">
+                                                <input class="form-control" type="text" name="page_name"
+                                                       id="page_name_term" value="<?= $page_name_term ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="editor2" class="col-sm-3 control-label text-right"><strong>Page Content
-                                                    *</strong></label>
+                                            <label for="editor2" class="col-sm-3 control-label text-right"><strong>Page
+                                                    Content *</strong></label>
                                             <div class="col-sm-8">
-                                                <textarea class="form-control" name="page_content" id="editor2"><?= $page_content_term ?></textarea>
+                                                <textarea class="form-control" name="page_content"
+                                                          id="editor2"><?= $page_content_term ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
@@ -1267,34 +1313,43 @@ foreach ($result as $row) {
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_title" class="col-sm-3 control-label text-right"><strong>Meta
-                                                    Title</strong></label>
+                                            <label for="meta_title_term"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
-                                                <input class="form-control" type="text" id="meta_title" name="meta_title" value="<?= $meta_title_term ?>">
+                                                <input class="form-control" type="text" name="meta_title"
+                                                       id="meta_title_term" value="<?= $meta_title_term ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_keyword" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_keyword_term"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
-                                                <textarea class="form-control" id="meta_keyword" name="meta_keyword" style="height: 100px;"><?= $meta_keyword_term ?></textarea>
+                                                <textarea class="form-control" name="meta_keyword"
+                                                          id="meta_keyword_term"
+                                                          style="height: 100px;"><?= $meta_keyword_term ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_description" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_description_term"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
-                                                <textarea class="form-control" id="meta_description" name="meta_description" style="height: 100px;"><?= $meta_description_term ?></textarea>
+                                                <textarea class="form-control" name="meta_description"
+                                                          id="meta_description_term"
+                                                          style="height: 100px;"><?= $meta_description_term ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="status"
+                                            <label for="status_term"
                                                    class="col-sm-3 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select id="status" name="status" class="form-control">
-                                                    <option value="Active"<?= $status_term == 'Active' ? ' selected' : '' ?>>Active
+                                                <select name="status" id="status_term" class="form-control">
+                                                    <option value="Active"<?= $status_term == 'Active' ? ' selected' : '' ?>>
+                                                        Active
                                                     </option>
-                                                    <option value="Inactive"<?= $status_term == 'Inactive' ? ' selected' : '' ?>>Inactive
+                                                    <option value="Inactive"<?= $status_term == 'Inactive' ? ' selected' : '' ?>>
+                                                        Inactive
                                                     </option>
                                                 </select>
                                             </div>
@@ -1318,32 +1373,34 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="page_name" class="col-sm-3 control-label text-right"><strong>Page Name
+                                            <label for="page_name_privacy"
+                                                   class="col-sm-3 control-label text-right"><strong>Page Name
                                                     *</strong></label>
                                             <div class="col-sm-6">
-                                                <input class="form-control" type="text" id="page_name" name="page_name" value="<?= $page_name_privacy ?>">
+                                                <input class="form-control" type="text" name="page_name"
+                                                       id="page_name_privacy" value="<?= $page_name_privacy ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Page Content
-                                                    *</strong></label>
+                                            <label for="editor3" class="col-sm-3 control-label text-right"><strong>Page
+                                                    Content *</strong></label>
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" name="page_content"
-                                                          id="editor3"><?= $page_content_privacy; ?></textarea>
+                                                          id="editor3"><?= $page_content_privacy ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-3 control-label text-right"><strong>Existing
                                                     Banner</strong></label>
                                             <div class="col-sm-8">
-                                                <img src="<?= BASE_URL; ?>assets/uploads/<?= $banner_privacy; ?>"
-                                                     alt="" style="height:100px;max-width:80%;">
+                                                <img src="<?= BASE_URL . 'assets/uploads/' . $banner_privacy ?>"
+                                                     alt="" style="height: 100px; max-width: 80%;">
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <div class="col offset-3">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                        name="form_delete_photo_privacy" <?= strlen($banner_privacy) > 0 ? '' : 'disabled'; ?>>
+                                                        name="form_delete_photo_privacy" <?= strlen($banner_privacy) > 0 ? '' : 'disabled' ?>>
                                                     Delete existing banner
                                                 </button>
                                             </div>
@@ -1351,46 +1408,47 @@ foreach ($result as $row) {
                                         <div class="form-group row">
                                             <label for=""
                                                    class="col-sm-3 control-label text-right"><strong>Banner</strong></label>
-                                            <div class="col-sm-8" style="padding-top:5px;">
+                                            <div class="col-sm-8" style="padding-top: 5px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Meta
-                                                    Title</strong></label>
+                                            <label for="meta_title_privacy"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
-                                                       value="<?= $meta_title_privacy; ?>">
+                                                       id="meta_title_privacy" value="<?= $meta_title_privacy ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_keyword_privacy" class="col-sm-3 control-label text-right"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
-                                                          style="height:100px;"><?= $meta_keyword_privacy; ?></textarea>
+                                                          id="meta_keyword_privacy"
+                                                          style="height: 100px;"><?= $meta_keyword_privacy ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_description_privacy"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
-                                                          style="height:100px;"><?= $meta_description_privacy; ?></textarea>
+                                                          id="meta_description_privacy"
+                                                          style="height: 100px;"><?= $meta_description_privacy ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for=""
+                                            <label for="status_privacy"
                                                    class="col-sm-3 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="status" class="form-control">
-                                                    <option value="Active" <?php if ($status_privacy == 'Active') {
-                                                        echo 'selected';
-                                                    } ?>>Active
+                                                <select name="status" id="status_privacy" class="form-control">
+                                                    <option value="Active"<?= $status_privacy == 'Active' ? ' selected' : '' ?>>
+                                                        Active
                                                     </option>
-                                                    <option value="Inactive" <?php if ($status_privacy == 'Inactive') {
-                                                        echo 'selected';
-                                                    } ?>>Inactive
+                                                    <option value="Inactive"<?= $status_privacy == 'Inactive' ? ' selected' : '' ?>>
+                                                        Inactive
                                                     </option>
                                                 </select>
                                             </div>
@@ -1404,18 +1462,21 @@ foreach ($result as $row) {
                                                 <input type="hidden" name="menu_id_privacy[<?= $submenu_privacy ?>]"
                                                        value="<?= $menu_id_privacy[$submenu_privacy] ?? '' ?>">
                                                 <div class="form-group row">
-                                                    <label for="" class="col-sm-3 control-label text-right"><strong>Name
+                                                    <label for="menu_name_privacy_<?= $submenu_privacy ?>"
+                                                           class="col-sm-3 control-label text-right"><strong>Name
                                                             submenu <?= $submenu_privacy ?></strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
                                                                name="menu_name_privacy[<?= $submenu_privacy ?>]"
+                                                               id="menu_name_privacy_<?= $submenu_privacy ?>"
                                                                value="<?= $menu_name_privacy[$submenu_privacy] ?? '' ?>">
                                                     </div>
-                                                    <label for=""
+                                                    <label for="menu_url_privacy_<?= $submenu_privacy ?>"
                                                            class="col-sm-1 control-label text-right"><strong>URL</strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
                                                                name="menu_url_privacy[<?= $submenu_privacy ?>]"
+                                                               id="menu_url_privacy_<?= $submenu_privacy ?>"
                                                                value="<?= $menu_url_privacy[$submenu_privacy] ?? '' ?>">
                                                     </div>
                                                     <div class="col-sm-2">
@@ -1452,33 +1513,33 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Page Name
-                                                    *</strong></label>
+                                            <label for="page_name_disclaimer" class="col-sm-3 control-label text-right"><strong>Page
+                                                    Name *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
-                                                       value="<?= $page_name_disclaimer; ?>">
+                                                       id="page_name_disclaimer" value="<?= $page_name_disclaimer ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Page Content
-                                                    *</strong></label>
+                                            <label for="editor4" class="col-sm-3 control-label text-right"><strong>Page
+                                                    Content *</strong></label>
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" name="page_content"
-                                                          id="editor4"><?= $page_content_disclaimer; ?></textarea>
+                                                          id="editor4"><?= $page_content_disclaimer ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-3 control-label text-right"><strong>Existing
                                                     Banner</strong></label>
                                             <div class="col-sm-8">
-                                                <img src="<?= BASE_URL; ?>assets/uploads/<?= $banner_disclaimer; ?>"
-                                                     alt="" style="height:100px;max-width:80%;">
+                                                <img src="<?= BASE_URL . 'assets/uploads/' . $banner_disclaimer ?>"
+                                                     alt="" style="height: 100px; max-width: 80%;">
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <div class="col offset-3">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                        name="form_delete_photo_disclaimer" <?= strlen($banner_disclaimer) > 0 ? '' : 'disabled'; ?>>
+                                                        name="form_delete_photo_disclaimer" <?= strlen($banner_disclaimer) > 0 ? '' : 'disabled' ?>>
                                                     Delete existing banner
                                                 </button>
                                             </div>
@@ -1486,46 +1547,48 @@ foreach ($result as $row) {
                                         <div class="form-group row">
                                             <label for=""
                                                    class="col-sm-3 control-label text-right"><strong>Banner</strong></label>
-                                            <div class="col-sm-8" style="padding-top:5px;">
+                                            <div class="col-sm-8" style="padding-top: 5px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Meta
-                                                    Title</strong></label>
+                                            <label for="meta_title_disclaimer"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
-                                                       value="<?= $meta_title_disclaimer; ?>">
+                                                       id="meta_title_disclaimer" value="<?= $meta_title_disclaimer ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_keyword_disclaimer"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
-                                                          style="height:100px;"><?= $meta_keyword_disclaimer; ?></textarea>
+                                                          id="meta_keyword_disclaimer"
+                                                          style="height: 100px;"><?= $meta_keyword_disclaimer ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_description_disclaimer"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
-                                                          style="height:100px;"><?= $meta_description_disclaimer; ?></textarea>
+                                                          id="meta_description_disclaimer"
+                                                          style="height: 100px;"><?= $meta_description_disclaimer ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for=""
+                                            <label for="status_disclaimer"
                                                    class="col-sm-3 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="status" class="form-control">
-                                                    <option value="Active" <?php if ($status_disclaimer == 'Active') {
-                                                        echo 'selected';
-                                                    } ?>>Active
+                                                <select name="status" id="status_disclaimer" class="form-control">
+                                                    <option value="Active"<?= $status_disclaimer == 'Active' ? ' selected' : '' ?>>
+                                                        Active
                                                     </option>
-                                                    <option value="Inactive" <?php if ($status_disclaimer == 'Inactive') {
-                                                        echo 'selected';
-                                                    } ?>>Inactive
+                                                    <option value="Inactive"<?= $status_disclaimer == 'Inactive' ? ' selected' : '' ?>>
+                                                        Inactive
                                                     </option>
                                                 </select>
                                             </div>
@@ -1540,18 +1603,21 @@ foreach ($result as $row) {
                                                        name="menu_id_disclaimer[<?= $submenu_disclaimer ?>]"
                                                        value="<?= $menu_id_disclaimer[$submenu_disclaimer] ?? '' ?>">
                                                 <div class="form-group row">
-                                                    <label for="" class="col-sm-3 control-label text-right"><strong>Name
+                                                    <label for="menu_name_disclaimer_<?= $submenu_disclaimer ?>"
+                                                           class="col-sm-3 control-label text-right"><strong>Name
                                                             submenu <?= $submenu_disclaimer ?></strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
                                                                name="menu_name_disclaimer[<?= $submenu_disclaimer ?>]"
+                                                               id="menu_name_disclaimer_<?= $submenu_disclaimer ?>"
                                                                value="<?= $menu_name_disclaimer[$submenu_disclaimer] ?? '' ?>">
                                                     </div>
-                                                    <label for=""
+                                                    <label for="menu_url_disclaimer_<?= $submenu_disclaimer ?>"
                                                            class="col-sm-1 control-label text-right"><strong>URL</strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
                                                                name="menu_url_disclaimer[<?= $submenu_disclaimer ?>]"
+                                                               id="menu_url_disclaimer_<?= $submenu_disclaimer ?>"
                                                                value="<?= $menu_url_disclaimer[$submenu_disclaimer] ?? '' ?>">
                                                     </div>
                                                     <div class="col-sm-2">
@@ -1588,33 +1654,34 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Page Name
+                                            <label for="page_name_plan"
+                                                   class="col-sm-3 control-label text-right"><strong>Page Name
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
-                                                       value="<?= $page_name_plan; ?>">
+                                                       id="page_name_plan" value="<?= $page_name_plan ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Page Content
-                                                    *</strong></label>
+                                            <label for="editor4" class="col-sm-3 control-label text-right"><strong>Page
+                                                    Content *</strong></label>
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" name="page_content"
-                                                          id="editor4"><?= $page_content_plan; ?></textarea>
+                                                          id="editor4"><?= $page_content_plan ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-3 control-label text-right"><strong>Existing
                                                     Banner</strong></label>
                                             <div class="col-sm-8">
-                                                <img src="<?= BASE_URL; ?>assets/uploads/<?= $banner_plan; ?>"
-                                                     alt="" style="height:100px;max-width:80%;">
+                                                <img src="<?= BASE_URL . 'assets/uploads/' . $banner_plan ?>"
+                                                     alt="" style="height: 100px; max-width: 80%;">
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <div class="col offset-3">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                        name="form_delete_photo_plan" <?= strlen($banner_plan) > 0 ? '' : 'disabled'; ?>>
+                                                        name="form_delete_photo_plan" <?= strlen($banner_plan) > 0 ? '' : 'disabled' ?>>
                                                     Delete existing banner
                                                 </button>
                                             </div>
@@ -1622,46 +1689,47 @@ foreach ($result as $row) {
                                         <div class="form-group row">
                                             <label for=""
                                                    class="col-sm-3 control-label text-right"><strong>Banner</strong></label>
-                                            <div class="col-sm-8" style="padding-top:5px;">
+                                            <div class="col-sm-8" style="padding-top: 5px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Meta
-                                                    Title</strong></label>
+                                            <label for="meta_title_plan"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
-                                                       value="<?= $meta_title_plan; ?>">
+                                                       id="meta_title_plan" value="<?= $meta_title_plan ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_keyword_plan"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
-                                                          style="height:100px;"><?= $meta_keyword_plan; ?></textarea>
+                                                          id="meta_keyword_plan"
+                                                          style="height: 100px;"><?= $meta_keyword_plan ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_description_plan"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
-                                                          style="height:100px;"><?= $meta_description_plan; ?></textarea>
+                                                          id="meta_description_plan"
+                                                          style="height: 100px;"><?= $meta_description_plan ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for=""
-                                                   class="col-sm-3 control-label text-right"><strong>Status</strong></label>
+                                            <label for="status_plan" class="col-sm-3 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="status" class="form-control">
-                                                    <option value="Active" <?php if ($status_plan == 'Active') {
-                                                        echo 'selected';
-                                                    } ?>>Active
+                                                <select name="status" id="status_plan" class="form-control">
+                                                    <option value="Active"<?= $status_plan == 'Active' ? ' selected' : '' ?>>
+                                                        Active
                                                     </option>
-                                                    <option value="Inactive" <?php if ($status_plan == 'Inactive') {
-                                                        echo 'selected';
-                                                    } ?>>Inactive
+                                                    <option value="Inactive"<?= $status_plan == 'Inactive' ? ' selected' : '' ?>>
+                                                        Inactive
                                                     </option>
                                                 </select>
                                             </div>
@@ -1670,23 +1738,26 @@ foreach ($result as $row) {
                                         <fieldset>
                                             <legend>Submenus</legend>
                                             <input type="hidden" name="menu_parent_plan"
-                                                   value="<?= $menu_parent_plan ?>">
+                                                   value="<?= $menu_parent_plan ?? '' ?>">
                                             <?php for ($submenu_plan = 1; $submenu_plan <= 10; $submenu_plan++): ?>
                                                 <input type="hidden" name="menu_id_plan[<?= $submenu_plan ?>]"
                                                        value="<?= $menu_id_plan[$submenu_plan] ?? '' ?>">
                                                 <div class="form-group row">
-                                                    <label for="" class="col-sm-3 control-label text-right"><strong>Name
+                                                    <label for="menu_name_plan_<?= $submenu_plan ?>"
+                                                           class="col-sm-3 control-label text-right"><strong>Name
                                                             submenu <?= $submenu_plan ?></strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
                                                                name="menu_name_plan[<?= $submenu_plan ?>]"
+                                                               id="menu_name_plan_<?= $submenu_plan ?>"
                                                                value="<?= $menu_name_plan[$submenu_plan] ?? '' ?>">
                                                     </div>
-                                                    <label for=""
+                                                    <label for="menu_url_plan_<?= $submenu_plan ?>"
                                                            class="col-sm-1 control-label text-right"><strong>URL</strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
                                                                name="menu_url_plan[<?= $submenu_plan ?>]"
+                                                               id="menu_url_plan_<?= $submenu_plan ?>"
                                                                value="<?= $menu_url_plan[$submenu_plan] ?? '' ?>">
                                                     </div>
                                                     <div class="col-sm-2">
@@ -1723,33 +1794,34 @@ foreach ($result as $row) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Page Name
+                                            <label for="page_name_extra"
+                                                   class="col-sm-3 control-label text-right"><strong>Page Name
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
-                                                       value="<?= $page_name_extra; ?>">
+                                                       id="page_name_extra" value="<?= $page_name_extra ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Page Content
-                                                    *</strong></label>
+                                            <label for="editor4" class="col-sm-3 control-label text-right"><strong>Page
+                                                    Content *</strong></label>
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" name="page_content"
-                                                          id="editor4"><?= $page_content_extra; ?></textarea>
+                                                          id="editor4"><?= $page_content_extra ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-3 control-label text-right"><strong>Existing
                                                     Banner</strong></label>
                                             <div class="col-sm-8">
-                                                <img src="<?= BASE_URL; ?>assets/uploads/<?= $banner_extra; ?>"
-                                                     alt="" style="height:100px;max-width:80%;">
+                                                <img src="<?= BASE_URL . 'assets/uploads/' . $banner_extra ?>"
+                                                     alt="" style="height: 100px; max-width: 80%;">
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <div class="col offset-3">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                                        name="form_delete_photo_extra" <?= strlen($banner_extra) > 0 ? '' : 'disabled'; ?>>
+                                                        name="form_delete_photo_extra" <?= strlen($banner_extra) > 0 ? '' : 'disabled' ?>>
                                                     Delete existing banner
                                                 </button>
                                             </div>
@@ -1757,46 +1829,47 @@ foreach ($result as $row) {
                                         <div class="form-group row">
                                             <label for=""
                                                    class="col-sm-3 control-label text-right"><strong>Banner</strong></label>
-                                            <div class="col-sm-8" style="padding-top:5px;">
+                                            <div class="col-sm-8" style="padding-top: 5px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Meta
-                                                    Title</strong></label>
+                                            <label for="meta_title_extra"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
-                                                       value="<?= $meta_title_extra; ?>">
+                                                       id="meta_title_extra" value="<?= $meta_title_extra ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_keyword_extra"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
-                                                          style="height:100px;"><?= $meta_keyword_extra; ?></textarea>
+                                                          id="meta_keyword_extra"
+                                                          style="height: 100px;"><?= $meta_keyword_extra ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_description_extra"
+                                                   class="col-sm-3 control-label text-right"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
-                                                          style="height:100px;"><?= $meta_description_extra; ?></textarea>
+                                                          id="meta_description_extra"
+                                                          style="height: 100px;"><?= $meta_description_extra ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for=""
-                                                   class="col-sm-3 control-label text-right"><strong>Status</strong></label>
+                                            <label for="status_extra" class="col-sm-3 control-label text-right"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="status" class="form-control">
-                                                    <option value="Active" <?php if ($status_extra == 'Active') {
-                                                        echo 'selected';
-                                                    } ?>>Active
+                                                <select name="status" id="status_extra" class="form-control">
+                                                    <option value="Active"<?= $status_extra == 'Active' ? ' selected' : '' ?>>
+                                                        Active
                                                     </option>
-                                                    <option value="Inactive" <?php if ($status_extra == 'Inactive') {
-                                                        echo 'selected';
-                                                    } ?>>Inactive
+                                                    <option value="Inactive"<?= $status_extra == 'Inactive' ? ' selected' : '' ?>>
+                                                        Inactive
                                                     </option>
                                                 </select>
                                             </div>
@@ -1805,23 +1878,26 @@ foreach ($result as $row) {
                                         <fieldset>
                                             <legend>Submenus</legend>
                                             <input type="hidden" name="menu_parent_extra"
-                                                   value="<?= $menu_parent_extra ?>">
+                                                   value="<?= $menu_parent_extra ?? '' ?>">
                                             <?php for ($submenu_extra = 1; $submenu_extra <= 10; $submenu_extra++): ?>
                                                 <input type="hidden" name="menu_id_extra[<?= $submenu_extra ?>]"
                                                        value="<?= $menu_id_extra[$submenu_extra] ?? '' ?>">
                                                 <div class="form-group row">
-                                                    <label for="" class="col-sm-3 control-label text-right"><strong>Name
+                                                    <label for="menu_name_extra_<?= $submenu_extra ?>"
+                                                           class="col-sm-3 control-label text-right"><strong>Name
                                                             submenu <?= $submenu_extra ?></strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
                                                                name="menu_name_extra[<?= $submenu_extra ?>]"
+                                                               id="menu_name_extra_<?= $submenu_extra ?>"
                                                                value="<?= $menu_name_extra[$submenu_extra] ?? '' ?>">
                                                     </div>
-                                                    <label for=""
+                                                    <label for="menu_url_extra_<?= $submenu_extra ?>"
                                                            class="col-sm-1 control-label text-right"><strong>URL</strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
                                                                name="menu_url_extra[<?= $submenu_extra ?>]"
+                                                               id="menu_url_extra_<?= $submenu_extra ?>"
                                                                value="<?= $menu_url_extra[$submenu_extra] ?? '' ?>">
                                                     </div>
                                                     <div class="col-sm-2">
@@ -1856,8 +1932,6 @@ foreach ($result as $row) {
                     </div>
                 </div>
 
-
-                </form>
             </div>
         </div>
 

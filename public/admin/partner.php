@@ -46,9 +46,9 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             <?php foreach ($result as $i => $row): ?>
                                 <tr>
                                     <th scope="row" class="text-right"><?= $i + 1 ?></th>
-                                    <td style="width:130px;"><img
+                                    <td style="width: 130px;"><img
                                                 src="<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>"
-                                                alt="<?= $row['name'] ?>" style="width:120px;"></td>
+                                                alt="<?= $row['name'] ?>" style="width: 120px;"></td>
                                     <td><?= $row['name'] ?></td>
                                     <td><?= $row['state_name'] ?></td>
                                     <td><?= $row['city_name'] ?></td>

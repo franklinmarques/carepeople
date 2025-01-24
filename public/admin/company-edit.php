@@ -128,12 +128,12 @@ $company_logo = $row['company_logo'] ?? '';
                             <div class="form-group row mb-2">
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                         Logo</strong></label>
-                                <div class="col-sm-6" style="padding-top:6px;">
+                                <div class="col-sm-6" style="padding-top: 6px;">
                                     <?php if ($company_logo == ''): ?>
-                                        <img src="../assets/uploads/no-photo1.jpg" alt="" style="width:200px;">
+                                        <img src="../assets/uploads/no-photo1.jpg" alt="" style="width: 200px;">
                                     <?php else: ?>
                                         <img src="../assets/uploads/<?= $company_logo ?>" class="existing-photo"
-                                             alt="<?= $row['company_name'] ?>" style="width:200px;">
+                                             alt="<?= $row['company_name'] ?>" style="width: 200px;">
                                     <?php endif; ?>
                                     <input type="hidden" name="previous_photo" value="<?= $company_logo ?>">
                                 </div>
@@ -149,7 +149,7 @@ $company_logo = $row['company_logo'] ?? '';
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Change Featured
                                         Photo</strong></label>
-                                <div class="col-sm-6" style="padding-top:6px;">
+                                <div class="col-sm-6" style="padding-top: 6px;">
                                     <input type="file" name="photo">
                                 </div>
                             </div>

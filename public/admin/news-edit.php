@@ -232,12 +232,12 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                         <div class="form-group row mb-2">
                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing Featured
                                     Photo</strong></label>
-                            <div class="col-sm-6" style="padding-top:6px;">
+                            <div class="col-sm-6" style="padding-top: 6px;">
                                 <?php if (is_file('../assets/uploads/' . $photo)): ?>
                                     <img src="../assets/uploads/<?= $photo ?>" class="existing-photo"
-                                         style="width:200px;" alt="">
+                                         style="width: 200px;" alt="">
                                 <?php else: ?>
-                                    <img src="../assets/uploads/no-photo.jpg" style="width:200px;" alt="">
+                                    <img src="../assets/uploads/no-photo.jpg" style="width: 200px;" alt="">
                                 <?php endif; ?>
                                 <input type="hidden" name="previous_photo" value="<?= $photo ?>">
                             </div>
@@ -253,14 +253,14 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                         <div class="form-group row">
                             <label for="" class="col-sm-2 control-label text-right"><strong>Change Featured
                                     Photo</strong></label>
-                            <div class="col-sm-6" style="padding-top:6px;">
+                            <div class="col-sm-6" style="padding-top: 6px;">
                                 <input type="file" name="photo">
                             </div>
                         </div>
                         <div class="form-group row">
                             <label for="video_url" class="col-sm-2 control-label text-right"><strong>Change Video
                                     URL (YouTube)</strong></label>
-                            <div class="col-sm-6" style="padding-top:6px;">
+                            <div class="col-sm-6" style="padding-top: 6px;">
                                 <input type="text" id="video_url" name="video_url" class="form-control"
                                        value="<?= $videoURL ?>">
                             </div>

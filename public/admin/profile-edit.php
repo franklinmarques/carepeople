@@ -165,7 +165,7 @@ if (isset($_POST['form3'])) {
                                         <div class="form-group row">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Photo</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $_SESSION['user']['photo'])): ?>
                                                     <img src="<?= BASE_URL . 'assets/uploads/' . $_SESSION['user']['photo'] ?>"
                                                          class="existing-photo" width="140" alt="">
@@ -178,7 +178,7 @@ if (isset($_POST['form3'])) {
                                         <div class="form-group row">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>New
                                                     Photo</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>

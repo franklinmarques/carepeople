@@ -99,7 +99,7 @@ $titles = [
         </div>
     </section>
 
-    <section class="content" style="min-height:auto;margin-bottom: -30px;">
+    <section class="content" style="min-height: auto; margin-bottom: -30px;">
         <div class="row">
             <div class="col">
                 <?php if ($error_message): ?>

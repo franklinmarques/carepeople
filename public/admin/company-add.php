@@ -93,7 +93,7 @@ if (isset($_POST['form1'])) {
                             </div>
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Company Logo *</strong></label>
-                                <div class="col-sm-6" style="padding-top:6px;">
+                                <div class="col-sm-6" style="padding-top: 6px;">
                                     <input type="file" name="photo">
                                 </div>
                             </div>

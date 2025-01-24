@@ -40,13 +40,13 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             <?php foreach ($result as $i => $row): ?>
                                 <tr>
                                     <th scope="row" class="text-right"><?= $i + 1 ?></th>
-                                    <td style="width:130px;">
+                                    <td style="width: 130px;">
                                         <?php if (is_file(BASE_URL . 'assets/uploads/' . $row['photo'])): ?>
                                             <img src="<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>"
-                                                 alt="<?= $row['name']; ?>" style="width:120px;">
+                                                 alt="<?= $row['name']; ?>" style="width: 120px;">
                                         <?php else: ?>
                                             <img src="<?= BASE_URL . 'assets/uploads/no-photo.jpg' ?>"
-                                                 alt="<?= $row['name']; ?>" style="width:120px;">
+                                                 alt="<?= $row['name']; ?>" style="width: 120px;">
                                         <?php endif ?>
                                     </td>
                                     <td><?= $row['name'] ?></td>

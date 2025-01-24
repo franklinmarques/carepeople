@@ -17,7 +17,7 @@ if (isset($_POST['form1'])) {
     } else {
         // Duplicate Category checking
         $statement = $pdo->prepare("SELECT * FROM tbl_faq_category WHERE faq_category_name=?");
-        $statement->execute(array($_POST['faq_category_name']));
+        $statement->execute([$_POST['faq_category_name']]);
         $total = $statement->rowCount();
         if ($total) {
             $valid = 0;
@@ -28,7 +28,7 @@ if (isset($_POST['form1'])) {
     if ($valid == 1) {
         // saving into the database
         $statement = $pdo->prepare("INSERT INTO tbl_faq_category (faq_category_name) VALUES (?)");
-        $statement->execute(array($_POST['faq_category_name']));
+        $statement->execute([$_POST['faq_category_name']]);
 
         $success_message = 'FAQ Category is added successfully.';
     }

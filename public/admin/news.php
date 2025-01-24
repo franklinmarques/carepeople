@@ -66,10 +66,10 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                             <?php endif; ?>
                                         <?php elseif (strlen($row['video_url'] ?? '') > 0): ?>
                                             <?php if ($row['photo'] == ''): ?>
-                                                <img src="../assets/uploads/no-photo1.jpg" alt="" style="width:180px;">
+                                                <img src="../assets/uploads/no-photo1.jpg" alt="" style="width: 180px;">
                                             <?php else: ?>
                                                 <img src="../assets/uploads/<?= $row['photo'] ?>"
-                                                     alt="<?= $row['news_title'] ?>" style="width:180px;">
+                                                     alt="<?= $row['news_title'] ?>" style="width: 180px;">
                                             <?php endif; ?>
                                         <?php endif; ?>
                                     </td>

@@ -42,7 +42,7 @@ if (isset($_POST['form1'])) {
     if ($valid == 1) {
         $statement = $pdo->prepare("UPDATE tbl_user SET password=?, token=? WHERE email=?");
         $statement->execute([password_hash($_POST['new_password'], PASSWORD_ARGON2I), '', $_GET['email']]);
-//		$statement->execute(array(md5($_POST['new_password']),'',$_GET['email']));
+//        $statement->execute([md5($_POST['new_password']), '', $_GET['email']]);
 
         header('location: ' . BASE_URL . 'admin/reset-password-success.php');
     }

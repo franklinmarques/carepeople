@@ -37,7 +37,7 @@ if (!isset($_REQUEST['id'])) {
 
 // Check the id is valid or not
 $statement = $pdo->prepare("SELECT * FROM tbl_job_category WHERE category_id=?");
-$statement->execute(array($_REQUEST['id']));
+$statement->execute([$_REQUEST['id']]);
 $total = $statement->rowCount();
 $row = $statement->fetch(PDO::FETCH_ASSOC);
 if ($total == 0) {
@@ -94,7 +94,7 @@ $category_icon = $row['category_icon'] ?? '';
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Preview
                                         Icon</strong></label>
                                 <div class="col-sm-4">
-                                    <i class="<?= $category_icon ?>" style="font-size:30px;"></i>
+                                    <i class="<?= $category_icon ?>" style="font-size: 30px;"></i>
                                 </div>
                             </div>
                             <div class="form-group row">

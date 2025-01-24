@@ -118,7 +118,7 @@ $meta_description = $row['meta_description'] ?? '';
                                         Keywords</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="meta_keyword" name="meta_keyword"
-                                              style="height:100px;"><?= $meta_keyword ?></textarea>
+                                              style="height: 100px;"><?= $meta_keyword ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
@@ -126,7 +126,7 @@ $meta_description = $row['meta_description'] ?? '';
                                         Description</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="meta_description" name="meta_description"
-                                              style="height:100px;"><?= $meta_description ?></textarea>
+                                              style="height: 100px;"><?= $meta_description ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">

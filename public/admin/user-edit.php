@@ -327,7 +327,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
         </div>
     </section>
 
-    <section class="content" style="min-height:auto;margin-bottom: -30px;">
+    <section class="content" style="min-height: auto; margin-bottom: -30px;">
         <div class="row">
             <div class="col">
                 <?php if ($error_message): ?>
@@ -368,10 +368,10 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                         <div class="form-group row mb-2">
                                             <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                                     Photo</strong></label>
-                                            <div class="col-sm-6" style="padding-top:6px;">
+                                            <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $user['photo'])) : ?>
                                                     <img src="../assets/uploads/<?= $user['photo'] ?>"
-                                                         class="existing-photo" style="height:80px;" alt="">
+                                                         class="existing-photo" style="height: 80px;" alt="">
                                                 <?php else: ?>
                                                     <img src="../assets/uploads/user-1.jpg" class="existing-photo"
                                                          style="height: 80px;" alt="">

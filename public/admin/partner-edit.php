@@ -235,7 +235,7 @@ $cities = $statement->fetchAll();
                             </div>
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Photo</strong></label>
-                                <div class="col-sm-6" style="padding-top:5px">
+                                <div class="col-sm-6" style="padding-top: 5px">
                                     <input type="file" name="photo">(Only jpg, jpeg, gif and png are allowed)
                                 </div>
                             </div>

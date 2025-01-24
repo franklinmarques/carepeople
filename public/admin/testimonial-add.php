@@ -129,7 +129,7 @@ if (isset($_POST['form1'])) {
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Photo
                                         <span>*</span></strong></label>
-                                <div class="col-sm-9" style="padding-top:5px">
+                                <div class="col-sm-9" style="padding-top: 5px">
                                     <input type="file" name="photo">(Only jpg, jpeg, gif and png are allowed)
                                 </div>
                             </div>
@@ -138,7 +138,7 @@ if (isset($_POST['form1'])) {
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <textarea class="form-control" id="comment" name="comment"
-                                              style="height:200px;"><?= $comment ?></textarea>
+                                              style="height: 200px;"><?= $comment ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">

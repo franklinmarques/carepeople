@@ -59,7 +59,7 @@ $code_body = $row['code_body'] ?? '';
                                         after the opening &lt;body&gt; tag</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="code_body" name="code_body"
-                                              style="height:300px;"><?= $code_body ?></textarea>
+                                              style="height: 300px;"><?= $code_body ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">

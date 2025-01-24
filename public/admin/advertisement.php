@@ -155,11 +155,11 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                     <td><?= $row['city_name'] ?></td>
                                     <td>
                                         <?php if ($row['adv_photo'] == ''): ?>
-                                            <img src="../assets/uploads/no-photo1.jpg" alt="" style="width:180px;">
+                                            <img src="../assets/uploads/no-photo1.jpg" alt="" style="width: 180px;">
                                         <?php else: ?>
                                             <img src="../assets/uploads/<?= $row['adv_photo'] ?>"
                                                  alt="<?= $row['company_name'] ?> - <?= $row['adv_location'] ?>"
-                                                 style="width:180px;">
+                                                 style="width: 180px;">
                                         <?php endif; ?>
                                     </td>
                                     <td class="text-nowrap">

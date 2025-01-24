@@ -51,12 +51,12 @@ if (isset($_POST['form1'])) {
         if ($_POST['adv_type'] == 'Adsense Code') {
 
             $statement = $pdo->prepare("INSERT INTO tbl_advertisement (adv_location,adv_type,state_id,city_id,company_id,adv_photo,adv_url,adv_adsense_code,adv_status) VALUES (?,?,?,?,?,?,?,?,?)");
-            $statement->execute(array($_POST['adv_location'], $_POST['adv_type'], $_POST['state_id'], $_POST['city_id'], $_POST['company_id'], '', '', $_POST['adv_adsense_code'], $_POST['adv_status']));
+            $statement->execute([$_POST['adv_location'], $_POST['adv_type'], $_POST['state_id'], $_POST['city_id'], $_POST['company_id'], '', '', $_POST['adv_adsense_code'], $_POST['adv_status']]);
         } else {
             if ($path == '') {
                 // adding into the database
                 $statement = $pdo->prepare("INSERT INTO tbl_advertisement (adv_location,adv_type,state_id,city_id,company_id,adv_url,adv_adsense_code,adv_status) VALUES (?,?,?,?,?,?,?,?,?)");
-                $statement->execute(array($_POST['adv_location'], $_POST['adv_type'], $_POST['state_id'], $_POST['city_id'], $_POST['company_id'], $_POST['adv_url'], '', $_POST['adv_status']));
+                $statement->execute([$_POST['adv_location'], $_POST['adv_type'], $_POST['state_id'], $_POST['city_id'], $_POST['company_id'], $_POST['adv_url'], '', $_POST['adv_status']]);
             } else {
                 $statement = $pdo->prepare("SHOW TABLE STATUS LIKE 'tbl_advertisement'");
                 $statement->execute();
@@ -67,7 +67,7 @@ if (isset($_POST['form1'])) {
 
                 // adding into the database
                 $statement = $pdo->prepare("INSERT INTO tbl_advertisement (adv_location,adv_type,state_id,city_id,company_id,adv_photo,adv_url,adv_adsense_code,adv_status) VALUES (?,?,?,?,?,?,?,?,?)");
-                $statement->execute(array($_POST['adv_location'], $_POST['adv_type'], $_POST['state_id'], $_POST['city_id'], $_POST['company_id'], $final_name, $_POST['adv_url'], '', $_POST['adv_status']));
+                $statement->execute([$_POST['adv_location'], $_POST['adv_type'], $_POST['state_id'], $_POST['city_id'], $_POST['company_id'], $final_name, $_POST['adv_url'], '', $_POST['adv_status']]);
             }
         }
 
@@ -114,7 +114,7 @@ $states = $statement->fetchAll();
                             <div class="form-group row">
                                 <label for="adv_location"
                                        class="col-sm-3 control-label text-right"><strong>Location</strong></label>
-                                <div class="col-sm-6" style="width:auto;">
+                                <div class="col-sm-6" style="width: auto;">
                                     <select id="adv_location" name="adv_location" class="form-control">
                                         <?php foreach ($locations as $location => $locationName): ?>
                                             <option value="<?= $location ?>"><?= $locationName ?></option>
@@ -125,7 +125,7 @@ $states = $statement->fetchAll();
                             <div class="form-group row">
                                 <label for="adv_type"
                                        class="col-sm-3 control-label text-right"><strong>Type</strong></label>
-                                <div class="col-sm-6" style="width:auto;">
+                                <div class="col-sm-6" style="width: auto;">
                                     <select id="adv_type" name="adv_type" class="form-control"
                                             onchange="funcTab4(this)">
                                         <option value="Image Advertisement">Image Advertisement</option>
@@ -165,8 +165,8 @@ $states = $statement->fetchAll();
                             </div>
                             <div class="form-group row">
                                 <label class="col-sm-3 control-label text-right"><strong>New Photo<br><span
-                                                style="font-size:12px;font-weight:normal;">(Recommended Width: 1170 pixels and Height: any size)</span></strong></label>
-                                <div class="col-sm-5" style="padding-top:5px;">
+                                                style="font-size: 12px; font-weight: normal;">(Recommended Width: 1170 pixels and Height: any size)</span></strong></label>
+                                <div class="col-sm-5" style="padding-top: 5px;">
                                     <input type="file" name="photo">
                                 </div>
                             </div>
@@ -182,8 +182,7 @@ $states = $statement->fetchAll();
                                         Code</strong></label>
                                 <div class="col-sm-8">
                                         <textarea id="adv_adsense_code" name="adv_adsense_code" class="form-control"
-                                                  cols="30" rows="10"
-                                                  style="height:280px;"></textarea>
+                                                  cols="30" rows="10" style="height: 280px;"></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">

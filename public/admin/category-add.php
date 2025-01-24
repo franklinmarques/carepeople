@@ -97,7 +97,7 @@ if (isset($_POST['form1'])) {
                                         Keywords</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="meta_keyword" name="meta_keyword"
-                                              style="height:100px;"></textarea>
+                                              style="height: 100px;"></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
@@ -105,7 +105,7 @@ if (isset($_POST['form1'])) {
                                         Description</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="meta_description" name="meta_description"
-                                              style="height:100px;"></textarea>
+                                              style="height: 100px;"></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">

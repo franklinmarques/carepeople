@@ -110,11 +110,11 @@ $file_name = $row['file_name'] ?? '';
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Existing
                                         File</strong></label>
-                                <div class="col-sm-6" style="padding-top:6px;">
+                                <div class="col-sm-6" style="padding-top: 6px;">
                                     <?php $fn = explode('.', $file_name);
                                     if (in_array($fn[1], ['jpg', 'jpeg', 'png', 'gif'])): ?>
                                         <img src="../assets/uploads/<?= $file_name; ?>" class="existing-photo"
-                                             style="width:300px;" alt="">
+                                             style="width: 300px;" alt="">
                                     <?php else: echo $row['file_name']; endif; ?>
                                     <input type="hidden" name="previous_file" value="<?= $file_name ?>">
                                 </div>

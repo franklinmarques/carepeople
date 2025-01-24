@@ -158,7 +158,7 @@ $comment = $row['comment'] ?? '';
                             </div>
                             <div class="form-group row mb-2">
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Existing Photo</strong></label>
-                                <div class="col-sm-9" style="padding-top:5px">
+                                <div class="col-sm-9" style="padding-top: 5px">
                                     <?php if (is_file(BASE_URL . 'assets/uploads/' . $photo)) : ?>
                                         <img src="<?= BASE_URL . 'assets/uploads/' . $photo ?>" alt="Slider Photo"
                                              style="width: 180px;">
@@ -178,7 +178,7 @@ $comment = $row['comment'] ?? '';
                             </div>
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Photo</strong></label>
-                                <div class="col-sm-6" style="padding-top:5px">
+                                <div class="col-sm-6" style="padding-top: 5px">
                                     <input type="file" name="photo">(Only jpg, jpeg, gif and png are allowed)
                                 </div>
                             </div>
@@ -187,7 +187,7 @@ $comment = $row['comment'] ?? '';
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <textarea class="form-control" id="comment" name="comment"
-                                              style="height:140px;"><?= $comment ?></textarea>
+                                              style="height: 140px;"><?= $comment ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">

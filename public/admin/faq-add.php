@@ -25,7 +25,7 @@ if (isset($_POST['form1'])) {
 
         // saving into the database
         $statement = $pdo->prepare("INSERT INTO tbl_faq (faq_title,faq_content,faq_category_id) VALUES (?,?,?)");
-        $statement->execute(array($_POST['faq_title'], $_POST['faq_content'], $_POST['faq_category_id']));
+        $statement->execute([$_POST['faq_title'], $_POST['faq_content'], $_POST['faq_category_id']]);
 
         $success_message = 'FAQ is added successfully.';
     }

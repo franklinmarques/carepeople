@@ -133,7 +133,7 @@ $login_bg = $row['login_bg'] ?? '';
                 </label>
             </div>
             <div class="row">
-                <div class="col-8" style="padding-top:7px;"><a href="login.php" style="color:red;">back to login
+                <div class="col-8" style="padding-top: 7px;"><a href="login.php" style="color: red;">back to login
                         page</a></div>
                 <div class="col-4">
                     <input type="submit" class="btn btn-primary btn-block btn-flat login-button" name="form1"

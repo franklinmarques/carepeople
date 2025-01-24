@@ -130,7 +130,7 @@ $login_bg = $row['login_bg'] ?? '';
                 <label class="form-check-label" for="remember_me">Remember me</label>
             </div>
             <div class="row">
-                <div class="col-8" style="padding-top:7px;"><a href="forget-password.php" style="color: red;">Forget
+                <div class="col-8" style="padding-top: 7px;"><a href="forget-password.php" style="color: red;">Forget
                         Password?</a></div>
                 <div class="col-4">
                     <input type="submit" class="btn btn-primary btn-block btn-flat login-button" name="form1"

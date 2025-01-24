@@ -178,9 +178,9 @@
 
             let trNew1 = '';
 
-            const fqTitle = '<input autocomplete="off" type="text" class="form-control" name="fq_title[]" style="width:100%">';
+            const fqTitle = '<input autocomplete="off" type="text" class="form-control" name="fq_title[]" style="width: 100%">';
 
-            const fqContent = '<textarea class="form-control" cols="30" rows="10" name="fq_content[]" style="width:100%;height:50px;"></textarea>';
+            const fqContent = '<textarea class="form-control" cols="30" rows="10" name="fq_content[]" style="width: 100%; height: 50px;"></textarea>';
 
             const fqDelete = '<a href="javascript:void()" class="Delete1 btn btn-danger btn-xs">X</a>';
 
@@ -210,9 +210,9 @@
 
             let trNew1 = '';
 
-            const fqTitle = '<input autocomplete="off" type="text" class="form-control" name="oh_day[]" style="width:100%">';
+            const fqTitle = '<input autocomplete="off" type="text" class="form-control" name="oh_day[]" style="width: 100%">';
 
-            const fqContent = '<input autocomplete="off" type="text" class="form-control" name="oh_time[]" style="width:100%">';
+            const fqContent = '<input autocomplete="off" type="text" class="form-control" name="oh_time[]" style="width: 100%">';
 
             const fqDelete = '<a href="javascript:void()" class="Delete1 btn btn-danger btn-xs">X</a>';
 
