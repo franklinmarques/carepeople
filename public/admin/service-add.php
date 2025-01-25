@@ -114,17 +114,17 @@ if (isset($_POST['form1'])) {
                                         <span>*</span></strong></label>
                                 <div class="col-sm-3">
                                     <select id="category" name="category" class="form-control">
-                                        <option value="Service"<?= $category == 'Service' ? ' selected' : ''; ?>>
-                                            Service
+                                        <option value="Affiliate"<?= $category == 'Affiliate' ? ' selected' : ''; ?>>
+                                            Affiliate
                                         </option>
                                         <option value="Product"<?= $category == 'Product' ? ' selected' : ''; ?>>
                                             Product
                                         </option>
-                                        <option value="Company/Supplier"<?= $category == 'Company/Supplier' ? ' selected' : ''; ?>>
-                                            Company/Supplier
-                                        </option>
                                         <option value="Professional"<?= $category == 'Professional' ? ' selected' : ''; ?>>
                                             Professional
+                                        </option>
+                                        <option value="Service"<?= $category == 'Service' ? ' selected' : ''; ?>>
+                                            Service
                                         </option>
                                     </select>
                                 </div>

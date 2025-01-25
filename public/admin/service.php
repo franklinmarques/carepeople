@@ -41,7 +41,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                 <tr>
                                     <th scope="row" class="text-right"><?= $i + 1 ?></th>
                                     <td style="width: 130px;">
-                                        <?php if (is_file(BASE_URL . 'assets/uploads/' . $row['photo'])): ?>
+                                        <?php if (is_file('../assets/uploads/' . $row['photo'])): ?>
                                             <img src="<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>"
                                                  alt="<?= $row['name']; ?>" style="width: 120px;">
                                         <?php else: ?>

@@ -159,7 +159,7 @@ $comment = $row['comment'] ?? '';
                             <div class="form-group row mb-2">
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Existing Photo</strong></label>
                                 <div class="col-sm-9" style="padding-top: 5px">
-                                    <?php if (is_file(BASE_URL . 'assets/uploads/' . $photo)) : ?>
+                                    <?php if (is_file('../assets/uploads/' . $photo)) : ?>
                                         <img src="<?= BASE_URL . 'assets/uploads/' . $photo ?>" alt="Slider Photo"
                                              style="width: 180px;">
                                     <?php else: ?>

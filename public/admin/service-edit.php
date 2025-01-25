@@ -139,17 +139,17 @@ $photo = $row['photo'] ?? '';
                                         <span>*</span></strong></label>
                                 <div class="col-sm-3">
                                     <select id="category" name="category" class="form-control">
-                                        <option value="Service"<?= $category == 'Service' ? ' selected' : '' ?>>
-                                            Service
+                                        <option value="Affiliate"<?= $category == 'Affiliate' ? ' selected' : '' ?>>
+                                            Affiliate
                                         </option>
                                         <option value="Product"<?= $category == 'Product' ? ' selected' : '' ?>>
                                             Product
                                         </option>
-                                        <option value="Company/Supplier"<?= $category == 'Company/Supplier' ? ' selected' : '' ?>>
-                                            Company/Supplier
-                                        </option>
                                         <option value="Professional"<?= $category == 'Professional' ? ' selected' : '' ?>>
                                             Professional
+                                        </option>
+                                        <option value="Service"<?= $category == 'Service' ? ' selected' : '' ?>>
+                                            Service
                                         </option>
                                     </select>
                                 </div>
@@ -172,7 +172,7 @@ $photo = $row['photo'] ?? '';
                             <div class="form-group row mb-2">
                                 <label for="" class="col-sm-2 control-label text-right"><strong>Existing Photo</strong></label>
                                 <div class="col-sm-9" style="padding-top: 5px;">
-                                    <?php if (is_file(BASE_URL . 'assets/uploads/' . $photo)) : ?>
+                                    <?php if (is_file('../assets/uploads/' . $photo)) : ?>
                                         <img src="<?= BASE_URL . 'assets/uploads/' . $photo ?>" alt="Slider Photo"
                                              style="width: 180px;">
                                     <?php else: ?>

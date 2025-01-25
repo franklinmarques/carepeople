@@ -166,25 +166,28 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
         sessionStorage.removeItem('carepeople_register');
     }
 
-    function welcome() {
+    function welcome(elem) {
         $('#modal_welcome_new_user').modal('hide');
         // let role = btn.value;
         sessionStorage.setItem('carepeople_register', 'on');
-        window.location.href = '<?= BASE_URL ?>';
-        /*switch (role) {
-            case 'Company':
+        //window.location.href = '<?php //= BASE_URL ?>//';
+        switch (elem.dataset.role) {
+            case 'Product Company':
+            case 'Service Company':
+                window.location.href = '<?= BASE_URL ?>' + 'area-da-empresa.php';
+                break;
             case 'Contractor':
-                window.location.href = '<?php // BASE_URL ?>';
+                window.location.href = '<?= BASE_URL ?>';
                 break;
             case 'Purchaser':
-                window.location.href = '<?php // BASE_URL ?>' + 'disclaimer.php';
+                window.location.href = '<?= BASE_URL ?>' + 'disclaimer.php';
                 break;
             case 'Professional':
-                window.location.href = '<?php // BASE_URL ?>' + 'about.php';
+                window.location.href = '<?= BASE_URL ?>' + 'about.php';
                 break;
             default:
                 location.reload();
-        }*/
+        }
     }
 
     $('#modal_register [name="user_type"]').on('change', function () {
@@ -306,7 +309,7 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
             'success': function (json) {
                 if (json.status) {
                     $('#modal_register').modal('hide');
-                    $('#welcome_role').val(json.role);
+                    $('#welcome_role').data('role', json.role);
                     if (json.gender === 'M') {
                         $('#welcome_username').html('Caro ' + json.name);
                         $('#welcome_status').html('bem-vindo');

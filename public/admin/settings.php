@@ -248,8 +248,8 @@ if (isset($_POST['form6'])) {
 }
 
 if (isset($_POST['form_what_we_do'])) {
-    $statement = $pdo->prepare("UPDATE tbl_settings SET what_we_do_title=?, what_we_do_title_2=?, what_we_do_status=? WHERE id=1");
-    $statement->execute([$_POST['what_we_do_title'], $_POST['what_we_do_title_2'], $_POST['what_we_do_status']]);
+    $statement = $pdo->prepare("UPDATE tbl_settings SET what_we_do_title=?, what_we_do_title_2=?, what_we_do_title_3=?, what_we_do_status=? WHERE id=1");
+    $statement->execute([$_POST['what_we_do_title'], $_POST['what_we_do_title_2'], $_POST['what_we_do_title_3'], $_POST['what_we_do_status']]);
 
     $success_message = 'What We Do Section is updated successfully.';
 }
@@ -679,6 +679,7 @@ $how_many_result_per_page = $row['how_many_result_per_page'] ?? '';
 $default_location = $row['default_location'] ?? '';
 $what_we_do_title = $row['what_we_do_title'] ?? '';
 $what_we_do_title_2 = $row['what_we_do_title_2'] ?? '';
+$what_we_do_title_3 = $row['what_we_do_title_3'] ?? '';
 $what_we_do_status = $row['what_we_do_status'] ?? '';
 $job_by_company_title = $row['job_by_company_title'] ?? '';
 $job_by_company_status = $row['job_by_company_status'] ?? '';
@@ -1007,8 +1008,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             <div class="col-sm-4">
                                                 <input type="text" class="form-control" id="receive_email"
                                                        name="receive_email" value="<?= $receive_email ?>"> (Visitor's
-                                                Email will be
-                                                sent to this email address)
+                                                Email will be sent to this email address)
                                             </div>
                                         </div>
                                         <div class="form-group row">
@@ -1448,7 +1448,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="what_we_do_title"
-                                                   class="col-sm-2 control-label text-right"><strong>Service
+                                                   class="col-sm-2 control-label text-right"><strong>Professional
                                                     Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input type="text" id="what_we_do_title" name="what_we_do_title"
@@ -1462,6 +1462,15 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             <div class="col-sm-6">
                                                 <input type="text" id="what_we_do_title_2" name="what_we_do_title_2"
                                                        class="form-control" value="<?= $what_we_do_title_2 ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="what_we_do_title_3"
+                                                   class="col-sm-2 control-label text-right"><strong>Service
+                                                    Title</strong></label>
+                                            <div class="col-sm-6">
+                                                <input type="text" id="what_we_do_title_3" name="what_we_do_title_3"
+                                                       class="form-control" value="<?= $what_we_do_title_3 ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
@@ -1492,7 +1501,6 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                             </form>
 
 
-                            <!--                            <h3>Jobs by Company Section</h3>-->
                             <h3>Super Offers Section</h3>
                             <form class="form-horizontal" action="" method="post">
                                 <div class="box box-info">
@@ -1532,7 +1540,6 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                             </form>
 
 
-                            <!--                            <h3>Jobs by Category Section</h3>-->
                             <h3>Vacancies by Segment</h3>
                             <form class="form-horizontal" action="" method="post">
                                 <div class="box box-info">
@@ -1861,7 +1868,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         <td style="width: 50%">
                                             <h4>Existing Service Page Banner</h4>
                                             <p>
-                                                <?php if (is_file(BASE_URL . 'assets/uploads/' . $banner_service)): ?>
+                                                <?php if (is_file('../assets/uploads/' . $banner_service)): ?>
                                                     <img src="<?= BASE_URL . 'assets/uploads/' . $banner_service ?>"
                                                          style="width: 100%; height: auto;" alt="">
                                                 <?php else: ?>

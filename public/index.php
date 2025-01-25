@@ -26,6 +26,7 @@ foreach ($result as $row) {
     $testimonial_status = $row['testimonial_status'];
     $what_we_do_title = $row['what_we_do_title'];
     $what_we_do_title_2 = $row['what_we_do_title_2'];
+    $what_we_do_title_3 = $row['what_we_do_title_3'];
     $what_we_do_status = $row['what_we_do_status'];
     $job_by_company_title = $row['job_by_company_title'];
     $job_by_company_status = $row['job_by_company_status'];
@@ -706,138 +707,6 @@ $cities = array_column($result, 'city_name', 'city_name');
         font-weight: bold;
         /* text-shadow: 1px 1px 1px
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <?php //echo '#' . $color_front_end; ?>                                                                                                                                      ; */
         font-size: 1.3rem;
     }
@@ -847,138 +716,6 @@ $cities = array_column($result, 'city_name', 'city_name');
         /* color: #fff; */
         font-weight: bold;
         /* text-shadow: 1px 1px 1px
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     <?php //echo '#' . $color_front_end; ?>                                                                                                                                      ; */
         font-size: 1.2rem;
@@ -1086,7 +823,7 @@ $buscaTipos = [
     'Fisioterapeuta',
 ];
 
-$letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',];
+$letter_indexes = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',];
 
 $statement = $pdo->prepare("SELECT DISTINCT(name) FROM tbl_products ORDER BY name");
 $statement->execute();
@@ -1177,139 +914,6 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
     #search_opportunities label {
         margin-bottom: 0;
         /* color:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <?php echo '#' . $color_front_end; ?>                                                                                                                                      ; */
     }
 
@@ -1665,7 +1269,7 @@ $advertisers = $q->fetchAll();
 
 
 <?php
-$cat = $_REQUEST['cat'] ?? 'services';
+$cat = $_REQUEST['cat'] ?? 'professionals';
 $category = ucfirst(substr($cat, 0, -1));
 $q = $pdo->prepare("
                         SELECT * 
@@ -1682,12 +1286,23 @@ $resTitle = array(
 );
 
 $q = $pdo->prepare("
-                        SELECT *
-                        FROM tbl_products
-                        ORDER BY id ASC
+                        SELECT a.*
+                        FROM tbl_products a
+                        LEFT JOIN tbl_user b ON b.id = a.company_user_id
+                        WHERE a.category = 'Product' AND (b.city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0)
+                        ORDER BY a.id ASC
                     ");
 $q->execute();
 $res2 = $q->fetchAll();
+$q = $pdo->prepare("
+                        SELECT a.*
+                        FROM tbl_products a
+                        LEFT JOIN tbl_user b ON b.id = a.company_user_id
+                        WHERE a.category = 'Service' AND (b.city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0)
+                        ORDER BY a.id ASC
+                    ");
+$q->execute();
+$res3 = $q->fetchAll();
 
 $submenu_index = [];
 $submenuAbout = [];
@@ -1709,17 +1324,12 @@ foreach ($submenuPrivacy as $k => $submenu) {
 ?>
 
 
-<?php if (empty($_SESSION['user'])): ?>
+<?php if (empty($_SESSION['user']) || ($_SESSION['user']['role'] ?? null == 'Contractor')  ): ?>
     <div class="pt-1 container">
         <form id="search_opportunities" action="<?php echo BASE_URL . 'contratar-cuidador.php'; ?>"
               method="get">
             <div class="row">
                 <div class="col-12 col-md-6 offset-md-3">
-                    <div class="row justify-content-center mt-0 searchbox">
-                        <div class="col-12 pb-3 col-md text-center">
-                            <h4>Encontrar</h4>
-                        </div>
-                    </div>
                     <div class="row justify-content-center mt-0 searchbox">
                         <div class="col-4 pb-3 col-md text-center">
                             <?php if (isset($_SESSION['user'])): ?>
@@ -1738,7 +1348,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
 
                             <div class="form-check">
                                 <label for="professional"></label>
-                                <input class="form-check-input category" type="radio" name="cat" id="professional" value="professional"<?= $cat == 'professional' ? 'checked' : '' ?>>
+                                <input class="form-check-input category" type="radio" name="cat" id="professionals" value="professionals"<?= $cat == 'professionals' ? 'checked' : '' ?>>
                             </div>
                         </div>
                         <div class="col-4 pb-3 col-md text-center">
@@ -1880,7 +1490,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 </div>
             </div>-->
 
-            <?php if ($cat == 'services' && $what_we_do_title != ''): ?>
+            <?php if ($cat == 'professionals' && $what_we_do_title != ''): ?>
                 <div class="row">
                     <div class="col-md-12">
                         <div class="headline">
@@ -1931,7 +1541,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                         <ul class="nav nav-pills justify-content-center mt-2">
                             <?php
                             $rows = [];
-                            foreach ($letters as $k => $letter):
+                            foreach ($letter_indexes as $k => $letter):
                                 $rows[$k] = array_filter($res2, function ($item) use ($letter) {
                                     $metaKeywords = explode(',', $item['meta_keyword']);
                                     $initials = array_map(function ($metaKeyword) {
@@ -1951,7 +1561,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                         <div class="tab-content mt-2">
                             <?php
                             $link = 'role="button" data-toggle="modal" data-target="#modal_unauthorized" data-redirect="contratar-cuidador.php?cat=product" style="cursor: pointer;"';
-                            foreach ($letters as $k => $letter): ?>
+                            foreach ($letter_indexes as $k => $letter): ?>
                                 <div class="tab-pane<?= $k == 0 ? ' show active' : '' ?>" id="pills_product_<?= $k ?>"
                                      role="tabpanel" aria-labelledby="pills_product_<?= $k ?>_tab">
                                     <div class="row">
@@ -1974,6 +1584,74 @@ foreach ($submenuPrivacy as $k => $submenu) {
                                                     <li class="list-group-item text-muted"
                                                         style="padding: .25rem 1.25rem;">
                                                         Nenhum produto encontrado
+                                                    </li>
+                                                </ul>
+                                                <?php endif; ?>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
+            <?php elseif ($cat == 'services' && $what_we_do_title_3 != ''): ?>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="headline">
+                            <h2><?php echo $what_we_do_title_3; ?></h2>
+                            <div class="headline-icon"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <ul class="nav nav-pills justify-content-center mt-2">
+                            <?php
+                            $rows = [];
+                            foreach ($letter_indexes as $k => $letter):
+                                $rows[$k] = array_filter($res3, function ($item) use ($letter) {
+                                    $metaKeywords = explode(',', $item['meta_keyword']);
+                                    $initials = array_map(function ($metaKeyword) {
+                                        return strtoupper(substr(trim($metaKeyword), 0, 1));
+                                    }, $metaKeywords);
+                                    return in_array($letter, $initials);
+                                });
+                                ?>
+                                <li class="nav-item">
+                                    <a class="nav-link<?= ($k == 0 ? ' active' : '') . ($rows[$k] ? ' text_strong' : ' text-muted') ?>"
+                                       id="nav_service_<?= $k ?>_tab" data-toggle="pill"
+                                       data-target="#pills_service_<?= $k ?>" type="button" role="tab"
+                                       aria-controls="pills_service_<?= $k ?>" aria-selected="true"><?= $letter ?></a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <div class="tab-content mt-2">
+                            <?php
+                            $link = 'role="button" data-toggle="modal" data-target="#modal_unauthorized" data-redirect="contratar-cuidador.php?cat=product" style="cursor: pointer;"';
+                            foreach ($letter_indexes as $k => $letter): ?>
+                                <div class="tab-pane<?= $k == 0 ? ' show active' : '' ?>" id="pills_service_<?= $k ?>"
+                                     role="tabpanel" aria-labelledby="pills_service_<?= $k ?>_tab">
+                                    <div class="row">
+                                        <div class="col col-md-8 offset-md-2">
+                                            <div class="card border-secondary text-center" style="border-radius: 4px;">
+                                                <ul class="list-group list-group-flush"
+                                                    style="max-height: 182px; overflow-y: scroll;">
+                                                    <?php if ($rows[$k]): ?>
+                                                        <?php foreach ($rows[$k] as $row):
+                                                            if (isset($_SESSION['user'])) {
+                                                                $link = 'href="' . BASE_URL . 'contratar-cuidador.php?cat=product&prod=' . str_replace(' ', '+', $row['name']) . '"';
+                                                            }
+                                                            ?>
+                                                            <li class="list-group-item"
+                                                                style="padding: .25rem 1.25rem;">
+                                                                <a <?= $link ?>><?= $row['name']; ?></a>
+                                                            </li>
+                                                        <?php endforeach; ?>
+                                                    <?php else: ?>
+                                                    <li class="list-group-item text-muted"
+                                                        style="padding: .25rem 1.25rem;">
+                                                        Nenhum serviço encontrado
                                                     </li>
                                                 </ul>
                                                 <?php endif; ?>

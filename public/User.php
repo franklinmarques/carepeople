@@ -123,7 +123,7 @@ function login($pdo = null): false|string
 
     if (strlen($redirect = $_POST['redirect'] ?? null) == 0) {
         $redirect = match ($user['role']) {
-            'Company' => 'area-da-empresa.php',
+            'Product Company', 'Service Company' => 'area-da-empresa.php',
             'Professional' => 'about.php',
 //            'Contractor' => 'contratar-cuidador.php',
             'Customer', 'Purchaser' => 'disclaimer.php',
@@ -797,7 +797,7 @@ function saveInfo($pdo)
         $response['zip_code'] = 'O CEP é obrigatório.';
     }
 
-    if ($role == 'Company') {
+    if ($role == 'Company Product' || $role == 'Company Service') {
         /*if (strlen($cnpj) == 0) {
             $response['cnpj'] = 'O CNPJ é obrigatório.';
         }*/

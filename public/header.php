@@ -444,7 +444,7 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
 
         @media only screen and (max-width: 767px) {
             .btn_home {
-                width: 18px;
+                width: 22px;
             }
 
             .slider-area .container .btn-group .service-item .desc p {
@@ -1009,17 +1009,25 @@ foreach ($result as $row) {
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="user_type" id="role_professional"
                                        value="Professional" checked>
-                                <label class="form-check-label" for="role_professional">Prestador de serviços</label>
+                                <label class="form-check-label" for="role_professional">Profissional prestador de
+                                    serviços</label>
                             </div>
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="user_type" id="role_contractor"
                                        value="Contractor">
-                                <label class="form-check-label" for="role_contractor">Contratante/Comprador</label>
+                                <label class="form-check-label" for="role_contractor">Contratante/comprador</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="radio" name="user_type" id="role_company"
-                                       value="Company">
-                                <label class="form-check-label" for="role_company">Fornecedor de produtos</label>
+                                <input class="form-check-input" type="radio" name="user_type" id="role_product_company"
+                                       value="Product Company">
+                                <label class="form-check-label" for="role_product_company">Empresa fornecedora de
+                                    produtos</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="user_type" id="role_service_company"
+                                       value="Service Company">
+                                <label class="form-check-label" for="role_service_company">Empresa fornecedora de
+                                    serviços</label>
                             </div>
                         </div>
                     </div>
@@ -1149,7 +1157,7 @@ foreach ($result as $row) {
                 <p style="font-size: 18px;">Para entrar na plataforma, faça o login.</p>
             </div>
             <div class="modal-footer">
-                <button id="welcome_role" type="button" class="btn btn-primary" value="" onclick="welcome(this);">
+                <button id="welcome_role" type="button" class="btn btn-primary" data-role="" onclick="welcome(this);">
                     Fechar
                 </button>
             </div>

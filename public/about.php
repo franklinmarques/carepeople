@@ -469,7 +469,7 @@ foreach ($professionalRestrictionsResult as $professionalRestrictionResult) {
 $statement = $pdo->prepare("SELECT a.id, a.name, b.service_id
                                   FROM tbl_service a 
                                   LEFT JOIN tbl_professional_services b ON b.service_id = a.id AND b.user_id = ?
-                                  WHERE a.category = 'Service'
+                                  WHERE a.category = 'Professional'
                                   ORDER BY a.name ASC");
 $statement->execute([$_SESSION['user']['id'] ?? null]);
 $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
