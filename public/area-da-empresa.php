@@ -1,5 +1,12 @@
 <?php
+
 require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ * @var CSRF_Protect $csrf
+ * @var string $color_front_end
+ */
 
 $tab = $_GET['tab'] ?? '1';
 
@@ -342,10 +349,10 @@ $sql = "SELECT a.*, b.name AS ka, c.name AS sp, d.photo, e.id AS requested,
         LEFT JOIN tbl_states f ON f.state_id = d.state_id
         LEFT JOIN tbl_cities g ON g.city_id = g.city_id
         WHERE a.keywords LIKE ? AND b.name=? 
-                AND (c.name=? OR CHAR_LENGTH('{$sp}') = 0) 
-                AND (a.type=? OR CHAR_LENGTH('{$tp}') = 0)
-                AND (f.state_code=? OR CHAR_LENGTH('{$uf}') = 0)
-                AND (g.city_name=? OR CHAR_LENGTH('{$lc}') = 0)
+                AND (c.name=? OR CHAR_LENGTH('$sp') = 0) 
+                AND (a.type=? OR CHAR_LENGTH('$tp') = 0)
+                AND (f.state_code=? OR CHAR_LENGTH('$uf') = 0)
+                AND (g.city_name=? OR CHAR_LENGTH('$lc') = 0)
                 AND (CHAR_LENGTH(a.usual_value) = 0 OR a.usual_value = 0) 
         GROUP BY a.id
         ORDER BY b.name ASC, c.name ASC";
@@ -367,17 +374,17 @@ $sql = "SELECT a.*, b.name AS ka, c.name AS sp, d.photo, e.id AS requested,
         LEFT JOIN tbl_states f ON f.state_id = d.state_id
         LEFT JOIN tbl_cities g ON g.city_id = g.city_id
         WHERE a.keywords LIKE ? AND b.name=? 
-                AND (c.name=? OR CHAR_LENGTH('{$sp}') = 0) 
-                AND (a.type=? OR CHAR_LENGTH('{$tp}') = 0)
-                AND (f.state_code=? OR CHAR_LENGTH('{$uf}') = 0)
-                AND (g.city_name=? OR CHAR_LENGTH('{$lc}') = 0)
+                AND (c.name=? OR CHAR_LENGTH('$sp') = 0) 
+                AND (a.type=? OR CHAR_LENGTH('$tp') = 0)
+                AND (f.state_code=? OR CHAR_LENGTH('$uf') = 0)
+                AND (g.city_name=? OR CHAR_LENGTH('$lc') = 0)
                 AND (CHAR_LENGTH(a.usual_value) > 0 AND a.usual_value > 0) 
         GROUP BY a.id
         ORDER BY b.name ASC, c.name ASC";
 $statement = $pdo->prepare($sql);
 $statement->execute(['%' . $kw . '%', $ka, $sp, $tp, $uf, $lc]);
 $totalCoursesPages2 = ceil($statement->rowCount() / 10);
-$statement = $pdo->prepare($sql . " LIMIT {$limit}, 10");
+$statement = $pdo->prepare($sql . " LIMIT $limit, 10");
 $statement->execute(['%' . $kw . '%', $ka, $sp, $tp, $uf, $lc]);
 $courses2 = $statement->fetchAll(PDO::FETCH_ASSOC);
 
@@ -446,7 +453,7 @@ if (strlen($result['investment_value_company']) > 0) {
     <style>
 
         .bg-area {
-            background-image: url('<?php echo BASE_URL . 'assets/uploads/pessoas2.jpg'; ?>');
+            background-image: url('<?= BASE_URL . 'assets/uploads/pessoas2.jpg' ?>');
             background-repeat: no-repeat;
             background-size: cover;
         }
@@ -465,8 +472,8 @@ if (strlen($result['investment_value_company']) > 0) {
 
         .headline .btn-primary, form .btn-primary, form .btn-primary:hover {
             color: #fff;
-            background-color: <?php echo '#' . $color_front_end; ?>;
-            border-color: <?php echo '#' . $color_front_end; ?>;
+            background-color: <?= '#' . $color_front_end ?>;
+            border-color: <?= '#' . $color_front_end ?>;
             border-radius: 8px;
         }
 
@@ -478,12 +485,12 @@ if (strlen($result['investment_value_company']) > 0) {
         }
 
         table.dataTable thead {
-            background: <?php echo '#' . $color_front_end; ?>;
+            background: <?= '#' . $color_front_end ?>;
             color: #fff;
         }
 
         .text_perfil {
-            color: <?php echo '#' . $color_front_end; ?> !important;
+            color: <?= '#' . $color_front_end ?> !important;
         }
 
         .table tbody i.fa {
@@ -531,14 +538,14 @@ if (strlen($result['investment_value_company']) > 0) {
         }
 
         .list-group-item.active {
-            background-color: <?php echo '#' . $color_front_end; ?>;
-            border-color: <?php echo '#' . $color_front_end; ?>;
+            background-color: <?= '#' . $color_front_end ?>;
+            border-color: <?= '#' . $color_front_end ?>;
         }
 
         div.single-cv small {
             font-size: 12px;
             font-weight: bold;
-            color: <?php echo '#' . $color_front_end; ?>;
+            color: <?= '#' . $color_front_end ?>;
         }
 
         .tab-pane h2 {
@@ -548,7 +555,7 @@ if (strlen($result['investment_value_company']) > 0) {
 
         form .btn-primary, form .btn-primary:hover {
             color: #fff;
-            background-color: <?php echo '#' . $color_front_end; ?>;
+            background-color: <?= '#' . $color_front_end ?>;
             border-radius: 0;
         }
 
@@ -599,8 +606,7 @@ if (strlen($result['investment_value_company']) > 0) {
                     <button type="button" class="btn btn-sm btn-primary" data-toggle="modal"
                             data-target="#modal_plano_ouro">$
                     </button>
-                    <button id="btn_delete_user_account" type="button"
-                            class="btn btn-sm btn-danger"
+                    <button id="btn_delete_user_account" type="button" class="btn btn-sm btn-danger"
                             onclick="delete_user_account();">Excluir conta
                     </button>
                 </div>
@@ -616,11 +622,9 @@ if (strlen($result['investment_value_company']) > 0) {
                         <div class="d-block d-md-none">
                             <div class="row justify-content-around" style="font-size: 1.5rem;">
                                 <a id="btn_collapse_1" href="#list-tab" data-toggle="collapse" role="button"
-                                   aria-expanded="false"
-                                   aria-controls="list-tab"><i class="fa fa-caret-down"></i></a>
+                                   aria-expanded="false" aria-controls="list-tab"><i class="fa fa-caret-down"></i></a>
                                 <a id="btn_collapse_2" href="#list-tab" data-toggle="collapse" role="button"
-                                   aria-expanded="false"
-                                   aria-controls="list-tab"><i class="fa fa-caret-up"></i></a>
+                                   aria-expanded="false" aria-controls="list-tab"><i class="fa fa-caret-up"></i></a>
                             </div>
                         </div>
                         <div class="list-group collapse show list-group-flush" id="list-tab" role="tablist">
@@ -649,12 +653,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                href="#tab_5" data-toggle="list">
                                 5. Serviços
                             </a>
-                            <!--                            <a id="id_tab_6" role="tab" aria-controls="tab_6"-->
-                            <!--                               class="list-group-item list-group-item-action -->
-                            <?php //= $tab === '6' ? 'active' : '' ?><!--"-->
-                            <!--                               href="#tab_6" data-toggle="list">-->
-                            <!--                                6. Cursos-->
-                            <!--                            </a>-->
                             <a id="id_tab_7" aria-controls="tab_7"
                                class="list-group-item list-group-item-action"
                                href="<?= BASE_URL . 'privacy-policy.php?tab=1' ?>">
@@ -677,12 +675,11 @@ if (strlen($result['investment_value_company']) > 0) {
 
                                 <div class="tab-pane <?= $tab === '1' ? 'active' : '' ?>" id="tab_1">
                                     <div class="row justify-content-between">
-                                        <!--                                        <h5 class="col">Dados da empresa</h5>-->
                                     </div>
                                     <form action="#" id="form_personal_data" class="form-horizontal" autocomplete="off">
                                         <div class="row">
                                             <div class="col">
-                                                <label>Nome</label>
+                                                <label for="name">Nome</label>
                                                 <input type="text" id="name" class="form-control" name="name"
                                                        value="<?= $_SESSION['user']['name'] ?>">
                                                 <span class="help-block text-danger"></span>
@@ -690,13 +687,13 @@ if (strlen($result['investment_value_company']) > 0) {
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-md">
-                                                <label>CNPJ</label>
+                                                <label for="cnpj">CNPJ</label>
                                                 <input type="text" id="cnpj" name="cnpj" class="form-control cnpj"
                                                        value="<?= $_SESSION['user']['cnpj'] ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md">
-                                                <label>Telefone (WhatsApp)</label>
+                                                <label for="phone">Telefone (WhatsApp)</label>
                                                 <input type="text" id="phone" name="phone" class="form-control"
                                                        placeholder="Telefone (WhatsApp)"
                                                        value="<?= $_SESSION['user']['phone'] ?>">
@@ -705,14 +702,14 @@ if (strlen($result['investment_value_company']) > 0) {
                                         </div>
                                         <div class="row">
                                             <div class="col">
-                                                <label>Av./rua</label>
+                                                <label for="address">Av./rua</label>
                                                 <input type="text" id="address" name="address"
                                                        class="form-control"
                                                        value="<?= $_SESSION['user']['address'] ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-4">
-                                                <label>Número</label>
+                                                <label for="number">Número</label>
                                                 <input type="text" id="number" name="number"
                                                        class="form-control number"
                                                        value="<?= $_SESSION['user']['address_number'] ?>">
@@ -721,8 +718,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                         </div>
                                         <div class="row">
                                             <div class="col-auto">
-                                                <label>Estado</label>
-                                                <select name="state_id" class="form-control"
+                                                <label for="state_id">Estado</label>
+                                                <select name="state_id" id="state_id" class="form-control"
                                                         onchange="search_cities_personal_data();">
                                                     <option value=""<?= empty($_SESSION['user']['state_id']) ? ' selected' : '' ?>>
                                                         Estado
@@ -734,8 +731,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col">
-                                                <label>Cidade</label>
-                                                <select name="city_id" class="form-control">
+                                                <label for="city_id">Cidade</label>
+                                                <select name="city_id" id="city_id" class="form-control">
                                                     <option value=""<?= empty($_SESSION['user']['city_id']) ? ' selected' : '' ?>>
                                                         Cidade
                                                     </option>
@@ -746,7 +743,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-4">
-                                                <label>CEP (somente números)</label>
+                                                <label for="zip_code">CEP (somente números)</label>
                                                 <input type="text" id="zip_code" name="zip_code"
                                                        class="form-control zip_code"
                                                        value="<?= $_SESSION['user']['zip_code'] ?>">
@@ -755,14 +752,14 @@ if (strlen($result['investment_value_company']) > 0) {
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-md">
-                                                <label>Bairro</label>
+                                                <label for="neighborhood">Bairro</label>
                                                 <input type="text" id="neighborhood" name="neighborhood"
                                                        class="form-control"
                                                        value="<?= $_SESSION['user']['neighborhood'] ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md">
-                                                <label>Site</label>
+                                                <label for="site">Site</label>
                                                 <input type="text" id="site" name="company_url"
                                                        class="form-control"
                                                        value="<?= $_SESSION['user']['company_url'] ?>">
@@ -771,7 +768,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                         </div>
                                         <div class="row">
                                             <div class="col">
-                                                <label>E-mail</label>
+                                                <label for="email">E-mail</label>
                                                 <input type="text" id="email" name="email"
                                                        class="form-control"
                                                        value="<?= $_SESSION['user']['email'] ?>">
@@ -805,7 +802,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                         </div>
                                         <div class="row">
                                             <div class="col">
-                                                <label>Senha</label>
+                                                <label for="password">Senha</label>
                                                 <input type="password" id="password" name="password"
                                                        class="form-control password_access" autocomplete="new-password"
                                                        disabled>
@@ -814,7 +811,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                         </div>
                                         <div class="row">
                                             <div class="col">
-                                                <label>Confirmar senha</label>
+                                                <label for="confirm_password">Confirmar senha</label>
                                                 <input type="password" id="confirm_password" name="confirm_password"
                                                        class="form-control password_access" autocomplete="new-password"
                                                        disabled>
@@ -832,13 +829,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                                     </label>
                                                 </div>
                                             </div>
-                                            <!--                                            <div class="col-auto text-right">-->
-                                            <!--                                                <br>-->
-                                            <!--                                                <button id="btn_delete_user_account" type="button"-->
-                                            <!--                                                        class="btn btn-sm btn-danger"-->
-                                            <!--                                                        onclick="delete_user_account();">Excluir conta-->
-                                            <!--                                                </button>-->
-                                            <!--                                            </div>-->
                                         </div>
                                         <div class="row">
                                             <div class="col-auto form-group text-center">
@@ -855,10 +845,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                 <div class="tab-pane <?= $tab === '3' ? 'active' : '' ?>" id="tab_3">
                                     <div class="row justify-content-between">
                                         <div class="col">
-                                            <!--                                            <h5>Apresentação Logo/Vídeo</h5>-->
                                             <h6>Insira uma logomarca <i>(120x120 pixels)</i>
-                                                <!--                                                /logotipo e grave um vídeo de apresentação para seus-->
-                                                <!--                                                clientes-->
                                             </h6>
                                         </div>
                                     </div>
@@ -870,8 +857,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                     <label for="" class="col-sm-4 control-label">Logo existente</label>
                                                     <div class="col-sm-8">
                                                         <img src="assets/uploads/<?= $user['photo'] ?: 'no-photo1.jpg' ?>"
-                                                             class="existing-photo"
-                                                             style="height:80px;">
+                                                             class="existing-photo" style="height: 80px;" alt="">
                                                     </div>
                                                 </div>
                                                 <div class="form-group mb-1">
@@ -882,29 +868,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                                     </div>
                                                 </div>
                                             </div>
-                                            <!--<div class="col-12 col-md">
-                                                <div class="form-group">
-                                                    <label for="" class="col-sm-4 control-label">Vídeo Existente</label>
-                                                    <div class="col-sm-8">
-                                                        <?php /*if ($user['video']): */ ?>
-                                                            <video width="240" height="180" controls>
-                                                                <source src="assets/uploads/<?php /*= $user['video'] */ ?>">
-                                                                Your browser does not support the video tag.
-                                                            </video>
-                                                        <?php /*else: */ ?>
-                                                            <img src="assets/uploads/no-photo1.jpg"
-                                                                 class="existing-photo" style="height:80px;">
-                                                        <?php /*endif; */ ?>
-                                                    </div>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label for="" class="col-sm-4 control-label">Alterar vídeo</label>
-                                                    <div class="col-sm-8">
-                                                        <input type="file" name="video" accept="video/*">
-                                                        <span class="help-block text-danger"></span>
-                                                    </div>
-                                                </div>
-                                            </div>-->
                                         </div>
                                         <div class="row">
                                             <div class="col-auto">
@@ -920,7 +883,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                 <div class="tab-pane <?= $tab === '4' ? 'active' : '' ?>" id="tab_4">
                                     <div class="row justify-content-between">
                                         <div class="col">
-                                            <!--                                            <h5>Produtos</h5>-->
                                             <h6>Clique no botão "+ Produto" e informe a seus clientes os
                                                 produtos que sua empresa comercializa</h6>
                                         </div>
@@ -937,7 +899,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     <div class="table-responsive">
                                         <table id="table_company_products"
                                                class="table table-striped table-sm"
-                                               style="width:100%">
+                                               style="width: 100%">
                                             <thead>
                                             <tr>
                                                 <th scope="col">Produto</th>
@@ -966,24 +928,16 @@ if (strlen($result['investment_value_company']) > 0) {
                                                         <div class="col-12 col-md">
                                                             <div class="row mb-2">
                                                                 <div class="col-12">
-                                                                    <label for="">Nome <span class="text-muted">(digite abaixo o nome do produto)</span></label>
-                                                                    <input type="text" name="name"
-                                                                           class="form-control"
-                                                                           value="">
-                                                                    <span class="help-block text-danger"></span>
-                                                                </div>
-                                                            </div>
-                                                            <!--<div class="row">
-                                                                <div class="col-12">
-                                                                    <label for="">Título</label>
-                                                                    <input type="text" name="meta_title"
+                                                                    <label for="product_name">Nome <span
+                                                                                class="text-muted">(digite abaixo o nome do produto)</span></label>
+                                                                    <input type="text" name="name" id="product_name"
                                                                            class="form-control" value="">
                                                                     <span class="help-block text-danger"></span>
                                                                 </div>
-                                                            </div>-->
+                                                            </div>
                                                             <div class="row">
                                                                 <div class="col-12">
-                                                                    <label for="">Palavras-chave
+                                                                    <label for="company_product_meta_keyword">Palavras-chave
                                                                         <span class="text-muted">(digite no espaço
                                                                         abaixo as palavras-chave que identificam o
                                                                         produto e serão utilizadas pelos compradores
@@ -998,8 +952,9 @@ if (strlen($result['investment_value_company']) > 0) {
                                                             </div>
                                                             <div class="row">
                                                                 <div class="col-12">
-                                                                    <label for="">Descrição</label>
+                                                                    <label for="meta_description">Descrição</label>
                                                                     <textarea name="meta_description"
+                                                                              id="meta_description"
                                                                               class="form-control"
                                                                               rows="3"></textarea>
                                                                     <span class="help-block text-danger"></span>
@@ -1012,13 +967,14 @@ if (strlen($result['investment_value_company']) > 0) {
                                                                 <div class="row">
                                                                     <div class="col-12 col-md">
                                                                         <div class="form-group">
-                                                                            <label for="" class="control-label">Foto
+                                                                            <label for="product_photo"
+                                                                                   class="control-label">Foto
                                                                                 existente</label>
                                                                             <div class="col">
-                                                                                <img src="no-photo1.jpg"
+                                                                                <img src="assets/uploads/no-photo1.jpg"
                                                                                      id="product_photo"
                                                                                      class="existing-photo"
-                                                                                     style="height:80px;">
+                                                                                     style="height: 80px;" alt="">
                                                                             </div>
                                                                         </div>
                                                                         <div class="form-group">
@@ -1042,66 +998,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                                                         <br>
                                                                         <br>
                                                                     </div>
-                                                                    <!--<div class="col-12 col-md">
-                                                                        <div class="form-group">
-                                                                            <label for="" class="control-label">Foto 2
-                                                                                existente</label>
-                                                                            <div class="col">
-                                                                                <img src="no-photo1.jpg"
-                                                                                     id="product_photo2"
-                                                                                     class="existing-photo"
-                                                                                     style="height:80px;">
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="form-group">
-                                                                            <div class="col">
-                                                                                <label for="" class="control-label">Alterar
-                                                                                    foto</label>
-                                                                                <input type="file" name="photo2"
-                                                                                       accept="image/*">
-                                                                                <span class="help-block text-danger"></span>
-                                                                            </div>
-                                                                            <div class="col">
-                                                                                <button type="button"
-                                                                                        id="delete_product_photo2"
-                                                                                        onclick="delete_company_product_photo(2);"
-                                                                                        class="btn btn-sm btn-danger pull-left"
-                                                                                        disabled>
-                                                                                    Excluir foto
-                                                                                </button>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-12 col-md">
-                                                                        <div class="form-group">
-                                                                            <label for="" class="control-label">Foto 3
-                                                                                existente</label>
-                                                                            <div class="col">
-                                                                                <img src="no-photo1.jpg"
-                                                                                     id="product_photo3"
-                                                                                     class="existing-photo"
-                                                                                     style="height:80px;">
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="form-group">
-                                                                            <div class="col">
-                                                                                <label for="" class="control-label">Alterar
-                                                                                    foto</label>
-                                                                                <input type="file" name="photo3"
-                                                                                       accept="image/*">
-                                                                                <span class="help-block text-danger"></span>
-                                                                            </div>
-                                                                            <div class="col">
-                                                                                <button type="button"
-                                                                                        id="delete_product_photo3"
-                                                                                        onclick="delete_company_product_photo(3);"
-                                                                                        class="btn btn-sm btn-danger pull-left"
-                                                                                        disabled>
-                                                                                    Excluir foto
-                                                                                </button>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>-->
                                                                 </div>
                                                             </div>
 
@@ -1125,7 +1021,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                 <div class="tab-pane <?= $tab === '5' ? 'active' : '' ?>" id="tab_5">
                                     <div class="row justify-content-between">
                                         <div class="col">
-                                            <!--                                            <h5>Serviços</h5>-->
                                             <h6>Clique no botão "+ Serviço" e informe a seus clientes os
                                                 produtos que sua empresa comercializa</h6>
                                         </div>
@@ -1142,7 +1037,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     <div class="table-responsive">
                                         <table id="table_company_services"
                                                class="table table-striped table-sm"
-                                               style="width:100%">
+                                               style="width: 100%">
                                             <thead>
                                             <tr>
                                                 <th scope="col">Serviço</th>
@@ -1178,7 +1073,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                                             <div class="col">
                                                                                 <img src="assets/uploads/<?= $user['photo'] ?: 'no-photo1.jpg' ?>"
                                                                                      class="existing-photo"
-                                                                                     style="height:80px;">
+                                                                                     style="height: 80px;" alt="">
                                                                             </div>
                                                                         </div>
                                                                         <div class="form-group">
@@ -1192,10 +1087,9 @@ if (strlen($result['investment_value_company']) > 0) {
                                                                         </div>
                                                                     </div>
                                                                     <div class="col-12">
-                                                                        <label for="">Nome</label>
-                                                                        <input type="text" name="name"
-                                                                               class="form-control"
-                                                                               value="">
+                                                                        <label for="service_name">Nome</label>
+                                                                        <input type="text" name="name" id="service_name"
+                                                                               class="form-control" value="">
                                                                         <span class="help-block text-danger"></span>
                                                                     </div>
                                                                 </div>
@@ -1203,15 +1097,16 @@ if (strlen($result['investment_value_company']) > 0) {
                                                             <div class="col-12 col-md">
                                                                 <div class="row">
                                                                     <div class="col-12">
-                                                                        <label for="">Título</label>
+                                                                        <label for="company_service_meta_title">Título</label>
                                                                         <input type="text" name="meta_title"
+                                                                               id="company_service_meta_title"
                                                                                class="form-control" value="">
                                                                         <span class="help-block text-danger"></span>
                                                                     </div>
                                                                 </div>
                                                                 <div class="row">
                                                                     <div class="col-12">
-                                                                        <label for="">Palavras-chave</label>
+                                                                        <label for="company_service_meta_keyword">Palavras-chave</label>
                                                                         <textarea id="company_service_meta_keyword"
                                                                                   type="text"
                                                                                   class="form-control tagsinput"
@@ -1222,8 +1117,9 @@ if (strlen($result['investment_value_company']) > 0) {
                                                                 </div>
                                                                 <div class="row">
                                                                     <div class="col-12">
-                                                                        <label for="">Descrição</label>
+                                                                        <label for="company_service_meta_description">Descrição</label>
                                                                         <textarea name="meta_description"
+                                                                                  id="company_service_meta_description"
                                                                                   class="form-control"
                                                                                   rows="3"></textarea>
                                                                         <span class="help-block text-danger"></span>
@@ -1250,7 +1146,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                 <div class="tab-pane <?= $tab === '6' ? 'active' : '' ?>" id="tab_6">
                                     <div class="row">
                                         <div class="col">
-                                            <!--                                            <h5>Cursos</h5>-->
                                             <h6>Clique no botão "+ Curso" e informe a seus clientes os cursos que sua
                                                 empresa disponibiliza</h6>
                                         </div>
@@ -1264,9 +1159,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                         </div>
                                     </div>
                                     <div class="table-responsive">
-                                        <table id="table_company_courses"
-                                               class="table table-striped table-sm"
-                                               style="width:100%">
+                                        <table id="table_company_courses" class="table table-striped table-sm"
+                                               style="width: 100%">
                                             <thead>
                                             <tr>
                                                 <th scope="col">Nome</th>
@@ -1296,21 +1190,22 @@ if (strlen($result['investment_value_company']) > 0) {
                                                         <input type="hidden" name="id" value="">
                                                         <div class="row">
                                                             <div class="col-12">
-                                                                <label for="">Curso</label>
-                                                                <input type="text" class="form-control" name="course">
+                                                                <label for="course">Curso</label>
+                                                                <input type="text" class="form-control" name="course"
+                                                                       id="course">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12 col-md-3">
-                                                                <label for="">Ano</label>
-                                                                <input type="text" class="form-control year"
-                                                                       name="year">
+                                                                <label for="year">Ano</label>
+                                                                <input type="text" class="form-control year" name="year"
+                                                                       id="year">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-md-4">
-                                                                <label for="">Status</label>
-                                                                <select name="status" class="form-control">
+                                                                <label for="status">Status</label>
+                                                                <select name="status" id="status" class="form-control">
                                                                     <option value="">selecione...</option>
                                                                     <option value="Cursando">Cursando</option>
                                                                     <option value="Incompleto">Incompleto</option>
@@ -1337,7 +1232,6 @@ if (strlen($result['investment_value_company']) > 0) {
 
                                 <div class="tab-pane <?= $tab === '7' ? 'active' : '' ?>" id="tab_7">
                                     <div class="row justify-content-between">
-                                        <!--                                        <h5 class="col">Cadastrar plantão</h5>-->
                                         <div class="col-auto">
                                             <button type="button" class="btn btn-outline-primary"
                                                     onclick="add_job_exchange();">
@@ -1349,7 +1243,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                     <div class="table-responsive">
                                         <table id="table_job_exchanges" class="table table-striped table-sm"
-                                               width="100%">
+                                               style="width: 100%;">
                                             <thead>
                                             <tr>
                                                 <th scope="col">Data de publicação</th>
@@ -1382,22 +1276,27 @@ if (strlen($result['investment_value_company']) > 0) {
                                                                value="<?= $_SESSION['user']['id'] ?? '' ?>">
                                                         <div class="row">
                                                             <div class="col-12 col-md-7">
-                                                                <label for="">Profissional desejado *</label>
+                                                                <label for="requested_professional">Profissional
+                                                                    desejado *</label>
                                                                 <input type="text" class="form-control"
                                                                        name="requested_professional"
+                                                                       id="requested_professional"
                                                                        placeholder="Profissional desejado">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-md-3">
-                                                                <label for="">Data de publicação *</label>
+                                                                <label for="publication_date">Data de publicação
+                                                                    *</label>
                                                                 <input type="text" class="form-control text-center date"
-                                                                       name="publication_date" placeholder="dd/mm/aaaa">
+                                                                       name="publication_date" id="publication_date"
+                                                                       placeholder="dd/mm/aaaa">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col">
-                                                                <label for="">Palavras-chave (Cuidador, enfermeiro,
+                                                                <label for="job_exchange_keywords">Palavras-chave
+                                                                    (Cuidador, enfermeiro,
                                                                     dentista, médico...)</label>
                                                                 <textarea id="job_exchange_keywords" type="text"
                                                                           class="form-control tagsinput"
@@ -1408,15 +1307,18 @@ if (strlen($result['investment_value_company']) > 0) {
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12 col-md-7">
-                                                                <label for="">Contratante *</label>
+                                                                <label for="contractor_name">Contratante *</label>
                                                                 <input type="text" class="form-control"
                                                                        name="contractor_name"
+                                                                       id="contractor_name"
                                                                        placeholder="Nome do contratante">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-md-3">
-                                                                <label for="">Tipo de contratante *</label>
-                                                                <select name="contractor_type" class="form-control">
+                                                                <label for="contractor_type">Tipo de contratante
+                                                                    *</label>
+                                                                <select name="contractor_type" id="contractor_type"
+                                                                        class="form-control">
                                                                     <option value="">selecione...</option>
                                                                     <option value="1">Pessoa física</option>
                                                                     <option value="2">Pessoa jurídica</option>
@@ -1424,8 +1326,9 @@ if (strlen($result['investment_value_company']) > 0) {
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-md-2">
-                                                                <label for="">Status *</label>
-                                                                <select name="status" class="form-control">
+                                                                <label for="job_exchange_status">Status *</label>
+                                                                <select name="status" id="job_exchange_status"
+                                                                        class="form-control">
                                                                     <option value="1">Aberta</option>
                                                                     <option value="2">Fechada</option>
                                                                     <option value="3">Proc. seletivo</option>
@@ -1436,33 +1339,32 @@ if (strlen($result['investment_value_company']) > 0) {
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12 col-md-2">
-                                                                <label for="">Estado</label>
-                                                                <select name="state_id" class="form-control"
+                                                                <label for="job_exchange_state_id">Estado</label>
+                                                                <select name="state_id" id="job_exchange_state_id"
+                                                                        class="form-control"
                                                                         onchange="search_job_exchange_cities();">
                                                                     <option value="">selecione...</option>
-                                                                    <?php
-                                                                    foreach ($states as $stateId => $stateCode) {
-                                                                        echo '<option value="' . $stateId . ($stateId == '35' ? '" selected' : '"') . '>' . $stateCode . '</option>';
-                                                                    }
-                                                                    ?>
+                                                                    <?php foreach ($states as $stateId => $stateCode): ?>
+                                                                        <option value="<?= $stateId ?>"<?= $stateId == '35' ? ' selected' : '' ?>><?= $stateCode ?></option>
+                                                                    <?php endforeach; ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-md-4">
-                                                                <label for="">Cidade</label>
-                                                                <select name="city_id" class="form-control">
+                                                                <label for="job_exchange_city_id">Cidade</label>
+                                                                <select name="city_id" id="job_exchange_city_id"
+                                                                        class="form-control">
                                                                     <option value="">selecione...</option>
-                                                                    <?php
-                                                                    foreach ($cities as $cityId => $cityName) {
-                                                                        echo '<option value="' . $cityId . '">' . $cityName . '</option>';
-                                                                    }
-                                                                    ?>
+                                                                    <?php foreach ($cities as $cityId => $cityName): ?>
+                                                                        <option value="<?= $cityId ?>"><?= $cityName ?></option>
+                                                                    <?php endforeach; ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-md-3">
-                                                                <label for="">Jornada de trabalho</label>
-                                                                <select name="workday" class="form-control">
+                                                                <label for="workday">Jornada de trabalho</label>
+                                                                <select name="workday" id="workday"
+                                                                        class="form-control">
                                                                     <option value="">selecione...</option>
                                                                     <option value="1">Período integral</option>
                                                                     <option value="2">Meio período</option>
@@ -1472,8 +1374,9 @@ if (strlen($result['investment_value_company']) > 0) {
                                                             </div>
 
                                                             <div class="col-12 col-md-3">
-                                                                <label for="">Tipo de contrato</label>
-                                                                <select name="type_of_contract" class="form-control">
+                                                                <label for="type_of_contract">Tipo de contrato</label>
+                                                                <select name="type_of_contract" id="type_of_contract"
+                                                                        class="form-control">
                                                                     <option value="">selecione...</option>
                                                                     <option value="Autônomo">Autônomo</option>
                                                                     <option value="CLT">CLT</option>
@@ -1489,65 +1392,76 @@ if (strlen($result['investment_value_company']) > 0) {
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12 col-md-6">
-                                                                <label for="">Horário de trabalho</label>
+                                                                <label for="work_schedule">Horário de trabalho</label>
                                                                 <input type="text" class="form-control"
                                                                        name="work_schedule"
+                                                                       id="work_schedule"
                                                                        placeholder="Horário de trabalho">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-md-6">
-                                                                <label for="">Dias da semana</label>
+                                                                <label for="weekdays">Dias da semana</label>
                                                                 <input type="text" class="form-control"
                                                                        name="weekdays"
+                                                                       id="weekdays"
                                                                        placeholder="Dias da semana">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12 col-md-6">
-                                                                <label for="">E-mail para contato</label>
+                                                                <label for="contact_email">E-mail para contato</label>
                                                                 <input type="text" class="form-control"
                                                                        name="contact_email"
+                                                                       id="contact_email"
                                                                        placeholder="E-mail para contato">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-md-6">
-                                                                <label for="">Telefone para contato</label>
+                                                                <label for="contact_phone">Telefone para contato</label>
                                                                 <input type="text" class="form-control"
                                                                        name="contact_phone"
+                                                                       id="contact_phone"
                                                                        placeholder="Telefone para contato">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col">
-                                                                <label for="">Pessoas de contato</label>
+                                                                <label for="contact_name">Pessoas de contato</label>
                                                                 <input type="text" class="form-control"
                                                                        name="contact_name"
+                                                                       id="contact_name"
                                                                        placeholder="Pessoas de contato">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12">
-                                                                <label for="">Descrição das atividades</label>
+                                                                <label for="description_of_activities">Descrição das
+                                                                    atividades</label>
                                                                 <textarea type="text" class="form-control"
-                                                                          name="description_of_activities"></textarea>
+                                                                          name="description_of_activities"
+                                                                          id="description_of_activities"></textarea>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12">
-                                                                <label for="">Formação requerida</label>
+                                                                <label for="required_training">Formação
+                                                                    requerida</label>
                                                                 <textarea type="text" class="form-control"
-                                                                          name="required_training"></textarea>
+                                                                          name="required_training"
+                                                                          id="required_training"></textarea>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12 col-md-6">
-                                                                <label for="">Escolaridade mínima requerida</label>
+                                                                <label for="minimum_schooling_required">Escolaridade
+                                                                    mínima requerida</label>
                                                                 <select name="minimum_schooling_required"
+                                                                        id="minimum_schooling_required"
                                                                         class="form-control">
                                                                     <option value="">selecione...</option>
                                                                     <option value="0">Nenhuma</option>
@@ -1579,8 +1493,10 @@ if (strlen($result['investment_value_company']) > 0) {
                                                                 </div>
                                                             </div>
                                                             <div class="col-12 col-md-3">
-                                                                <label for="">Tipo de remuneração</label>
-                                                                <select name="compensation_type" class="form-control">
+                                                                <label for="compensation_type">Tipo de
+                                                                    remuneração</label>
+                                                                <select name="compensation_type" id="compensation_type"
+                                                                        class="form-control">
                                                                     <option value="">selecione...</option>
                                                                     <option value="1">Por mês</option>
                                                                     <option value="2">Por dia</option>
@@ -1591,17 +1507,19 @@ if (strlen($result['investment_value_company']) > 0) {
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12">
-                                                                <label for="">Benefícios</label>
+                                                                <label for="benefits">Benefícios</label>
                                                                 <textarea type="text" class="form-control"
-                                                                          name="benefits"></textarea>
+                                                                          name="benefits" id="benefits"></textarea>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12">
-                                                                <label for="">Experiência prática requerida</label>
+                                                                <label for="practical_experience_required">Experiência
+                                                                    prática requerida</label>
                                                                 <textarea type="text" class="form-control"
-                                                                          name="practical_experience_required"></textarea>
+                                                                          name="practical_experience_required"
+                                                                          id="practical_experience_required"></textarea>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
@@ -1623,7 +1541,6 @@ if (strlen($result['investment_value_company']) > 0) {
 
                                 <div class="tab-pane <?= $tab === '8' ? 'active' : '' ?>" id="tab_8">
                                     <div class="row justify-content-between">
-                                        <!--                                        <h5 class="col">Encontre plantões</h5>-->
                                         <div class="col-auto">
                                             <button type="button" class="btn btn-outline-primary"
                                                     onclick="search_exchanges();">Procurar
@@ -1640,7 +1557,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                         <div class="col-12 col-md">
                                             <div class="row">
                                                 <div class="col">
-                                                    <label>Sua profissão (Cuidador, enfermeiro, dentista,
+                                                    <label for="office2">Sua profissão (Cuidador, enfermeiro, dentista,
                                                         médico...)</label>
                                                     <input autocomplete="off" type="text" id="office2"
                                                            class="form-control" placeholder="Todas"
@@ -1649,7 +1566,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                             </div>
                                             <div class="row">
                                                 <div class="col-auto">
-                                                    <label>Estado</label>
+                                                    <label for="st2">Estado</label>
                                                     <select id="st2" class="form-control"
                                                             onchange="search_cities_shifts();">
                                                         <option value=""<?= empty($_SESSION['user']['state_code']) ? ' selected' : '' ?>>
@@ -1662,7 +1579,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                     <span class="help-block text-danger"></span>
                                                 </div>
                                                 <div class="col">
-                                                    <label>Cidade</label>
+                                                    <label for="ct2">Cidade</label>
                                                     <select id="ct2" class="form-control">
                                                         <option value=""<?= empty($_SESSION['user']['city_name']) ? ' selected' : '' ?>>
                                                             Todas
@@ -1676,14 +1593,14 @@ if (strlen($result['investment_value_company']) > 0) {
                                             </div>
                                             <div class="row">
                                                 <div class="col">
-                                                    <label>Bairro</label>
+                                                    <label for="lc2">Bairro</label>
                                                     <input autocomplete="off" type="text" id="lc2" class="form-control"
                                                            value="" placeholder="Todos">
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="col-12 col-md d-none d-md-block">
-                                            <img src="<?= BASE_URL ?>assets/uploads/Vagas1.jpg">
+                                            <img src="<?= BASE_URL . 'assets/uploads/Vagas1.jpg' ?>" alt="">
                                         </div>
                                     </div>
                                 </div>
@@ -1762,21 +1679,21 @@ if (strlen($result['investment_value_company']) > 0) {
                             <td class="text-center"><i class="fa fa-check text-success"></i></td>
                         </tr>
                         </tbody>
-                        <tfooter>
-                            <tr>
-                                <td class="text-center" colspan="2">
-                                    <button id="welcome_role" type="button" class="btn btn-default"
-                                            data-dismiss="modal">
-                                        Fechar
-                                    </button>
-                                </td>
-                                <td class="text-center">
-                                    <button type="button" class="btn btn-primary btn-block text-nowrap"
-                                            onclick="contratarPlano();">Contratar
-                                    </button>
-                                </td>
-                            </tr>
-                        </tfooter>
+                        <tfoot>
+                        <tr>
+                            <td class="text-center" colspan="2">
+                                <button id="welcome_role" type="button" class="btn btn-default"
+                                        data-dismiss="modal">
+                                    Fechar
+                                </button>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-primary btn-block text-nowrap"
+                                        onclick="contratarPlano();">Contratar
+                                </button>
+                            </td>
+                        </tr>
+                        </tfoot>
                     </table>
                 </div>
             </div>
@@ -1820,7 +1737,8 @@ if (strlen($result['investment_value_company']) > 0) {
                         </div>
                         <div class="row">
                             <div class="col-12 col-lg-6 offset-lg-3">
-                                <label for="monthly_revenue" class="form-label text-nowrap">Você ganha com esses produtos</label>
+                                <label for="monthly_revenue" class="form-label text-nowrap">Você ganha com esses
+                                    produtos</label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text">R$</span>
@@ -1876,164 +1794,164 @@ if (strlen($result['investment_value_company']) > 0) {
     <script src="<?= BASE_URL ?>js/jquery.maskMoney.min.js"></script>
 
     <script>
-        $('.cpf').inputmask({'mask': '999.999.999-99', 'greedy': false});
-        $('.zip_code').inputmask({'mask': '99999999', 'clearIncomplete': false});
+        $('.cpf').inputmask({mask: '999.999.999-99', greedy: false});
+        $('.zip_code').inputmask({mask: '99999999', clearIncomplete: false});
         $('.date').inputmask({
-            'alias': 'datetime',
-            'inputFormat': 'dd/mm/yyyy',
-            'placeholder': 'dd/mm/aaaa',
-            'showMaskOnHover': false,
-            'showMaskOnFocus': false
+            alias: 'datetime',
+            inputFormat: 'dd/mm/yyyy',
+            placeholder: 'dd/mm/aaaa',
+            showMaskOnHover: false,
+            showMaskOnFocus: false
         });
-        $('.number').inputmask({'mask': '99999999999', 'greedy': false});
-        $('.year').inputmask({'mask': '9999', 'greedy': false});
+        $('.number').inputmask({mask: '99999999999', greedy: false});
+        $('.year').inputmask({mask: '9999', greedy: false});
         $(".money").maskMoney({
-            'decimal': ',',
-            'thousands': '.'
+            decimal: ',',
+            thousands: '.'
         });
 
 
         const table_vacancy_job = $('#table_vacancy_job').dataTable({
-            'searching': false,
-            'data': <?= json_encode($professionalExperience) ?>,
-            'columnDefs': [
+            searching: false,
+            data: <?= json_encode($professionalExperience) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: [0]
                 },
                 {
-                    'className': 'text-center',
-                    'targets': [1, 2, 3, 4]
+                    className: 'text-center',
+                    targets: [1, 2, 3, 4]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
 
         const table_job_exchanges = $('#table_job_exchanges').DataTable({
-            'info': false,
-            'lengthChange': false,
-            'iDisplayLength': -1,
-            'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
-            'searching': false,
-            'data': <?= json_encode($jobExchanges) ?>,
-            'columnDefs': [
+            info: false,
+            lengthChange: false,
+            iDisplayLength: -1,
+            lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+            searching: false,
+            data: <?= json_encode($jobExchanges) ?>,
+            columnDefs: [
                 {
-                    'className': 'text-center',
-                    'targets': [0, 2]
+                    className: 'text-center',
+                    targets: [0, 2]
                 },
                 {
-                    'width': '50%',
-                    'targets': [1, 3]
+                    width: '50%',
+                    targets: [1, 3]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
 
 
         const table_job_offer = $('#table_job_offer').dataTable({
-            'searching': false,
-            'data': <?= json_encode($academicTraining) ?>,
-            'columnDefs': [
+            searching: false,
+            data: <?= json_encode($academicTraining) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: [0]
                 },
                 {
-                    'className': 'text-center',
-                    'targets': [1, 2, 3, 4]
+                    className: 'text-center',
+                    targets: [1, 2, 3, 4]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
 
 
         const table_company_products = $('#table_company_products').dataTable({
-            'info': false,
-            'searching': false,
-            'lengthChange': false,
-            'data': <?= json_encode($companyProducts) ?>,
-            'columnDefs': [
+            info: false,
+            searching: false,
+            lengthChange: false,
+            data: <?= json_encode($companyProducts) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: [0]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
 
 
         const table_company_services = $('#table_company_services').dataTable({
-            'info': false,
-            'searching': false,
-            'lengthChange': false,
-            'data': <?= json_encode($companyServices) ?>,
-            'columnDefs': [
+            info: false,
+            searching: false,
+            lengthChange: false,
+            data: <?= json_encode($companyServices) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: [0]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
 
 
         const table_company_courses = $('#table_company_courses').dataTable({
-            'info': false,
-            'searching': false,
-            'lengthChange': false,
-            'data': <?= json_encode($professionalCourses) ?>,
-            'columnDefs': [
+            info: false,
+            searching: false,
+            lengthChange: false,
+            data: <?= json_encode($professionalCourses) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: [0]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
 
 
         $(document).on('shown.bs.tab', function () {
-            $.fn.dataTable.tables({'visible': true, 'api': true}).columns.adjust();
+            $.fn.dataTable.tables({visible: true, api: true}).columns.adjust();
         });
 
 
         function search_cities_personal_data() {
             let id = $('#form_personal_data [name="state_id"]').val();
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/searchCities' ?>',
-                'type': 'GET',
-                'data': {'id': id},
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'User.php/searchCities' ?>',
+                type: 'GET',
+                data: {id: id},
+                beforeSend: function () {
                     $('#form_personal_data [name="state_id"], #form_personal_data [name="city_id"]').prop('disabled', true);
                 },
-                'success': function (json) {
-                    $('#form_personal_data [name="city_id"]').html(json.cities);
+                success: function ({cities}) {
+                    $('#form_personal_data [name="city_id"]').html(cities);
                 },
-                'complete': function () {
+                complete: function () {
                     $('#form_personal_data [name="state_id"], #form_personal_data [name="city_id"]').prop('disabled', false);
                 }
             });
@@ -2041,13 +1959,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_personal_data() {
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/savePersonalData' ?>',
-                'type': 'POST',
-                'data': $('#form_personal_data').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'User.php/savePersonalData' ?>',
+                type: 'POST',
+                data: $('#form_personal_data').serialize(),
+                beforeSend: function () {
                     $('#btn_save_personal_data').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         alert('Dados salvos com sucesso!');
                         location.href = 'area-da-empresa.php';
@@ -2063,7 +1981,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_save_personal_data').prop('disabled', false);
                 }
             });
@@ -2071,13 +1989,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_access_data() {
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/saveAccount' ?>',
-                'type': 'POST',
-                'data': $('#form_access_data').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'User.php/saveAccount' ?>',
+                type: 'POST',
+                data: $('#form_access_data').serialize(),
+                beforeSend: function () {
                     $('#btn_save_access_data').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         alert('Dados salvos com sucesso!');
                         location.href = 'area-da-empresa.php?tab=<?= $tabAccessData ?>';
@@ -2093,7 +2011,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_save_access_data').prop('disabled', false);
                 }
             });
@@ -2102,18 +2020,18 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_photo_video() {
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/savePhotoVideo' ?>',
-                'type': 'POST',
-                'dataType': 'json',
-                'data': new FormData($('#form_photo_video')[0]),
-                'enctype': 'multipart/form-data',
-                'processData': false,
-                'contentType': false,
-                'cache': false,
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'User.php/savePhotoVideo' ?>',
+                type: 'POST',
+                dataType: 'json',
+                data: new FormData($('#form_photo_video')[0]),
+                enctype: 'multipart/form-data',
+                processData: false,
+                contentType: false,
+                cache: false,
+                beforeSend: function () {
                     $('#btn_save_photo_video').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         alert('Dados salvos com sucesso!');
                         location.href = 'area-da-empresa.php?tab=<?= $tabPhotoVideo ?>';
@@ -2129,7 +2047,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_save_photo_video').prop('disabled', false);
                 }
             });
@@ -2167,9 +2085,9 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function edit_company_product(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/editProduct' ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'Company.php/editProduct' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -2198,17 +2116,17 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_company_product() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/saveProduct' ?>',
-                'data': new FormData($('#form_company_product')[0]),
-                'enctype': 'multipart/form-data',
-                'processData': false,
-                'contentType': false,
-                'cache': false,
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Company.php/saveProduct' ?>',
+                data: new FormData($('#form_company_product')[0]),
+                enctype: 'multipart/form-data',
+                processData: false,
+                contentType: false,
+                cache: false,
+                beforeSend: function () {
                     $('#form_company_product .form-group').removeClass('has-error');
                     $('#form_company_product span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         alert('Dados salvos com sucesso!');
                         $('#modal_company_product').modal('hide');
@@ -2231,16 +2149,16 @@ if (strlen($result['investment_value_company']) > 0) {
         function delete_company_product_photo(photoId) {
             if (confirm('Deseja excluir a foto da lista?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'Company.php/deleteProductPhoto' ?>',
-                    'data': {
-                        'id': $('#form_company_product [name="id"]').val(),
-                        'photo_id': photoId
+                    url: '<?= BASE_URL . 'Company.php/deleteProductPhoto' ?>',
+                    data: {
+                        id: $('#form_company_product [name="id"]').val(),
+                        photo_id: photoId
                     },
-                    'success': function (json) {
-                        if (json.status) {
+                    success: function ({status, erro}) {
+                        if (status) {
                             $('#modal_company_product').modal('hide');
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -2251,13 +2169,13 @@ if (strlen($result['investment_value_company']) > 0) {
         function delete_company_product(id) {
             if (confirm('Deseja excluir o produto da lista?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'Company.php/deleteProduct' ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'Company.php/deleteProduct' ?>',
+                    data: {id: id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.href = 'area-da-empresa.php?tab=<?= $tabProducts ?>';
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -2277,9 +2195,9 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function edit_company_service(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/editService' ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'Company.php/editService' ?>',
+                data: {'id': id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -2307,17 +2225,17 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_company_service() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/saveService' ?>',
-                'data': new FormData($('#form_company_service')[0]),
-                'enctype': 'multipart/form-data',
-                'processData': false,
-                'contentType': false,
-                'cache': false,
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Company.php/saveService' ?>',
+                data: new FormData($('#form_company_service')[0]),
+                enctype: 'multipart/form-data',
+                processData: false,
+                contentType: false,
+                cache: false,
+                beforeSend: function () {
                     $('#form_company_service .form-group').removeClass('has-error');
                     $('#form_company_service span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         $('#modal_company_service').modal('hide');
                         location.href = 'area-da-empresa.php?tab=<?= $tabServices ?>';
@@ -2339,13 +2257,13 @@ if (strlen($result['investment_value_company']) > 0) {
         function delete_company_service(id) {
             if (confirm('Deseja excluir o serviço da lista?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'Company.php/deleteService' ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'Company.php/deleteService' ?>',
+                    data: {id: id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.href = 'area-da-empresa.php?tab=<?= $tabServices ?>';
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -2355,13 +2273,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_company_services() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/saveProfessionalServices' ?>',
-                'type': 'POST',
-                'data': $('#form_company_service').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Professional.php/saveProfessionalServices' ?>',
+                type: 'POST',
+                data: $('#form_company_service').serialize(),
+                beforeSend: function () {
                     $('#btn_save_company_services').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         // $('#modal_professional_service').modal('hide');
                         location.href = 'area-da-empresa.php?tab=<?= $tabServices ?>';
@@ -2377,7 +2295,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_save_company_services').prop('disabled', false);
                 }
             });
@@ -2395,9 +2313,9 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function edit_professional_service_provided(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/editProfessionalServiceProvided' ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'Professional.php/editProfessionalServiceProvided' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -2415,13 +2333,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_company_service_provided() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/saveProfessionalServiceProvided' ?>',
-                'type': 'POST',
-                'data': $('#form_company_service_provided').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Professional.php/saveProfessionalServiceProvided' ?>',
+                type: 'POST',
+                data: $('#form_company_service_provided').serialize(),
+                beforeSend: function () {
                     $('#btn_save_company_service_provided').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         $('#modal_company_service_provided').modal('hide');
                         location.href = 'area-da-empresa.php?tab=<?= $tabServices ?>';
@@ -2437,7 +2355,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_save_company_service_provided').prop('disabled', false);
                 }
             });
@@ -2447,13 +2365,13 @@ if (strlen($result['investment_value_company']) > 0) {
         function delete_company_service_provided(id) {
             if (confirm('Deseja excluir o serviço?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'Professional.php/deleteProfessionalServiceProvided' ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'Professional.php/deleteProfessionalServiceProvided' ?>',
+                    data: {'id': id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.href = 'area-da-empresa.php?tab=<?= $tabServices ?>';
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -2472,9 +2390,9 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function edit_professional_course(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/editProfessionalCourse' ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'Professional.php/editProfessionalCourse' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -2492,13 +2410,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_company_course() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/saveProfessionalCourse' ?>',
-                'type': 'POST',
-                'data': $('#form_company_course').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Professional.php/saveProfessionalCourse' ?>',
+                type: 'POST',
+                data: $('#form_company_course').serialize(),
+                beforeSend: function () {
                     $('#btn_save_company_course').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         $('#modal_company_course').modal('hide');
                         location.href = 'area-da-empresa.php?tab=<?= $tabCourses ?>';
@@ -2514,7 +2432,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_save_company_course').prop('disabled', false);
                 }
             });
@@ -2524,13 +2442,13 @@ if (strlen($result['investment_value_company']) > 0) {
         function delete_company_course(id) {
             if (confirm('Deseja excluir a serviço/preço?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'Professional.php/deleteProfessionalCourse' ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'Professional.php/deleteProfessionalCourse' ?>',
+                    data: {id: id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.href = 'area-da-empresa.php?tab=<?= $tabCourses ?>';
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -2547,15 +2465,15 @@ if (strlen($result['investment_value_company']) > 0) {
             $('#form_job_exchange input[name="state"]').val(35);
             $('#modal_job_exchange .modal-title').html('Adicionar plantão');
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/getUser'; ?>',
-                'data': {'user_id': '<?= $_SESSION['user']['id']; ?>'},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
+                url: '<?= BASE_URL . 'Company.php/getUser'; ?>',
+                data: {'user_id': '<?= $_SESSION['user']['id']; ?>'},
+                success: function ({erro, name, state_id, cities, city_id}) {
+                    if (erro) {
+                        alert(erro);
                     } else {
-                        $('#form_job_exchange [name="contractor_name"]').val(json.name);
-                        $('#form_job_exchange [name="state_id"]').val(json.state_id);
-                        $('#form_job_exchange [name="city_id"]').html(json.cities).val(json.city_id);
+                        $('#form_job_exchange [name="contractor_name"]').val(name);
+                        $('#form_job_exchange [name="state_id"]').val(state_id);
+                        $('#form_job_exchange [name="city_id"]').html(cities).val(city_id);
                         $('#modal_job_exchange').modal('show');
                     }
                 }
@@ -2565,9 +2483,9 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function edit_job_exchange(exchange_id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/getJobExchange'; ?>',
-                'data': {'exchange_id': exchange_id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'Company.php/getJobExchange'; ?>',
+                data: {'exchange_id': exchange_id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -2593,16 +2511,16 @@ if (strlen($result['investment_value_company']) > 0) {
         function search_job_exchange_cities() {
             let id = $('#form_job_exchange [name="state_id"]').val();
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/searchCities' ?>',
-                'type': 'GET',
-                'data': {'id': id},
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'User.php/searchCities' ?>',
+                type: 'GET',
+                data: {'id': id},
+                beforeSend: function () {
                     $('#fform_job_exchange[name="state_id"], #form_job_exchange [name="city_id"]').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     $('#form_job_exchange [name="city_id"]').html(json.cities);
                 },
-                'complete': function () {
+                complete: function () {
                     $('#form_job_exchange [name="state_id"], #form_job_exchange [name="city_id"]').prop('disabled', false);
                 }
             });
@@ -2611,13 +2529,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_job_exchange() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/jobExchange'; ?>',
-                'data': $('#form_job_exchange').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Company.php/jobExchange'; ?>',
+                data: $('#form_job_exchange').serialize(),
+                beforeSend: function () {
                     $('#form_job_exchange .form-group').removeClass('has-error');
                     $('#form_job_exchange span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.result) {
                         $('#modal_job_exchange').modal('hide');
 
@@ -2636,13 +2554,13 @@ if (strlen($result['investment_value_company']) > 0) {
         function delete_job_exchange(exchange_id) {
             if (confirm('Deseja excluir o plantão da lista?')) {
                 $.ajax({
-                    'url': '<?php echo BASE_URL . 'Company.php/deleteJobExchange'; ?>',
-                    'data': {'exchange_id': exchange_id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'Company.php/deleteJobExchange'; ?>',
+                    data: {'exchange_id': exchange_id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.reload();
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -2653,16 +2571,16 @@ if (strlen($result['investment_value_company']) > 0) {
         function search_cities_shifts() {
             let uf = $('#st2').val();
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/searchCitiesByName' ?>',
-                'type': 'GET',
-                'data': {'uf': uf},
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'User.php/searchCitiesByName' ?>',
+                type: 'GET',
+                data: {uf: uf},
+                beforeSend: function () {
                     $('#st2, #ct2').prop('disabled', true);
                 },
-                'success': function (json) {
-                    $('#ct2').html(json.cities);
+                success: function ({cities}) {
+                    $('#ct2').html(cities);
                 },
-                'complete': function () {
+                complete: function () {
                     $('#st2, #ct2').prop('disabled', false);
                 }
             });
@@ -2683,15 +2601,9 @@ if (strlen($result['investment_value_company']) > 0) {
                 url: '<?= BASE_URL . 'Company.php/hirePlan' ?>',
                 type: 'POST',
                 data: $('#form_planos').serialize(),
-                // beforeSend: function () {
-                //     $('#st2, #ct2').prop('disabled', true);
-                // },
-                success: function (json) {
+                success: function () {
                     $('#modal_planos').modal('hide')
-                },
-                // complete: function () {
-                //     $('#st2, #ct2').prop('disabled', false);
-                // }
+                }
             });
         }
 
@@ -2705,8 +2617,8 @@ if (strlen($result['investment_value_company']) > 0) {
                 $('#monthly_revenue').val('');
             } else {
                 $('#monthly_revenue').val((monthly_revenue).toLocaleString('pt-BR', {
-                    'minimumFractionDigits': 2,
-                    'maximumFractionDigits': 2
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
                 }));
             }
 
@@ -2717,8 +2629,8 @@ if (strlen($result['investment_value_company']) > 0) {
                 $('#individual_return_on_investment').val('');
             } else {
                 $('#individual_return_on_investment').html('R$ ' + (individual_return_on_investment).toLocaleString('pt-BR', {
-                    'minimumFractionDigits': 2,
-                    'maximumFractionDigits': 2
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
                 }));
             }
         });
@@ -2729,15 +2641,9 @@ if (strlen($result['investment_value_company']) > 0) {
                 url: '<?= BASE_URL . 'Company.php/activatePlan' ?>',
                 type: 'POST',
                 data: $('#form_plano_ouro').serialize(),
-                // beforeSend: function () {
-                //     $('#st2, #ct2').prop('disabled', true);
-                // },
-                success: function (json) {
+                success: function () {
                     $('#modal_plano_ouro').modal('hide')
-                },
-                // complete: function () {
-                //     $('#st2, #ct2').prop('disabled', false);
-                // }
+                }
             });
         }
 

@@ -1,6 +1,12 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ * @var CSRF_Protect $csrf
+ * @var string $color_front_end
+ */
 
 $statement = $pdo->prepare("SELECT * FROM tbl_user WHERE id=?");
 $statement->execute([$_SESSION['user']['id'] ?? null]);
@@ -28,7 +34,7 @@ switch ($user['role']) {
 
 // Getting the detailed data of a page from page slug
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
-$statement->execute(array(7));
+$statement->execute([7]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 foreach ($result as $row) {
     $page_name = $row['page_name'];
@@ -38,10 +44,10 @@ foreach ($result as $row) {
 }
 
 // If a page is not active, redirect the user while direct URL press
-if ($status == 'Inactive') {
+//if ($status == 'Inactive') {
 //    header('location: ' . BASE_URL);
 //    exit;
-}
+//}
 
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
@@ -55,9 +61,7 @@ $color_front_end = $result['color_front_end'];
         .headline {
             margin-top: -5px;
             margin-bottom: 20px;
-            /*padding-bottom: 8px;*/
             font-weight: 500;
-            /*border-bottom: 1px solid #c5c5c5;*/
         }
 
         .headline h3 {
@@ -66,14 +70,14 @@ $color_front_end = $result['color_front_end'];
 
         .headline .btn-primary, form .btn-primary, form .btn-primary:hover {
             color: #fff;
-            background-color: <?php echo '#' . $color_front_end; ?>;
-            border-color: <?php echo '#' . $color_front_end; ?>;
+            background-color: <?= '#' . $color_front_end ?>;
+            border-color: <?= '#' . $color_front_end ?>;
             border-radius: 8px;
         }
 
         #btn_back, #btn_back_mobile {
-            background-color: <?php echo '#' . $color_front_end; ?> !important;
-            border-color: <?php echo '#' . $color_front_end; ?> !important;
+            background-color: <?= '#' . $color_front_end ?> !important;
+            border-color: <?= '#' . $color_front_end ?> !important;
             color: #fff;
             border-radius: 8px;
         }
@@ -83,7 +87,7 @@ $color_front_end = $result['color_front_end'];
         }
 
         #title {
-            color: <?php echo '#' . $color_front_end; ?> !important;
+            color: <?= '#' . $color_front_end ?> !important;
         }
 
         @media only screen and (max-width: 767px) {
@@ -100,10 +104,10 @@ $color_front_end = $result['color_front_end'];
             margin: 5px 20px;
         }
 
-        .categories ul li a.list_title  {
+        .categories ul li a.list_title {
             font-size: 1.1rem;
             font-weight: bold;
-            color: <?php echo '#' . $color_front_end; ?>;
+            color: <?= '#' . $color_front_end ?>;
         }
 
         .categories ul li.list-item ul li a {
@@ -119,7 +123,7 @@ $color_front_end = $result['color_front_end'];
 
     <!--Banner Start-->
     <div class="banner-slider"
-         style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/c2.jpg)">
+         style="background-image: url(<?= BASE_URL . 'assets/uploads/c2.jpg' ?>)">
         <div class="bg"></div>
         <div class="bannder-table">
             <div class="banner-text">
@@ -133,17 +137,11 @@ $color_front_end = $result['color_front_end'];
     <div class="about-area">
         <div class="container">
             <br>
-            <!--<div class="row">
-                <div class="col text-right align-self-end">
-                    <a id="btn_back_mobile" class="btn btn-sm btn-primary" href="about.php"><i
-                                class="fa fa-long-arrow-left"></i> Área do profissional</a>
-                </div>
-            </div>-->
             <div class="row headline">
                 <div class="col text-right">
                     <?php if ($userPage): ?>
-                        <a href="<?= BASE_URL . $userPage; ?>" class="btn btn-sm btn-primary">
-                            <i class="fa fa-long-arrow-left"></i> Área <?= $userLabel; ?>
+                        <a href="<?= BASE_URL . $userPage ?>" class="btn btn-sm btn-primary">
+                            <i class="fa fa-long-arrow-left"></i> Área <?= $userLabel ?>
                         </a>
                     <?php else: ?>
                         <a id="btn_back_mobile" class="btn btn-sm btn-primary" href="about.php"><i
@@ -173,8 +171,8 @@ $color_front_end = $result['color_front_end'];
                         explorar novos caminhos para sua vida.
                     </p>
                     <p>
-                        Enquanto não encontra uma nova colocação, dê uma chance para si mesmo de encontrar um novo
-                        caminho e construir uma vida nova!
+                        Enquanto não encontra uma nova colocação, dê uma chance para si de encontrar um novo caminho e
+                        construir uma vida nova!
                     </p>
                     <div id="list-tab" class="collapse show single-widget categories">
                         <ul>
@@ -215,18 +213,9 @@ $color_front_end = $result['color_front_end'];
                     <h6><strong>CONSTRUA A ESTRADA DE SUA VIDA!</strong></h6>
                     <div class="row">
                         <div class="col text-right">
-                            <img src="assets/uploads/caminho.jpg">
+                            <img src="assets/uploads/caminho.jpg" alt="">
                         </div>
                     </div>
-                    <!--<br>
-                    <div class="row">
-                        <div class="col text-right">
-                            <div class="embed-responsive embed-responsive-4by3">
-                                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/0"
-                                        allowfullscreen></iframe>
-                            </div>
-                        </div>
-                    </div>-->
                 </div>
             </div>
         </div>

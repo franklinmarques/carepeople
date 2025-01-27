@@ -500,7 +500,6 @@ if (strlen($result['investment_value_company']) > 0) {
         .headline {
             margin-top: -5px;
             margin-bottom: 20px;
-            /*padding-bottom: 8px;*/
             font-weight: 500;
             border-bottom: 1px solid #c5c5c5;
         }
@@ -645,21 +644,11 @@ if (strlen($result['investment_value_company']) > 0) {
                     <button type="button" class="btn btn-sm btn-primary" data-toggle="modal"
                             data-target="#modal_plano_ouro">$
                     </button>
-                    <!--<a href="<?php /*= BASE_URL */ ?>quero-ser-cuidador.php" target="_blank"
-                       class="btn btn-sm btn-primary">Quero ser cuidador
-                    </a>-->
                     <button id="btn_delete_user_account" type="button"
                             class="btn btn-sm btn-danger"
                             onclick="delete_user_account();">Excluir conta
                     </button>
                 </div>
-                <!--<div class="col-12 col-sm text-right">
-                    <?php /*if ($userPage): */ ?>
-                        <a href="<?php /*= BASE_URL . $userPage; */ ?>" class="btn btn-sm btn-primary">
-                            <i class="fa fa-long-arrow-left"></i> Área <?php /*= $userLabel; */ ?>
-                        </a>
-                    <?php /*endif; */ ?>
-                </div>-->
             </div>
             <div class="row headline">
                 <div class="col">
@@ -681,59 +670,40 @@ if (strlen($result['investment_value_company']) > 0) {
                         </div>
                         <div class="list-group collapse show list-group-flush" id="list-tab" role="tablist">
                             <a id="id_tab_1" role="tab" aria-controls="tab_1"
-                               class="list-group-item list-group-item-action  <?= $tab === '1' ? 'active' : ''; ?>"
-                               href="#tab_1"
-                               data-toggle="list">1.
-                                Dados pessoais</a>
+                               class="list-group-item list-group-item-action<?= $tab === '1' ? ' active' : '' ?>"
+                               href="#tab_1" data-toggle="list">1. Dados pessoais</a>
                             <a id="id_tab_2" role="tab" aria-controls="tab_2"
-                               class="list-group-item list-group-item-action <?= $tab === '2' ? 'active' : ''; ?>"
-                               href="#tab_2"
-                               data-toggle="list">2.
-                                Referências pessoais</a>
+                               class="list-group-item list-group-item-action<?= $tab === '2' ? ' active' : '' ?>"
+                               href="#tab_2" data-toggle="list">2. Referências pessoais</a>
                             <a id="id_tab_3" role="tab" aria-controls="tab_3"
-                               class="list-group-item list-group-item-action <?= $tab === '3' ? 'active' : ''; ?>"
-                               href="#tab_3"
-                               data-toggle="list">3.
-                                Dados de acesso</a>
+                               class="list-group-item list-group-item-action<?= $tab === '3' ? ' active' : '' ?>"
+                               href="#tab_3" data-toggle="list">3. Dados de acesso</a>
                             <a id="id_tab_4" role="tab" aria-controls="tab_4"
-                               class="list-group-item list-group-item-action <?= $tab === '4' ? 'active' : ''; ?>"
-                               href="#tab_4"
-                               data-toggle="list">4.
-                                Foto</a>
+                               class="list-group-item list-group-item-action<?= $tab === '4' ? ' active' : '' ?>"
+                               href="#tab_4" data-toggle="list">4. Foto</a>
                             <a id="id_tab_5" role="tab" aria-controls="tab_5"
-                               class="list-group-item list-group-item-action <?= $tab === '5' ? 'active' : ''; ?>"
-                               href="#tab_5"
-                               data-toggle="list">5.
-                                Área de Atuação</a>
+                               class="list-group-item list-group-item-action<?= $tab === '5' ? ' active' : '' ?>"
+                               href="#tab_5" data-toggle="list">5. Área de Atuação</a>
                             <a id="id_tab_6" role="tab" aria-controls="tab_6"
-                               class="list-group-item list-group-item-action <?= $tab === '6' ? 'active' : ''; ?>"
-                               href="#tab_6"
-                               data-toggle="list">6.
-                                Especialidades</a>
+                               class="list-group-item list-group-item-action<?= $tab === '6' ? ' active' : '' ?>"
+                               href="#tab_6" data-toggle="list">6. Especialidades</a>
                             <a id="id_tab_7" role="tab" aria-controls="tab_7"
-                               class="list-group-item list-group-item-action <?= $tab === '7' ? 'active' : ''; ?>"
-                               href="#tab_7"
-                               data-toggle="list">7.
-                                Cursos/Formação</a>
+                               class="list-group-item list-group-item-action<?= $tab === '7' ? ' active' : '' ?>"
+                               href="#tab_7" data-toggle="list">7. Cursos/Formação</a>
                             <a id="id_tab_8" role="tab" aria-controls="tab_8"
-                               class="list-group-item list-group-item-action <?= $tab === '8' ? 'active' : ''; ?>"
-                               href="#tab_8"
-                               data-toggle="list">8.
-                                Experiências/Vivências</a>
+                               class="list-group-item list-group-item-action<?= $tab === '8' ? ' active' : '' ?>"
+                               href="#tab_8" data-toggle="list">8. Experiências/Vivências</a>
                             <a id="id_tab_9" role="tab" aria-controls="tab_9"
-                               class="list-group-item list-group-item-action <?= $tab === '9' ? 'active' : ''; ?>"
-                               href="#tab_9"
-                               data-toggle="list">9.
-                                Preferências</a>
+                               class="list-group-item list-group-item-action<?= $tab === '9' ? ' active' : '' ?>"
+                               href="#tab_9" data-toggle="list">9. Preferências</a>
                             <a id="id_tab_10" role="tab" aria-controls="tab_10"
-                               class="list-group-item list-group-item-action <?= $tab === '10' ? 'active' : ''; ?>"
-                               href="#tab_10"
-                               data-toggle="list">10. Restrições</a>
+                               class="list-group-item list-group-item-action<?= $tab === '10' ? ' active' : '' ?>"
+                               href="#tab_10" data-toggle="list">10. Restrições</a>
                             <a id="id_tab_11" aria-controls="tab_11"
-                               class="list-group-item list-group-item-action <?= $tab === '11' ? 'active' : ''; ?>"
+                               class="list-group-item list-group-item-action<?= $tab === '11' ? ' active' : '' ?>"
                                href="<?= BASE_URL . 'privacy-policy.php?tab=1' ?>">11. <u>Central de plantões</u></a>
                             <a id="id_tab_12" aria-controls="tab_12"
-                               class="list-group-item list-group-item-action <?= $tab === '12' ? 'active' : ''; ?>"
+                               class="list-group-item list-group-item-action<?= $tab === '12' ? ' active' : '' ?>"
                                href="<?= BASE_URL . 'central-vagas.php?tab=1' ?>">12. <u>Central de vagas</u></a>
                         </div>
                     </div>
@@ -745,14 +715,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
                             <div class="tab-content">
 
-                                <div class="tab-pane <?= $tab === '1' ? 'active' : ''; ?>" id="tab_1">
+                                <div class="tab-pane<?= $tab === '1' ? ' active' : '' ?>" id="tab_1">
                                     <form action="#" id="form_personal_data" class="form-horizontal" autocomplete="off">
                                         <div class="row">
                                             <div class="col mb-3">
                                                 <label for="form_personal_data_name">Nome</label>
                                                 <input type="text" id="form_personal_data_name" class="form-control"
-                                                       name="name"
-                                                       value="<?= $_SESSION['user']['name'] ?>">
+                                                       name="name" value="<?= $_SESSION['user']['name'] ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
@@ -851,7 +820,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </form>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '2' ? 'active' : ''; ?>" id="tab_2">
+                                <div class="tab-pane<?= $tab === '2' ? ' active' : '' ?>" id="tab_2">
                                     <div class="row justify-content-between">
                                         <div class="col">
                                             <h6>Contato - Informe os dados de referência profissional</h6>
@@ -951,7 +920,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </form>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '3' ? 'active' : ''; ?>" id="tab_3">
+                                <div class="tab-pane<?= $tab === '3' ? ' active' : '' ?>" id="tab_3">
                                     <form action="#" id="form_access_data" class="form-horizontal" autocomplete="off">
                                         <div class="row">
                                             <div class="col">
@@ -1004,7 +973,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </form>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '4' ? 'active' : ''; ?>" id="tab_4">
+                                <div class="tab-pane<?= $tab === '4' ? ' active' : '' ?>" id="tab_4">
                                     <div class="row justify-content-between">
                                         <div class="col">
                                             <h6>Insira uma foto de apresentação</h6>
@@ -1019,7 +988,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                     <div class="col-sm-8">
                                                         <img src="assets/uploads/<?= $user['photo'] ?: 'no-photo1.jpg' ?>"
                                                              class="existing-photo"
-                                                             style="height:80px;" alt="">
+                                                             style="height: 80px;" alt="">
                                                     </div>
                                                 </div>
                                                 <div class="form-group">
@@ -1042,12 +1011,11 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </form>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '5' ? 'active' : ''; ?>" id="tab_5">
+                                <div class="tab-pane<?= $tab === '5' ? ' active' : '' ?>" id="tab_5">
                                     <div class="row">
                                         <div class="col-12 col-md">
                                             <div class="row justify-content-between">
                                                 <div class="col">
-                                                    <!--                                                    <h4>Categorias de cuidador</h4>-->
                                                     <h6>Assinale as categorias as quais você deseja atuar (máximo
                                                         3)</h6>
                                                 </div>
@@ -1078,12 +1046,11 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '6' ? 'active' : ''; ?>" id="tab_6">
+                                <div class="tab-pane<?= $tab === '6' ? ' active' : '' ?>" id="tab_6">
                                     <div class="row">
                                         <div class="col-12 col-md">
                                             <div class="row justify-content-between">
                                                 <div class="col">
-                                                    <!--                                                    <h4>Serviços prestados</h4>-->
                                                     <h6>Clique no botão <span class="text-nowrap">"+ Serviço"</span> e
                                                         informe a seus clientes suas habilidades ou atividades especiais
                                                         que você está apto a executar</h6>
@@ -1101,7 +1068,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                             <div class="table-responsive">
                                                 <table id="table_professional_services_provided"
                                                        class="table table-striped table-sm"
-                                                       style="width:100%">
+                                                       style="width: 100%;">
                                                     <thead>
                                                     <tr>
                                                         <th scope="col">Especialidades</th>
@@ -1118,7 +1085,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                         <div class="modal-dialog" role="document">
                                             <div class="modal-content">
                                                 <div class="modal-header">
-                                                    <!--                                                    <h4 class="modal-title">Serviço prestado</h4>-->
                                                     <button type="button" class="close" data-dismiss="modal"
                                                             aria-label="Close">
                                                         <span aria-hidden="true">&times;</span>
@@ -1128,7 +1094,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                                     <form id="form_professional_service_provided" class="form"
                                                           action="#"
                                                           method="post" autocomplete="off">
-                                                        <?php /*$csrf->echoInputField(); */ ?>
                                                         <input type="hidden" name="id" value="">
                                                         <div class="row">
                                                             <div class="col-12">
@@ -1157,10 +1122,9 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '7' ? 'active' : ''; ?>" id="tab_7">
+                                <div class="tab-pane<?= $tab === '7' ? ' active' : '' ?>" id="tab_7">
                                     <div class="row">
                                         <div class="col">
-                                            <!--                                            <h4>Cursos/Formação</h4>-->
                                             <h6>Clique no botão "+ Curso/Formação" e informe a seus clientes sua
                                                 capacitação</h6>
                                         </div>
@@ -1176,7 +1140,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     <div class="table-responsive">
                                         <table id="table_professional_courses"
                                                class="table table-striped table-sm"
-                                               style="width:100%">
+                                               style="width: 100%;">
                                             <thead>
                                             <tr>
                                                 <th scope="col">Nome</th>
@@ -1248,11 +1212,10 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '8' ? 'active' : ''; ?>" id="tab_8">
+                                <div class="tab-pane<?= $tab === '8' ? ' active' : '' ?>" id="tab_8">
                                     <div class="row justify-content-between">
                                         <div class="col">
-                                            <!--                                            <h4>Experiências/Vivências</h4>-->
-                                            <h6>Clique no botão "+ Experiência/Vivência" e informe a seus clientes as
+                                            <h6>Clique no botão "+ Experiência/Vivência" e informe a seus clientes, as
                                                 suas experiências e vivências profissionais</h6>
                                         </div>
                                         <div class="col-auto">
@@ -1266,11 +1229,10 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                     <div class="table-responsive">
                                         <table id="table_professional_experiences" class="table table-striped table-sm"
-                                               style="width:100%">
+                                               style="width: 100%;">
                                             <thead>
                                             <tr>
                                                 <th scope="col">Experiência</th>
-                                                <!--                                                <th scope="col">Ano</th>-->
                                                 <th scope="col">Ações</th>
                                             </tr>
                                             </thead>
@@ -1282,7 +1244,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                         <div class="modal-dialog modal-lg" role="document">
                                             <div class="modal-content">
                                                 <div class="modal-header">
-                                                    <!--                                                    <h4 class="modal-title">Experiência/Vivência</h4>-->
                                                     <button type="button" class="close" data-dismiss="modal"
                                                             aria-label="Close">
                                                         <span aria-hidden="true">&times;</span>
@@ -1320,10 +1281,9 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '9' ? 'active' : ''; ?>" id="tab_9">
+                                <div class="tab-pane<?= $tab === '9' ? ' active' : '' ?>" id="tab_9">
                                     <div class="row justify-content-between">
                                         <div class="col">
-                                            <!--                                            <h4>Preferências</h4>-->
                                             <h6>Clique no botão "+ Preferência" e informe a seus clientes suas
                                                 preferências profissionais. Exemplo: cuidar de crianças, cuidar de
                                                 senhoras...</h6>
@@ -1339,7 +1299,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                     <div class="table-responsive">
                                         <table id="table_professional_preferences" class="table table-striped table-sm"
-                                               style="width:100%">
+                                               style="width: 100%;">
                                             <thead>
                                             <tr>
                                                 <th scope="col">Preferência</th>
@@ -1368,8 +1328,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                                         <div class="row">
                                                             <div class="col-12">
                                                                 <label for="form_professional_preference_description">Preferência
-                                                                    (descreva aqui a sua
-                                                                    preferência profissional)</label>
+                                                                    (descreva aqui a sua preferência
+                                                                    profissional)</label>
                                                                 <textarea id="form_professional_preference_description"
                                                                           name="description" rows="5"
                                                                           class="form-control"></textarea>
@@ -1392,10 +1352,9 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '10' ? 'active' : ''; ?>" id="tab_10">
+                                <div class="tab-pane<?= $tab === '10' ? ' active' : '' ?>" id="tab_10">
                                     <div class="row justify-content-between">
                                         <div class="col">
-                                            <!--                                            <h4>Restrições</h4>-->
                                             <h6>Clique no botão "+ Restrição" e informe a seus clientes se você tem
                                                 alguma restrição em seus serviços como, por exemplo: "Não atendo a
                                                 homens com mais de 70 anos"...</h6>
@@ -1411,7 +1370,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                     <div class="table-responsive">
                                         <table id="table_professional_restrictions" class="table table-striped table-sm"
-                                               style="width:100%">
+                                               style="width: 100%;">
                                             <thead>
                                             <tr>
                                                 <th scope="col">Restrição</th>
@@ -1426,7 +1385,6 @@ if (strlen($result['investment_value_company']) > 0) {
                                         <div class="modal-dialog modal-lg" role="document">
                                             <div class="modal-content">
                                                 <div class="modal-header">
-                                                    <!--                                                    <h4 class="modal-title">Restrição</h4>-->
                                                     <button type="button" class="close" data-dismiss="modal"
                                                             aria-label="Close">
                                                         <span aria-hidden="true">&times;</span>
@@ -1440,8 +1398,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                         <div class="row">
                                                             <div class="col-12">
                                                                 <label for="form_professional_restriction_description">Restrição
-                                                                    (descreva aqui a sua
-                                                                    restrição)</label>
+                                                                    (descreva aqui a sua restrição)</label>
                                                                 <textarea id="form_professional_restriction_description"
                                                                           name="description" rows="5"
                                                                           class="form-control"></textarea>
@@ -1464,7 +1421,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '11' ? 'active' : ''; ?>" id="tab_11">
+                                <div class="tab-pane<?= $tab === '11' ? ' active' : '' ?>" id="tab_11">
                                     <div class="row justify-content-between">
                                         <div class="col-auto">
                                             <button type="button" class="btn btn-outline-primary"
@@ -1507,7 +1464,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                         <?php $csrf->echoInputField(); ?>
                                                         <input type="hidden" name="exchange_id" value="">
                                                         <input type="hidden" name="company_id"
-                                                               value="<?= $_SESSION['user']['id'] ?? ''; ?>">
+                                                               value="<?= $_SESSION['user']['id'] ?? '' ?>">
                                                         <div class="row">
                                                             <div class="col-12 col-md-7">
                                                                 <label for="form_job_exchange_requested_professional">Profissional
@@ -1530,8 +1487,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                         <div class="row">
                                                             <div class="col">
                                                                 <label for="form_job_exchange_keywords">Palavras-chave
-                                                                    (Cuidador, enfermeiro,
-                                                                    dentista, médico...)</label>
+                                                                    (Cuidador, enfermeiro, dentista, médico...)</label>
                                                                 <textarea id="form_job_exchange_keywords" type="text"
                                                                           class="form-control tagsinput"
                                                                           data-role="tagsinput"
@@ -1579,11 +1535,9 @@ if (strlen($result['investment_value_company']) > 0) {
                                                                         class="form-control"
                                                                         onchange="search_job_exchange_cities();">
                                                                     <option value="">selecione...</option>
-                                                                    <?php
-                                                                    foreach ($states as $stateId => $stateCode) {
-                                                                        echo '<option value="' . $stateId . ($stateId == '35' ? '" selected' : '"') . '>' . $stateCode . '</option>';
-                                                                    }
-                                                                    ?>
+                                                                    <?php foreach ($states as $stateId => $stateCode): ?>
+                                                                        <option value="<?= $stateId ?>"<?= $stateId == '35' ? ' selected' : '' ?>><?= $stateCode ?></option>
+                                                                    <?php endforeach; ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
@@ -1592,11 +1546,9 @@ if (strlen($result['investment_value_company']) > 0) {
                                                                 <select id="form_job_exchange_city_id" name="city_id"
                                                                         class="form-control">
                                                                     <option value="">selecione...</option>
-                                                                    <?php
-                                                                    foreach ($cities as $cityId => $cityName) {
-                                                                        echo '<option value="' . $cityId . '">' . $cityName . '</option>';
-                                                                    }
-                                                                    ?>
+                                                                    <?php foreach ($cities as $cityId => $cityName): ?>
+                                                                        <option value="<?= $cityId ?>"><?= $cityName ?></option>
+                                                                    <?php endforeach; ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
@@ -1786,7 +1738,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '12' ? 'active' : ''; ?>" id="tab_12">
+                                <div class="tab-pane<?= $tab === '12' ? ' active' : '' ?>" id="tab_12">
                                     <div class="row justify-content-between">
                                         <div class="col-auto">
                                             <button type="button" class="btn btn-outline-primary"
@@ -1807,8 +1759,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                     <label for="office2">Sua profissão (Cuidador, enfermeiro, dentista,
                                                         médico...)</label>
                                                     <input autocomplete="off" type="text" id="office2"
-                                                           class="form-control" placeholder="Todas"
-                                                           value="">
+                                                           class="form-control" placeholder="Todas" value="">
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -1847,7 +1798,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                             </div>
                                         </div>
                                         <div class="col-12 col-md d-none d-md-block">
-                                            <img src="<?= BASE_URL ?>assets/uploads/Vagas1.jpg" alt="">
+                                            <img src="<?= BASE_URL . 'assets/uploads/Vagas1.jpg' ?>" alt="">
                                         </div>
                                     </div>
                                 </div>
@@ -1903,21 +1854,21 @@ if (strlen($result['investment_value_company']) > 0) {
                             <td class="text-center"><i class="fa fa-check text-success"></i></td>
                         </tr>
                         </tbody>
-                        <tfooter>
-                            <tr>
-                                <td class="text-center" colspan="2">
-                                    <button id="welcome_role" type="button" class="btn btn-default"
-                                            data-dismiss="modal">
-                                        Fechar
-                                    </button>
-                                </td>
-                                <td class="text-center">
-                                    <button type="button" class="btn btn-primary btn-block text-nowrap"
-                                            onclick="contratarPlano();">Contratar
-                                    </button>
-                                </td>
-                            </tr>
-                        </tfooter>
+                        <tfoot>
+                        <tr>
+                            <td class="text-center" colspan="2">
+                                <button id="welcome_role" type="button" class="btn btn-default"
+                                        data-dismiss="modal">
+                                    Fechar
+                                </button>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-primary btn-block text-nowrap"
+                                        onclick="contratarPlano();">Contratar
+                                </button>
+                            </td>
+                        </tr>
+                        </tfoot>
                     </table>
                 </div>
             </div>
@@ -2021,44 +1972,43 @@ if (strlen($result['investment_value_company']) > 0) {
     <script src="<?= BASE_URL ?>js/jquery.maskMoney.min.js"></script>
 
     <script>
-        $('.cpf').inputmask({'mask': '999.999.999-99', 'greedy': false});
-        $('.zip_code').inputmask({'mask': '99999999', 'clearIncomplete': false});
+        $('.cpf').inputmask({mask: '999.999.999-99', greedy: false});
+        $('.zip_code').inputmask({mask: '99999999', clearIncomplete: false});
         $('.date').inputmask({
-            'alias': 'datetime',
-            'inputFormat': 'dd/mm/yyyy',
-            'placeholder': 'dd/mm/aaaa',
-            'showMaskOnHover': false,
-            'showMaskOnFocus': false
+            alias: 'datetime',
+            inputFormat: 'dd/mm/yyyy',
+            placeholder: 'dd/mm/aaaa',
+            showMaskOnHover: false,
+            showMaskOnFocus: false
         });
-        $('.year').inputmask({'mask': '9999', 'greedy': false});
+        $('.year').inputmask({mask: '9999', greedy: false});
         $(".money").maskMoney({
-            'decimal': ',',
-            'thousands': '.'
+            decimal: ',',
+            thousands: '.'
         });
 
 
         function clear_search_course() {
             $('#form_course')[0].reset();
-            // location.reload();
         }
 
 
         function filter_course_specialization(elem, form) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/filterCourseSpecialization' ?>',
-                'data': {'knowledge_area_id': elem.value},
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Professional.php/filterCourseSpecialization' ?>',
+                data: {knowledge_area_id: elem.value},
+                beforeSend: function () {
                     $(elem).prop('disabled', true);
                     $(form + ' [name="sp"]').prop('disabled', true);
                 },
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
+                success: function ({erro, specializations}) {
+                    if (erro) {
+                        alert(erro);
                     } else {
-                        $(form + ' [name="sp"]').html(json.specializations);
+                        $(form + ' [name="sp"]').html(specializations);
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $(elem).prop('disabled', false);
                     $(form + ' [name="sp"]').prop('disabled', false);
                 }
@@ -2074,13 +2024,13 @@ if (strlen($result['investment_value_company']) > 0) {
                 return false;
             }
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/findZipCode' ?>',
-                'data': {'zip_code': zip_code},
-                'type': 'GET',
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/findZipCode' ?>',
+                data: {'zip_code': zip_code},
+                type: 'GET',
+                beforeSend: function () {
                     $('#btn_find_zip_code').html('<i class="fa fa-search"></i> Buscando...').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.erro) {
                         $('#tab_2 form [name="zip_code"]').parent('.form-group').addClass('has-error');
                         $('#tab_2 form [name="zip_code"] + span.help-block').html(json.erro);
@@ -2093,7 +2043,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_find_zip_code').html('<i class="fa fa-search"></i> Buscar CEP').prop('disabled', false);
                 }
             });
@@ -2101,209 +2051,209 @@ if (strlen($result['investment_value_company']) > 0) {
 
 
         $('#table_vacancy_job').dataTable({
-            'searching': false,
-            'data': <?= json_encode($professionalExperience) ?>,
-            'columnDefs': [
+            searching: false,
+            data: <?= json_encode($professionalExperience) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: [0]
                 },
                 {
-                    'className': 'text-center',
-                    'targets': [1, 2, 3, 4]
+                    className: 'text-center',
+                    targets: [1, 2, 3, 4]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
 
         $('#table_job_exchanges').DataTable({
-            'info': false,
-            'lengthChange': false,
-            'iDisplayLength': -1,
-            'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
-            'searching': false,
-            'data': <?= json_encode($jobExchanges) ?>,
-            'columnDefs': [
+            info: false,
+            lengthChange: false,
+            iDisplayLength: -1,
+            lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+            searching: false,
+            data: <?= json_encode($jobExchanges) ?>,
+            columnDefs: [
                 {
-                    'className': 'text-center',
-                    'targets': [0, 2]
+                    className: 'text-center',
+                    targets: [0, 2]
                 },
                 {
-                    'width': '50%',
-                    'targets': [1, 3]
+                    width: '50%',
+                    targets: [1, 3]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
 
 
         $('#table_job_offer').dataTable({
-            'searching': false,
-            'data': <?= json_encode($academicTraining) ?>,
-            'columnDefs': [
+            searching: false,
+            data: <?= json_encode($academicTraining) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: [0]
                 },
                 {
-                    'className': 'text-center',
-                    'targets': [1, 2, 3, 4]
+                    className: 'text-center',
+                    targets: [1, 2, 3, 4]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
 
 
         $('#table_product').dataTable({
-            'searching': false,
-            'data': <?= json_encode($language) ?>,
-            'columnDefs': [
+            searching: false,
+            data: <?= json_encode($language) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: [0]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
 
 
         $('#table_professional_services_provided').dataTable({
-            'info': false,
-            'searching': false,
-            'lengthChange': false,
-            'paging': false,
-            'data': <?= json_encode($professionalServicesProvided) ?>,
-            'columnDefs': [
+            info: false,
+            searching: false,
+            lengthChange: false,
+            paging: false,
+            data: <?= json_encode($professionalServicesProvided) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: [0]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
 
 
         $('#table_professional_courses').dataTable({
-            'info': false,
-            'searching': false,
-            'paging': false,
-            'lengthChange': false,
-            'data': <?= json_encode($professionalCourses) ?>,
-            'columnDefs': [
+            info: false,
+            searching: false,
+            paging: false,
+            lengthChange: false,
+            data: <?= json_encode($professionalCourses) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: [0]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
 
         $('#table_professional_experiences').dataTable({
-            'info': false,
-            'searching': false,
-            'paging': false,
-            'lengthChange': false,
-            'data': <?= json_encode($professionalExperiences) ?>,
-            'columnDefs': [
+            info: false,
+            searching: false,
+            paging: false,
+            lengthChange: false,
+            data: <?= json_encode($professionalExperiences) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: [0]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
 
         $('#table_professional_preferences').dataTable({
-            'info': false,
-            'searching': false,
-            'paging': false,
-            'lengthChange': false,
-            'data': <?= json_encode($professionalPreferences) ?>,
-            'columnDefs': [
+            info: false,
+            searching: false,
+            paging: false,
+            lengthChange: false,
+            data: <?= json_encode($professionalPreferences) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: [0]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
 
         $('#table_professional_restrictions').dataTable({
-            'info': false,
-            'searching': false,
-            'paging': false,
-            'lengthChange': false,
-            'data': <?= json_encode($professionalRestrictions) ?>,
-            'columnDefs': [
+            info: false,
+            searching: false,
+            paging: false,
+            lengthChange: false,
+            data: <?= json_encode($professionalRestrictions) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: [0]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
 
 
         $(document).on('shown.bs.tab', function () {
-            $.fn.dataTable.tables({'visible': true, 'api': true}).columns.adjust();
+            $.fn.dataTable.tables({visible: true, api: true}).columns.adjust();
         });
 
 
         function search_vacancies() {
             let kw = $('#kw').val();
             let lc = $('#lc').val();
-            window.location.href = '<?= BASE_URL; ?>' + 'search-result.php?kw=' + kw + '&lc=' + lc + '&ct=&cp=';
+            window.location.href = '<?= BASE_URL ?>' + 'search-result.php?kw=' + kw + '&lc=' + lc + '&ct=&cp=';
         }
 
         function search_cities_shifts() {
             let uf = $('#st2').val();
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/searchCitiesByName' ?>',
-                'type': 'GET',
-                'data': {'uf': uf},
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'User.php/searchCitiesByName' ?>',
+                type: 'GET',
+                data: {uf: uf},
+                beforeSend: function () {
                     $('#st2, #ct2').prop('disabled', true);
                 },
-                'success': function (json) {
-                    $('#ct2').html(json.cities);
+                success: function ({cities}) {
+                    $('#ct2').html(cities);
                 },
-                'complete': function () {
+                complete: function () {
                     $('#st2, #ct2').prop('disabled', false);
                 }
             });
@@ -2314,19 +2264,18 @@ if (strlen($result['investment_value_company']) > 0) {
             let st = $('#st2').val();
             let ct = $('#ct2').val();
             let lc = $('#lc2').val();
-            window.location.href = '<?= BASE_URL; ?>' + 'search-exchange.php?kw=' + kw + '&st=' + st + '&ct=' + ct + '&lc=' + lc + '&p=1';
+            window.location.href = '<?= BASE_URL ?>' + 'search-exchange.php?kw=' + kw + '&st=' + st + '&ct=' + ct + '&lc=' + lc + '&p=1';
         }
 
 
         function edit_vacancy_job(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/getProfessionalExperience' ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'UserCV.php/getProfessionalExperience' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
-                        // $('#form_job_exchange [name="cities"]').html(json.cities);
                         $.each(json, function (key, value) {
                             if ($('#form_vacancy_job [name="' + key + '"]').is(':checkbox') === false) {
                                 $('#form_vacancy_job [name="' + key + '"]').val(value);
@@ -2349,18 +2298,17 @@ if (strlen($result['investment_value_company']) > 0) {
             $('#form_job_exchange input[name="id"]').val('');
             $('#form_job_exchange input[name="publication_date"]').val('<?= date('d/m/Y'); ?>');
             $('#form_job_exchange input[name="state"]').val(35);
-            <!--$('#form_job_exchange input[name="city"]').val('<?= date('d/m/Y'); ?>');-->
             $('#modal_job_exchange .modal-title').html('Adicionar plantão');
             $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/getUser' ?>',
-                'data': {'user_id': '<?= $_SESSION['user']['id']; ?>'},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
+                url: '<?= BASE_URL . 'Company.php/getUser' ?>',
+                data: {user_id: '<?= $_SESSION['user']['id']; ?>'},
+                success: function ({erro, name, state_id, cities, city_id}) {
+                    if (erro) {
+                        alert(erro);
                     } else {
-                        $('#form_job_exchange [name="contractor_name"]').val(json.name);
-                        $('#form_job_exchange [name="state_id"]').val(json.state_id);
-                        $('#form_job_exchange [name="city_id"]').html(json.cities).val(json.city_id);
+                        $('#form_job_exchange [name="contractor_name"]').val(name);
+                        $('#form_job_exchange [name="state_id"]').val(state_id);
+                        $('#form_job_exchange [name="city_id"]').html(cities).val(city_id);
                         $('#modal_job_exchange').modal('show');
                     }
                 }
@@ -2370,9 +2318,9 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function edit_job_exchange(exchange_id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/getJobExchange' ?>',
-                'data': {'exchange_id': exchange_id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'Company.php/getJobExchange' ?>',
+                data: {exchange_id: exchange_id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -2397,9 +2345,9 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function edit_job_offer(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/getAcademicTraining' ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'UserCV.php/getAcademicTraining' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -2416,9 +2364,9 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function edit_product(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/getLanguage' ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'UserCV.php/getLanguage' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -2435,15 +2383,15 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_identification() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/identification' ?>',
-                'data': $('#form_identification').serialize(),
-                'dataType': 'json',
-                'type': 'POST',
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/identification' ?>',
+                data: $('#form_identification').serialize(),
+                dataType: 'json',
+                type: 'POST',
+                beforeSend: function () {
                     $('#form_identification .form-group').removeClass('has-error');
                     $('#form_identification span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.reload();
                     } else {
@@ -2458,13 +2406,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_localization() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/localization' ?>',
-                'data': $('#form_localization').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/localization' ?>',
+                data: $('#form_localization').serialize(),
+                beforeSend: function () {
                     $('#form_localization .form-group').removeClass('has-error');
                     $('#form_localization span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.reload();
                     } else {
@@ -2480,16 +2428,15 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_vacancy_job() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/professionalExperience' ?>',
-                'data': $('#form_vacancy_job').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/professionalExperience' ?>',
+                data: $('#form_vacancy_job').serialize(),
+                beforeSend: function () {
                     $('#form_vacancy_job .form-group').removeClass('has-error');
                     $('#form_vacancy_job span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.result) {
                         $('#modal_vacancy_job').modal('hide');
-
                         location.reload();
                     } else {
                         $.each(json, function (key, value) {
@@ -2504,16 +2451,15 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_job_exchange() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/jobExchange' ?>',
-                'data': $('#form_job_exchange').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Company.php/jobExchange' ?>',
+                data: $('#form_job_exchange').serialize(),
+                beforeSend: function () {
                     $('#form_job_exchange .form-group').removeClass('has-error');
                     $('#form_job_exchange span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.result) {
                         $('#modal_job_exchange').modal('hide');
-
                         location.reload();
                     } else {
                         $.each(json, function (key, value) {
@@ -2528,13 +2474,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_job_offer() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/academicTraining' ?>',
-                'data': $('#form_job_offer').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/academicTraining' ?>',
+                data: $('#form_job_offer').serialize(),
+                beforeSend: function () {
                     $('#form_job_offer .form-group').removeClass('has-error');
                     $('#form_job_offer span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.result) {
                         $('#modal_job_offer').modal('hide');
                         location.reload();
@@ -2551,16 +2497,15 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_product() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/language' ?>',
-                'data': $('#form_product').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/language' ?>',
+                data: $('#form_product').serialize(),
+                beforeSend: function () {
                     $('#form_product .form-group').removeClass('has-error');
                     $('#form_product span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         $('#modal_product').modal('hide');
-
                         location.reload();
                     } else {
                         $.each(json, function (key, value) {
@@ -2575,13 +2520,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_professional_goals() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/professionalGoals' ?>',
-                'data': $('#form_professional_goals').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/professionalGoals' ?>',
+                data: $('#form_professional_goals').serialize(),
+                beforeSend: function () {
                     $('#form_professional_goals .form-group').removeClass('has-error');
                     $('#form_professional_goals span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.reload();
                     } else {
@@ -2597,13 +2542,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_social_media() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/socialMedia' ?>',
-                'data': $('#form_social_media').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/socialMedia' ?>',
+                data: $('#form_social_media').serialize(),
+                beforeSend: function () {
                     $('#form_social_media .form-group').removeClass('has-error');
                     $('#form_social_media span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.reload();
                     } else {
@@ -2619,13 +2564,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_additional_information() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/additionalInformation' ?>',
-                'data': $('#form_additional_information').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/additionalInformation' ?>',
+                data: $('#form_additional_information').serialize(),
+                beforeSend: function () {
                     $('#form_additional_information .form-group').removeClass('has-error');
                     $('#form_additional_information span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.reload();
                     } else {
@@ -2642,13 +2587,13 @@ if (strlen($result['investment_value_company']) > 0) {
         function delete_vacancy_job(id) {
             if (confirm('Deseja excluir a experiência profissional da lista?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'UserCV.php/deleteProfessionalExperience' ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'UserCV.php/deleteProfessionalExperience' ?>',
+                    data: {id: id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.reload();
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -2659,13 +2604,13 @@ if (strlen($result['investment_value_company']) > 0) {
         function delete_job_exchange(exchange_id) {
             if (confirm('Deseja excluir o plantão da lista?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'Company.php/deleteJobExchange' ?>',
-                    'data': {'exchange_id': exchange_id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'Company.php/deleteJobExchange' ?>',
+                    data: {exchange_id: exchange_id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.reload();
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -2676,13 +2621,13 @@ if (strlen($result['investment_value_company']) > 0) {
         function delete_job_offer(id) {
             if (confirm('Deseja excluir o nível acadêmico da lista?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'UserCV.php/deleteAcademicTraining' ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'UserCV.php/deleteAcademicTraining' ?>',
+                    data: {id: id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.reload();
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -2693,13 +2638,13 @@ if (strlen($result['investment_value_company']) > 0) {
         function delete_product(id) {
             if (confirm('Deseja excluir o idioma da lista?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'UserCV.php/deleteLanguage' ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'UserCV.php/deleteLanguage' ?>',
+                    data: {id: id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.reload();
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -2709,9 +2654,9 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function prepare_course_information_request(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/prepareCourseInformationRequest' ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'Professional.php/prepareCourseInformationRequest' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -2728,9 +2673,9 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_course_information_request() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/saveCourseInformationRequest' ?>',
-                'data': $('#form_course_information_request').serialize(),
-                'success': function (json) {
+                url: '<?= BASE_URL . 'Professional.php/saveCourseInformationRequest' ?>',
+                data: $('#form_course_information_request').serialize(),
+                success: function (json) {
                     if (json.status) {
                         $('#modal_course_information_request').modal('hide');
                         location.reload();
@@ -2747,19 +2692,19 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function filter_course_cities(elem, form) {
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/searchCities' ?>',
-                'data': {
-                    'uf': elem.value
+                url: '<?= BASE_URL . 'User.php/searchCities' ?>',
+                data: {
+                    uf: elem.value
                 },
-                'type': 'GET',
-                'beforeSend': function () {
+                type: 'GET',
+                beforeSend: function () {
                     $(form + ' [name="uf"]').prop('disabled', true);
                     $(form + ' [name="lc"]').prop('disabled', true);
                 },
-                'success': function (json) {
-                    $(form + ' [name="lc"]').html(json.cities);
+                success: function ({cities}) {
+                    $(form + ' [name="lc"]').html(cities);
                 },
-                'complete': function () {
+                complete: function () {
                     $(form + ' [name="uf"]').prop('disabled', false);
                     $(form + ' [name="lc"]').prop('disabled', false);
                 }
@@ -2769,16 +2714,16 @@ if (strlen($result['investment_value_company']) > 0) {
         function search_job_vacancy_cities() {
             let id = $('#form_job_vacancy [name="state_id"]').val();
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/searchCities' ?>',
-                'type': 'GET',
-                'data': {'id': id},
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'User.php/searchCities' ?>',
+                type: 'GET',
+                data: {id: id},
+                beforeSend: function () {
                     $('#fform_job_vacancy[name="state_id"], #form_job_vacancy [name="city_id"]').prop('disabled', true);
                 },
-                'success': function (json) {
-                    $('#form_job_vacancy [name="city_id"]').html(json.cities);
+                success: function ({cities}) {
+                    $('#form_job_vacancy [name="city_id"]').html(cities);
                 },
-                'complete': function () {
+                complete: function () {
                     $('#form_job_vacancy [name="state_id"], #form_job_vacancy [name="city_id"]').prop('disabled', false);
                 }
             });
@@ -2787,16 +2732,16 @@ if (strlen($result['investment_value_company']) > 0) {
         function search_job_exchange_cities() {
             let id = $('#form_job_exchange [name="state_id"]').val();
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/searchCities' ?>',
-                'type': 'GET',
-                'data': {'id': id},
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'User.php/searchCities' ?>',
+                type: 'GET',
+                data: {id: id},
+                beforeSend: function () {
                     $('#fform_job_exchange[name="state_id"], #form_job_exchange [name="city_id"]').prop('disabled', true);
                 },
-                'success': function (json) {
-                    $('#form_job_exchange [name="city_id"]').html(json.cities);
+                success: function ({cities}) {
+                    $('#form_job_exchange [name="city_id"]').html(cities);
                 },
-                'complete': function () {
+                complete: function () {
                     $('#form_job_exchange [name="state_id"], #form_job_exchange [name="city_id"]').prop('disabled', false);
                 }
             });
@@ -2805,16 +2750,16 @@ if (strlen($result['investment_value_company']) > 0) {
         function search_cities_personal_data() {
             let id = $('#form_personal_data [name="state_id"]').val();
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/searchCities' ?>',
-                'type': 'GET',
-                'data': {'id': id},
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'User.php/searchCities' ?>',
+                type: 'GET',
+                data: {id: id},
+                beforeSend: function () {
                     $('#form_personal_data [name="state_id"], #form_personal_data [name="city_id"]').prop('disabled', true);
                 },
-                'success': function (json) {
-                    $('#form_personal_data [name="city_id"]').html(json.cities);
+                success: function ({cities}) {
+                    $('#form_personal_data [name="city_id"]').html(cities);
                 },
-                'complete': function () {
+                complete: function () {
                     $('#form_personal_data [name="state_id"], #form_personal_data [name="city_id"]').prop('disabled', false);
                 }
             });
@@ -2822,13 +2767,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_personal_data() {
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/savePersonalData' ?>',
-                'type': 'POST',
-                'data': $('#form_personal_data').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'User.php/savePersonalData' ?>',
+                type: 'POST',
+                data: $('#form_personal_data').serialize(),
+                beforeSend: function () {
                     $('#btn_save_personal_data').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.href = 'about.php';
                     } else {
@@ -2843,7 +2788,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_save_personal_data').prop('disabled', false);
                 }
             });
@@ -2855,13 +2800,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_access_data() {
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/saveAccount' ?>',
-                'type': 'POST',
-                'data': $('#form_access_data').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'User.php/saveAccount' ?>',
+                type: 'POST',
+                data: $('#form_access_data').serialize(),
+                beforeSend: function () {
                     $('#btn_save_access_data').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.href = 'about.php?tab=<?= $tab_access_data ?>';
                     } else {
@@ -2876,7 +2821,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_save_access_data').prop('disabled', false);
                 }
             });
@@ -2884,18 +2829,18 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_photo_video() {
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/savePhotoVideo' ?>',
-                'type': 'POST',
-                'dataType': 'json',
-                'data': new FormData($('#form_photo_video')[0]),
-                'enctype': 'multipart/form-data',
-                'processData': false,
-                'contentType': false,
-                'cache': false,
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'User.php/savePhotoVideo' ?>',
+                type: 'POST',
+                dataType: 'json',
+                data: new FormData($('#form_photo_video')[0]),
+                enctype: 'multipart/form-data',
+                processData: false,
+                contentType: false,
+                cache: false,
+                beforeSend: function () {
                     $('#btn_save_photo_video').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.href = 'about.php?tab=<?= $tab_photo_video ?>';
                     } else {
@@ -2910,7 +2855,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_save_photo_video').prop('disabled', false);
                 }
             });
@@ -2936,15 +2881,14 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_professional_services() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/saveProfessionalServices' ?>',
-                'type': 'POST',
-                'data': $('#form_professional_service').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Professional.php/saveProfessionalServices' ?>',
+                type: 'POST',
+                data: $('#form_professional_service').serialize(),
+                beforeSend: function () {
                     $('#btn_save_professional_services').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
-                        // $('#modal_professional_service').modal('hide');
                         location.href = 'about.php?tab=<?= $tab_service ?>';
                     } else {
                         $.each(json, function (key, value) {
@@ -2958,7 +2902,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_save_professional_services').prop('disabled', false);
                 }
             });
@@ -2976,9 +2920,9 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function edit_professional_service_provided(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/editProfessionalServiceProvided' ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'Professional.php/editProfessionalServiceProvided' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -2996,13 +2940,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_professional_service_provided() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/saveProfessionalServiceProvided' ?>',
-                'type': 'POST',
-                'data': $('#form_professional_service_provided').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Professional.php/saveProfessionalServiceProvided' ?>',
+                type: 'POST',
+                data: $('#form_professional_service_provided').serialize(),
+                beforeSend: function () {
                     $('#btn_save_professional_service_provided').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         $('#modal_professional_service_provided').modal('hide');
                         location.href = 'about.php?tab=<?= $tab_service ?>';
@@ -3018,7 +2962,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_save_professional_service_provided').prop('disabled', false);
                 }
             });
@@ -3028,13 +2972,13 @@ if (strlen($result['investment_value_company']) > 0) {
         function delete_professional_service_provided(id) {
             if (confirm('Deseja excluir o serviço?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'Professional.php/deleteProfessionalServiceProvided' ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'Professional.php/deleteProfessionalServiceProvided' ?>',
+                    data: {id: id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.href = 'about.php?tab=<?= $tab_service ?>';
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -3053,9 +2997,9 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function edit_professional_course(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/editProfessionalCourse' ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'Professional.php/editProfessionalCourse' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -3073,13 +3017,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_professional_course() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/saveProfessionalCourse' ?>',
-                'type': 'POST',
-                'data': $('#form_professional_course').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Professional.php/saveProfessionalCourse' ?>',
+                type: 'POST',
+                data: $('#form_professional_course').serialize(),
+                beforeSend: function () {
                     $('#btn_save_professional_course').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         $('#modal_professional_course').modal('hide');
                         location.href = 'about.php?tab=<?= $tab_course ?>';
@@ -3095,7 +3039,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_save_professional_course').prop('disabled', false);
                 }
             });
@@ -3105,13 +3049,13 @@ if (strlen($result['investment_value_company']) > 0) {
         function delete_professional_course(id) {
             if (confirm('Deseja excluir a serviço/preço?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'Professional.php/deleteProfessionalCourse' ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'Professional.php/deleteProfessionalCourse' ?>',
+                    data: {id: id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.href = 'about.php?tab=<?= $tab_course ?>';
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -3130,9 +3074,9 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function edit_professional_experience(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/editProfessionalExperience' ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'Professional.php/editProfessionalExperience' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -3150,13 +3094,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_professional_experience() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/saveProfessionalExperience' ?>',
-                'type': 'POST',
-                'data': $('#form_professional_experience').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Professional.php/saveProfessionalExperience' ?>',
+                type: 'POST',
+                data: $('#form_professional_experience').serialize(),
+                beforeSend: function () {
                     $('#btn_save_professional_experience').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         $('#modal_professional_experience').modal('hide');
                         location.href = 'about.php?tab=<?= $tab_experience ?>';
@@ -3172,7 +3116,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_save_professional_experience').prop('disabled', false);
                 }
             });
@@ -3182,13 +3126,13 @@ if (strlen($result['investment_value_company']) > 0) {
         function delete_professional_experience(id) {
             if (confirm('Deseja excluir a serviço/preço?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'Professional.php/deleteProfessionalExperience' ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'Professional.php/deleteProfessionalExperience' ?>',
+                    data: {id: id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.href = 'about.php?tab=<?= $tab_experience ?>';
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -3207,9 +3151,9 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function edit_professional_preference(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/editProfessionalPreference' ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'Professional.php/editProfessionalPreference' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -3227,13 +3171,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_professional_preference() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/saveProfessionalPreference' ?>',
-                'type': 'POST',
-                'data': $('#form_professional_preference').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Professional.php/saveProfessionalPreference' ?>',
+                type: 'POST',
+                data: $('#form_professional_preference').serialize(),
+                beforeSend: function () {
                     $('#btn_save_professional_preference').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         $('#modal_professional_preference').modal('hide');
                         location.href = 'about.php?tab=<?= $tab_preference ?>';
@@ -3249,7 +3193,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_save_professional_preference').prop('disabled', false);
                 }
             });
@@ -3259,13 +3203,13 @@ if (strlen($result['investment_value_company']) > 0) {
         function delete_professional_preference(id) {
             if (confirm('Deseja excluir a serviço/preço?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'Professional.php/deleteProfessionalPreference' ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'Professional.php/deleteProfessionalPreference' ?>',
+                    data: {id: id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.href = 'about.php?tab=<?= $tab_preference ?>';
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -3284,9 +3228,9 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function edit_professional_restriction(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/editProfessionalRestriction' ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'Professional.php/editProfessionalRestriction' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -3304,13 +3248,13 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_professional_restriction() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/saveProfessionalRestriction' ?>',
-                'type': 'POST',
-                'data': $('#form_professional_restriction').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Professional.php/saveProfessionalRestriction' ?>',
+                type: 'POST',
+                data: $('#form_professional_restriction').serialize(),
+                beforeSend: function () {
                     $('#btn_save_professional_restriction').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         $('#modal_professional_restriction').modal('hide');
                         location.href = 'about.php?tab=<?= $tab_restriction ?>';
@@ -3326,7 +3270,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_save_professional_restriction').prop('disabled', false);
                 }
             });
@@ -3336,13 +3280,13 @@ if (strlen($result['investment_value_company']) > 0) {
         function delete_professional_restriction(id) {
             if (confirm('Deseja excluir a serviço/preço?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'Professional.php/deleteProfessionalRestriction' ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'Professional.php/deleteProfessionalRestriction' ?>',
+                    data: {id: id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.href = 'about.php?tab=<?= $tab_restriction ?>';
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -3355,15 +3299,9 @@ if (strlen($result['investment_value_company']) > 0) {
                 url: '<?= BASE_URL . 'Professional.php/hirePlan' ?>',
                 type: 'POST',
                 data: $('#form_planos').serialize(),
-                // beforeSend: function () {
-                //     $('#st2, #ct2').prop('disabled', true);
-                // },
-                success: function (json) {
+                success: function () {
                     $('#modal_planos').modal('hide')
-                },
-                // complete: function () {
-                //     $('#st2, #ct2').prop('disabled', false);
-                // }
+                }
             });
         }
 
@@ -3377,8 +3315,8 @@ if (strlen($result['investment_value_company']) > 0) {
                 $('#monthly_revenue').val('');
             } else {
                 $('#monthly_revenue').val((monthly_revenue).toLocaleString('pt-BR', {
-                    'minimumFractionDigits': 2,
-                    'maximumFractionDigits': 2
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
                 }));
             }
 
@@ -3389,8 +3327,8 @@ if (strlen($result['investment_value_company']) > 0) {
                 $('#individual_return_on_investment').val('');
             } else {
                 $('#individual_return_on_investment').html('R$ ' + (individual_return_on_investment).toLocaleString('pt-BR', {
-                    'minimumFractionDigits': 2,
-                    'maximumFractionDigits': 2
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
                 }));
             }
         });
@@ -3401,15 +3339,9 @@ if (strlen($result['investment_value_company']) > 0) {
                 url: '<?= BASE_URL . 'Professional.php/activatePlan' ?>',
                 type: 'POST',
                 data: $('#form_plano_ouro').serialize(),
-                // beforeSend: function () {
-                //     $('#st2, #ct2').prop('disabled', true);
-                // },
-                success: function (json) {
+                success: function () {
                     $('#modal_plano_ouro').modal('hide')
-                },
-                // complete: function () {
-                //     $('#st2, #ct2').prop('disabled', false);
-                // }
+                }
             });
         }
 
