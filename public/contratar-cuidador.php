@@ -227,7 +227,6 @@ $sqlProviders = "SELECT b.id, a.name, b.name AS company, b.photo, b.company_url,
                         b.address, b.address_number, b.complement, b.neighborhood, d.city_name, c.state_code
                      FROM tbl_products a
                      LEFT JOIN tbl_user b ON b.id = a.company_user_id
-                     LEFT JOIN tbl_products aa ON aa.company_user_id = a.company_user_id
                      LEFT JOIN tbl_states c ON c.state_id = b.state_id
                      LEFT JOIN tbl_cities d ON d.city_id = b.city_id
                      WHERE ?";
@@ -254,8 +253,8 @@ if ($serv) {
     $sqlServices .= " AND a.name LIKE ?";
     $whereServices[] = '%' . $serv . '%';
 }
-$sqlProviders .= " GROUP BY a.category, b.id";
-$sqlServices .= " GROUP BY a.category, b.id";
+$sqlProviders .= " AND a.category = 'Product' GROUP BY b.id";
+$sqlServices .= " AND a.category = 'Service' GROUP BY b.id";
 
 $statement = $pdo->prepare($sqlProviders);
 $statement->execute($whereProviders);
