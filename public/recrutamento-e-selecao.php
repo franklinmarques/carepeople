@@ -1,6 +1,7 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
 // Getting the detailed data of a page from page slug
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
 $statement->execute(array(11));
@@ -21,11 +22,11 @@ if ($status == 'Inactive') {
 
     <!--Banner Start-->
     <div class="banner-slider"
-         style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $banner; ?>)">
+         style="background-image: url(<?= BASE_URL; ?>assets/uploads/<?= $banner; ?>)">
         <div class="bg"></div>
         <div class="bannder-table">
             <div class="banner-text">
-                <h1><?php echo $page_name; ?></h1>
+                <h1><?= $page_name; ?></h1>
             </div>
         </div>
     </div>
@@ -37,7 +38,7 @@ if ($status == 'Inactive') {
             <div class="row">
                 <div class="col-md-12">
                     <div class="about-text">
-                        <?php echo $page_content; ?>
+                        <?= $page_content; ?>
                     </div>
                 </div>
             </div>

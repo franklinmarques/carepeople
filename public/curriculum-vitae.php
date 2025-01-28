@@ -1,4 +1,5 @@
 <?php
+
 require_once('header.php');
 
 
@@ -231,7 +232,7 @@ foreach ($result as $row) {
 
 ?>
 
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>css/tagsinput.css">
+    <link rel="stylesheet" href="<?= BASE_URL; ?>css/tagsinput.css">
     <style>
 
         .single-cv {
@@ -254,7 +255,7 @@ foreach ($result as $row) {
         }
 
         table.dataTable thead {
-            background: <?php echo '#' . $color_front_end; ?>;
+            background: <?= '#' . $color_front_end; ?>;
             color: #fff;
         }
 
@@ -268,8 +269,8 @@ foreach ($result as $row) {
         }
 
         .list-group-item.active {
-            background-color: <?php echo '#' . $color_front_end; ?>;
-            border-color: <?php echo '#' . $color_front_end; ?>;
+            background-color: <?= '#' . $color_front_end; ?>;
+            border-color: <?= '#' . $color_front_end; ?>;
         }
 
         div.list-group a.active::before {
@@ -290,7 +291,7 @@ foreach ($result as $row) {
             top: 12px;
             left: 0;
             font-size: 12px;
-            color: <?php echo '#' . $color_front_end; ?>;
+            color: <?= '#' . $color_front_end; ?>;
             padding: 0 8px;
         }
 
@@ -301,8 +302,8 @@ foreach ($result as $row) {
 
         .headline .btn-primary, form .btn-primary, form .btn-primary:hover {
             color: #fff;
-            background-color: <?php echo '#' . $color_front_end; ?>;
-            border-color: <?php echo '#' . $color_front_end; ?>;
+            background-color: <?= '#' . $color_front_end; ?>;
+            border-color: <?= '#' . $color_front_end; ?>;
             border-radius: 8px;
         }
 
@@ -850,7 +851,7 @@ foreach ($result as $row) {
                                                             <div class="col-12 col-sm-2">
                                                                 <label for="">Mês de início</label>
                                                                 <select class="form-control" name="start_month">
-                                                                    <?php echo $optionMonths; ?>
+                                                                    <?= $optionMonths; ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
@@ -863,7 +864,7 @@ foreach ($result as $row) {
                                                             <div class="col-12 col-sm-2">
                                                                 <label for="">Mês de término</label>
                                                                 <select class="form-control" name="end_month">
-                                                                    <?php echo $optionMonths; ?>
+                                                                    <?= $optionMonths; ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
@@ -1065,7 +1066,7 @@ foreach ($result as $row) {
                                                             <div class="col-12 col-sm">
                                                                 <label for="">Mês de início</label>
                                                                 <select class="form-control" name="start_month">
-                                                                    <?php echo $optionMonths; ?>
+                                                                    <?= $optionMonths; ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
@@ -1078,7 +1079,7 @@ foreach ($result as $row) {
                                                             <div class="col-12 col-sm">
                                                                 <label for="">Mês de término</label>
                                                                 <select class="form-control" name="end_month">
-                                                                    <?php echo $optionMonths; ?>
+                                                                    <?= $optionMonths; ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
@@ -1381,7 +1382,7 @@ foreach ($result as $row) {
 
                                         <div class="row justify-content-center">
                                             <div class="col-12">
-                                                <img src="<?php echo BASE_URL; ?>assets/uploads/social_media.png">
+                                                <img src="<?= BASE_URL; ?>assets/uploads/social_media.png">
                                             </div>
                                         </div>
 
@@ -1455,7 +1456,7 @@ foreach ($result as $row) {
                                         <input type="hidden" name="user_id"
                                                value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id']; ?>">
                                         <input type="hidden" name="full_age"
-                                               value="<?php echo date('Y') - date('Y', strtotime($curriculumVitae['birth_date'])); ?>">
+                                               value="<?= date('Y') - date('Y', strtotime($curriculumVitae['birth_date'])); ?>">
                                         <div class="form-group row">
                                             <div class="col">
                                                 <label for="abilities">Habilidades</label>
@@ -1600,14 +1601,14 @@ foreach ($result as $row) {
 
 <?php require_once('scripts_js.php'); ?>
 
-    <script src="<?php echo BASE_URL; ?>js/inputmask.extensions.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/inputmask.date.extensions.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/inputmask.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/jquery.maskMoney.min.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/tagsinput.js"></script>
+    <script src="<?= BASE_URL; ?>js/inputmask.extensions.js"></script>
+    <script src="<?= BASE_URL; ?>js/inputmask.date.extensions.js"></script>
+    <script src="<?= BASE_URL; ?>js/inputmask.js"></script>
+    <script src="<?= BASE_URL; ?>js/jquery.maskMoney.min.js"></script>
+    <script src="<?= BASE_URL; ?>js/tagsinput.js"></script>
 
     <script>
-        $('ul.nav-pills li:eq(' + '<?php echo $activePill; ?>' + ') a').tab('show')
+        $('ul.nav-pills li:eq(' + '<?= $activePill; ?>' + ') a').tab('show')
 
         $('.tagsinput').tagsinput({
             'trimValue': true
@@ -1666,7 +1667,7 @@ foreach ($result as $row) {
                 return false;
             }
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/findZipCode'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/findZipCode'; ?>',
                 'data': {'zip_code': zip_code},
                 'type': 'GET',
                 'beforeSend': function () {
@@ -1696,7 +1697,7 @@ foreach ($result as $row) {
             'info': false,
             'searching': false,
             'lengthChange': false,
-            'data': <?php echo json_encode($professionalExperience); ?>,
+            'data': <?= json_encode($professionalExperience); ?>,
             'columnDefs': [
                 {
                     'width': '100%',
@@ -1719,7 +1720,7 @@ foreach ($result as $row) {
             'info': false,
             'searching': false,
             'lengthChange': false,
-            'data': <?php echo json_encode($academicTraining); ?>,
+            'data': <?= json_encode($academicTraining); ?>,
             'columnDefs': [
                 {
                     'width': '100%',
@@ -1742,7 +1743,7 @@ foreach ($result as $row) {
             'info': false,
             'searching': false,
             'lengthChange': false,
-            'data': <?php echo json_encode($language); ?>,
+            'data': <?= json_encode($language); ?>,
             'columnDefs': [
                 {
                     'width': '50%',
@@ -1766,7 +1767,7 @@ foreach ($result as $row) {
 
         function edit_professional_experience(id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/getProfessionalExperience'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/getProfessionalExperience'; ?>',
                 'data': {'id': id},
                 'success': function (json) {
                     if (json.erro) {
@@ -1801,7 +1802,7 @@ foreach ($result as $row) {
 
         function edit_academic_training(id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/getAcademicTraining'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/getAcademicTraining'; ?>',
                 'data': {'id': id},
                 'success': function (json) {
                     if (json.erro) {
@@ -1820,7 +1821,7 @@ foreach ($result as $row) {
 
         function edit_language(id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/getLanguage'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/getLanguage'; ?>',
                 'data': {'id': id},
                 'success': function (json) {
                     if (json.erro) {
@@ -1840,7 +1841,7 @@ foreach ($result as $row) {
         function delete_photo() {
             if (confirm('Deseja excluir a foto?')) {
                 $.ajax({
-                    'url': '<?php echo BASE_URL . 'UserCV.php/deletePhoto'; ?>',
+                    'url': '<?= BASE_URL . 'UserCV.php/deletePhoto'; ?>',
                     'data': {
                         'user_id': $('#form_identification [name="user_id"]').val()
                     },
@@ -1869,7 +1870,7 @@ foreach ($result as $row) {
 
         function save_identification() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/identification'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/identification'; ?>',
                 'data': new FormData($('#form_identification')[0]),
                 'enctype': 'multipart/form-data',
                 'processData': false,
@@ -1896,7 +1897,7 @@ foreach ($result as $row) {
 
         function save_localization() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/localization'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/localization'; ?>',
                 'data': $('#form_localization').serialize(),
                 'beforeSend': function () {
                     $('#form_localization .form-group').removeClass('has-error');
@@ -1918,7 +1919,7 @@ foreach ($result as $row) {
 
         function save_professional_experience() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/professionalExperience'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/professionalExperience'; ?>',
                 'data': $('#form_professional_experience').serialize(),
                 'beforeSend': function () {
                     $('#form_professional_experience .form-group').removeClass('has-error');
@@ -1942,7 +1943,7 @@ foreach ($result as $row) {
 
         function save_academic_training() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/academicTraining'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/academicTraining'; ?>',
                 'data': $('#form_academic_training').serialize(),
                 'beforeSend': function () {
                     $('#form_academic_training .form-group').removeClass('has-error');
@@ -1965,7 +1966,7 @@ foreach ($result as $row) {
 
         function save_language() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/language'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/language'; ?>',
                 'data': $('#form_language').serialize(),
                 'beforeSend': function () {
                     $('#form_language .form-group').removeClass('has-error');
@@ -1989,7 +1990,7 @@ foreach ($result as $row) {
 
         function save_professional_goals() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/professionalGoals'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/professionalGoals'; ?>',
                 'data': $('#form_professional_goals').serialize(),
                 'beforeSend': function () {
                     $('#form_professional_goals .form-group').removeClass('has-error');
@@ -2011,7 +2012,7 @@ foreach ($result as $row) {
 
         function save_social_media() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/socialMedia'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/socialMedia'; ?>',
                 'data': $('#form_social_media').serialize(),
                 'beforeSend': function () {
                     $('#form_social_media .form-group').removeClass('has-error');
@@ -2033,7 +2034,7 @@ foreach ($result as $row) {
 
         function save_additional_information() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/additionalInformation'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/additionalInformation'; ?>',
                 'data': $('#form_additional_information').serialize(),
                 'beforeSend': function () {
                     $('#form_additional_information .form-group').removeClass('has-error');
@@ -2059,7 +2060,7 @@ foreach ($result as $row) {
         function delete_professional_experience(id) {
             if (confirm('Deseja excluir a experiência profissional da lista?')) {
                 $.ajax({
-                    'url': '<?php echo BASE_URL . 'UserCV.php/deleteProfessionalExperience'; ?>',
+                    'url': '<?= BASE_URL . 'UserCV.php/deleteProfessionalExperience'; ?>',
                     'data': {'id': id},
                     'success': function (json) {
                         if (json.status) {
@@ -2076,7 +2077,7 @@ foreach ($result as $row) {
         function delete_academic_training(id) {
             if (confirm('Deseja excluir o nível acadêmico da lista?')) {
                 $.ajax({
-                    'url': '<?php echo BASE_URL . 'UserCV.php/deleteAcademicTraining'; ?>',
+                    'url': '<?= BASE_URL . 'UserCV.php/deleteAcademicTraining'; ?>',
                     'data': {'id': id},
                     'success': function (json) {
                         if (json.status) {
@@ -2093,7 +2094,7 @@ foreach ($result as $row) {
         function delete_language(id) {
             if (confirm('Deseja excluir o idioma da lista?')) {
                 $.ajax({
-                    'url': '<?php echo BASE_URL . 'UserCV.php/deleteLanguage'; ?>',
+                    'url': '<?= BASE_URL . 'UserCV.php/deleteLanguage'; ?>',
                     'data': {'id': id},
                     'success': function (json) {
                         if (json.status) {

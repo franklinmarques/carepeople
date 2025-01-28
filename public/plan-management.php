@@ -132,7 +132,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
     }
 
     .container > hr {
-        border-top: 1px solid<?php echo '#' . $color_front_end; ?>;
+        border-top: 1px solid<?= '#' . $color_front_end; ?>;
     }
 
     .banner-text h1 {
@@ -140,7 +140,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
     }
 
     #title {
-        color: <?php echo '#' . $color_front_end; ?> !important;
+        color: <?= '#' . $color_front_end; ?> !important;
     }
 
     .categories ul li {
@@ -165,8 +165,8 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
     .card-header {
         min-height: 48px;
         /*vertical-align: middle !important;*/
-        background-color: <?php echo '#' . $color_front_end; ?> !important;
-        border-color: <?php echo '#' . $color_front_end; ?> !important;
+        background-color: <?= '#' . $color_front_end; ?> !important;
+        border-color: <?= '#' . $color_front_end; ?> !important;
         -webkit-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.3);
         -moz-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.3);
         box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.3);
@@ -177,7 +177,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
     }
 
     .card-body .card-title {
-        color: <?php echo '#' . $color_front_end; ?> !important;
+        color: <?= '#' . $color_front_end; ?> !important;
     }
 
     .card-header:first-child {
@@ -226,7 +226,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
 
 <!--Banner Start-->
 <div class="banner-slider d-none d-md-block"
-     style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $page['banner']; ?>); background-size: 100% 100%;">
+     style="background-image: url(<?= BASE_URL; ?>assets/uploads/<?= $page['banner']; ?>); background-size: 100% 100%;">
     <div class="bg" style="opacity: 0.1;"></div>
     <div class="bannder-table">
         <div class="banner-text">
@@ -496,9 +496,9 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
 require_once('scripts_js.php');
 ?>
 
-<script src="<?php echo BASE_URL; ?>js/inputmask.js"></script>
-<script src="<?php echo BASE_URL; ?>js/inputmask.extensions.js"></script>
-<script src="<?php echo BASE_URL; ?>js/inputmask.date.extensions.js"></script>
+<script src="<?= BASE_URL; ?>js/inputmask.js"></script>
+<script src="<?= BASE_URL; ?>js/inputmask.extensions.js"></script>
+<script src="<?= BASE_URL; ?>js/inputmask.date.extensions.js"></script>
 
 <script>
     $(document).ready(function () {

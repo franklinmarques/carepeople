@@ -1,24 +1,15 @@
 <?php
 
-//require_once('../bootstrap/site.php');
-
 require_once('header.php');
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
-
-
 
 /**
  * @var PDO $pdo
  * @var string $csrf
  * @var string $color_front_end
  */
-
-//require 'phpmailer/src/Exception.php';
-//require 'phpmailer/src/PHPMailer.php';
-//require 'phpmailer/src/SMTP.php';
-
 
 // Getting the detailed data of a page from page slug
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
@@ -38,7 +29,7 @@ if ($status == 'Inactive') {
 
     <style>
         .form-control {
-            border: 1px solid<?php echo '#' . $color_front_end; ?>;
+            border: 1px solid<?= '#' . $color_front_end; ?>;
             border-radius: .25rem !important;
         }
 
@@ -282,7 +273,7 @@ foreach ($result as $row) {
                     </div>
                     <div class="contact-form">
 
-                        <form action="<?php echo BASE_URL . 'contact.php'; ?>" method="post">
+                        <form action="<?= BASE_URL . 'contact.php'; ?>" method="post">
                             <?php $csrf->echoInputField(); ?>
                             <div class="form-group">
                                 <label for="">Nome completo*</label>

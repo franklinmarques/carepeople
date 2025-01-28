@@ -1,6 +1,7 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
 $res = $statement->fetchAll(PDO::FETCH_ASSOC);
@@ -191,25 +192,25 @@ $job = $statement->fetch();
 
     <div class="slider-area" style="">
         <div class="slider-item"
-             style="padding-top:90px;padding-bottom:90px;background-image: url(<?php echo BASE_URL . 'assets/uploads/' . $search_photo; ?>)">
+             style="padding-top:90px;padding-bottom:90px;background-image: url(<?= BASE_URL . 'assets/uploads/' . $search_photo ?>)">
             <div class="bg-3" style="opacity:0.6;"></div>
             <div class="container">
                 <div class="row">
                     <div class="slider-text">
-                        <h1><?php echo $search_title; ?></h1>
+                        <h1><?= $search_title ?></h1>
                     </div>
                 </div>
-                <form action="<?php echo BASE_URL . 'search-result.php'; ?>" method="get">
+                <form action="<?= BASE_URL . 'search-result.php' ?>" method="get">
                     <div class="row searchbox">
                         <div class="col-md-auto col-sm-6">
                             <input autocomplete="off" type="text" name="kw" class="form-control"
                                    placeholder="Segmento, cargo/função, palavras-chave"
-                                   value="<?php echo $_REQUEST['kw']; ?>">
+                                   value="<?= $_REQUEST['kw'] ?>">
                         </div>
                         <div class="col-md-auto col-sm-6">
                             <input autocomplete="off" type="text" name="lc" class="form-control"
                                    placeholder="Estado, cidade, bairro"
-                                   value="<?php echo $_REQUEST['lc']; ?>">
+                                   value="<?= $_REQUEST['lc'] ?>">
                         </div>
                         <div class="col-md-auto col-sm-6">
                             <select name="ct" class="form-control">
@@ -279,14 +280,14 @@ $job = $statement->fetch();
                 <div class="col">
                     <div class="single-blog-item">
                         <div class="single-blog-text">
-                            <h2><?php echo $job['title']; ?></h2>
+                            <h2><?= $job['title'] ?></h2>
                             <hr>
                             <ul>
-                                <li>Data de publicação: <?php echo $job['date']; ?></li>
+                                <li>Data de publicação: <?= $job['date'] ?></li>
                             </ul>
                             <div class="single-blog-pra">
                                 <p>
-                                    <?php echo $job['description']; ?>
+                                    <?= $job['description'] ?>
                                 </p>
                             </div>
                             <br>
@@ -294,21 +295,21 @@ $job = $statement->fetch();
                                 <?php if ($job['company'] != ''): ?>
                                     <div class="part">
                                         <span><strong>Empresa:</strong></span>
-                                        <?php echo $job['company']; ?>
+                                        <?= $job['company']; ?>
                                     </div>
                                 <?php endif; ?>
 
                                 <?php if ($job['locations'] != ''): ?>
                                     <div class="part">
                                         <span><strong>Localização:</strong></span>
-                                        <?php echo $job['locations']; ?>
+                                        <?= $job['locations']; ?>
                                     </div>
                                 <?php endif; ?>
 
                                 <?php if ($job['salary'] != ''): ?>
                                     <div class="part">
                                         <span><strong>Salário:</strong></span>
-                                        <?php echo str_replace('per month', 'por mês', $job['salary']); ?>
+                                        <?= str_replace('per month', 'por mês', $job['salary']); ?>
                                     </div>
                                 <?php endif; ?>
                             </div>
@@ -334,12 +335,12 @@ $job = $statement->fetch();
                             <div class="item">
                                 <div class="photo">
                                     <?php if ($row['url'] == ''): ?>
-                                        <img src="<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>"
-                                             alt="<?php echo $row['name']; ?>">
+                                        <img src="<?= BASE_URL; ?>assets/uploads/<?= $row['photo']; ?>"
+                                             alt="<?= $row['name']; ?>">
                                     <?php else: ?>
-                                        <a href="<?php echo $row['url']; ?>" target="_blank"><img
-                                                    src="<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>"
-                                                    alt="<?php echo $row['name']; ?>"></a>
+                                        <a href="<?= $row['url']; ?>" target="_blank"><img
+                                                    src="<?= BASE_URL; ?>assets/uploads/<?= $row['photo']; ?>"
+                                                    alt="<?= $row['name']; ?>"></a>
                                     <?php endif; ?>
 
                                 </div>

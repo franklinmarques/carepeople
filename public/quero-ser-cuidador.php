@@ -5,13 +5,7 @@ use PHPMailer\PHPMailer\Exception;
 
 require_once('header.php');
 
-//require 'phpmailer/src/Exception.php';
-//require 'phpmailer/src/PHPMailer.php';
-//require 'phpmailer/src/SMTP.php';
 
-?>
-
-<?php
 $cat = $_GET['cat'] ?? 'profile';
 // Getting the detailed data of a page from page slug
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
@@ -49,12 +43,12 @@ if (strlen($result['investment_value_company']) > 0) {
         font-style: italic;
         font-weight: bold;
         font-size: 1.7rem !important;
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end ?>;
     }
 
     #professional-tab,
     #company-tab {
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end ?>;
     }
 
     .contact-area .card {

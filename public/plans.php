@@ -1,6 +1,6 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
 
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
@@ -38,7 +38,7 @@ foreach ($result as $row) {
         }
 
         .container > hr {
-            border-top: 1px solid<?php echo '#' . $color_front_end; ?>;
+            border-top: 1px solid<?= '#' . $color_front_end; ?>;
         }
 
         .banner-text h1 {
@@ -46,7 +46,7 @@ foreach ($result as $row) {
         }
 
         #title {
-            color: <?php echo '#' . $color_front_end; ?> !important;
+            color: <?= '#' . $color_front_end; ?> !important;
         }
 
         .categories ul li {
@@ -71,8 +71,8 @@ foreach ($result as $row) {
         .card-header {
             min-height: 132px;
             /*vertical-align: middle !important;*/
-            background-color: <?php echo '#' . $color_front_end; ?> !important;
-            border-color: <?php echo '#' . $color_front_end; ?> !important;
+            background-color: <?= '#' . $color_front_end; ?> !important;
+            border-color: <?= '#' . $color_front_end; ?> !important;
             -webkit-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.3);
             -moz-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.3);
             box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.3);
@@ -83,7 +83,7 @@ foreach ($result as $row) {
         }
 
         .card-body .card-title {
-            color: <?php echo '#' . $color_front_end; ?> !important;
+            color: <?= '#' . $color_front_end; ?> !important;
         }
 
         .card-header:first-child {
@@ -128,7 +128,7 @@ foreach ($result as $row) {
 
     <!--Banner Start-->
     <div class="banner-slider d-none d-md-block"
-         style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $plan['banner']; ?>); background-size: 100% 100%;">
+         style="background-image: url(<?= BASE_URL; ?>assets/uploads/<?= $plan['banner']; ?>); background-size: 100% 100%;">
         <div class="bg" style="opacity: 0.1;"></div>
         <div class="bannder-table">
             <div class="banner-text">
@@ -199,7 +199,8 @@ foreach ($result as $row) {
                                     orçamento gratuito</a>
                             <?php else: ?>
                                 <button class="btn btn-info btn-block" data-toggle="modal"
-                                        data-target="#modal_unauthorized" data-redirect="plan-management">Solicite orçamento gratuito
+                                        data-target="#modal_unauthorized" data-redirect="plan-management">Solicite
+                                    orçamento gratuito
                                 </button>
                             <?php endif; ?>
                         </div>
@@ -272,7 +273,8 @@ foreach ($result as $row) {
                                     serviço</a>
                             <?php else: ?>
                                 <button class="btn btn-info btn-block" data-toggle="modal"
-                                        data-target="#modal_unauthorized" data-redirect="plan-management">Contratar serviço
+                                        data-target="#modal_unauthorized" data-redirect="plan-management">Contratar
+                                    serviço
                                 </button>
                             <?php endif; ?>
                         </div>

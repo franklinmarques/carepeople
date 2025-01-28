@@ -1,6 +1,6 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
 
 $statement = $pdo->prepare("SELECT color_front_end FROM tbl_settings WHERE id=1");
 $statement->execute();
@@ -38,12 +38,12 @@ foreach ($result as $row) {
 
 <!--Banner Start-->
 <div class="banner-slider"
-     style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $banner; ?>)">
+     style="background-image: url(<?= BASE_URL; ?>assets/uploads/<?= $banner; ?>)">
     <div class="bg"></div>
     <div class="bannder-table">
         <div class="banner-text text-white">
-            <h2 class="d-none d-md-block"><?php echo $page_name; ?></h2>
-            <h4 class="d-block d-md-none"><?php echo $page_name; ?></h4>
+            <h2 class="d-none d-md-block"><?= $page_name; ?></h2>
+            <h4 class="d-block d-md-none"><?= $page_name; ?></h4>
         </div>
     </div>
 </div>
@@ -60,7 +60,7 @@ foreach ($result as $row) {
         </div>
         <div class="row-cols-12 mx-4">
             <div class="about-text">
-                <?php echo $page_content; ?>
+                <?= $page_content; ?>
             </div>
         </div>
         <div class="row-cols-12 m-4">

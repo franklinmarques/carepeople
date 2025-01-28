@@ -5,13 +5,6 @@ use PHPMailer\PHPMailer\Exception;
 
 require_once('header.php');
 
-//require 'phpmailer/src/Exception.php';
-//require 'phpmailer/src/PHPMailer.php';
-//require 'phpmailer/src/SMTP.php';
-
-?>
-
-<?php
 // Getting the detailed data of a page from page slug
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
 $statement->execute(array(1));
@@ -49,7 +42,7 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
         /*font-style: italic;*/
         font-weight: bold;
         /*font-size: 1.7rem !important;*/
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end; ?>;
     }
 
     .contact-area .card {
@@ -69,7 +62,7 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
 
     #busca_oportunidades label {
         margin-bottom: 0;
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end; ?>;
     }
 
 
@@ -127,8 +120,7 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
 
         #busca_oportunidades input::-ms-input-placeholder,
         #busca_oportunidades input::-webkit-input-placeholder,
-        #busca_oportunidades input::-moz-placeholder
-        {
+        #busca_oportunidades input::-moz-placeholder {
             font-size: 10px;
         }
 
@@ -173,14 +165,14 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
 
     .slider-area .container .btn-primary {
         color: #fff;
-        background-color: <?php echo '#' . $color_front_end; ?>;
-        border-color: <?php echo '#' . $color_front_end; ?>;
+        background-color: <?= '#' . $color_front_end; ?>;
+        border-color: <?= '#' . $color_front_end; ?>;
     }
 
     .slider-area .container .btn-outline-primary {
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end; ?>;
         background-color: #fff;
-        border-color: <?php echo '#' . $color_front_end; ?>;
+        border-color: <?= '#' . $color_front_end; ?>;
     }
 
     .nav-tabs {
@@ -305,8 +297,9 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
             cuidados pessoais e saúde!</h4>
         <br>
         <h3 class="how_to_it_works_title">O que Fazemos?</h3>
-        <h4 class="text-info" style="font-weight: bold;">Agrupamos em um só local e aproximamos quem quer contratar de quem 
-        quer ser contratado, quem quer vender de quem quer comprar, de uma forma simples e rápida.</h4>
+        <h4 class="text-info" style="font-weight: bold;">Agrupamos em um só local e aproximamos quem quer contratar de
+            quem
+            quer ser contratado, quem quer vender de quem quer comprar, de uma forma simples e rápida.</h4>
 
         <div class="card center-block" style="color: <?= '#' . ($color_front_end ?? 000) ?>">
             <!--<h5 class="text-center text-danger" style="font-weight: bold; margin-bottom: 2rem;"> Nosso objetivo é
@@ -366,12 +359,14 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
                     <!-- <h4 style="font-weight: bold">Passo 3</h4> -->
                     <div class="card">
                         <?php if (isset($_SESSION['user'])): ?>
-                            <button type="button" class="btn btn-primary btn-block font-weight-bold btn_inactive">Selecione 
+                            <button type="button" class="btn btn-primary btn-block font-weight-bold btn_inactive">
+                                Selecione
                                 o que deseja (contratar, comprar, divulgar)
                             </button>
                         <?php else: ?>
                             <button type="button" class="btn btn-primary btn-block font-weight-bold"
-                                    data-dismiss="modal" data-toggle="modal" data-target="#modal_login">Selecione o que deseja (contratar, comprar, divulgar)
+                                    data-dismiss="modal" data-toggle="modal" data-target="#modal_login">Selecione o que
+                                deseja (contratar, comprar, divulgar)
                             </button>
                         <?php endif; ?>
                     </div>
@@ -454,13 +449,13 @@ require_once('scripts_js.php');
     $('#search_professional').on('change', function () {
         $('#select_profissional').show();
         $('#select_produto_servico').hide();
-        $('#busca_oportunidades').prop('action', '<?php echo BASE_URL . 'contratar-cuidador.php'; ?>');
+        $('#busca_oportunidades').prop('action', '<?= BASE_URL . 'contratar-cuidador.php'; ?>');
     });
 
     $('#search_product_service').on('change', function () {
         $('#select_produto_servico').show();
         $('#select_profissional').hide();
-        $('#busca_oportunidades').prop('action', '<?php echo BASE_URL . 'encontrar-produto-servico.php'; ?>');
+        $('#busca_oportunidades').prop('action', '<?= BASE_URL . 'encontrar-produto-servico.php'; ?>');
     });
 </script>
 

@@ -1,6 +1,7 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
 // Preventing the direct access of this page.
 if (!isset($_REQUEST['id'])) {
     header('location: ' . BASE_URL);
@@ -59,20 +60,20 @@ $statement->execute(array($updated_total_view, $_REQUEST['id']));
                 <div class="col-md-8">
                     <div class="single-blog-item">
                         <div class="single-blog-photo">
-                            <img src="<?php echo BASE_URL; ?>assets/uploads/<?php echo $photo ?>"
-                                 alt="<?php echo $news_title; ?>">
+                            <img src="<?= BASE_URL . 'assets/uploads/' . $photo ?>"
+                                 alt="<?= $news_title ?>">
                         </div>
                         <div class="single-blog-text">
-                            <h2><?php echo $news_title; ?></h2>
+                            <h2><?= $news_title ?></h2>
                             <ul>
                                 <li>Categoria: <a
-                                            href="<?php echo BASE_URL . 'category.php?id=' . $category_id; ?>"><?php echo $category_name; ?></a>
+                                            href="<?= BASE_URL . 'category.php?id=' . $category_id ?>"><?= $category_name ?></a>
                                 </li>
-                                <li>Data: <?php echo str_replace('-', '/', $news_date); ?></li>
+                                <li>Data: <?= str_replace('-', '/', $news_date) ?></li>
                             </ul>
                             <div class="single-blog-pra">
                                 <p>
-                                    <?php echo $news_content; ?>
+                                    <?= $news_content ?>
                                 </p>
                             </div>
                             <h3>Compartilhar isso</h3>
@@ -85,7 +86,7 @@ $statement->execute(array($updated_total_view, $_REQUEST['id']));
                         $final_url = BASE_URL . 'news-single.php?id=' . $_REQUEST['id'];
                         ?>
                         <!-- Facebook Comment Main Code (got from facebook website) -->
-                        <div class="fb-comments" data-href="<?php echo $final_url; ?>" data-numposts="5"></div>
+                        <div class="fb-comments" data-href="<?= $final_url ?>" data-numposts="5"></div>
 
                     </div>
                 </div>
@@ -110,7 +111,7 @@ $statement->execute(array($updated_total_view, $_REQUEST['id']));
                                 foreach ($result as $row) {
                                     ?>
                                     <li>
-                                        <a href="<?php echo BASE_URL . 'category.php?id=' . $row['category_id']; ?>"><?php echo $row['category_name']; ?></a>
+                                        <a href="<?= BASE_URL . 'category.php?id=' . $row['category_id'] ?>"><?= $row['category_name'] ?></a>
                                     </li>
                                     <?php
                                 }
@@ -133,7 +134,7 @@ $statement->execute(array($updated_total_view, $_REQUEST['id']));
                                     }
                                     ?>
                                     <li>
-                                        <a href="<?php echo BASE_URL . 'news-single.php?id=' . $row['news_id']; ?>"><?php echo $row['news_title']; ?></a>
+                                        <a href="<?= BASE_URL . 'news-single.php?id=' . $row['news_id'] ?>"><?= $row['news_title'] ?></a>
                                     </li>
                                     <?php
                                 }
@@ -156,7 +157,7 @@ $statement->execute(array($updated_total_view, $_REQUEST['id']));
                                     }
                                     ?>
                                     <li>
-                                        <a href="<?php echo BASE_URL . 'news-single.php?id=' . $row['news_id']; ?>"><?php echo $row['news_title']; ?></a>
+                                        <a href="<?= BASE_URL . 'news-single.php?id=' . $row['news_id'] ?>"><?= $row['news_title'] ?></a>
                                     </li>
                                     <?php
                                 }

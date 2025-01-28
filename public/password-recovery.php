@@ -1,6 +1,7 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
@@ -32,8 +33,8 @@ foreach ($result as $row) {
         transition: all 0.4s ease;
         border-radius: 0;
         padding: 10px 20px;
-        background-color: <?php echo '#' . $color_front_end; ?>;
-        border-color: <?php echo '#' . $color_front_end; ?>
+        background-color: <?= '#' . $color_front_end ?>;
+        border-color: <?= '#' . $color_front_end ?>
     }
 
     .recovery-form a {
@@ -44,7 +45,7 @@ foreach ($result as $row) {
 
 <div class="slider-area">
     <div class="slider-item"
-         style="background-image: url(<?php echo BASE_URL . 'assets/uploads/' . $search_photo; ?>); padding: 50px 0px 50px 0px;">
+         style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $search_photo ?>); padding: 50px 0 50px 0;">
         <div class="bg-2" style="opacity:0.1;"></div>
         <div class="container">
             <div class="recovery-form">
@@ -52,7 +53,7 @@ foreach ($result as $row) {
 
                 <p>Receba em sua caixa de e-mail um link exclusivo para a página de reconfiguração da sua senha.</p>
 
-                <form accept="<?php echo BASE_URL . 'password-recovery.php'; ?>" method="post">
+                <form accept="<?= BASE_URL . 'password-recovery.php' ?>" method="post">
                     <?php $csrf->echoInputField(); ?>
                     <div class="form-row">
                         <div class="form-group">
@@ -61,7 +62,7 @@ foreach ($result as $row) {
                         </div>
 
                         <button type="submit" class="btn btn-primary" name="form_login">Enviar</button>
-                        <a href="<?php echo BASE_URL . 'login.php'; ?>"><i class="fa fa-arrow-left"></i> <u>Voltar ao
+                        <a href="<?= BASE_URL ?>login.php"><i class="fa fa-arrow-left"></i> <u>Voltar ao
                                 portal</u></a>
                     </div>
                 </form>

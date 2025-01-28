@@ -1,6 +1,6 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
 
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
@@ -16,7 +16,7 @@ $color_front_end = $result['color_front_end'];
         }
 
         #title {
-            color: <?php echo '#' . $color_front_end; ?> !important;
+            color: <?= '#' . $color_front_end ?> !important;
         }
 
         .categories ul li {
@@ -32,7 +32,7 @@ $color_front_end = $result['color_front_end'];
 
     <!--Banner Start-->
     <div class="banner-slider"
-         style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/MktRedesSociais.jpg)">
+         style="background-image: url(<?= BASE_URL . 'assets/uploads/MktRedesSociais.jpg' ?>)">
         <div class="bg"></div>
         <div class="bannder-table">
             <div class="banner-text">

@@ -1,6 +1,7 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
 $res = $statement->fetchAll(PDO::FETCH_ASSOC);
@@ -219,16 +220,16 @@ if (property_exists($result, 'jobs')) {
     #btn_area {
         color: #fff;
         font-weight: bold;
-        background-color: <?php echo '#' . $color_front_end; ?>;
-        border-color: <?php echo '#' . $color_front_end; ?>;
+        background-color: <?= '#' . $color_front_end; ?>;
+        border-color: <?= '#' . $color_front_end; ?>;
         border-radius: 8px;
     }
 
     #btn_vacancies:hover, #btn_vacancies:focus,
     #btn_area:hover, #btn_area:focus {
         color: #fff;
-        background-color: <?php echo '#' . $color_front_end; ?>;
-        border-color: <?php echo '#' . $color_front_end; ?>;
+        background-color: <?= '#' . $color_front_end; ?>;
+        border-color: <?= '#' . $color_front_end; ?>;
     }
 
     .banner-text {
@@ -272,7 +273,7 @@ if (property_exists($result, 'jobs')) {
     .slider-area .container .slider-text h1 {
         color: #ff0;
         font-weight: bold;
-        text-shadow: 0 1px 2px<?php echo '#' . $color_front_end; ?>;
+        text-shadow: 0 1px 2px<?= '#' . $color_front_end; ?>;
     }
 
     .slider-area .container .btn,
@@ -303,14 +304,14 @@ if (property_exists($result, 'jobs')) {
 
     .slider-area .container .btn-primary {
         color: #fff;
-        background-color: <?php echo '#' . $color_front_end; ?>;
-        border-color: <?php echo '#' . $color_front_end; ?>;
+        background-color: <?= '#' . $color_front_end; ?>;
+        border-color: <?= '#' . $color_front_end; ?>;
     }
 
     .slider-area .container .btn-outline-primary {
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end; ?>;
         background-color: #fff;
-        border-color: <?php echo '#' . $color_front_end; ?>;
+        border-color: <?= '#' . $color_front_end; ?>;
     }
 
     @media only screen and (max-width: 767px) {
@@ -380,20 +381,20 @@ if (property_exists($result, 'jobs')) {
 
                         <?php if ($_REQUEST['kw'] != '' && $_REQUEST['lc'] != '' && $_REQUEST['lc'] != 'undefined'): ?>
                             <h1>
-                                Segmento: <?php echo strip_tags($_REQUEST['kw']); ?><br>
-                                Local: <?php echo strip_tags($_REQUEST['lc']); ?>
+                                Segmento: <?= strip_tags($_REQUEST['kw']); ?><br>
+                                Local: <?= strip_tags($_REQUEST['lc']); ?>
                             </h1>
                         <?php endif; ?>
 
                         <?php if ($_REQUEST['kw'] == '' && $_REQUEST['lc'] != '' && $_REQUEST['lc'] != 'undefined'): ?>
                             <h1>
-                                Local.: <?php echo strip_tags($_REQUEST['lc']); ?>
+                                Local.: <?= strip_tags($_REQUEST['lc']); ?>
                             </h1>
                         <?php endif; ?>
 
                         <?php if ($_REQUEST['kw'] != '' && $_REQUEST['lc'] == ''): ?>
                             <h1>
-                                Segmento: <?php echo strip_tags($_REQUEST['kw']); ?>
+                                Segmento: <?= strip_tags($_REQUEST['kw']); ?>
                             </h1>
                         <?php endif; ?>
 
@@ -459,12 +460,12 @@ if (property_exists($result, 'jobs')) {
                                     <div class="item">
                                         <div class="box">
                                             <div class="left">
-                                                <h2><?php echo $job->title; ?></h2>
+                                                <h2><?= $job->title; ?></h2>
                                                 <p>
-                                                    <?php echo str_replace(['  ', '   '], ['<p style="margin:0;"></p>', '<p style="margin-bottom: 5px;"></p>>'], $job->description); ?>
+                                                    <?= str_replace(['  ', '   '], ['<p style="margin:0;"></p>', '<p style="margin-bottom: 5px;"></p>>'], $job->description); ?>
                                                 </p>
                                                 <div class="apply">
-                                                    <a href="<?php echo $job->url; ?>"
+                                                    <a href="<?= $job->url; ?>"
                                                        target="_blank">Ver detalhes/candidatar-se</a>
                                                 </div>
                                             </div>
@@ -473,21 +474,21 @@ if (property_exists($result, 'jobs')) {
                                                 <?php if ($job->company != ''): ?>
                                                     <div class="part">
                                                         <span>Empresa:</span>
-                                                        <?php echo $job->company; ?>
+                                                        <?= $job->company; ?>
                                                     </div>
                                                 <?php endif; ?>
 
                                                 <?php if ($job->locations != ''): ?>
                                                     <div class="part">
                                                         <span>Localização:</span>
-                                                        <?php echo $job->locations; ?>
+                                                        <?= $job->locations; ?>
                                                     </div>
                                                 <?php endif; ?>
 
                                                 <?php if ($job->salary != ''): ?>
                                                     <div class="part">
                                                         <span>Salário:</span>
-                                                        <?php echo str_replace('per month', 'por mês', $job->salary); ?>
+                                                        <?= str_replace('per month', 'por mês', $job->salary); ?>
                                                     </div>
                                                 <?php endif; ?>
 
@@ -497,7 +498,7 @@ if (property_exists($result, 'jobs')) {
 
                                                 <div class="part">
                                                     <span>Data de publicação:</span>
-                                                    <?php echo date('d/m/Y', strtotime($job->date)); ?>
+                                                    <?= date('d/m/Y', strtotime($job->date)); ?>
                                                     <!--												--><?php //echo substr($job->date,5,11); ?>
                                                 </div>
 
@@ -545,7 +546,7 @@ if (property_exists($result, 'jobs')) {
                     <div class="pagination">
 
                         <?php if ($_REQUEST['p'] > 1): ?>
-                            <a href="search-result.php?kw=<?php echo strip_tags($_REQUEST['kw']); ?>&lc=<?php echo strip_tags($_REQUEST['lc']); ?>&ct=<?php echo $_REQUEST['ct']; ?>&cp=<?php echo $_REQUEST['cp'] ?? ''; ?>&p=<?php echo $_REQUEST['p'] - 1; ?>"
+                            <a href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=<?= $_REQUEST['p'] - 1; ?>"
                                style="margin-right:10px;">Anterior</a>
                         <?php endif; ?>
 
@@ -553,7 +554,7 @@ if (property_exists($result, 'jobs')) {
                         if ($result->pages <= 10) {
                             for ($i = 1; $i <= $result->pages; $i++) {
                                 ?><a
-                                href="search-result.php?kw=<?php echo strip_tags($_REQUEST['kw']); ?>&lc=<?php echo strip_tags($_REQUEST['lc']); ?>&ct=<?php echo $_REQUEST['ct']; ?>&cp=<?php echo $_REQUEST['cp'] ?? ''; ?>&p=<?php echo $i; ?>"
+                                href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=<?= $i; ?>"
                                 style="margin-right:10px;"><?php
                                 echo $i;
                                 ?></a><?php
@@ -563,14 +564,14 @@ if (property_exists($result, 'jobs')) {
 
                                 for ($i = 1; $i <= 5; $i++) {
                                     ?><a
-                                    href="search-result.php?kw=<?php echo strip_tags($_REQUEST['kw']); ?>&lc=<?php echo strip_tags($_REQUEST['lc']); ?>&ct=<?php echo $_REQUEST['ct']; ?>&cp=<?php echo $_REQUEST['cp'] ?? ''; ?>&p=<?php echo $i; ?>"
+                                    href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=<?= $i; ?>"
                                     style="margin-right:10px;"><?php
                                     echo $i;
                                     ?></a><?php
                                 }
                                 echo ' ... ';
                                 ?><a
-                                href="search-result.php?kw=<?php echo strip_tags($_REQUEST['kw']); ?>&lc=<?php echo strip_tags($_REQUEST['lc']); ?>&ct=<?php echo $_REQUEST['ct']; ?>&cp=<?php echo $_REQUEST['cp'] ?? ''; ?>&p=<?php echo $result->pages; ?>"
+                                href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=<?= $result->pages; ?>"
                                 style="margin-right:10px;"><?php
                                 echo $result->pages;
                                 ?></a><?php
@@ -579,7 +580,7 @@ if (property_exists($result, 'jobs')) {
 
 
                                 ?><a
-                                href="search-result.php?kw=<?php echo strip_tags($_REQUEST['kw']); ?>&lc=<?php echo strip_tags($_REQUEST['lc']); ?>&ct=<?php echo $_REQUEST['ct']; ?>&cp=<?php echo $_REQUEST['cp'] ?? ''; ?>&p=1"
+                                href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=1"
                                 style="margin-right:10px;">1</a><?php
                                 echo ' ... ';
 
@@ -587,7 +588,7 @@ if (property_exists($result, 'jobs')) {
 
                                 for ($i = $start_point; $i <= $result->pages; $i++) {
                                     ?><a
-                                    href="search-result.php?kw=<?php echo strip_tags($_REQUEST['kw']); ?>&lc=<?php echo strip_tags($_REQUEST['lc']); ?>&ct=<?php echo $_REQUEST['ct']; ?>&cp=<?php echo $_REQUEST['cp'] ?? ''; ?>&p=<?php echo $i; ?>"
+                                    href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=<?= $i; ?>"
                                     style="margin-right:10px;"><?php
                                     echo $i;
                                     ?></a><?php
@@ -596,7 +597,7 @@ if (property_exists($result, 'jobs')) {
 
                             } else {
                                 ?><a
-                                href="search-result.php?kw=<?php echo strip_tags($_REQUEST['kw']); ?>&lc=<?php echo strip_tags($_REQUEST['lc']); ?>&ct=<?php echo $_REQUEST['ct']; ?>&cp=<?php echo $_REQUEST['cp'] ?? ''; ?>&p=1"
+                                href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=1"
                                 style="margin-right:10px;">1</a><?php
                                 echo ' ... ';
 
@@ -609,7 +610,7 @@ if (property_exists($result, 'jobs')) {
                                         break;
                                     }
                                     ?><a
-                                    href="search-result.php?kw=<?php echo strip_tags($_REQUEST['kw']); ?>&lc=<?php echo strip_tags($_REQUEST['lc']); ?>&ct=<?php echo $_REQUEST['ct']; ?>&cp=<?php echo $_REQUEST['cp'] ?? ''; ?>&p=<?php echo $i; ?>"
+                                    href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=<?= $i; ?>"
                                     style="margin-right:10px;"><?php
                                     echo $i;
                                     ?></a><?php
@@ -617,14 +618,14 @@ if (property_exists($result, 'jobs')) {
 
                                 echo ' ... ';
                                 ?><a
-                                href="search-result.php?kw=<?php echo strip_tags($_REQUEST['kw']); ?>&lc=<?php echo strip_tags($_REQUEST['lc']); ?>&ct=<?php echo $_REQUEST['ct']; ?>&cp=<?php echo $_REQUEST['cp'] ?? ''; ?>&p=<?php echo $result->pages; ?>"
-                                style="margin-right:10px;"><?php echo $result->pages; ?></a><?php
+                                href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=<?= $result->pages; ?>"
+                                style="margin-right:10px;"><?= $result->pages; ?></a><?php
                             }
                         }
                         ?>
 
                         <?php if ($_REQUEST['p'] != $result->pages): ?>
-                            <a href="search-result.php?kw=<?php echo strip_tags($_REQUEST['kw']); ?>&lc=<?php echo strip_tags($_REQUEST['lc']); ?>&ct=<?php echo $_REQUEST['ct']; ?>&cp=<?php echo $_REQUEST['cp'] ?? ''; ?>&p=<?php echo $_REQUEST['p'] + 1; ?>"
+                            <a href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=<?= $_REQUEST['p'] + 1; ?>"
                                style="margin-right:10px;">Próxima</a>
                         <?php endif; ?>
 

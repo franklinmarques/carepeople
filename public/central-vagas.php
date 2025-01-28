@@ -1,4 +1,5 @@
 <?php
+
 require_once('header.php');
 
 $tab = $_GET['tab'] ?? '1';
@@ -246,7 +247,7 @@ foreach ($result as $row) {
     $budgetRequests[] = [
         $row['product_name'],
         $row['request_date'],
-            $surveyStatus[$row['survey_status']] ?? null,
+        $surveyStatus[$row['survey_status']] ?? null,
         '<button class="btn btn-secondary btn-sm" onclick="view_budget_request(' . $row['id'] . ')">Ver solicitação</button>'
 //        '<button class="btn btn-info btn-sm" onclick="edit_budgeting(' . $row['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
 //         <button class="btn btn-danger btn-sm" onclick="delete_budgeting(' . $row['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>
@@ -330,8 +331,8 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $language = [];
 foreach ($result as $row) {
     $language[] = [
-            $languageList[$row['language']] ?? null,
-            $levelLanguage[$row['level']] ?? null,
+        $languageList[$row['language']] ?? null,
+        $levelLanguage[$row['level']] ?? null,
         '<button class="btn btn-info btn-sm" onclick="edit_language(' . $row['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_language(' . $row['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
         $row['id']
@@ -405,9 +406,9 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
 ?>
 
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>css/rowReorder.dataTables.min.css">
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>css/typeaheadjs.css">
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>css/tagsinput.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/rowReorder.dataTables.min.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/typeaheadjs.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/tagsinput.css">
 
     <style>
         .single-blog {
@@ -417,20 +418,20 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         .form-control,
         .bootstrap-tagsinput {
-            border: 1px solid <?php echo '#' . $color_front_end; ?>;
-            border-radius: .25rem !important;   
+            border: 1px solid<?= '#' . $color_front_end ?>;
+            border-radius: .25rem !important;
         }
 
         .btn.btn-primary {
-            border-radius: .25rem !important;   
+            border-radius: .25rem !important;
         }
-        
+
         #search_service img {
             max-width: 60% !important;
         }
 
         .bg-area {
-            background-image: url('<?php echo BASE_URL . 'assets/uploads/empresa2.jpg'; ?>');
+            background-image: url('<?= BASE_URL . 'assets/uploads/empresa2.jpg' ?>');
             background-repeat: no-repeat;
             background-size: cover;
         }
@@ -440,7 +441,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             margin-bottom: 20px;
             /*padding-bottom: 8px;*/
             font-weight: 600;
-            border-bottom: 1px solid<?php echo '#' . $color_front_end; ?>;
+            border-bottom: 1px solid<?= '#' . $color_front_end ?>;
         }
 
         .single-cv {
@@ -451,7 +452,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
         }
 
         table.dataTable thead {
-            background: <?php echo '#' . $color_front_end; ?>;
+            background: <?= '#' . $color_front_end ?>;
             color: #fff;
         }
 
@@ -465,8 +466,8 @@ $hasSegmentCourse = $statement->rowCount() > 0;
         }
 
         .list-group-item.active {
-            background-color: <?php echo '#' . $color_front_end; ?>;
-            border-color: <?php echo '#' . $color_front_end; ?>;
+            background-color: <?= '#' . $color_front_end ?>;
+            border-color: <?= '#' . $color_front_end ?>;
         }
 
         div.list-group a.free.active::before {
@@ -487,7 +488,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             top: 12px;
             left: 0;
             font-size: 12px;
-            color: <?php echo '#' . $color_front_end; ?>;
+            color: <?= '#' . $color_front_end ?>;
             padding: 0 8px;
         }
 
@@ -510,14 +511,14 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             top: 12px;
             left: 0;
             font-size: 12px;
-            color: <?php echo '#' . $color_front_end; ?>;
+            color: <?= '#' . $color_front_end ?>;
             padding: 0 8px;
         }
 
         div.single-cv small {
             font-size: 12px;
             font-weight: bold;
-            color: <?php echo '#' . $color_front_end; ?>;
+            color: <?= '#' . $color_front_end ?>;
         }
 
         .tab-pane h2 {
@@ -528,8 +529,8 @@ $hasSegmentCourse = $statement->rowCount() > 0;
         .btn-primary,
         .btn-primary:hover {
             color: #fff;
-            background-color: <?php echo '#' . $color_front_end; ?>;
-            border-color: <?php echo '#' . $color_front_end; ?>;
+            background-color: <?= '#' . $color_front_end ?>;
+            border-color: <?= '#' . $color_front_end ?>;
             border-radius: 0;
         }
 
@@ -579,7 +580,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         .plan, .plan a {
             font-weight: bold;
-            color: <?php echo '#' . $color_front_end; ?>;
+            color: <?= '#' . $color_front_end ?>;
         }
 
         #myTab li a .d-none {
@@ -662,8 +663,8 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                             <div class="row">
                                 <div class="col-auto align-self-end">
                                     <button type="button" class="btn btn-default" onclick="fill_via_localization();"
-                                            title="Clique para preencher os campos com a sua localização atual" 
-                                            style="border: 1px solid <?php echo '#' . $color_front_end; ?>">
+                                            title="Clique para preencher os campos com a sua localização atual"
+                                            style="border: 1px solid <?= '#' . $color_front_end ?>">
                                         <i class="fa fa-map-marker"></i>
                                     </button>
                                 </div>
@@ -697,7 +698,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                             </div>
                         </div>
                         <div class="col-12 text-center col-md d-none d-md-block">
-                            <img src="<?php echo BASE_URL; ?>assets/uploads/Vagas4.jpg">
+                            <img src="<?= BASE_URL . 'assets/uploads/Vagas4.jpg' ?>">
                         </div>
                     </div>
                 </div>
@@ -994,16 +995,16 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
 <?php require_once('scripts_js.php'); ?>
 
-    <script src="<?php echo BASE_URL; ?>js/rowReorder.dataTables.min.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/typeahead.jquery.min.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/inputmask.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/inputmask.extensions.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/inputmask.date.extensions.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/jquery.maskMoney.min.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/tagsinput.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/pdf.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/pdf.worker.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/pdf-to-png.js"></script>
+    <script src="<?= BASE_URL ?>js/rowReorder.dataTables.min.js"></script>
+    <script src="<?= BASE_URL ?>js/typeahead.jquery.min.js"></script>
+    <script src="<?= BASE_URL ?>js/inputmask.js"></script>
+    <script src="<?= BASE_URL ?>js/inputmask.extensions.js"></script>
+    <script src="<?= BASE_URL ?>js/inputmask.date.extensions.js"></script>
+    <script src="<?= BASE_URL ?>js/jquery.maskMoney.min.js"></script>
+    <script src="<?= BASE_URL ?>js/tagsinput.js"></script>
+    <script src="<?= BASE_URL ?>js/pdf.js"></script>
+    <script src="<?= BASE_URL ?>js/pdf.worker.js"></script>
+    <script src="<?= BASE_URL ?>js/pdf-to-png.js"></script>
 
     <script>
         var product_name = ['teste'];
@@ -1029,7 +1030,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             };
         };
 
-        var product_names = <?php echo json_encode($productList); ?>;
+        var product_names = <?= json_encode($productList) ?>;
 
         $('.typeahead').typeahead({
                 hint: true,
@@ -1142,7 +1143,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                 return false;
             }
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/findZipCode'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/findZipCode' ?>',
                 'data': {'zip_code': zip_code},
                 'type': 'GET',
                 'beforeSend': function () {
@@ -1174,7 +1175,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             'iDisplayLength': -1,
             'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
             'searching': false,
-            'data': <?php echo json_encode($jobVacancies); ?>,
+            'data': <?= json_encode($jobVacancies) ?>,
             'columnDefs': [
                 {
                     'width': '100%',
@@ -1199,7 +1200,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
             'paging': false,
             'searching': false,
-            'data': <?php echo json_encode($jobExchanges); ?>,
+            'data': <?= json_encode($jobExchanges) ?>,
             'columnDefs': [
                 {
                     'className': 'text-center',
@@ -1227,7 +1228,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function create_professional_view() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/createProfessionalView'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/createProfessionalView' ?>',
                 'data': $('#form_professionals').serialize(),
                 'beforeSend': function () {
                     $('#form_professionals .form-group').removeClass('has-error');
@@ -1251,7 +1252,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
         function delete_professional_view(id) {
             if (confirm('Deseja excluir a pesquisa da lista?')) {
                 $.ajax({
-                    'url': '<?php echo BASE_URL . 'Company.php/deleteProfessionalView'; ?>',
+                    'url': '<?= BASE_URL . 'Company.php/deleteProfessionalView' ?>',
                     'data': {'id': id},
                     'success': function (json) {
                         if (json.erro) {
@@ -1274,10 +1275,10 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             'serverSide': true,
             'searching': false,
             'ajax': {
-                'url': '<?php echo BASE_URL . 'Company.php/getAllProfessionalsViews'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/getAllProfessionalsViews' ?>',
                 'type': 'POST',
                 'data': function (d) {
-                    d.company_id = '<?php echo $_SESSION['user']['id'] ?? null; ?>';
+                    d.company_id = '<?= $_SESSION['user']['id'] ?? null ?>';
                     return d;
                 }
             },
@@ -1315,7 +1316,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             'serverSide': true,
             'searching': false,
             'ajax': {
-                'url': '<?php echo BASE_URL . 'Company.php/getAllProfessionals'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/getAllProfessionals' ?>',
                 'type': 'POST',
                 'data': function (d) {
                     d.id = profressional_view_id;
@@ -1350,7 +1351,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             'iDisplayLength': -1,
             'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
             'searching': false,
-            'data': <?php echo json_encode($jobOffers); ?>,
+            'data': <?= json_encode($jobOffers) ?>,
             'columnDefs': [
                 {
                     'width': '80%',
@@ -1378,7 +1379,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             'iDisplayLength': -1,
             'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
             'searching': false,
-            'data': <?php echo json_encode($jobOffersFeatured); ?>,
+            'data': <?= json_encode($jobOffersFeatured) ?>,
             'columnDefs': [
                 {
                     'orderable': false,
@@ -1406,7 +1407,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             'iDisplayLength': -1,
             'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
             'searching': false,
-            'data': <?php echo json_encode($jobOffersSponsored); ?>,
+            'data': <?= json_encode($jobOffersSponsored) ?>,
             'columnDefs': [
                 {
                     'orderable': false,
@@ -1434,7 +1435,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             'iDisplayLength': -1,
             'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
             'searching': false,
-            'data': <?php echo json_encode($jobOffersBanners); ?>,
+            'data': <?= json_encode($jobOffersBanners) ?>,
             'columnDefs': [
                 {
                     'className': 'text-center text-nowrap',
@@ -1491,7 +1492,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                 }
 
                 $.ajax({
-                    'url': '<?php echo BASE_URL . 'Company.php/reorderJobOfferMedia/'; ?>',
+                    'url': '<?= BASE_URL . 'Company.php/reorderJobOfferMedia/' ?>',
                     'type': 'POST',
                     'data': {
                         'offer_id': $('#form_job_offer [name="id"]').val(),
@@ -1513,7 +1514,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             'iDisplayLength': -1,
             'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
             'searching': false,
-            'data': <?php echo json_encode($budgetRequests); ?>,
+            'data': <?= json_encode($budgetRequests) ?>,
             'columnDefs': [
                 {
                     'width': '100%',
@@ -1538,7 +1539,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             'iDisplayLength': -1,
             'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
             'searching': false,
-            'data': <?php echo json_encode($courses); ?>,
+            'data': <?= json_encode($courses) ?>,
             'columnDefs': [
                 {
                     'width': '50%',
@@ -1574,7 +1575,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             'iDisplayLength': -1,
             'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
             'searching': false,
-            'data': <?php echo json_encode($language); ?>,
+            'data': <?= json_encode($language) ?>,
             'columnDefs': [
                 {
                     'width': '100%',
@@ -1607,7 +1608,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             <!--$('#form_job_vacancy input[name="city"]').val('<?= date('d/m/Y'); ?>');-->
             $('#modal_job_vacancy .modal-title').html('Adicionar vaga');
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/getUser'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/getUser' ?>',
                 'data': {'user_id': '<?= $_SESSION['user']['id']; ?>'},
                 'success': function (json) {
                     if (json.erro) {
@@ -1625,7 +1626,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function edit_job_vacancy(vacancy_id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/getJobVacancy'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/getJobVacancy' ?>',
                 'data': {'vacancy_id': vacancy_id},
                 'success': function (json) {
                     if (json.erro) {
@@ -1660,7 +1661,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             <!--$('#form_job_exchange input[name="city"]').val('<?= date('d/m/Y'); ?>');-->
             $('#modal_job_exchange .modal-title').html('Adicionar vaga');
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/getUser'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/getUser' ?>',
                 'data': {'user_id': '<?= $_SESSION['user']['id']; ?>'},
                 'success': function (json) {
                     if (json.erro) {
@@ -1678,7 +1679,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function edit_job_exchange(exchange_id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/getJobExchange'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/getJobExchange' ?>',
                 'data': {'exchange_id': exchange_id},
                 'success': function (json) {
                     if (json.erro) {
@@ -1794,7 +1795,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function edit_job_offer(id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/getJobOffer'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/getJobOffer' ?>',
                 'data': {'id': id},
                 'success': function (json) {
                     if (json.erro) {
@@ -2005,7 +2006,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function edit_job_offer_media(id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/editJobOfferMedia'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/editJobOfferMedia' ?>',
                 'data': {'id': id},
                 'success': function (json) {
                     if (json.erro) {
@@ -2029,7 +2030,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function save_job_offer_media() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/saveJobOfferMedia'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/saveJobOfferMedia' ?>',
                 'data': new FormData($('#form_job_offer')[0]),
                 'enctype': 'multipart/form-data',
                 'processData': false,
@@ -2054,7 +2055,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function delete_job_offer_media(id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/deleteJobOfferMedia'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/deleteJobOfferMedia' ?>',
                 'data': {'id': id},
                 'success': function (json) {
                     if (json.erro) {
@@ -2088,7 +2089,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function edit_job_banner(id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/editJobBanner'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/editJobBanner' ?>',
                 'data': {'id': id},
                 'success': function (json) {
                     if (json.erro) {
@@ -2117,7 +2118,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function save_job_banner() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/saveJobBanner'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/saveJobBanner' ?>',
                 'data': new FormData($('#form_job_banner')[0]),
                 'enctype': 'multipart/form-data',
                 'processData': false,
@@ -2143,7 +2144,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function delete_job_banner(id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/deleteJobBanner'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/deleteJobBanner' ?>',
                 'data': {'id': id},
                 'success': function (json) {
                     if (json.erro) {
@@ -2158,7 +2159,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function view_budget_request(id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/viewBudgetRequest'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/viewBudgetRequest' ?>',
                 'data': {'id': id},
                 'success': function (json) {
                     if (json.erro) {
@@ -2207,7 +2208,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
         function search_products() {
             var lt = $('.letter_offer:checked').val();
             $.ajax({
-                'url': '<?php echo BASE_URL . 'User.php/searchProducts'; ?>',
+                'url': '<?= BASE_URL . 'User.php/searchProducts'; ?>',
                 'data': {
                     'cg': $('#category_offer').val(),
                     'lt': (lt === undefined ? null : lt)
@@ -2229,7 +2230,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function search_cities() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Purchaser.php/searchCities'; ?>',
+                'url': '<?= BASE_URL . 'Purchaser.php/searchCities' ?>',
                 'data': {
                     'uf': $('#form_budgeting select[name="state_id"]').val()
                 },
@@ -2258,7 +2259,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function edit_course(id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/getCourse'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/getCourse' ?>',
                 'data': {'id': id},
                 'success': function (json) {
                     if (json.erro) {
@@ -2291,7 +2292,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function filter_course_specialization(elem) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/filterCourseSpecialization'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/filterCourseSpecialization' ?>',
                 'data': {'knowledge_area_id': elem.value},
                 'beforeSend': function () {
                     $(elem).prop('disabled', true);
@@ -2314,7 +2315,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function get_locale_by_zip_code() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/getLocaleByZipCode'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/getLocaleByZipCode' ?>',
                 'data': {'zip_code': $('#form_job_offer [name="zip_code"]').val()},
                 'success': function (json) {
                     if (json.erro) {
@@ -2330,7 +2331,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function search_professional_cities() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/searchCities'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/searchCities' ?>',
                 'data': {'state_id': $('#form_professionals [name="state_id"]').val()},
                 'success': function (json) {
                     if (json.erro) {
@@ -2346,7 +2347,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function search_offices() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/searchOffices'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/searchOffices' ?>',
                 'data': {
                     'state_id': $('#form_professionals [name="state_id"]').val(),
                     'city_id': $('#form_professionals [name="city_id"]').val()
@@ -2375,7 +2376,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function filter_cities(elem) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/filterCities'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/filterCities' ?>',
                 'data': {'state_id': elem.value},
                 'success': function (json) {
                     if (json.erro) {
@@ -2390,7 +2391,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function filter_cities_2(elem) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/filterCities'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/filterCities' ?>',
                 'data': {'state_id': elem.value},
                 'success': function (json) {
                     if (json.erro) {
@@ -2405,7 +2406,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function check_professional(user_id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/getProfessional'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/getProfessional' ?>',
                 'data': {'id': user_id},
                 'success': function (json) {
                     if (json.erro) {
@@ -2442,7 +2443,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function edit_product(id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/getProduct'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/getProduct' ?>',
                 'data': {'id': id},
                 'success': function (json) {
                     if (json.erro) {
@@ -2461,7 +2462,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function save_identification() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/identification'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/identification' ?>',
                 'data': $('#form_identification').serialize(),
                 'dataType': 'json',
                 'type': 'POST',
@@ -2484,7 +2485,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function save_localization() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/localization'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/localization' ?>',
                 'data': $('#form_localization').serialize(),
                 'beforeSend': function () {
                     $('#form_localization .form-group').removeClass('has-error');
@@ -2506,7 +2507,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function save_job_vacancy() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/jobVacancy'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/jobVacancy' ?>',
                 'data': $('#form_job_vacancy').serialize(),
                 'beforeSend': function () {
                     $('#form_job_vacancy .form-group').removeClass('has-error');
@@ -2529,7 +2530,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function save_job_exchange() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/jobExchange'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/jobExchange' ?>',
                 'data': $('#form_job_exchange').serialize(),
                 'beforeSend': function () {
                     $('#form_job_exchange .form-group').removeClass('has-error');
@@ -2553,7 +2554,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function save_job_offer() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/jobOffer'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/jobOffer' ?>',
                 'data': new FormData($('#form_job_offer')[0]),
                 'enctype': 'multipart/form-data',
                 'processData': false,
@@ -2586,7 +2587,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function delete_offer_photo(field) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/deleteOfferPhoto'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/deleteOfferPhoto' ?>',
                 'data': {
                     'id': $('#form_job_offer input[name="id"]').val(),
                     'field': field
@@ -2613,7 +2614,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function save_product() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/product'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/product' ?>',
                 'data': $('#form_product').serialize(),
                 'beforeSend': function () {
                     $('#form_product .form-group').removeClass('has-error');
@@ -2637,7 +2638,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function save_professional_goals() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/professionalGoals'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/professionalGoals' ?>',
                 'data': $('#form_professional_goals').serialize(),
                 'beforeSend': function () {
                     $('#form_professional_goals .form-group').removeClass('has-error');
@@ -2659,7 +2660,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function save_social_media() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/socialMedia'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/socialMedia' ?>',
                 'data': $('#form_social_media').serialize(),
                 'beforeSend': function () {
                     $('#form_social_media .form-group').removeClass('has-error');
@@ -2681,7 +2682,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function save_additional_information() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/additionalInformation'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/additionalInformation' ?>',
                 'data': $('#form_additional_information').serialize(),
                 'beforeSend': function () {
                     $('#form_additional_information .form-group').removeClass('has-error');
@@ -2704,7 +2705,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
         function delete_job_vacancy(vacancy_id) {
             if (confirm('Deseja excluir a vaga de emprego da lista?')) {
                 $.ajax({
-                    'url': '<?php echo BASE_URL . 'Company.php/deleteJobVacancy'; ?>',
+                    'url': '<?= BASE_URL . 'Company.php/deleteJobVacancy' ?>',
                     'data': {'vacancy_id': vacancy_id},
                     'success': function (json) {
                         if (json.status) {
@@ -2720,7 +2721,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
         function delete_job_exchange(exchange_id) {
             if (confirm('Deseja excluir o vaga da lista?')) {
                 $.ajax({
-                    'url': '<?php echo BASE_URL . 'Company.php/deleteJobExchange'; ?>',
+                    'url': '<?= BASE_URL . 'Company.php/deleteJobExchange' ?>',
                     'data': {'exchange_id': exchange_id},
                     'success': function (json) {
                         if (json.status) {
@@ -2737,7 +2738,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
         function delete_course(id) {
             if (confirm('Deseja excluir o curso da lista?')) {
                 $.ajax({
-                    'url': '<?php echo BASE_URL . 'Company.php/deleteCourse'; ?>',
+                    'url': '<?= BASE_URL . 'Company.php/deleteCourse' ?>',
                     'data': {'id': id},
                     'success': function (json) {
                         if (json.status) {
@@ -2754,7 +2755,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
         function delete_job_offer(id) {
             if (confirm('Deseja excluir a oferta de emprego da lista?')) {
                 $.ajax({
-                    'url': '<?php echo BASE_URL . 'Company.php/deleteJobOffer'; ?>',
+                    'url': '<?= BASE_URL . 'Company.php/deleteJobOffer' ?>',
                     'data': {'id': id},
                     'success': function (json) {
                         if (json.status) {
@@ -2770,7 +2771,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
         function save_course() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Company.php/course'; ?>',
+                'url': '<?= BASE_URL . 'Company.php/course' ?>',
                 'data': $('#form_course').serialize(),
                 'dataType': 'json',
                 'type': 'POST',
@@ -2800,7 +2801,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
         function delete_product(id) {
             if (confirm('Deseja excluir o produto da lista?')) {
                 $.ajax({
-                    'url': '<?php echo BASE_URL . 'Company.php/deleteProduct'; ?>',
+                    'url': '<?= BASE_URL . 'Company.php/deleteProduct' ?>',
                     'data': {'id': id},
                     'success': function (json) {
                         if (json.status) {
@@ -2816,7 +2817,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
         function search_job_vacancy_cities() {
             let id = $('#form_job_vacancy [name="state_id"]').val();
             $.ajax({
-                'url': '<?php echo BASE_URL . 'User.php/searchCities'; ?>',
+                'url': '<?= BASE_URL . 'User.php/searchCities' ?>',
                 'type': 'GET',
                 'data': {'id': id},
                 'beforeSend': function () {
@@ -2834,7 +2835,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
         function search_job_exchange_cities() {
             let id = $('#form_job_exchange [name="state_id"]').val();
             $.ajax({
-                'url': '<?php echo BASE_URL . 'User.php/searchCities'; ?>',
+                'url': '<?= BASE_URL . 'User.php/searchCities'; ?>',
                 'type': 'GET',
                 'data': {'id': id},
                 'beforeSend': function () {

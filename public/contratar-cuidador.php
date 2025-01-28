@@ -9,7 +9,7 @@ require_once('header.php');
 
 // Getting the detailed data of a page from page slug
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
-$statement->execute(array(1));
+$statement->execute([1]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 foreach ($result as $row) {
     $banner = $row['banner'];
@@ -38,7 +38,7 @@ $rowsEstados = $statement->fetchAll(PDO::FETCH_ASSOC);
 $buscaEstados = array_column($rowsEstados, 'state_code');
 
 
-$statement = $pdo->prepare("SELECT * FROM tbl_service WHERE category = 'Service' ORDER BY name ASC");
+$statement = $pdo->prepare("SELECT * FROM tbl_service ORDER BY name ASC");
 $statement->execute();
 $serviceResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 $buscaTipos = array_column($serviceResult, 'name', 'name');
@@ -64,14 +64,20 @@ $buscaTipos = array_column($serviceResult, 'name', 'name');
 //    'Fisioterapeuta',
 //];
 
-$statement = $pdo->prepare("SELECT DISTINCT(name) FROM tbl_products ORDER BY name");
+$statement = $pdo->prepare("SELECT DISTINCT(name) FROM tbl_products WHERE category = 'Product' ORDER BY name");
 $statement->execute();
 $companyProductsResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 $buscaProdutos = array_column($companyProductsResult, 'name');
 
+$statement = $pdo->prepare("SELECT DISTINCT(name) FROM tbl_products WHERE category = 'Service' ORDER BY name");
+$statement->execute();
+$companyServicesResult = $statement->fetchAll(PDO::FETCH_ASSOC);
+$buscaServicos = array_column($companyServicesResult, 'name');
+
 $cat = $_GET['cat'] ?? 'professional';
 $prof = ($cat === 'professional' ? $_GET['prof'] ?? $_GET['kw'] ?? null : null);
 $prod = ($cat === 'product' ? $_GET['prod'] ?? null : null);
+$serv = ($cat === 'service' ? $_GET['serv'] ?? null : null);
 $est = $_GET['est'] ?? $uf;
 $cid = $_GET['cid'] ?? $cidade;
 //$lc = $_GET['lc'] ?? null;
@@ -80,7 +86,7 @@ $page = $cat == 'professional' ? ($_GET['p'] ?? 1) : 1;
 $minPage = 1;
 $maxPage = 1;
 $totalPages = 1;
-$queryString = http_build_query(array_filter(['prof' => $prof, 'prod' => $prod, 'est' => $est, 'cid' => $cid]));
+$queryString = http_build_query(array_filter(['prof' => $prof, 'prod' => $prod, 'serv' => $serv, 'est' => $est, 'cid' => $cid]));
 $url = BASE_URL . implode('?', ['contratar-cuidador.php', $queryString]);
 //$url = BASE_URL . "contratar-cuidador.php?prof={$prof}&lc={$lc}";
 
@@ -116,10 +122,10 @@ if ($prof) {
     $sqlProfessionals .= " AND c.name LIKE ?";
     $whereProfessionals[] = '%' . $prof . '%';
 }
-if ($prod) {
-    $sqlProfessionals .= " AND c.name LIKE ?";
-    $whereProfessionals[] = '%' . $prod . '%';
-}
+//if ($prod) {
+//    $sqlProfessionals .= " AND c.name LIKE ?";
+//    $whereProfessionals[] = '%' . $prod . '%';
+//}
 if ($lc) {
 //    $sqlProfessionals .= " AND (b.zip_code LIKE ? OR e.city_name LIKE ? OR b.neighborhood LIKE ?)";
     $sqlProfessionals .= " AND b.neighborhood LIKE ?";
@@ -215,10 +221,10 @@ if (count($availableProfessionals) % 2 == 1) {
 
 // =============================================================
 $page2 = $cat == 'product' ? ($_GET['p'] ?? 1) : 1;
+$page3 = $cat == 'service' ? ($_GET['p'] ?? 1) : 1;
 
-$sqlProviders = "SELECT b.id, b.name AS company, b.photo, b.company_url, b.phone,
-                        b.address, b.address_number, b.complement, b.neighborhood, d.city_name, c.state_code,
-                        GROUP_CONCAT(DISTINCT a.name ORDER BY aa.name, a.name SEPARATOR ', ') AS name
+$sqlProviders = "SELECT b.id, a.name, b.name AS company, b.photo, b.company_url, b.phone, a.category,
+                        b.address, b.address_number, b.complement, b.neighborhood, d.city_name, c.state_code
                      FROM tbl_products a
                      LEFT JOIN tbl_user b ON b.id = a.company_user_id
                      LEFT JOIN tbl_products aa ON aa.company_user_id = a.company_user_id
@@ -234,30 +240,40 @@ if ($cid) {
     $sqlProviders .= " AND d.city_name = ?";
     $whereProviders[] = $cid;
 }
-if ($prof) {
-    $sqlProviders .= " AND b.name LIKE ?";
-    $whereProviders[] = '%' . $prof . '%';
-}
-if ($prod) {
-    $sqlProviders .= " AND aa.name LIKE ?";
-    $whereProviders[] = '%' . $prod . '%';
-}
 if ($lc) {
     $sqlProviders .= " AND b.neighborhood LIKE ?";
     $whereProviders[] = '%' . $lc . '%';
 }
-$sqlProviders .= " GROUP BY b.id";
+$sqlServices = $sqlProviders;
+$whereServices = $whereProviders;
+if ($prod) {
+    $sqlProviders .= " AND a.name LIKE ?";
+    $whereProviders[] = '%' . $prod . '%';
+}
+if ($serv) {
+    $sqlServices .= " AND a.name LIKE ?";
+    $whereServices[] = '%' . $serv . '%';
+}
+$sqlProviders .= " GROUP BY a.category, b.id";
+$sqlServices .= " GROUP BY a.category, b.id";
 
 $statement = $pdo->prepare($sqlProviders);
 $statement->execute($whereProviders);
 $totalProviders = $statement->rowCount();
-
 $limit2 = 10;
 $totalPages2 = ceil($totalProviders / $limit2);
 $minPage2 = max(1, $totalPages2 - 4);
 $maxPage2 = min($page2 + 4, $totalPages2);
-
 $sqlProviders .= ' LIMIT 10 OFFSET ' . (($page2 - 1) * $limit2);
+
+$statement = $pdo->prepare($sqlServices);
+$statement->execute($whereServices);
+$totalServices = $statement->rowCount();
+$limit3 = 10;
+$totalPages3 = ceil($totalServices / $limit3);
+$minPage3 = max(1, $totalPages3 - 4);
+$maxPage3 = min($page3 + 4, $totalPages3);
+$sqlServices .= ' LIMIT 10 OFFSET ' . (($page3 - 1) * $limit3);
 
 $statement = $pdo->prepare($sqlProviders);
 $statement->execute($whereProviders);
@@ -272,6 +288,22 @@ foreach ($rowsProviders as $rowProvider) {
 }
 if (count($availableProviders) % 2 == 1) {
     $availableProviders[] = null;
+}
+
+
+$statement = $pdo->prepare($sqlServices);
+$statement->execute($whereServices);
+$rowsServices = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+$idServices = array_column($rowsServices, 'id');
+$indexesServices = implode(',', $idServices);
+
+$availableServices = [];
+foreach ($rowsServices as $rowService) {
+    $availableServices[$rowService['id']] = $rowService;
+}
+if (count($availableServices) % 2 == 1) {
+    $availableServices[] = null;
 }
 
 $q = $pdo->prepare("SELECT a.* FROM tbl_partner a
@@ -445,7 +477,8 @@ $advertisers = $q->fetchAll();
         }
 
         .list_profissionais p,
-        .list_produtos_servicos p {
+        .list_produtos p,
+        .list_servicos p {
             font-size: .9rem !important;
         }
 
@@ -568,16 +601,19 @@ $advertisers = $q->fetchAll();
             <div class="row justify-content-md-center mt-0 mb-2 searchbox">
                 <div class="col-12 text-center" style="font-size: 1.1rem;">
                     <div class="custom-control custom-radio custom-control-inline">
-                        <input type="radio" id="search_professional" name="cat"
-                               value="professional"
+                        <input type="radio" id="search_professional" name="cat" value="professional"
                                class="custom-control-input" <?= $cat == 'professional' ? 'checked' : '' ?>>
                         <label class="custom-control-label" for="search_professional">Contratar profissionais</label>
                     </div>
                     <div class="custom-control custom-radio custom-control-inline">
-                        <input type="radio" id="search_product_service" name="cat"
-                               value="product" class="custom-control-input" <?= $cat == 'product' ? 'checked' : '' ?>>
-                        <label class="custom-control-label"
-                               for="search_product_service">Comprar produtos</label>
+                        <input type="radio" id="search_product" name="cat" value="product"
+                               class="custom-control-input" <?= $cat == 'product' ? 'checked' : '' ?>>
+                        <label class="custom-control-label" for="search_product">Comprar produtos</label>
+                    </div>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="search_service" name="cat" value="service"
+                               class="custom-control-input" <?= $cat == 'service' ? 'checked' : '' ?>>
+                        <label class="custom-control-label" for="search_service">Contratar serviços</label>
                     </div>
                 </div>
             </div>
@@ -599,7 +635,7 @@ $advertisers = $q->fetchAll();
                             </select>
                         </div>
                     </div>
-                    <div id="select_produto_servico" style="display: <?= $cat == 'product' ? 'block' : 'none' ?>;">
+                    <div id="select_produto" style="display: <?= $cat == 'product' ? 'block' : 'none' ?>;">
                         <label for="prod">Tipo de produto desejado</label>
                         <div class="input-group input-group-sm">
                             <div class="input-group-prepend">
@@ -612,6 +648,23 @@ $advertisers = $q->fetchAll();
                                 </option>
                                 <?php foreach ($buscaProdutos as $buscaProduto): ?>
                                     <option value="<?= $buscaProduto ?>" <?= $buscaProduto === $prod ? 'selected' : '' ?>><?= $buscaProduto ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="select_servico" style="display: <?= $cat == 'service' ? 'block' : 'none' ?>;">
+                        <label for="serv">Tipo de serviço desejado</label>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text bg-white">
+                                    <i class="fa fa-briefcase"></i>
+                                </span>
+                            </div>
+                            <select name="serv" id="serv" class="form-control">
+                                <option value="" <?= strlen($serv ?? '') == 0 ? 'selected' : '' ?>>Todos
+                                </option>
+                                <?php foreach ($buscaServicos as $buscaServico): ?>
+                                    <option value="<?= $buscaServico ?>" <?= $buscaServico === $serv ? 'selected' : '' ?>><?= $buscaServico ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -637,7 +690,7 @@ $advertisers = $q->fetchAll();
                 <div class="col">
                     <div class="row">
                         <div class="col">
-                            <label for="lc">Cidade</label>
+                            <label for="city_name">Cidade</label>
                             <div class="input-group input-group-sm">
                                 <div class="input-group-prepend">
                                 <span class="input-group-text bg-white d-none d-md-block">
@@ -813,7 +866,7 @@ $advertisers = $q->fetchAll();
                         <div class="pagination" style="margin-top: 0 !important;">
 
                             <?php if ($page > 1): ?>
-                                <a href="<?= $url ?>&p=<?= $page - 1 ?>" style="margin-right:10px;">Anterior</a>
+                                <a href="<?= $url ?>&p=<?= $page - 1 ?>" style="margin-right: 10px;">Anterior</a>
                             <?php endif; ?>
 
                             <?php if ($minPage > 1) {
@@ -821,13 +874,13 @@ $advertisers = $q->fetchAll();
                             } ?>
 
                             <?php for ($i = $minPage; $i < $page; $i++): ?>
-                                <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right:10px;"><?= $i ?></a>
+                                <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right: 10px;"><?= $i ?></a>
                             <?php endfor; ?>
 
                             <a role="button" style="margin-right:10px;"><?= $page ?></a>
 
                             <?php for ($i = $page + 1; $i <= $maxPage; $i++): ?>
-                                <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right:10px;"><?= $i ?></a>
+                                <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right: 10px;"><?= $i ?></a>
                             <?php endfor; ?>
 
                             <?php if ($maxPage < $totalPages) {
@@ -835,7 +888,7 @@ $advertisers = $q->fetchAll();
                             } ?>
 
                             <?php if ($page < $totalPages): ?>
-                                <a href="<?= $url ?>&p=<?= $page + 1 ?>" style="margin-right:10px;">Próxima</a>
+                                <a href="<?= $url ?>&p=<?= $page + 1 ?>" style="margin-right: 10px;">Próxima</a>
                             <?php endif; ?>
 
                         </div>
@@ -847,8 +900,8 @@ $advertisers = $q->fetchAll();
             <?php endif; ?>
         </div>
 
-        <div id="list_produtos_servicos" style="display: <?= $cat == 'product' ? 'block' : 'none' ?>;">
-            <h4 class="how_to_it_works_title">Fornecedores disponíveis</h4>
+        <div id="list_produtos" style="display: <?= $cat == 'product' ? 'block' : 'none' ?>;">
+            <h4 class="how_to_it_works_title">Fornecedores de produtos disponíveis</h4>
 
             <?php if ($availableProviders): ?>
                 <?php $indexesProviders = 0; ?>
@@ -951,7 +1004,7 @@ $advertisers = $q->fetchAll();
                         <div class="pagination" style="margin-top: 0 !important;">
 
                             <?php if ($page2 > 1): ?>
-                                <a href="<?= $url ?>&p=<?= $page2 - 1 ?>" style="margin-right:10px;">Anterior</a>
+                                <a href="<?= $url ?>&p=<?= $page2 - 1 ?>" style="margin-right: 10px;">Anterior</a>
                             <?php endif; ?>
 
                             <?php if ($minPage2 > 1) {
@@ -959,13 +1012,13 @@ $advertisers = $q->fetchAll();
                             } ?>
 
                             <?php for ($i = $minPage2; $i < $page2; $i++): ?>
-                                <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right:10px;"><?= $i ?></a>
+                                <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right: 10px;"><?= $i ?></a>
                             <?php endfor; ?>
 
-                            <a role="button" style="margin-right:10px;"><?= $page2 ?></a>
+                            <a role="button" style="margin-right: 10px;"><?= $page2 ?></a>
 
                             <?php for ($i = $page2 + 1; $i <= $maxPage2; $i++): ?>
-                                <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right:10px;"><?= $i ?></a>
+                                <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right: 10px;"><?= $i ?></a>
                             <?php endfor; ?>
 
                             <?php if ($maxPage2 < $totalPages2) {
@@ -973,7 +1026,7 @@ $advertisers = $q->fetchAll();
                             } ?>
 
                             <?php if ($page2 < $totalPages2): ?>
-                                <a href="<?= $url ?>&p=<?= $page2 + 1 ?>" style="margin-right:10px;">Próxima</a>
+                                <a href="<?= $url ?>&p=<?= $page2 + 1 ?>" style="margin-right: 10px;">Próxima</a>
                             <?php endif; ?>
 
                         </div>
@@ -981,7 +1034,145 @@ $advertisers = $q->fetchAll();
                 </div>
 
             <?php else: ?>
-                <h5 class="text-center">Nenhum fornecedor próximo a esta localidade.</h5>
+                <h5 class="text-center">Nenhum fornecedor de produtos próximo a esta localidade.</h5>
+            <?php endif; ?>
+        </div>
+
+        <div id="list_servicos" style="display: <?= $cat == 'service' ? 'block' : 'none' ?>;">
+            <h4 class="how_to_it_works_title">Fornecedores de serviços disponíveis</h4>
+
+            <?php if ($availableServices): ?>
+                <?php $indexesServices = 0; ?>
+                <?php foreach ($availableServices as $productId => $availableService): ?>
+                    <?php if ($indexesServices % 2 == 0): ?>
+                        <div class="row row-cols-1 row-cols-md-2">
+                    <?php endif; ?>
+                    <div class="col d-flex">
+                        <?php if (is_array($availableService)): ?>
+                            <div class="card flex-fill p-1 my-2 rounded card_provider" style="border-width: 5px;">
+                                <div class="card-header py-1 pr-1">
+                                    <div class="row align-items-center no-gutters">
+                                        <div class="col">
+                                            <h5 class="d-block d-md-none card-title mb-1"><?= $availableService['company'] ?></h5>
+                                            <h4 class="d-none d-md-block card-title mb-1"><?= $availableService['company'] ?></h4>
+                                        </div>
+                                        <div class="col-auto mx-1">
+                                            <button class="btn btn-outline-primary btn-sm"
+                                                    onclick="get_available_product_service(<?= $productId ?>)">
+                                                Produtos
+                                            </button>
+                                        </div>
+                                        <div class="col-auto">
+                                            <button class="btn btn-outline-primary btn-sm"
+                                                    data-toggle="tooltip" data-placement="bottom"
+                                                    title="Se deseja que o fornecedor te contate, acione este botão."
+                                                    onclick="send_email_to_supplier(<?= $productId ?>)">
+                                                Orçamento
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <!--<div class="col-12 col-md-3 my-2 text-center">
+                                            <img src="assets/uploads/<?php /*= $availableProvider['photo'] ?? 'no-photo.jpg' */ ?>"
+                                                 class="card-img rounded-circle border"
+                                                 alt="assets/uploads/no-photo.jpg"
+                                                 style="width: 100px; height: 100px; object-fit: cover; border-color: <?php /*= '#' . $color_front_end */ ?> !important;">
+                                        </div>-->
+                                        <div class="col">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <h5 class="card-title mb-0"
+                                                        style="color: <?= '#' . $color_front_end; ?>;"><u>Produtos
+                                                            e serviços</u></h5>
+                                                    <p class="mb-2"><?= $availableService['name'] ?></p>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <?php if ($availableService['company_url']): ?>
+                                                        <h5 class="card-title mb-0"
+                                                            style="color: <?= '#' . $color_front_end; ?>;">
+                                                            <u>Dados para contato</u>
+                                                        </h5>
+                                                        <p class="product_description mb-0">
+                                                            <strong>Site:</strong>
+                                                            <a href="<?= $availableService['company_url'] ?>"
+                                                               target="_blank"><?= $availableService['company_url'] ?></a>
+                                                        </p>
+                                                    <?php endif; ?>
+                                                    <?php if ($availableService['address']):
+                                                        $address = implode(', ', array_filter([$availableService['address'], $availableService['address_number']]));
+                                                        if ($availableService['complement']) {
+                                                            $address .= " ({$availableService['complement']})";
+                                                        }
+                                                        $availableService['address'] = implode(' - ', array_filter([
+                                                            $availableService['neighborhood'],
+                                                            $availableService['city_name'],
+                                                            $availableService['state_code']
+                                                        ]));
+                                                        ?>
+                                                        <p class="product_description mb-0">
+                                                            <strong>Endereço:</strong> <?= $address . '<br>' . $availableService['address'] ?>
+                                                            <?php if ($availableService['phone']): ?>
+                                                                <br>
+                                                                <strong>Telefone:</strong> <?= $availableService['phone'] ?>
+                                                            <?php endif; ?>
+                                                        </p>
+                                                    <?php endif; ?>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    <?php if ($indexesServices % 2 == 1): ?>
+                        </div>
+                    <?php endif; ?>
+                    <?php $indexesServices++; ?>
+                <?php endforeach; ?>
+
+                <br>
+
+                <div class="row">
+                    <div class="col text-right col-md-12">
+                        <div class="pagination" style="margin-top: 0 !important;">
+
+                            <?php if ($page3 > 1): ?>
+                                <a href="<?= $url ?>&p=<?= $page3 - 1 ?>" style="margin-right: 10px;">Anterior</a>
+                            <?php endif; ?>
+
+                            <?php if ($minPage3 > 1) {
+                                echo ' ... ';
+                            } ?>
+
+                            <?php for ($i = $minPage3; $i < $page3; $i++): ?>
+                                <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right: 10px;"><?= $i ?></a>
+                            <?php endfor; ?>
+
+                            <a role="button" style="margin-right: 10px;"><?= $page3 ?></a>
+
+                            <?php for ($i = $page3 + 1; $i <= $maxPage3; $i++): ?>
+                                <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right: 10px;"><?= $i ?></a>
+                            <?php endfor; ?>
+
+                            <?php if ($maxPage3 < $totalPages3) {
+                                echo ' ... ';
+                            } ?>
+
+                            <?php if ($page3 < $totalPages3): ?>
+                                <a href="<?= $url ?>&p=<?= $page3 + 1 ?>" style="margin-right: 10px;">Próxima</a>
+                            <?php endif; ?>
+
+                        </div>
+                    </div>
+                </div>
+
+            <?php else: ?>
+                <h5 class="text-center">Nenhum fornecedor de serviços próximo a esta localidade.</h5>
             <?php endif; ?>
         </div>
     </div>
@@ -1001,193 +1192,193 @@ $advertisers = $q->fetchAll();
             </div>
             <div class="modal-body">
                 <div class="d-none d-md-block">
-                        <div class="row">
-                            <div class="col">
-                                <div class="card h-100 mb-3 bg-transparent border-0 align-items-center">
-                                    <img src="assets/uploads/no-photo.jpg"
-                                         class="card-img rounded-circle border img-fluid"
-                                         alt="assets/uploads/no-photo.jpg"
-                                         style="width: 10rem; height: 10rem; object-fit: cover; border-color: #17435E !important;">
-                                </div>
+                    <div class="row">
+                        <div class="col">
+                            <div class="card h-100 mb-3 bg-transparent border-0 align-items-center">
+                                <img src="assets/uploads/no-photo.jpg"
+                                     class="card-img rounded-circle border img-fluid"
+                                     alt="assets/uploads/no-photo.jpg"
+                                     style="width: 10rem; height: 10rem; object-fit: cover; border-color: #17435E !important;">
                             </div>
                         </div>
-                        <ul class="nav nav-tabs" id="myTab" role="tablist">
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link active" id="nav_personal_data_tab" data-toggle="tab"
-                                        data-target="#nav_personal_data" type="button" role="tab"
-                                        aria-controls="nav_personal_data" aria-selected="true">Dados pessoais
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="nav_contact_tab" data-toggle="tab"
-                                        data-target="#nav_contact" type="button" role="tab" aria-controls="nav_contact"
-                                        aria-selected="true">Contato
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="nav_preferences_tab" data-toggle="tab"
-                                        data-target="#nav_preferences" type="button" role="tab"
-                                        aria-controls="nav_preferences"
-                                        aria-selected="false">Preferências
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="nav_specialties_tab" data-toggle="tab"
-                                        data-target="#nav_specialties" type="button" role="tab"
-                                        aria-controls="nav_specialties"
-                                        aria-selected="false">Especialidades
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="nav_restrictions_tab" data-toggle="tab"
-                                        data-target="#nav_restrictions" type="button" role="tab"
-                                        aria-controls="nav_restrictions" aria-selected="false">Restrições
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="nav_experiences_tab" data-toggle="tab"
-                                        data-target="#nav_experiences" type="button" role="tab"
-                                        aria-controls="nav_experiences"
-                                        aria-selected="false">Vivências
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="nav_training_tab" data-toggle="tab"
-                                        data-target="#nav_training"
-                                        type="button" role="tab" aria-controls="nav_training" aria-selected="false">
-                                    Formação
-                                </button>
-                            </li>
-                        </ul>
-                        <div class="tab-content" id="myTabContent">
-                            <div class="tab-pane fade show active" id="nav_personal_data" role="tabpanel"
-                                 aria-labelledby="nav_personal_data_tab">
-                                <div class="card mb-3">
-                                    <div class="card-body">
+                    </div>
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="nav_personal_data_tab" data-toggle="tab"
+                                    data-target="#nav_personal_data" type="button" role="tab"
+                                    aria-controls="nav_personal_data" aria-selected="true">Dados pessoais
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="nav_contact_tab" data-toggle="tab"
+                                    data-target="#nav_contact" type="button" role="tab" aria-controls="nav_contact"
+                                    aria-selected="true">Contato
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="nav_preferences_tab" data-toggle="tab"
+                                    data-target="#nav_preferences" type="button" role="tab"
+                                    aria-controls="nav_preferences"
+                                    aria-selected="false">Preferências
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="nav_specialties_tab" data-toggle="tab"
+                                    data-target="#nav_specialties" type="button" role="tab"
+                                    aria-controls="nav_specialties"
+                                    aria-selected="false">Especialidades
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="nav_restrictions_tab" data-toggle="tab"
+                                    data-target="#nav_restrictions" type="button" role="tab"
+                                    aria-controls="nav_restrictions" aria-selected="false">Restrições
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="nav_experiences_tab" data-toggle="tab"
+                                    data-target="#nav_experiences" type="button" role="tab"
+                                    aria-controls="nav_experiences"
+                                    aria-selected="false">Vivências
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="nav_training_tab" data-toggle="tab"
+                                    data-target="#nav_training"
+                                    type="button" role="tab" aria-controls="nav_training" aria-selected="false">
+                                Formação
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="myTabContent">
+                        <div class="tab-pane fade show active" id="nav_personal_data" role="tabpanel"
+                             aria-labelledby="nav_personal_data_tab">
+                            <div class="card mb-3">
+                                <div class="card-body">
                                         <span class="card-text"
                                               style="word-break: break-all;">Registro profissional: <span
                                                     id="profile_professional_registration"
                                                     class="profile_input"></span>
                                         </span>
-                                        <br>
-                                        <span class="card-text"
-                                              style="word-break: break-all;">Órgão regulamentador: <span
-                                                    id="profile_regulatory_body"
-                                                    class="profile_input"></span>
+                                    <br>
+                                    <span class="card-text"
+                                          style="word-break: break-all;">Órgão regulamentador: <span
+                                                id="profile_regulatory_body"
+                                                class="profile_input"></span>
                                         </span>
-                                        <br>
-                                        <span class="card-text" style="word-break: break-all;">Estado: <span
-                                                    id="profile_state"
-                                                    class="profile_input"></span>
+                                    <br>
+                                    <span class="card-text" style="word-break: break-all;">Estado: <span
+                                                id="profile_state"
+                                                class="profile_input"></span>
                                         </span>
-                                        <br>
-                                        <span class="card-text" style="word-break: break-all;">Cidade: <span
-                                                    id="profile_city"
-                                                    class="profile_input"></span>
+                                    <br>
+                                    <span class="card-text" style="word-break: break-all;">Cidade: <span
+                                                id="profile_city"
+                                                class="profile_input"></span>
                                         </span>
-                                        <br>
-                                        <span class="card-text" style="word-break: break-all;">Bairro: <span
-                                                    id="profile_neighborhood"
-                                                    class="profile_input"></span>
+                                    <br>
+                                    <span class="card-text" style="word-break: break-all;">Bairro: <span
+                                                id="profile_neighborhood"
+                                                class="profile_input"></span>
                                         </span>
-                                        <br>
-                                        <span class="card-text" style="word-break: break-all;">CEP: <span
-                                                    id="profile_zip_code"
-                                                    class="profile_input"></span>
+                                    <br>
+                                    <span class="card-text" style="word-break: break-all;">CEP: <span
+                                                id="profile_zip_code"
+                                                class="profile_input"></span>
                                         </span>
-                                        <br>
-                                        <span class="card-text" style="word-break: break-all;">ID: <span
-                                                    id="profile_id" class="profile_input"></span>
+                                    <br>
+                                    <span class="card-text" style="word-break: break-all;">ID: <span
+                                                id="profile_id" class="profile_input"></span>
                                         </span>
-                                    </div>
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="nav_contact" role="tabpanel"
-                                 aria-labelledby="nav_contact_tab">
-                                <div class="card mb-3">
-                                    <div class="card-body">
+                        </div>
+                        <div class="tab-pane fade" id="nav_contact" role="tabpanel"
+                             aria-labelledby="nav_contact_tab">
+                            <div class="card mb-3">
+                                <div class="card-body">
                                 <span class="card-text" style="word-break: break-all;">Telefone (WhatsApp): <span
                                             id="profile_phone_2"
                                             class="profile_input"></span>
                                 </span>
-                                        <br>
-                                        <span class="card-text" style="word-break: break-all;">E-mail: <span
-                                                    id="profile_email_2"
-                                                    class="profile_input"></span>
+                                    <br>
+                                    <span class="card-text" style="word-break: break-all;">E-mail: <span
+                                                id="profile_email_2"
+                                                class="profile_input"></span>
                                 </span>
-                                    </div>
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="nav_preferences" role="tabpanel"
-                                 aria-labelledby="nav_preferences_tab">
-                                <div class="card mb-3">
-                                    <div class="card-body">
-                                        <div class="row form-group">
-                                            <div class="col-12"> Homem</div>
-                                            <div class="col-12"><i class="fa fa-check text-success"></i> Mulher</div>
-                                            <div class="col-12"><i class="fa fa-check text-success"></i> Adulto</div>
-                                            <div class="col-12"> Criança</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="tab-pane fade" id="nav_specialties" role="tabpanel"
-                                 aria-labelledby="nav_specialties_tab">
-                                <div class="card mb-3">
-                                    <div class="card-body">
-                                        <div class="list-group list-group-flush profile_input" id="profile_services">
-                                            <div class="list-group-item">
-                                                <div class="d-flex w-100 justify-content-between"
-                                                     style="word-break: break-all;">
-                                                    <h6>Serviço 1</h6>
-                                                </div>
-                                            </div>
-                                            <div class="list-group-item">
-                                                <div class="d-flex w-100 justify-content-between"
-                                                     style="word-break: break-all;">
-                                                    <h6>Serviço 2</h6>
-                                                </div>
-                                            </div>
-                                            <div class="list-group-item">
-                                                <div class="d-flex w-100 justify-content-between"
-                                                     style="word-break: break-all;">
-                                                    <h6>Serviço 3</h6>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="tab-pane fade" id="nav_restrictions" role="tabpanel"
-                                 aria-labelledby="nav_restrictions_tab">
-                                <div class="card mb-3">
-                                    <div class="card-body">
-                                        <p class="card-text profile_input" id="profile_restrictions">Lorem ipsum dolor
-                                            sit amet, consectetur adipiscing elit. Praesent fringilla, mauris non
-                                            hendrerit efficitur, leo justo tincidunt elit, vel vehicula risus leo at
-                                            ipsum.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="tab-pane fade" id="nav_experiences" role="tabpanel"
-                                 aria-labelledby="nav_experiences_tab">
-                                <div class="card mb-3">
-                                    <div class="card-body">
-                                        <p class="card-text profile_input" id="profile_experiences">Nossos entes idosos
-                                            merecem toda nossa atenção, carinho, cuidado e atenção.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="tab-pane fade" id="nav_training" role="tabpanel"
-                                 aria-labelledby="nav_training_tab">
-                                <div class="card mb-3">
-                                    <div class="card-body">
-                                        <p class="card-text profile_input" id="profile_courses">Nossos entes idosos
-                                            merecem toda nossa atenção, carinho, cuidado e atenção.</p>
+                        </div>
+                        <div class="tab-pane fade" id="nav_preferences" role="tabpanel"
+                             aria-labelledby="nav_preferences_tab">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <div class="row form-group">
+                                        <div class="col-12"> Homem</div>
+                                        <div class="col-12"><i class="fa fa-check text-success"></i> Mulher</div>
+                                        <div class="col-12"><i class="fa fa-check text-success"></i> Adulto</div>
+                                        <div class="col-12"> Criança</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                        <div class="tab-pane fade" id="nav_specialties" role="tabpanel"
+                             aria-labelledby="nav_specialties_tab">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <div class="list-group list-group-flush profile_input" id="profile_services">
+                                        <div class="list-group-item">
+                                            <div class="d-flex w-100 justify-content-between"
+                                                 style="word-break: break-all;">
+                                                <h6>Serviço 1</h6>
+                                            </div>
+                                        </div>
+                                        <div class="list-group-item">
+                                            <div class="d-flex w-100 justify-content-between"
+                                                 style="word-break: break-all;">
+                                                <h6>Serviço 2</h6>
+                                            </div>
+                                        </div>
+                                        <div class="list-group-item">
+                                            <div class="d-flex w-100 justify-content-between"
+                                                 style="word-break: break-all;">
+                                                <h6>Serviço 3</h6>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="nav_restrictions" role="tabpanel"
+                             aria-labelledby="nav_restrictions_tab">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <p class="card-text profile_input" id="profile_restrictions">Lorem ipsum dolor
+                                        sit amet, consectetur adipiscing elit. Praesent fringilla, mauris non
+                                        hendrerit efficitur, leo justo tincidunt elit, vel vehicula risus leo at
+                                        ipsum.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="nav_experiences" role="tabpanel"
+                             aria-labelledby="nav_experiences_tab">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <p class="card-text profile_input" id="profile_experiences">Nossos entes idosos
+                                        merecem toda nossa atenção, carinho, cuidado e atenção.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="nav_training" role="tabpanel"
+                             aria-labelledby="nav_training_tab">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <p class="card-text profile_input" id="profile_courses">Nossos entes idosos
+                                        merecem toda nossa atenção, carinho, cuidado e atenção.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="d-block d-md-none">
@@ -1207,38 +1398,38 @@ $advertisers = $q->fetchAll();
                                         <div class="card-body">
                                             <h5 class="card-title">Dados pessoais</h5>
                                             <span class="card-text" style="word-break: break-all;">Registro profissional: <span
-                                                    id="profile_professional_registration_2"
-                                                    class="profile_input"></span>
+                                                        id="profile_professional_registration_2"
+                                                        class="profile_input"></span>
                                             </span>
                                             <br>
                                             <span class="card-text" style="word-break: break-all;">Órgão regulamentador: <span
-                                                    id="profile_regulatory_body_2"
-                                                    class="profile_input"></span>
+                                                        id="profile_regulatory_body_2"
+                                                        class="profile_input"></span>
                                             </span>
                                             <br>
                                             <span class="card-text" style="word-break: break-all;">Estado: <span
-                                                    id="profile_state_2"
-                                                    class="profile_input"></span>
+                                                        id="profile_state_2"
+                                                        class="profile_input"></span>
                                             </span>
                                             <br>
                                             <span class="card-text" style="word-break: break-all;">Cidade: <span
-                                                    id="profile_city_2"
-                                                    class="profile_input"></span>
+                                                        id="profile_city_2"
+                                                        class="profile_input"></span>
                                             </span>
                                             <br>
                                             <span class="card-text" style="word-break: break-all;">Bairro: <span
-                                                    id="profile_neighborhood_2"
-                                                    class="profile_input"></span>
+                                                        id="profile_neighborhood_2"
+                                                        class="profile_input"></span>
                                             </span>
                                             <br>
                                             <span class="card-text" style="word-break: break-all;">CEP: <span
-                                                    id="profile_zip_code_2"
-                                                    class="profile_input"></span>
+                                                        id="profile_zip_code_2"
+                                                        class="profile_input"></span>
                                             </span>
                                             <br>
                                             <span class="card-text" style="word-break: break-all;">ID: <span
-                                                    id="profile_id_2"
-                                                    class="profile_input"></span>
+                                                        id="profile_id_2"
+                                                        class="profile_input"></span>
                                             </span>
                                         </div>
                                     </div>
@@ -1477,13 +1668,19 @@ $advertisers = $q->fetchAll();
 
     $('#search_professional').on('change', function () {
         $('#select_profissional, #list_profissionais').show();
-        $('#select_produto_servico, #list_produtos_servicos').hide();
+        $('#select_produto, #select_servico, #list_produtos, #list_servicos').hide();
         $('#busca_oportunidades').prop('action', '<?= BASE_URL . 'contratar-cuidador.php'; ?>');
     });
 
-    $('#search_product_service').on('change', function () {
-        $('#select_produto_servico, #list_produtos_servicos').show();
-        $('#select_profissional, #list_profissionais').hide();
+    $('#search_product').on('change', function () {
+        $('#select_produto, #list_produtos').show();
+        $('#select_profissional, #select_servico, #list_profissionais, #list_servicos').hide();
+        $('#busca_oportunidades').prop('action', '<?= BASE_URL . 'encontrar-produto-servico.php'; ?>');
+    });
+
+    $('#search_service').on('change', function () {
+        $('#select_servico, #list_servicos').show();
+        $('#select_profissional, #select_produto, #list_profissionais, #list_produtos').hide();
         $('#busca_oportunidades').prop('action', '<?= BASE_URL . 'encontrar-produto-servico.php'; ?>');
     });
 

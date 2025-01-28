@@ -1,6 +1,8 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
+
 // Getting the detailed data of a page from page slug
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
 $statement->execute(array(3));
@@ -20,11 +22,11 @@ if ($status == 'Inactive') {
 ?>
 
     <div class="banner-slider"
-         style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $banner; ?>)">
+         style="background-image: url(<?= BASE_URL; ?>assets/uploads/<?= $banner; ?>)">
         <div class="bg"></div>
         <div class="bannder-table">
             <div class="banner-text">
-                <h1><?php echo $page_name; ?></h1>
+                <h1><?= $page_name; ?></h1>
             </div>
         </div>
     </div>
@@ -45,7 +47,7 @@ if ($status == 'Inactive') {
                         $i++;
                         ?>
                         <div class="accordion-item">
-                            <h3><?php echo $row['faq_category_name']; ?></h3>
+                            <h3><?= $row['faq_category_name']; ?></h3>
                             <dl class="faq-accordion">
 
                                 <?php
@@ -57,9 +59,9 @@ if ($status == 'Inactive') {
                                     ?>
                                     <dt class="<?php if ($j == 1) {
                                         echo 'open';
-                                    } ?>"><?php echo $row1['faq_title']; ?></dt>
+                                    } ?>"><?= $row1['faq_title']; ?></dt>
                                     <dd>
-                                        <?php echo $row1['faq_content']; ?>
+                                        <?= $row1['faq_content']; ?>
                                     </dd>
                                     <?php
                                 }

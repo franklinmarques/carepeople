@@ -409,14 +409,20 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                                     <option value="Admin" <?= $user['role'] == 'Admin' ? 'selected' : '' ?>>
                                                         Admin
                                                     </option>
-                                                    <option value="Company" <?= $user['role'] == 'Company' ? 'selected' : '' ?>>
-                                                        Company
+                                                    <option value="Affiliate" <?= $user['role'] == 'Affiliate' ? 'selected' : '' ?>>
+                                                        Affiliate
                                                     </option>
                                                     <option value="Contractor" <?= $user['role'] == 'Contractor' ? 'selected' : '' ?>>
                                                         Contractor
                                                     </option>
                                                     <option value="Professional" <?= $user['role'] == 'Professional' ? 'selected' : '' ?>>
                                                         Professional
+                                                    </option>
+                                                    <option value="Product Company" <?= $user['role'] == 'Product Company' ? 'selected' : '' ?>>
+                                                        Product Company
+                                                    </option>
+                                                    <option value="Service Company" <?= $user['role'] == 'Service Company' ? 'selected' : '' ?>>
+                                                        Service Company
                                                     </option>
                                                 </select>
                                             </div>

@@ -200,7 +200,7 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 ?>
 
-<link rel="stylesheet" href="<?php echo BASE_URL; ?>css/typeaheadjs.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>css/typeaheadjs.css">
 
 <!--<video autoplay loop class="background-video">-->
 <!--    <source src="--><?php //= BASE_URL ?><!--assets/uploads/Video-Cuidador.mp4" type="video/mp4">-->
@@ -236,8 +236,8 @@ $cities = array_column($result, 'city_name', 'city_name');
     }
 
     #letter_offer label.btn-primary {
-        background-color: <?php echo '#' . $color_front_end; ?>;
-        border-color: <?php echo '#' . $color_front_end; ?>;
+        background-color: <?= '#' . $color_front_end ?>;
+        border-color: <?= '#' . $color_front_end ?>;
     }
 
     #carousel-index img {
@@ -269,8 +269,8 @@ $cities = array_column($result, 'city_name', 'city_name');
     .job-company .card .card-header,
     .btn_check_offer {
         padding: .5rem 1.25rem;
-        background-color: <?php echo '#' . $color_front_end; ?> !important;
-        border-color: <?php echo '#' . $color_front_end; ?>;
+        background-color: <?= '#' . $color_front_end ?> !important;
+        border-color: <?= '#' . $color_front_end ?>;
     }
 
     /*.card button.btn-info,
@@ -287,7 +287,7 @@ $cities = array_column($result, 'city_name', 'city_name');
     }
 
     #modal_offer .modal-content .modal-header {
-        background-color: <?php echo '#' . $color_front_end; ?>;
+        background-color: <?= '#' . $color_front_end ?>;
         color: #ffffff;
         border-radius: 0;
         padding: 0.5rem 1rem;
@@ -295,12 +295,12 @@ $cities = array_column($result, 'city_name', 'city_name');
 
     #modal_offer .modal-body h4,
     #modal_offer .modal-body h5 {
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end ?>;
     }
 
     #addon_search_offer {
-        background-color: <?php echo '#' . $color_front_end; ?>;
-        border-color: <?php echo '#' . $color_front_end; ?>;
+        background-color: <?= '#' . $color_front_end ?>;
+        border-color: <?= '#' . $color_front_end ?>;
     }
 
     /*.service-item p {
@@ -326,11 +326,11 @@ $cities = array_column($result, 'city_name', 'city_name');
     #menu-box .btn:hover,
     #menu-box .dropdown-menu > li:hover {
         background: #fff !important;
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end ?>;
     }
 
     #menu-box .btn-primary {
-        background: <?php echo '#' . $color_front_end; ?> !important;
+        background: <?= '#' . $color_front_end ?> !important;
     }
 
     #menu-box a.btn {
@@ -341,8 +341,8 @@ $cities = array_column($result, 'city_name', 'city_name');
     #btn_vagas,
     #btn_funcao {
         background-color: #fff;
-        color: <?php echo '#' . $color_front_end; ?>;
-        border-color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end ?>;
+        border-color: <?= '#' . $color_front_end ?>;
         border-radius: 8px;
         font-weight: bold;
     }
@@ -353,7 +353,7 @@ $cities = array_column($result, 'city_name', 'city_name');
     }
 
     #menu-box .dropdown-menu {
-        background: <?php echo '#' . $color_front_end; ?>
+        background: <?= '#' . $color_front_end ?>
     }
 
     #menu-box .dropdown-menu > li > a {
@@ -361,7 +361,7 @@ $cities = array_column($result, 'city_name', 'city_name');
     }
 
     #menu-box .dropdown-menu > li:hover > a {
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end ?>;
     }
 
     .card .card-body p.small {
@@ -390,20 +390,20 @@ $cities = array_column($result, 'city_name', 'city_name');
     .card .card-title h4,
     .card .card-title h6,
     .card h5.text-left {
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end ?>;
         font-weight: bold;
     }
 
     .carousel-control-prev-icon {
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23<?php echo $color_front_end; ?>' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath d='M5.25 0l-4 4 4 4 1.5-1.5L4.25 4l2.5-2.5L5.25 0z'/%3e%3c/svg%3e");
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23<?= $color_front_end ?>' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath d='M5.25 0l-4 4 4 4 1.5-1.5L4.25 4l2.5-2.5L5.25 0z'/%3e%3c/svg%3e");
     }
 
     .carousel-control-next-icon {
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23<?php echo $color_front_end; ?>' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath d='M2.75 0l-1.5 1.5L3.75 4l-2.5 2.5L2.75 8l4-4-4-4z'/%3e%3c/svg%3e");
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23<?= $color_front_end ?>' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath d='M2.75 0l-1.5 1.5L3.75 4l-2.5 2.5L2.75 8l4-4-4-4z'/%3e%3c/svg%3e");
     }
 
     .carousel-indicators li {
-        background-color: <?php echo '#' . $color_front_end; ?>;
+        background-color: <?= '#' . $color_front_end ?>;
         border: 1px solid rgba(255, 255, 255, 0.5);
     }
 
@@ -596,7 +596,7 @@ $cities = array_column($result, 'city_name', 'city_name');
     .slider-area .container .slider-text h1 {
         color: #ff0;
         font-weight: bold;
-        text-shadow: 0 1px 2px<?php echo '#' . $color_front_end; ?>;
+        text-shadow: 0 1px 2px<?= '#' . $color_front_end ?>;
     }
 
     .slider-area .container .btn {
@@ -619,14 +619,14 @@ $cities = array_column($result, 'city_name', 'city_name');
 
     .slider-area .container .btn-primary {
         color: #fff;
-        background-color: <?php echo '#' . $color_front_end; ?>;
-        border-color: <?php echo '#' . $color_front_end; ?>;
+        background-color: <?= '#' . $color_front_end ?>;
+        border-color: <?= '#' . $color_front_end ?>;
     }
 
     .slider-area .container .btn-outline-primary {
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end ?>;
         background-color: #fff;
-        border-color: <?php echo '#' . $color_front_end; ?>;
+        border-color: <?= '#' . $color_front_end ?>;
     }
 
     #geolocalization_menu {
@@ -674,7 +674,7 @@ $cities = array_column($result, 'city_name', 'city_name');
         padding: 0;
         text-indent: -9999px;
         /*background: #fff url(https://cdn4.iconfinder.com/data/icons/wirecons-free-vector-icons/32/menu-alt-512.png) 50% 50%/25px 25px no-repeat;*!*/
-        background: #fff url(<?php echo BASE_URL . 'assets/uploads/target.png'; ?>) 50% 50%/25px 25px no-repeat;
+        background: #fff url(<?= BASE_URL . 'assets/uploads/target.png' ?>) 50% 50%/25px 25px no-repeat;
     }
 
     /* hide inputs */
@@ -707,7 +707,8 @@ $cities = array_column($result, 'city_name', 'city_name');
         font-weight: bold;
         /* text-shadow: 1px 1px 1px
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                      ; */
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                       ; */
         font-size: 1.3rem;
     }
 
@@ -717,7 +718,8 @@ $cities = array_column($result, 'city_name', 'city_name');
         font-weight: bold;
         /* text-shadow: 1px 1px 1px
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                      ; */
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                       ; */
         font-size: 1.2rem;
     }
 
@@ -883,7 +885,7 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
         /*font-style: italic;*/
         font-weight: bold;
         /*font-size: 1.7rem !important;*/
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end ?>;
     }
 
     .contact-area {
@@ -908,13 +910,14 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
     #search_opportunities h3,
     #search_opportunities h4 {
         font-weight: bold;
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end ?>;
     }
 
     #search_opportunities label {
         margin-bottom: 0;
         /* color:
-    <?php echo '#' . $color_front_end; ?>                                                                                                                                      ; */
+
+    <?= '#' . $color_front_end ?>                                                                                                                                       ; */
     }
 
 
@@ -1048,14 +1051,14 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
 
     .slider-area .container .btn-primary {
         color: #fff;
-        background-color: <?php echo '#' . $color_front_end; ?>;
-        border-color: <?php echo '#' . $color_front_end; ?>;
+        background-color: <?= '#' . $color_front_end ?>;
+        border-color: <?= '#' . $color_front_end ?>;
     }
 
     .slider-area .container .btn-outline-primary {
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end ?>;
         background-color: #fff;
-        border-color: <?php echo '#' . $color_front_end; ?>;
+        border-color: <?= '#' . $color_front_end ?>;
     }
 
     .nav-tabs {
@@ -1272,13 +1275,15 @@ $advertisers = $q->fetchAll();
 $cat = $_REQUEST['cat'] ?? 'professionals';
 $category = ucfirst(substr($cat, 0, -1));
 $q = $pdo->prepare("
-                        SELECT * 
-                        FROM tbl_service
-                        WHERE category = '$category'
-                        ORDER BY id ASC
+                        SELECT a.* 
+                        FROM tbl_service a
+                        LEFT JOIN tbl_professional_services b ON b.service_id = a.id
+                        LEFT JOIN tbl_user c ON c.id = b.user_id
+                        WHERE a.category = '$category'  AND (c.city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0 OR c.city_id IS NULL)
+                        ORDER BY a.id ASC
                     ");
 $q->execute();
-$res = $q->fetchAll();
+$res1 = $q->fetchAll();
 $resTitle = array(
     '1' => 'Profissionais',
     '2' => 'Todos',
@@ -1289,7 +1294,7 @@ $q = $pdo->prepare("
                         SELECT a.*
                         FROM tbl_products a
                         LEFT JOIN tbl_user b ON b.id = a.company_user_id
-                        WHERE a.category = 'Product' AND (b.city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0)
+                        WHERE a.category = 'Product' AND (b.city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0 OR b.city_id IS NULL)
                         ORDER BY a.id ASC
                     ");
 $q->execute();
@@ -1298,7 +1303,7 @@ $q = $pdo->prepare("
                         SELECT a.*
                         FROM tbl_products a
                         LEFT JOIN tbl_user b ON b.id = a.company_user_id
-                        WHERE a.category = 'Service' AND (b.city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0)
+                        WHERE a.category = 'Service' AND (b.city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0 OR b.city_id IS NULL)
                         ORDER BY a.id ASC
                     ");
 $q->execute();
@@ -1324,9 +1329,9 @@ foreach ($submenuPrivacy as $k => $submenu) {
 ?>
 
 
-<?php if (empty($_SESSION['user']) || ($_SESSION['user']['role'] ?? null == 'Contractor')  ): ?>
+<?php if (empty($_SESSION['user']) || ($_SESSION['user']['role'] ?? null == 'Contractor')): ?>
     <div class="pt-1 container">
-        <form id="search_opportunities" action="<?php echo BASE_URL . 'contratar-cuidador.php'; ?>"
+        <form id="search_opportunities" action="<?= BASE_URL . 'contratar-cuidador.php' ?>"
               method="get">
             <div class="row">
                 <div class="col-12 col-md-6 offset-md-3">
@@ -1348,7 +1353,8 @@ foreach ($submenuPrivacy as $k => $submenu) {
 
                             <div class="form-check">
                                 <label for="professional"></label>
-                                <input class="form-check-input category" type="radio" name="cat" id="professionals" value="professionals"<?= $cat == 'professionals' ? 'checked' : '' ?>>
+                                <input class="form-check-input category" type="radio" name="cat" id="professionals"
+                                       value="professionals"<?= $cat == 'professionals' ? 'checked' : '' ?>>
                             </div>
                         </div>
                         <div class="col-4 pb-3 col-md text-center">
@@ -1367,7 +1373,8 @@ foreach ($submenuPrivacy as $k => $submenu) {
 
                             <div class="form-check">
                                 <label for="products"></label>
-                                <input class="form-check-input category" type="radio" name="cat" id="products" value="products"<?= $cat == 'products' ? 'checked' : '' ?>>
+                                <input class="form-check-input category" type="radio" name="cat" id="products"
+                                       value="products"<?= $cat == 'products' ? 'checked' : '' ?>>
                             </div>
                         </div>
                         <div class="col-4 pb-3 col-md text-center">
@@ -1386,7 +1393,8 @@ foreach ($submenuPrivacy as $k => $submenu) {
 
                             <div class="form-check">
                                 <label for="services"></label>
-                                <input class="form-check-input category" type="radio" name="cat" id="services" value="services"<?= $cat == 'services' ? ' checked' : '' ?>>
+                                <input class="form-check-input category" type="radio" name="cat" id="services"
+                                       value="services"<?= $cat == 'services' ? ' checked' : '' ?>>
                             </div>
                         </div>
                     </div>
@@ -1397,16 +1405,16 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 <div class="col-auto pb-3 col-md text-center">
 
                     <h4>Sou cliente, quero</h4>
-                    <?php /*if (isset($_SESSION['user'])): */?>
-                        <a href="<?php /*= BASE_URL . 'contratar-cuidador.php?cat=professional'; */?>"
+                    <?php /*if (isset($_SESSION['user'])): */ ?>
+                        <a href="<?php /*= BASE_URL . 'contratar-cuidador.php?cat=professional'; */ ?>"
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                             Contratar profissionais
                         </a>
-                        <a href="<?php /*= BASE_URL . 'contratar-cuidador.php?cat=product'; */?>"
+                        <a href="<?php /*= BASE_URL . 'contratar-cuidador.php?cat=product'; */ ?>"
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                             Comprar produtos
                         </a>
-                    <?php /*else: */?>
+                    <?php /*else: */ ?>
                         <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
                            data-redirect="contratar-cuidador.php?cat=professional" style="cursor: pointer;"
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
@@ -1417,20 +1425,20 @@ foreach ($submenuPrivacy as $k => $submenu) {
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                             Comprar produtos
                         </a>
-                    <?php /*endif; */?>
+                    <?php /*endif; */ ?>
                 </div>
                 <div class="col-auto col-md text-center">
                     <h4>Sou anunciante, quero divulgar</h4>
-                    <?php /*if (isset($_SESSION['user'])): */?>
-                        <a href="<?php /*= BASE_URL . 'quero-ser-cuidador.php?cat=profile'; */?>"
+                    <?php /*if (isset($_SESSION['user'])): */ ?>
+                        <a href="<?php /*= BASE_URL . 'quero-ser-cuidador.php?cat=profile'; */ ?>"
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                             Meus serviços
                         </a>
-                        <a href="<?php /*= BASE_URL . 'quero-ser-cuidador.php?cat=disclosure'; */?>"
+                        <a href="<?php /*= BASE_URL . 'quero-ser-cuidador.php?cat=disclosure'; */ ?>"
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                             Meus produtos
                         </a>
-                    <?php /*else: */?>
+                    <?php /*else: */ ?>
                         <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
                            data-redirect="quero-ser-cuidador.php?cat=profile" style="cursor: pointer;"
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
@@ -1441,7 +1449,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                             Meus produtos
                         </a>
-                    <?php /*endif; */?>
+                    <?php /*endif; */ ?>
                     <br>
                     <br>
                 </div>
@@ -1479,12 +1487,12 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 <div class="col-md-12 text-center text-nowrap mb-3">
                     <div class="form-check form-check-inline">
                         <input class="form-check-input category" type="radio" name="cat" id="services"
-                               value="services"<?php /*= $cat == 'services' ? ' checked' : '' */?>>
+                               value="services"<?php /*= $cat == 'services' ? ' checked' : '' */ ?>>
                         <label class="form-check-label" for="services"><strong>PROFISSIONAIS</strong>&emsp;</label>
                     </div>
                     <div class="form-check form-check-inline">
                         <input class="form-check-input category" type="radio" name="cat" id="products"
-                               value="products"<?php /*= $cat == 'products' ? 'checked' : '' */?>>
+                               value="products"<?php /*= $cat == 'products' ? 'checked' : '' */ ?>>
                         <label class="form-check-label" for="products"><strong>PRODUTOS</strong>&nbsp;</label>
                     </div>
                 </div>
@@ -1494,7 +1502,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 <div class="row">
                     <div class="col-md-12">
                         <div class="headline">
-                            <h2><?php echo $what_we_do_title; ?></h2>
+                            <h2><?= $what_we_do_title ?></h2>
                             <div class="headline-icon"></div>
                         </div>
                     </div>
@@ -1503,7 +1511,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                     <?php
                     $link = 'role="button" data-toggle="modal" data-target="#modal_unauthorized"
                        data-redirect="contratar-cuidador.php?cat=professional" style="cursor: pointer;"';
-                    foreach ($res as $row) {
+                    foreach ($res1 as $row) {
                         if (isset($_SESSION['user'])) {
                             $link = 'href="' . BASE_URL . 'contratar-cuidador.php?cat=professional&prof=' . str_replace(' ', '+', $row['name']) . '"';
                         }
@@ -1515,9 +1523,9 @@ foreach ($submenuPrivacy as $k => $submenu) {
                                 <?php //echo $row['short_des']; ?><!--">-->
                                 <div class="service-item">
                                     <div class="icon"><img
-                                                src="<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>"
-                                                alt="<?php echo $row['name']; ?>"></div>
-                                    <div class="title"><h2><strong><?php echo $row['name']; ?></strong></h2></div>
+                                                src="<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>"
+                                                alt="<?= $row['name'] ?>"></div>
+                                    <div class="title"><h2><strong><?= $row['name'] ?></strong></h2></div>
                                     <!--                            <div class="desc"><p>-->
                                     <?php //echo $row['short_des']; ?><!--</p></div>-->
                                 </div>
@@ -1531,7 +1539,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 <div class="row">
                     <div class="col-md-12">
                         <div class="headline">
-                            <h2><?php echo $what_we_do_title_2; ?></h2>
+                            <h2><?= $what_we_do_title_2 ?></h2>
                             <div class="headline-icon"></div>
                         </div>
                     </div>
@@ -1543,7 +1551,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                             $rows = [];
                             foreach ($letter_indexes as $k => $letter):
                                 $rows[$k] = array_filter($res2, function ($item) use ($letter) {
-                                    $metaKeywords = explode(',', $item['meta_keyword']);
+                                    $metaKeywords = explode(',', $item['name']);
                                     $initials = array_map(function ($metaKeyword) {
                                         return strtoupper(substr(trim($metaKeyword), 0, 1));
                                     }, $metaKeywords);
@@ -1599,7 +1607,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 <div class="row">
                     <div class="col-md-12">
                         <div class="headline">
-                            <h2><?php echo $what_we_do_title_3; ?></h2>
+                            <h2><?= $what_we_do_title_3 ?></h2>
                             <div class="headline-icon"></div>
                         </div>
                     </div>
@@ -1611,7 +1619,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                             $rows = [];
                             foreach ($letter_indexes as $k => $letter):
                                 $rows[$k] = array_filter($res3, function ($item) use ($letter) {
-                                    $metaKeywords = explode(',', $item['meta_keyword']);
+                                    $metaKeywords = explode(',', $item['name']);
                                     $initials = array_map(function ($metaKeyword) {
                                         return strtoupper(substr(trim($metaKeyword), 0, 1));
                                     }, $metaKeywords);
@@ -1628,7 +1636,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                         </ul>
                         <div class="tab-content mt-2">
                             <?php
-                            $link = 'role="button" data-toggle="modal" data-target="#modal_unauthorized" data-redirect="contratar-cuidador.php?cat=product" style="cursor: pointer;"';
+                            $link = 'role="button" data-toggle="modal" data-target="#modal_unauthorized" data-redirect="contratar-cuidador.php?cat=service" style="cursor: pointer;"';
                             foreach ($letter_indexes as $k => $letter): ?>
                                 <div class="tab-pane<?= $k == 0 ? ' show active' : '' ?>" id="pills_service_<?= $k ?>"
                                      role="tabpanel" aria-labelledby="pills_service_<?= $k ?>_tab">
@@ -1640,7 +1648,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                                                     <?php if ($rows[$k]): ?>
                                                         <?php foreach ($rows[$k] as $row):
                                                             if (isset($_SESSION['user'])) {
-                                                                $link = 'href="' . BASE_URL . 'contratar-cuidador.php?cat=product&prod=' . str_replace(' ', '+', $row['name']) . '"';
+                                                                $link = 'href="' . BASE_URL . 'contratar-cuidador.php?cat=service&serv=' . str_replace(' ', '+', $row['name']) . '"';
                                                             }
                                                             ?>
                                                             <li class="list-group-item"
@@ -1727,7 +1735,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 <div class="row">
                     <div class="col">
                         <div class="headline">
-                            <h2><?php echo $job_by_category_title; ?></h2>
+                            <h2><?= $job_by_category_title ?></h2>
                             <div class="headline-icon"></div>
                         </div>
                     </div>
@@ -1761,10 +1769,10 @@ foreach ($submenuPrivacy as $k => $submenu) {
                     ?>
                     <div class="col">
                         <div class="item">
-                            <div class="icon"><i class="<?php echo $row['category_icon']; ?>"></i></div>
-                            <h3><?php echo $row['category_name']; ?></h3>
+                            <div class="icon"><i class="<?= $row['category_icon'] ?>"></i></div>
+                            <h3><?= $row['category_name'] ?></h3>
                             <div class="full"><a
-                                        href="<?php echo BASE_URL; ?>contratar-cuidador.php?kw=<?php echo $row['category_name']; ?>&lc=&ct=&cp="></a>
+                                        href="<?= BASE_URL ?>contratar-cuidador.php?kw=<?= $row['category_name'] ?>&lc=&ct=&cp="></a>
                             </div>
                         </div>
                     </div>
@@ -1800,14 +1808,14 @@ foreach ($submenuPrivacy as $k => $submenu) {
 
 <?php if ($testimonial_status == 'Show'): ?>
     <div class="testimonial-area"
-         style="background-image: url(<?php echo BASE_URL . 'assets/uploads/' . $testimonial_photo; ?>)">
+         style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $testimonial_photo ?>)">
         <div class="container">
             <div class="bg-2" style="background-color: #333;"></div>
             <div class="row">
 
                 <?php if ($testimonial_title != ''): ?>
                     <div class="headline headline-white">
-                        <h2><?php echo $testimonial_title; ?></h2>
+                        <h2><?= $testimonial_title ?></h2>
                         <div class="headline-icon"></div>
                     </div>
                 <?php endif; ?>
@@ -1821,13 +1829,13 @@ foreach ($submenuPrivacy as $k => $submenu) {
                         ?>
                         <div class="testimonial-item">
                             <div class="testimonial-photo"
-                                 style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>)"></div>
+                                 style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>)"></div>
                             <div class="testimonial-text">
-                                <h2><?php echo $row['name']; ?></h2>
-                                <h3><?php echo $row['designation'] . '(' . $row['company'] . ')'; ?></h3>
+                                <h2><?= $row['name'] ?></h2>
+                                <h3><?= $row['designation'] . '(' . $row['company'] . ')' ?></h3>
                                 <div class="testimonial-pra">
                                     <p>
-                                        <?php echo $row['comment']; ?>
+                                        <?= $row['comment'] ?>
                                     </p>
                                 </div>
                             </div>
@@ -1849,7 +1857,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
             <div class="row">
                 <div class="col">
                     <div class="headline">
-                        <h2><?php echo $latest_news_title; ?></h2>
+                        <h2><?= $latest_news_title ?></h2>
                         <div class="headline-icon"></div>
                     </div>
                 </div>
@@ -1884,24 +1892,24 @@ foreach ($submenuPrivacy as $k => $submenu) {
                     <div class="latest-item">
                         <?php if ($row['media_type'] === 'Video'): ?>
                             <div class="embed-responsive embed-responsive-4by3">
-                                <iframe class="embed-responsive-item" src="<?php echo $row['video_url']; ?>"
+                                <iframe class="embed-responsive-item" src="<?= $row['video_url'] ?>"
                                         allowfullscreen></iframe>
                             </div>
                         <?php elseif ($row['media_type'] === 'Image'): ?>
                             <div class="latest-photo"
-                                 style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>)"></div>
+                                 style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>)"></div>
                         <?php endif; ?>
                         <div class="latest-text">
-                            <h2><?php echo $row['news_title']; ?></h2>
+                            <h2><?= $row['news_title']; ?></h2>
                             <ul>
                                 <li>Categoria: <a
-                                            href="<?php echo BASE_URL . 'category.php?id=' . $row['category_id']; ?>"><?php echo $row['category_name']; ?></a>
+                                            href="<?= BASE_URL . 'category.php?id=' . $row['category_id']; ?>"><?= $row['category_name']; ?></a>
                                 </li>
-                                <li>Data: <?php echo str_replace('-', '/', $row['news_date']); ?></li>
+                                <li>Data: <?= str_replace('-', '/', $row['news_date']); ?></li>
                             </ul>
                             <div class="latest-pra">
-                                <?php echo substr($row['news_content'], 0, 120) . ' ...'; ?>
-                                <a href="<?php echo BASE_URL . 'news-single.php?id=' . $row['news_id']; ?>">Leia
+                                <?= substr($row['news_content'], 0, 120) . ' ...'; ?>
+                                <a href="<?= BASE_URL . 'news-single.php?id=' . $row['news_id']; ?>">Leia
                                     mais</a>
                             </div>
                         </div>
@@ -1922,7 +1930,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
             <div class="row">
                 <div class="col">
                     <div class="headline">
-                        <h2><?php echo $partner_title; ?></h2>
+                        <h2><?= $partner_title; ?></h2>
                         <div class="headline-icon"></div>
                     </div>
                 </div>
@@ -1946,12 +1954,12 @@ foreach ($submenuPrivacy as $k => $submenu) {
                             <div class="item">
                                 <div class="photo">
                                     <?php if ($row['url'] == ''): ?>
-                                        <img src="<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>"
-                                             alt="<?php echo $row['name']; ?>">
+                                        <img src="<?= BASE_URL; ?>assets/uploads/<?= $row['photo']; ?>"
+                                             alt="<?= $row['name']; ?>">
                                     <?php else: ?>
-                                        <a href="<?php echo $row['url']; ?>" target="_blank"><img
-                                                    src="<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>"
-                                                    alt="<?php echo $row['name']; ?>"></a>
+                                        <a href="<?= $row['url']; ?>" target="_blank"><img
+                                                    src="<?= BASE_URL; ?>assets/uploads/<?= $row['photo']; ?>"
+                                                    alt="<?= $row['name']; ?>"></a>
                                     <?php endif; ?>
 
                                 </div>
@@ -2073,27 +2081,27 @@ require_once('scripts_js.php');
     $('#hire_professionals, #publicize_my_profile').on('change', function () {
         $('#select_professional').show();
         $('#select_product').hide();
-        $('#search_opportunities').prop('action', '<?php echo BASE_URL . 'contratar-cuidador.php?cat=professional'; ?>');
+        $('#search_opportunities').prop('action', '<?= BASE_URL . 'contratar-cuidador.php?cat=professional'; ?>');
     });
 
     $('#buy_products').on('change', function () {
         $('#select_product').show();
         $('#select_professional').hide();
-        $('#search_opportunities').prop('action', '<?php echo BASE_URL . 'contratar-cuidador.php?cat=product'; ?>');
+        $('#search_opportunities').prop('action', '<?= BASE_URL . 'contratar-cuidador.php?cat=product'; ?>');
     });
 
     $('#publicize_my_profile').on('change', function () {
         $('#select_professional').show();
         $('#select_product').hide();
         //$('#search_opportunities').prop('action', '<?php //echo BASE_URL . 'contratar-cuidador.php?cat=profile'; ?>//');
-        $('#search_opportunities').prop('action', '<?php echo BASE_URL . 'quero-ser-cuidador.php?cat=profile'; ?>');
+        $('#search_opportunities').prop('action', '<?= BASE_URL . 'quero-ser-cuidador.php?cat=profile'; ?>');
     });
 
     $('#promote_my_products').on('change', function () {
         $('#select_product').show();
         $('#select_professional').hide();
         //$('#search_opportunities').prop('action', '<?php //echo BASE_URL . 'encontrar-produto-servico.php?cat=product'; ?>//');
-        $('#search_opportunities').prop('action', '<?php echo BASE_URL . 'quero-ser-cuidador.php?cat=disclosure'; ?>');
+        $('#search_opportunities').prop('action', '<?= BASE_URL . 'quero-ser-cuidador.php?cat=disclosure'; ?>');
     });
 
     $("#btn_vagas").click(function () {
@@ -2130,7 +2138,7 @@ require_once('scripts_js.php');
     function search_products() {
         const lt = $('.letter_offer:checked').val();
         $.ajax({
-            'url': '<?php echo BASE_URL . 'User.php/searchProducts'; ?>',
+            'url': '<?= BASE_URL . 'User.php/searchProducts'; ?>',
             'data': {
                 'cg': $('#category_offer').val(),
                 'lt': (lt === undefined ? null : lt)
@@ -2152,7 +2160,7 @@ require_once('scripts_js.php');
 
     function search_cities() {
         $.ajax({
-            'url': '<?php echo BASE_URL . 'User.php/searchCities'; ?>',
+            'url': '<?= BASE_URL . 'User.php/searchCities'; ?>',
             'data': {
                 'uf': $('#state_offer').val()
             },
@@ -2182,7 +2190,7 @@ require_once('scripts_js.php');
         }
 
         $.ajax({
-            'url': '<?php echo BASE_URL . 'User.php/checkOffer'; ?>',
+            'url': '<?= BASE_URL . 'User.php/checkOffer'; ?>',
             'data': {'id': id},
             'type': 'GET',
             'beforeSend': function () {

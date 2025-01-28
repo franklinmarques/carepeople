@@ -29,8 +29,8 @@ $result = $statement->fetchAll();
 $cities = array_column($result, 'city_name', 'city_id');
 
 $statement = $pdo->prepare("SELECT role FROM tbl_user 
-                                     WHERE (state_id=? OR CHAR_LENGTH('{$uf}') = 0) AND 
-                                           (city_id=? OR CHAR_LENGTH('{$lc}') = 0) 
+                                     WHERE (state_id=? OR CHAR_LENGTH('$uf') = 0) AND 
+                                           (city_id=? OR CHAR_LENGTH('$lc') = 0) 
                                      GROUP BY role ORDER BY role ASC");
 $statement->execute([$uf, $lc]);
 $result = $statement->fetchAll();

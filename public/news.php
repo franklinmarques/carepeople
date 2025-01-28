@@ -1,6 +1,7 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
 $statement->execute(array(4));
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
@@ -19,11 +20,11 @@ if ($status == 'Inactive') {
 ?>
 
     <div class="banner-slider"
-         style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $banner; ?>)">
+         style="background-image: url(<?= BASE_URL; ?>assets/uploads/<?= $banner; ?>)">
         <div class="bg"></div>
         <div class="bannder-table">
             <div class="banner-text">
-                <h1><?php echo $page_name; ?></h1>
+                <h1><?= $page_name; ?></h1>
             </div>
         </div>
     </div>
@@ -152,22 +153,22 @@ if ($status == 'Inactive') {
                         <div class="col-md-4 col-sm-6 col-xs-12 blog-item">
                             <div class="latest-item">
                                 <div class="latest-photo"
-                                     style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>)"></div>
+                                     style="background-image: url(<?= BASE_URL; ?>assets/uploads/<?= $row['photo']; ?>)"></div>
                                 <div class="latest-text">
                                     <h2>
-                                        <a href="<?php echo BASE_URL . 'news-single.php?id=' . $row['news_id']; ?>"><?php echo $row['news_title']; ?></a>
+                                        <a href="<?= BASE_URL . 'news-single.php?id=' . $row['news_id']; ?>"><?= $row['news_title']; ?></a>
                                     </h2>
                                     <ul>
                                         <li>Categoria: <a
-                                                    href="<?php echo BASE_URL . 'category.php?id=' . $row['category_id']; ?>"><?php echo $row['category_name']; ?></a>
+                                                    href="<?= BASE_URL . 'category.php?id=' . $row['category_id']; ?>"><?= $row['category_name']; ?></a>
                                         </li>
-                                        <li>Data: <?php echo $row['news_date']; ?></li>
+                                        <li>Data: <?= $row['news_date']; ?></li>
                                     </ul>
                                     <div class="latest-pra">
                                         <p>
-                                            <?php echo substr($row['news_content'], 0, 200) . ' ...'; ?>
+                                            <?= substr($row['news_content'], 0, 200) . ' ...'; ?>
                                         </p>
-                                        <a href="<?php echo BASE_URL . 'news-single.php?id=' . $row['news_id']; ?>">Leia
+                                        <a href="<?= BASE_URL . 'news-single.php?id=' . $row['news_id']; ?>">Leia
                                             mais</a>
                                     </div>
                                 </div>
@@ -180,7 +181,7 @@ if ($status == 'Inactive') {
 
                 <div class="col-md-12">
                     <?php if ($total): ?>
-                        <?php echo $pagination; ?>
+                        <?= $pagination; ?>
                     <?php endif; ?>
                 </div>
 

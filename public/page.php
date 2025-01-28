@@ -1,6 +1,7 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
 // Preventing the direct access of this page.
 if (!isset($_REQUEST['id'])) {
     header('location: index.php');
@@ -38,11 +39,11 @@ if ($status == 'Inactive') {
 
     <!--Banner Start-->
     <div class="banner-slider"
-         style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $banner; ?>)">
+         style="background-image: url(<?= BASE_URL; ?>assets/uploads/<?= $banner; ?>)">
         <div class="bg"></div>
         <div class="bannder-table">
             <div class="banner-text">
-                <h1><?php echo $page_name; ?></h1>
+                <h1><?= $page_name; ?></h1>
             </div>
         </div>
     </div>
@@ -55,7 +56,7 @@ if ($status == 'Inactive') {
             <div class="row">
                 <div class="col-md-12">
                     <div class="about-text">
-                        <?php echo $page_content; ?>
+                        <?= $page_content; ?>
                     </div>
                 </div>
             </div>
@@ -80,7 +81,7 @@ if ($status == 'Inactive') {
                         $i++;
                         ?>
                         <div class="accordion-item">
-                            <h3><?php echo $row['faq_category_name']; ?></h3>
+                            <h3><?= $row['faq_category_name']; ?></h3>
                             <dl class="faq-accordion">
 
                                 <?php
@@ -92,9 +93,9 @@ if ($status == 'Inactive') {
                                     ?>
                                     <dt class="<?php if ($j == 1) {
                                         echo 'open';
-                                    } ?>"><?php echo $row1['faq_title']; ?></dt>
+                                    } ?>"><?= $row1['faq_title']; ?></dt>
                                     <dd>
-                                        <?php echo $row1['faq_content']; ?>
+                                        <?= $row1['faq_content']; ?>
                                     </dd>
                                     <?php
                                 }
@@ -132,7 +133,7 @@ if ($status == 'Inactive') {
                         <div class="contact-text">
                             <i class="fa fa-map-marker"></i>
                             <h3>Endereço</h3>
-                            <p><?php echo $contact_address; ?></p>
+                            <p><?= $contact_address; ?></p>
                         </div>
                     </div>
                 </div>
@@ -141,7 +142,7 @@ if ($status == 'Inactive') {
                         <div class="contact-text">
                             <i class="fa fa-envelope-o"></i>
                             <h3>Telefone</h3>
-                            <p><?php echo $contact_phone; ?></p>
+                            <p><?= $contact_phone; ?></p>
                         </div>
                     </div>
                 </div>
@@ -150,7 +151,7 @@ if ($status == 'Inactive') {
                         <div class="contact-text">
                             <i class="fa fa-phone"></i>
                             <h3>E-mail</h3>
-                            <p><?php echo $contact_email; ?></p>
+                            <p><?= $contact_email; ?></p>
                         </div>
                     </div>
                 </div>
@@ -261,7 +262,7 @@ if ($status == 'Inactive') {
                     <h3 class="contact-head">Contact Form</h3>
                     <div class="contact-form">
 
-                        <form accept="<?php echo BASE_URL . URL_PAGE . $_REQUEST['id']; ?>" method="post">
+                        <form accept="<?= BASE_URL . $_REQUEST['id'] ?>" method="post">
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="">Nome completo</label>
@@ -295,7 +296,7 @@ if ($status == 'Inactive') {
                 <div class="col-md-6">
                     <h3 class="contact-head">Encontre-nos no mapa</h3>
                     <div class="map-area">
-                        <?php echo $contact_map_iframe; ?>
+                        <?= $contact_map_iframe; ?>
                     </div>
                 </div>
             </div>
@@ -431,22 +432,22 @@ if ($status == 'Inactive') {
                         <div class="col-md-4 col-sm-6 col-xs-12 blog-item">
                             <div class="latest-item">
                                 <div class="latest-photo"
-                                     style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>)"></div>
+                                     style="background-image: url(<?= BASE_URL; ?>assets/uploads/<?= $row['photo']; ?>)"></div>
                                 <div class="latest-text">
                                     <h2>
-                                        <a href="<?php echo BASE_URL . 'news.php?slug=' . $row['news_slug']; ?>"><?php echo $row['news_title']; ?></a>
+                                        <a href="<?= BASE_URL . 'news.php?slug=' . $row['news_slug']; ?>"><?= $row['news_title']; ?></a>
                                     </h2>
                                     <ul>
                                         <li>Categoria: <a
-                                                    href="<?php echo BASE_URL . 'category.php?slug=' . $row['category_slug']; ?>"><?php echo $row['category_name']; ?></a>
+                                                    href="<?= BASE_URL . 'category.php?slug=' . $row['category_slug']; ?>"><?= $row['category_name']; ?></a>
                                         </li>
-                                        <li>Data: <?php echo str_replace('-', '/', $row['news_date']); ?></li>
+                                        <li>Data: <?= str_replace('-', '/', $row['news_date']); ?></li>
                                     </ul>
                                     <div class="latest-pra">
                                         <p>
-                                            <?php echo substr($row['news_content'], 0, 200) . ' ...'; ?>
+                                            <?= substr($row['news_content'], 0, 200) . ' ...'; ?>
                                         </p>
-                                        <a href="<?php echo BASE_URL . 'news.php?slug=' . $row['news_slug']; ?>">Leia
+                                        <a href="<?= BASE_URL . 'news.php?slug=' . $row['news_slug']; ?>">Leia
                                             mais</a>
                                     </div>
                                 </div>
@@ -459,7 +460,7 @@ if ($status == 'Inactive') {
 
                 <div class="col-md-12">
                     <?php if ($total): ?>
-                        <?php echo $pagination; ?>
+                        <?= $pagination; ?>
                     <?php endif; ?>
                 </div>
 
@@ -482,13 +483,13 @@ if ($status == 'Inactive') {
                         ?>
                         <div class="testimonial-item">
                             <div class="testimonial-photo"
-                                 style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>)"></div>
+                                 style="background-image: url(<?= BASE_URL; ?>assets/uploads/<?= $row['photo']; ?>)"></div>
                             <div class="testimonial-text">
-                                <h2><?php echo $row['name']; ?></h2>
-                                <h3><?php echo $row['designation'] . '(' . $row['company'] . ')'; ?></h3>
+                                <h2><?= $row['name']; ?></h2>
+                                <h3><?= $row['designation'] . '(' . $row['company'] . ')'; ?></h3>
                                 <div class="testimonial-pra">
                                     <p>
-                                        <?php echo $row['comment']; ?>
+                                        <?= $row['comment']; ?>
                                     </p>
                                 </div>
                             </div>

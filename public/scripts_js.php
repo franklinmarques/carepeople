@@ -10,11 +10,9 @@ $menu_url = $statement->fetchAll(PDO::FETCH_ASSOC);
 $privateUrls = array_unique(array_filter(array_column($menu_url, 'menu')));
 
 $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
-//print_r($unauthorizedUrl);exit;
 ?>
 
 <!--Js-->
-<!-- <script src="<?php //echo BASE_URL; ?>js/jquery-2.2.4.min.js"></script> -->
 <script src="<?= BASE_URL ?>js/jquery-3.4.1.min.js"></script>
 <script src="<?= BASE_URL ?>js/jquery-ui.js"></script>
 <script src="<?= BASE_URL ?>js/popper.min.js"></script>
@@ -151,9 +149,6 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
         $('#form_register span.help-block').text('');
         $('#form_register')[0].reset();
         $('#modal_register [name="user_type"][value="Contractor"]').prop('checked', true).trigger('change');
-        // const button = event.relatedTarget;
-        // const redirect = button.getAttribute('data-redirect');
-        // $('#modal_register input[name="redirect"]').val(redirect);
     });
 
     $('#form_register_terms_and_conditions').on('change', function () {
@@ -170,7 +165,6 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
         $('#modal_welcome_new_user').modal('hide');
         // let role = btn.value;
         sessionStorage.setItem('carepeople_register', 'on');
-        //window.location.href = '<?php //= BASE_URL ?>//';
         switch (elem.dataset.role) {
             case 'Product Company':
             case 'Service Company':

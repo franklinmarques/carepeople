@@ -1,4 +1,5 @@
 <?php
+
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
@@ -25,16 +26,16 @@ foreach ($result as $row) {
 
 <?php if ($newsletter_status == 'Show'): ?>
     <div class="newsletter-area"
-         style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $newsletter_photo; ?>);">
+         style="background-image: url(<?= BASE_URL; ?>assets/uploads/<?= $newsletter_photo; ?>);">
         <div class="overlay"></div>
         <div class="container">
             <div class="row">
                 <div class="col">
                     <div class="newsletter-headline">
-                        <h2><?php echo $newsletter_title; ?></h2>
+                        <h2><?= $newsletter_title; ?></h2>
                         <?php if ($newsletter_text != ''): ?>
                             <p>
-                                <?php echo nl2br($newsletter_text); ?>
+                                <?= nl2br($newsletter_text); ?>
                             </p>
                         <?php endif; ?>
                     </div>
@@ -128,22 +129,22 @@ Este link estará ativo apenas por 24 horas.
                     <h2>Últimas Notícias</h2>
                     <ul class="fmain">
                         <?php
-/*                        $i = 0;
-                        $statement = $pdo->prepare("SELECT * FROM tbl_news ORDER BY news_id DESC");
-                        $statement->execute();
-                        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                        foreach ($result as $row) {
-                            $i++;
-                            if ($i > $total_recent_news_footer) {
-                                break;
-                            }
-                            */?>
+            /*                        $i = 0;
+                                    $statement = $pdo->prepare("SELECT * FROM tbl_news ORDER BY news_id DESC");
+                                    $statement->execute();
+                                    $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+                                    foreach ($result as $row) {
+                                        $i++;
+                                        if ($i > $total_recent_news_footer) {
+                                            break;
+                                        }
+                                        */ ?>
                             <li>
-                                <a href="<?php /*echo BASE_URL . 'news-single.php?id=' . $row['news_id']; */?>"><?php /*echo $row['news_title']; */?></a>
+                                <a href="<?php /*echo BASE_URL . 'news-single.php?id=' . $row['news_id']; */ ?>"><?php /*echo $row['news_title']; */ ?></a>
                             </li>
                             <?php
-/*                        }
-                        */?>
+            /*                        }
+                                    */ ?>
                     </ul>
                 </div>
             </div>-->
@@ -178,7 +179,7 @@ Este link estará ativo apenas por 24 horas.
                     <ul>
                         <!-- <li>Endereço: <?php //echo $contact_address; ?></li> -->
                         <!-- <li>Telefone: <?php //echo $contact_phone; ?></li> -->
-                        <li>E-mail: <?php echo $contact_email; ?></li>
+                        <li>E-mail: <?= $contact_email; ?></li>
                         <li>Fale conosco: <a href="contact.php"><u>clique aqui</u></a></li>
                         <li>Fale com o DPO: <a href="mailto:dpo@carepeople.com.br"><u>dpo@carepeople.com.br</u></a></li>
                         <!-- <li>WhatsApp: <a href="https://api.whatsapp.com/send?phone=5521981001725&text=teste" target="_blank">https://api.whatsapp.com</a></li> -->
@@ -209,7 +210,7 @@ Este link estará ativo apenas por 24 horas.
         <div class="row copyright">
             <div class="col-md-6">
                 <div class="left">
-                    <p><?php echo $footer_copyright; ?></p>
+                    <p><?= $footer_copyright; ?></p>
                 </div>
             </div>
             <div class="col-md-6">
@@ -237,11 +238,11 @@ Este link estará ativo apenas por 24 horas.
                     ?>
                     <ul>
                         <li>
-                            <a data-toggle="modal" data-target="#modal_terms"><?php echo $page_name_term; ?></a>
+                            <a data-toggle="modal" data-target="#modal_terms"><?= $page_name_term; ?></a>
                         </li>
-                        <li><a href="<?php echo BASE_URL; ?>como-funciona.php"><?php echo $page_name_about; ?></a>
+                        <li><a href="<?= BASE_URL; ?>como-funciona.php"><?= $page_name_about; ?></a>
                         </li>
-                        <!-- <li><a href="<?php echo BASE_URL; ?>disclaimer.php"><?php echo $page_name_disclaimer; ?></a>
+                        <!-- <li><a href="<?= BASE_URL; ?>disclaimer.php"><?= $page_name_disclaimer; ?></a>
                         </li> -->
                     </ul>
                 </div>

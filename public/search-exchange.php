@@ -105,16 +105,16 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
         #btn_area {
             color: #fff;
             font-weight: bold;
-            background-color: <?php echo '#' . $color_front_end; ?>;
-            border-color: <?php echo '#' . $color_front_end; ?>;
+            background-color: <?= '#' . $color_front_end; ?>;
+            border-color: <?= '#' . $color_front_end; ?>;
             border-radius: 8px;
         }
 
         #btn_vacancies:hover, #btn_vacancies:focus,
         #btn_area:hover, #btn_area:focus {
             color: #fff;
-            background-color: <?php echo '#' . $color_front_end; ?>;
-            border-color: <?php echo '#' . $color_front_end; ?>;
+            background-color: <?= '#' . $color_front_end; ?>;
+            border-color: <?= '#' . $color_front_end; ?>;
         }
 
         .search-result .item .left .part {
@@ -170,7 +170,7 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
 
                             <?php if ($kw != '' && $lc != ''): ?>
                                 <h1>
-                                    Plantão para: <?php echo strip_tags($kw); ?>
+                                    Plantão para: <?= strip_tags($kw); ?>
                                     <!--                                    , Local: --><?php //echo strip_tags($lc); ?>
                                 </h1>
                             <?php endif; ?>
@@ -183,7 +183,7 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
 
                             <?php if ($kw != '' && $lc == ''): ?>
                                 <h1>
-                                    Plantão para: <?php echo strip_tags($kw); ?>
+                                    Plantão para: <?= strip_tags($kw); ?>
                                 </h1>
                             <?php endif; ?>
 
@@ -234,7 +234,7 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
                                 </a>-->
                             <?php else: ?>
                                 <!--<h1>
-                                    Página: <?php /*echo $page; */?>
+                                    Página: <?php /*echo $page; */ ?>
                                 </h1>-->
                             <?php endif; ?>
                         </div>
@@ -286,18 +286,18 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
                                                 <div class="left">
                                                     <div class="part">
                                                         <span>Experiência requerida:</span>
-                                                        <h2><?php echo $exchange['requested_professional']; ?></h2>
+                                                        <h2><?= $exchange['requested_professional']; ?></h2>
                                                     </div>
                                                     <div class="part">
                                                         <span>Atividade do plantão:</span>
-                                                        <?php echo nl2br($exchange['description_of_activities']); ?>
+                                                        <?= nl2br($exchange['description_of_activities']); ?>
                                                     </div>
                                                     <div class="part">
                                                         <span>Experiência requerida:</span>
-                                                        <?php echo nl2br($exchange['practical_experience_required']); ?>
+                                                        <?= nl2br($exchange['practical_experience_required']); ?>
                                                     </div>
                                                     <p>
-                                                        <?php echo nl2br($exchange['required_training']); ?>
+                                                        <?= nl2br($exchange['required_training']); ?>
                                                     </p>
                                                 </div>
                                                 <div class="right">
@@ -305,28 +305,28 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
                                                     <?php if ($exchange['company_id'] != ''): ?>
                                                         <div class="part">
                                                             <span>Empresa:</span>
-                                                            <?php echo $exchange['company_name']; ?>
+                                                            <?= $exchange['company_name']; ?>
                                                         </div>
                                                     <?php endif; ?>
 
                                                     <?php if ($exchange['city_id'] or $exchange['state_id']): ?>
                                                         <div class="part">
                                                             <span>Localização:</span>
-                                                            <?php echo implode(' - ', [$exchange['city_name'], $exchange['state_code']]); ?>
+                                                            <?= implode(' - ', [$exchange['city_name'], $exchange['state_code']]); ?>
                                                         </div>
                                                     <?php endif; ?>
 
                                                     <?php if ($exchange['salary'] != ''): ?>
                                                         <div class="part">
                                                             <span>Salário:</span>
-                                                            <?php echo number_format($exchange['salary'], 2, ',', '.'); ?>
+                                                            <?= number_format($exchange['salary'], 2, ',', '.'); ?>
                                                         </div>
                                                     <?php endif; ?>
 
                                                     <?php if ($exchange['contact_email'] != ''): ?>
                                                         <div class="part">
                                                             <span>E-mail:</span>
-                                                            <a href="mailto:<?php echo $exchange['contact_email']; ?>"><u><?php echo $exchange['contact_email']; ?></u></a>
+                                                            <a href="mailto:<?= $exchange['contact_email']; ?>"><u><?= $exchange['contact_email']; ?></u></a>
                                                         </div>
                                                     <?php endif; ?>
 
@@ -336,20 +336,20 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
 
                                                     <div class="part">
                                                         <span>Data de publicação:</span>
-                                                        <?php echo date('d/m/Y', strtotime($exchange['publication_date'])); ?>
+                                                        <?= date('d/m/Y', strtotime($exchange['publication_date'])); ?>
                                                     </div>
 
                                                     <?php if ($exchange['contact_phone'] != ''): ?>
                                                         <div class="part">
                                                             <span>Telefone:</span>
-                                                            <a href="tel:<?php echo $exchange['contact_phone']; ?>"><u><?php echo $exchange['contact_phone']; ?></u></a>
+                                                            <a href="tel:<?= $exchange['contact_phone']; ?>"><u><?= $exchange['contact_phone']; ?></u></a>
                                                         </div>
                                                     <?php endif; ?>
 
                                                     <?php if ($exchange['contact_name'] != ''): ?>
                                                         <div class="part">
                                                             <span>Contato:</span>
-                                                            <?php echo $exchange['contact_name']; ?>
+                                                            <?= $exchange['contact_name']; ?>
                                                         </div>
                                                     <?php endif; ?>
 
@@ -390,7 +390,7 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
                         <div class="pagination">
 
                             <?php if ($page > 1): ?>
-                                <a href="search-result.php?kw=<?php echo strip_tags($kw); ?>&lc=<?php echo strip_tags($lc); ?>&p=<?php echo $page - 1; ?>"
+                                <a href="search-result.php?kw=<?= strip_tags($kw); ?>&lc=<?= strip_tags($lc); ?>&p=<?= $page - 1; ?>"
                                    style="margin-right:10px;">Anterior</a>
                             <?php endif; ?>
 
@@ -398,7 +398,7 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
                             if ($resultPages <= 10) {
                                 for ($i = 1; $i <= $resultPages; $i++) {
                                     ?><a
-                                    href="search-result.php?kw=<?php echo strip_tags($kw); ?>&lc=<?php echo strip_tags($lc); ?>&p=<?php echo $i; ?>"
+                                    href="search-result.php?kw=<?= strip_tags($kw); ?>&lc=<?= strip_tags($lc); ?>&p=<?= $i; ?>"
                                     style="margin-right:10px;"><?php
                                     echo $i;
                                     ?></a><?php
@@ -408,14 +408,14 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
 
                                     for ($i = 1; $i <= 5; $i++) {
                                         ?><a
-                                        href="search-result.php?kw=<?php echo strip_tags($kw); ?>&lc=<?php echo strip_tags($lc); ?>&p=<?php echo $i; ?>"
+                                        href="search-result.php?kw=<?= strip_tags($kw); ?>&lc=<?= strip_tags($lc); ?>&p=<?= $i; ?>"
                                         style="margin-right:10px;"><?php
                                         echo $i;
                                         ?></a><?php
                                     }
                                     echo ' ... ';
                                     ?><a
-                                    href="search-result.php?kw=<?php echo strip_tags($kw); ?>&lc=<?php echo strip_tags($lc); ?>&p=<?php echo $resultPages; ?>"
+                                    href="search-result.php?kw=<?= strip_tags($kw); ?>&lc=<?= strip_tags($lc); ?>&p=<?= $resultPages; ?>"
                                     style="margin-right:10px;"><?php
                                     echo $resultPages;
                                     ?></a><?php
@@ -424,7 +424,7 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
 
 
                                     ?><a
-                                    href="search-result.php?kw=<?php echo strip_tags($kw); ?>&lc=<?php echo strip_tags($lc); ?>&p=1"
+                                    href="search-result.php?kw=<?= strip_tags($kw); ?>&lc=<?= strip_tags($lc); ?>&p=1"
                                     style="margin-right:10px;">1</a><?php
                                     echo ' ... ';
 
@@ -432,7 +432,7 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
 
                                     for ($i = $start_point; $i <= $resultPages; $i++) {
                                         ?><a
-                                        href="search-result.php?kw=<?php echo strip_tags($kw); ?>&lc=<?php echo strip_tags($lc); ?>&p=<?php echo $i; ?>"
+                                        href="search-result.php?kw=<?= strip_tags($kw); ?>&lc=<?= strip_tags($lc); ?>&p=<?= $i; ?>"
                                         style="margin-right:10px;"><?php
                                         echo $i;
                                         ?></a><?php
@@ -441,7 +441,7 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
 
                                 } else {
                                     ?><a
-                                    href="search-result.php?kw=<?php echo strip_tags($kw); ?>&lc=<?php echo strip_tags($lc); ?>&p=1"
+                                    href="search-result.php?kw=<?= strip_tags($kw); ?>&lc=<?= strip_tags($lc); ?>&p=1"
                                     style="margin-right:10px;">1</a><?php
                                     echo ' ... ';
 
@@ -454,7 +454,7 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
                                             break;
                                         }
                                         ?><a
-                                        href="search-result.php?kw=<?php echo strip_tags($kw); ?>&lc=<?php echo strip_tags($lc); ?>&p=<?php echo $i; ?>"
+                                        href="search-result.php?kw=<?= strip_tags($kw); ?>&lc=<?= strip_tags($lc); ?>&p=<?= $i; ?>"
                                         style="margin-right:10px;"><?php
                                         echo $i;
                                         ?></a><?php
@@ -462,14 +462,14 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
 
                                     echo ' ... ';
                                     ?><a
-                                    href="search-result.php?kw=<?php echo strip_tags($kw); ?>&lc=<?php echo strip_tags($lc); ?>&p=<?php echo $resultPages; ?>"
-                                    style="margin-right:10px;"><?php echo $resultPages; ?></a><?php
+                                    href="search-result.php?kw=<?= strip_tags($kw); ?>&lc=<?= strip_tags($lc); ?>&p=<?= $resultPages; ?>"
+                                    style="margin-right:10px;"><?= $resultPages; ?></a><?php
                                 }
                             }
                             ?>
 
                             <?php if ($page < $resultPages): ?>
-                                <a href="search-result.php?kw=<?php echo strip_tags($kw); ?>&lc=<?php echo strip_tags($lc); ?>&p=<?php echo $page + 1; ?>"
+                                <a href="search-result.php?kw=<?= strip_tags($kw); ?>&lc=<?= strip_tags($lc); ?>&p=<?= $page + 1; ?>"
                                    style="margin-right:10px;">Próxima</a>
                             <?php endif; ?>
 

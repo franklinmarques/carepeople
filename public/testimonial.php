@@ -1,6 +1,7 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
 // Getting the detailed data of a page from page slug
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
 $statement->execute(array(5));
@@ -20,11 +21,11 @@ if ($status == 'Inactive') {
 ?>
 
     <div class="banner-slider"
-         style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $banner; ?>)">
+         style="background-image: url(<?= BASE_URL; ?>assets/uploads/<?= $banner; ?>)">
         <div class="bg"></div>
         <div class="bannder-table">
             <div class="banner-text">
-                <h1><?php echo $page_name; ?></h1>
+                <h1><?= $page_name; ?></h1>
             </div>
         </div>
     </div>
@@ -41,13 +42,13 @@ if ($status == 'Inactive') {
                         ?>
                         <div class="testimonial-item">
                             <div class="testimonial-photo"
-                                 style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $row['photo']; ?>)"></div>
+                                 style="background-image: url(<?= BASE_URL; ?>assets/uploads/<?= $row['photo']; ?>)"></div>
                             <div class="testimonial-text">
-                                <h2><?php echo $row['name']; ?></h2>
-                                <h3><?php echo $row['designation'] . '(' . $row['company'] . ')'; ?></h3>
+                                <h2><?= $row['name']; ?></h2>
+                                <h3><?= $row['designation'] . '(' . $row['company'] . ')'; ?></h3>
                                 <div class="testimonial-pra">
                                     <p>
-                                        <?php echo $row['comment']; ?>
+                                        <?= $row['comment']; ?>
                                     </p>
                                 </div>
                             </div>

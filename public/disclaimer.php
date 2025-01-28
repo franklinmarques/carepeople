@@ -1,4 +1,5 @@
 <?php
+
 require_once('header.php');
 
 
@@ -314,7 +315,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
     <style>
 
         .bg-area {
-            background-image: url('<?php echo BASE_URL . 'assets/uploads/compras2.jpg'; ?>');
+            background-image: url('<?= BASE_URL . 'assets/uploads/compras2.jpg' ?>');
             background-repeat: no-repeat;
             background-size: cover;
         }
@@ -333,8 +334,8 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         .headline .btn-primary, form .btn-primary, form .btn-primary:hover {
             color: #fff;
-            background-color: <?php echo '#' . $color_front_end; ?>;
-            border-color: <?php echo '#' . $color_front_end; ?>;
+            background-color: <?= '#' . $color_front_end ?>;
+            border-color: <?= '#' . $color_front_end ?>;
             border-radius: 8px;
         }
 
@@ -343,8 +344,10 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
             margin-bottom: 20px;
             !*padding-bottom: 8px;*!
             font-weight: 600;
-            border-bottom: 1px solid<?php //echo '#' . $color_front_end; ?>;
-        }*/
+            border-bottom: 1px solid
+        <?php //echo '#' . $color_front_end; ?>
+        ;
+                }*/
 
         .single-cv {
             border: 1px solid #ddd;
@@ -355,7 +358,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 
         table.dataTable thead {
-            background: <?php echo '#' . $color_front_end; ?>;
+            background: <?= '#' . $color_front_end ?>;
             color: #fff;
         }
 
@@ -369,8 +372,8 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         }
 
         .list-group-item.active {
-            background-color: <?php echo '#' . $color_front_end; ?>;
-            border-color: <?php echo '#' . $color_front_end; ?>;
+            background-color: <?= '#' . $color_front_end ?>;
+            border-color: <?= '#' . $color_front_end ?>;
         }
 
         div.list-group a.free.active::before {
@@ -391,7 +394,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
             top: 12px;
             left: 0;
             font-size: 12px;
-            color: <?php echo '#' . $color_front_end; ?>;
+            color: <?= '#' . $color_front_end ?>;
             padding: 0 8px;
         }
 
@@ -413,14 +416,14 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
             top: 12px;
             left: 0;
             font-size: 12px;
-            color: <?php echo '#' . $color_front_end; ?>;
+            color: <?= '#' . $color_front_end ?>;
             padding: 0 8px;
         }
 
         div.single-cv small {
             font-size: 12px;
             font-weight: bold;
-            color: <?php echo '#' . $color_front_end; ?>;
+            color: <?= '#' . $color_front_end ?>;
         }
 
         .tab-pane h2 {
@@ -430,7 +433,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         form .btn-primary, form .btn-primary:hover {
             color: #fff;
-            background-color: <?php echo '#' . $color_front_end; ?>;
+            background-color: <?= '#' . $color_front_end ?>;
             border-radius: 0;
         }
 
@@ -464,8 +467,8 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         }
 
         #letter_offer label.btn-primary {
-            background-color: <?php echo '#' . $color_front_end; ?>;
-            border-color: <?php echo '#' . $color_front_end; ?>;
+            background-color: <?= '#' . $color_front_end ?>;
+            border-color: <?= '#' . $color_front_end ?>;
         }
 
         @media only screen and (max-width: 767px) {
@@ -988,7 +991,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                             <div class="col">
                                                                 <label for="">Mês de início</label>
                                                                 <select class="form-control" name="start_month">
-                                                                    <?php echo $optionMonths; ?>
+                                                                    <?= $optionMonths ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
@@ -1001,7 +1004,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                             <div class="col">
                                                                 <label for="">Mês de término</label>
                                                                 <select class="form-control" name="end_month">
-                                                                    <?php echo $optionMonths; ?>
+                                                                    <?= $optionMonths ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
@@ -1154,7 +1157,8 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                                                     <div class="col-auto">
                                                                                         <button class="btn btn-sm btn-outline-primary"
                                                                                                 onclick="prepare_course_information_request(<?= $course['id']; ?>)">
-                                                                                            <?php echo $course['requested'] ? '<i class="fa fa-check text-success"></i> ' : ''; ?>
+                                                                                            <?php if ($course['requested']): ?>
+                                                                                                <i class="fa fa-check text-success"></i><?php endif; ?>
                                                                                             Solicitar informações
                                                                                         </button>
                                                                                     </div>
@@ -1182,7 +1186,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                 <div class="pagination">
 
                                                     <?php if ($coursesPage > 1): ?>
-                                                        <a href="about.php?ka=<?php echo strip_tags($_REQUEST['ka']); ?>&sp=<?php echo strip_tags($_REQUEST['sp']); ?>&tp=<?php echo strip_tags($_REQUEST['tp']); ?>&kw=<?php echo $_REQUEST['kw']; ?>&p=<?php echo $coursesPage - 1; ?>"
+                                                        <a href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']) ?>&tp=<?= strip_tags($_REQUEST['tp']) ?>&kw=<?= $_REQUEST['kw'] ?>&p=<?= $coursesPage - 1 ?>"
                                                            style="margin-right:10px;">Anterior</a>
                                                     <?php endif; ?>
 
@@ -1190,7 +1194,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                     if ($totalCoursesPages <= 10) {
                                                         for ($i = 1; $i <= $totalCoursesPages; $i++) {
                                                             ?><a
-                                                            href="about.php?ka=<?php echo strip_tags($_REQUEST['ka']); ?>&sp=<?php echo strip_tags($_REQUEST['sp']); ?>&tp=<?php echo strip_tags($_REQUEST['tp']); ?>&kw=<?php echo $_REQUEST['kw']; ?>&p=<?php echo $i; ?>"
+                                                            href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=<?= $i; ?>"
                                                             style="margin-right:10px;"><?php
                                                             echo $i;
                                                             ?></a><?php
@@ -1200,14 +1204,14 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
                                                             for ($i = 1; $i <= 5; $i++) {
                                                                 ?><a
-                                                                href="about.php?ka=<?php echo strip_tags($_REQUEST['ka']); ?>&sp=<?php echo strip_tags($_REQUEST['sp']); ?>&tp=<?php echo strip_tags($_REQUEST['tp']); ?>&kw=<?php echo $_REQUEST['kw']; ?>&p=<?php echo $i; ?>"
+                                                                href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=<?= $i; ?>"
                                                                 style="margin-right:10px;"><?php
                                                                 echo $i;
                                                                 ?></a><?php
                                                             }
                                                             echo ' ... ';
                                                             ?><a
-                                                            href="about.php?ka=<?php echo strip_tags($_REQUEST['ka']); ?>&sp=<?php echo strip_tags($_REQUEST['sp']); ?>&tp=<?php echo strip_tags($_REQUEST['tp']); ?>&kw=<?php echo $_REQUEST['kw']; ?>&p=<?php echo $totalCoursesPages; ?>"
+                                                            href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=<?= $totalCoursesPages; ?>"
                                                             style="margin-right:10px;"><?php
                                                             echo $totalCoursesPages;
                                                             ?></a><?php
@@ -1216,7 +1220,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 
                                                             ?><a
-                                                            href="about.php?ka=<?php echo strip_tags($_REQUEST['ka']); ?>&sp=<?php echo strip_tags($_REQUEST['sp']); ?>&tp=<?php echo strip_tags($_REQUEST['tp']); ?>&kw=<?php echo $_REQUEST['kw']; ?>&p=1"
+                                                            href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=1"
                                                             style="margin-right:10px;">1</a><?php
                                                             echo ' ... ';
 
@@ -1224,7 +1228,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
                                                             for ($i = $start_point; $i <= $totalCoursesPages; $i++) {
                                                                 ?><a
-                                                                href="search-result.php?ka=<?php echo strip_tags($_REQUEST['ka']); ?>&sp=<?php echo strip_tags($_REQUEST['sp']); ?>&tp=<?php echo strip_tags($_REQUEST['tp']); ?>&kw=<?php echo $_REQUEST['kw']; ?>&p=<?php echo $i; ?>"
+                                                                href="search-result.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=<?= $i; ?>"
                                                                 style="margin-right:10px;"><?php
                                                                 echo $i;
                                                                 ?></a><?php
@@ -1233,7 +1237,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
                                                         } else {
                                                             ?><a
-                                                            href="about.php?ka=<?php echo strip_tags($_REQUEST['ka']); ?>&sp=<?php echo strip_tags($_REQUEST['sp']); ?>&tp=<?php echo strip_tags($_REQUEST['tp']); ?>&kw=<?php echo $_REQUEST['kw']; ?>&p=1"
+                                                            href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=1"
                                                             style="margin-right:10px;">1</a><?php
                                                             echo ' ... ';
 
@@ -1246,7 +1250,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                                     break;
                                                                 }
                                                                 ?><a
-                                                                href="about.php?ka=<?php echo strip_tags($_REQUEST['ka']); ?>&sp=<?php echo strip_tags($_REQUEST['sp']); ?>&tp=<?php echo strip_tags($_REQUEST['tp']); ?>&kw=<?php echo $_REQUEST['kw']; ?>&p=<?php echo $i; ?>"
+                                                                href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=<?= $i; ?>"
                                                                 style="margin-right:10px;"><?php
                                                                 echo $i;
                                                                 ?></a><?php
@@ -1254,14 +1258,14 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
                                                             echo ' ... ';
                                                             ?><a
-                                                            href="about.php?ka=<?php echo strip_tags($_REQUEST['ka']); ?>&sp=<?php echo strip_tags($_REQUEST['sp']); ?>&tp=<?php echo strip_tags($_REQUEST['tp']); ?>&kw=<?php echo $_REQUEST['kw']; ?>&p=<?php echo $totalCoursesPages; ?>"
-                                                            style="margin-right:10px;"><?php echo $totalCoursesPages; ?></a><?php
+                                                            href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=<?= $totalCoursesPages; ?>"
+                                                            style="margin-right:10px;"><?= $totalCoursesPages; ?></a><?php
                                                         }
                                                     }
                                                     ?>
 
                                                     <?php if ($coursesPage != $totalCoursesPages): ?>
-                                                        <a href="about.php?ka=<?php echo strip_tags($_REQUEST['ka']); ?>&sp=<?php echo strip_tags($_REQUEST['sp']); ?>&tp=<?php echo strip_tags($_REQUEST['tp']); ?>&kw=<?php echo $_REQUEST['kw']; ?>&p=<?php echo $coursesPage + 1; ?>"
+                                                        <a href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=<?= $coursesPage + 1; ?>"
                                                            style="margin-right:10px;">Próxima</a>
                                                     <?php endif; ?>
 
@@ -1360,10 +1364,10 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 <?php require_once('scripts_js.php'); ?>
 
-    <script src="<?php echo BASE_URL; ?>js/jquery.inputmask.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/inputmask.extensions.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/inputmask.date.extensions.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/jquery.maskMoney.min.js"></script>
+    <script src="<?= BASE_URL; ?>js/jquery.inputmask.js"></script>
+    <script src="<?= BASE_URL; ?>js/inputmask.extensions.js"></script>
+    <script src="<?= BASE_URL; ?>js/inputmask.date.extensions.js"></script>
+    <script src="<?= BASE_URL; ?>js/jquery.maskMoney.min.js"></script>
 
     <script>
         $(document).ready(function () {
@@ -1408,7 +1412,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                 return false;
             }
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/findZipCode'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/findZipCode'; ?>',
                 'data': {'zip_code': zip_code},
                 'type': 'GET',
                 'beforeSend': function () {
@@ -1437,7 +1441,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         $('#table_budgets').DataTable({
             'info': false,
             'searching': false,
-            'data': <?php echo json_encode($budgets); ?>,
+            'data': <?= json_encode($budgets); ?>,
             'columnDefs': [
                 {
                     'visible': false,
@@ -1462,7 +1466,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         $('#table_job_offer').dataTable({
             'searching': false,
-            'data': <?php echo json_encode($academicTraining); ?>,
+            'data': <?= json_encode($academicTraining); ?>,
             'columnDefs': [
                 {
                     'width': '100%',
@@ -1483,7 +1487,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         $('#table_product').dataTable({
             'searching': false,
-            'data': <?php echo json_encode($language); ?>,
+            'data': <?= json_encode($language); ?>,
             'columnDefs': [
                 {
                     'width': '100%',
@@ -1500,7 +1504,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function add_budgeting() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Purchaser.php/newBudgeting'; ?>',
+                'url': '<?= BASE_URL . 'Purchaser.php/newBudgeting'; ?>',
                 'beforeSend': function () {
                     $('#form_budgeting')[0].reset();
                     $('#form_budgeting input[name="id"]').val('');
@@ -1524,7 +1528,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function edit_budgeting(id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Purchaser.php/getBudgeting'; ?>',
+                'url': '<?= BASE_URL . 'Purchaser.php/getBudgeting'; ?>',
                 'data': {'id': id},
                 'success': function (json) {
                     if (json.erro) {
@@ -1581,7 +1585,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         function search_products() {
             var lt = $('.letter_offer:checked').val();
             $.ajax({
-                'url': '<?php echo BASE_URL . 'User.php/searchProducts'; ?>',
+                'url': '<?= BASE_URL . 'User.php/searchProducts'; ?>',
                 'data': {
                     'cg': $('#category_offer').val(),
                     'lt': (lt === undefined ? null : lt)
@@ -1603,7 +1607,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function search_cities() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Purchaser.php/searchCities'; ?>',
+                'url': '<?= BASE_URL . 'Purchaser.php/searchCities'; ?>',
                 'data': {
                     'uf': $('#form_budgeting select[name="state_id"]').val()
                 },
@@ -1623,7 +1627,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function edit_job_offer(id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/getAcademicTraining'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/getAcademicTraining'; ?>',
                 'data': {'id': id},
                 'success': function (json) {
                     if (json.erro) {
@@ -1642,7 +1646,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function edit_product(id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/getLanguage'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/getLanguage'; ?>',
                 'data': {'id': id},
                 'success': function (json) {
                     if (json.erro) {
@@ -1661,7 +1665,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_identification() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/identification'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/identification'; ?>',
                 'data': $('#form_identification').serialize(),
                 'dataType': 'json',
                 'type': 'POST',
@@ -1684,7 +1688,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_localization() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/localization'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/localization'; ?>',
                 'data': $('#form_localization').serialize(),
                 'beforeSend': function () {
                     $('#form_localization .form-group').removeClass('has-error');
@@ -1706,7 +1710,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_budgeting() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Purchaser.php/saveBudgeting'; ?>',
+                'url': '<?= BASE_URL . 'Purchaser.php/saveBudgeting'; ?>',
                 'data': $('#form_budgeting').serialize(),
                 'beforeSend': function () {
                     $('#form_budgeting .form-group').removeClass('has-error');
@@ -1733,7 +1737,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_job_offer() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/academicTraining'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/academicTraining'; ?>',
                 'data': $('#form_job_offer').serialize(),
                 'beforeSend': function () {
                     $('#form_job_offer .form-group').removeClass('has-error');
@@ -1756,7 +1760,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_product() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/language'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/language'; ?>',
                 'data': $('#form_product').serialize(),
                 'beforeSend': function () {
                     $('#form_product .form-group').removeClass('has-error');
@@ -1780,7 +1784,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_professional_goals() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/professionalGoals'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/professionalGoals'; ?>',
                 'data': $('#form_professional_goals').serialize(),
                 'beforeSend': function () {
                     $('#form_professional_goals .form-group').removeClass('has-error');
@@ -1802,7 +1806,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_social_media() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/socialMedia'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/socialMedia'; ?>',
                 'data': $('#form_social_media').serialize(),
                 'beforeSend': function () {
                     $('#form_social_media .form-group').removeClass('has-error');
@@ -1824,7 +1828,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_additional_information() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'UserCV.php/additionalInformation'; ?>',
+                'url': '<?= BASE_URL . 'UserCV.php/additionalInformation'; ?>',
                 'data': $('#form_additional_information').serialize(),
                 'beforeSend': function () {
                     $('#form_additional_information .form-group').removeClass('has-error');
@@ -1847,7 +1851,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         function delete_vacancy_job(id) {
             if (confirm('Deseja excluir a experiência profissional da lista?')) {
                 $.ajax({
-                    'url': '<?php echo BASE_URL . 'UserCV.php/deleteProfessionalExperience'; ?>',
+                    'url': '<?= BASE_URL . 'UserCV.php/deleteProfessionalExperience'; ?>',
                     'data': {'id': id},
                     'success': function (json) {
                         if (json.status) {
@@ -1864,7 +1868,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         function delete_budgeting(id) {
             if (confirm('Deseja excluir o orçamento solicitado da lista?')) {
                 $.ajax({
-                    'url': '<?php echo BASE_URL . 'Purchaser.php/deleteBudgeting'; ?>',
+                    'url': '<?= BASE_URL . 'Purchaser.php/deleteBudgeting'; ?>',
                     'data': {'id': id},
                     'success': function (json) {
                         if (json.status) {
@@ -1881,7 +1885,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         function delete_job_offer(id) {
             if (confirm('Deseja excluir o nível acadêmico da lista?')) {
                 $.ajax({
-                    'url': '<?php echo BASE_URL . 'UserCV.php/deleteAcademicTraining'; ?>',
+                    'url': '<?= BASE_URL . 'UserCV.php/deleteAcademicTraining'; ?>',
                     'data': {'id': id},
                     'success': function (json) {
                         if (json.status) {
@@ -1898,7 +1902,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         function delete_product(id) {
             if (confirm('Deseja excluir o idioma da lista?')) {
                 $.ajax({
-                    'url': '<?php echo BASE_URL . 'UserCV.php/deleteLanguage'; ?>',
+                    'url': '<?= BASE_URL . 'UserCV.php/deleteLanguage'; ?>',
                     'data': {'id': id},
                     'success': function (json) {
                         if (json.status) {
@@ -1914,7 +1918,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function prepare_course_information_request(id) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Purchaser.php/prepareCourseInformationRequest'; ?>',
+                'url': '<?= BASE_URL . 'Purchaser.php/prepareCourseInformationRequest'; ?>',
                 'data': {'id': id},
                 'success': function (json) {
                     if (json.erro) {
@@ -1933,7 +1937,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_course_information_request() {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Purchaser.php/saveCourseInformationRequest'; ?>',
+                'url': '<?= BASE_URL . 'Purchaser.php/saveCourseInformationRequest'; ?>',
                 'data': $('#form_course_information_request').serialize(),
                 'success': function (json) {
                     if (json.status) {
@@ -1958,7 +1962,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function filter_course_specialization(elem) {
             $.ajax({
-                'url': '<?php echo BASE_URL . 'Professional.php/filterCourseSpecialization'; ?>',
+                'url': '<?= BASE_URL . 'Professional.php/filterCourseSpecialization'; ?>',
                 'data': {'knowledge_area_id': elem.value},
                 'beforeSend': function () {
                     $(elem).prop('disabled', true);

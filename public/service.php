@@ -1,6 +1,7 @@
-<?php require_once('header.php'); ?>
-
 <?php
+
+require_once('header.php');
+
 // Preventing the direct access of this page.
 if (!isset($_REQUEST['id'])) {
     header('location: index.php');
@@ -36,11 +37,11 @@ foreach ($res as $row) {
 
     <!--Banner Start-->
     <div class="banner-slider"
-         style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $banner; ?>)">
+         style="background-image: url(<?= BASE_URL; ?>assets/uploads/<?= $banner; ?>)">
         <div class="bg"></div>
         <div class="bannder-table">
             <div class="banner-text">
-                <h1><?php echo $name; ?></h1>
+                <h1><?= $name; ?></h1>
             </div>
         </div>
     </div>
@@ -51,11 +52,11 @@ foreach ($res as $row) {
             <div class="row">
                 <div class="col-md-12">
                     <div style="text-align: center;">
-                        <img src="<?php echo BASE_URL; ?>assets/uploads/<?php echo $photo; ?>"
-                             alt="<?php echo $name; ?>" class="img-responsive" style="display: inline-block;">
+                        <img src="<?= BASE_URL; ?>assets/uploads/<?= $photo; ?>"
+                             alt="<?= $name; ?>" class="img-responsive" style="display: inline-block;">
                     </div>
                     <div class="about-text">
-                        <?php echo $des; ?>
+                        <?= $des; ?>
                     </div>
                 </div>
             </div>

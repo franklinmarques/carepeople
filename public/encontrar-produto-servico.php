@@ -5,13 +5,6 @@ use PHPMailer\PHPMailer\Exception;
 
 require_once('header.php');
 
-//require 'phpmailer/src/Exception.php';
-//require 'phpmailer/src/PHPMailer.php';
-//require 'phpmailer/src/SMTP.php';
-
-?>
-
-<?php
 // Getting the detailed data of a page from page slug
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
 $statement->execute(array(1));
@@ -247,13 +240,13 @@ if (count($availableProviders) % 2 == 1) {
         font-style: italic;
         font-weight: bold;
         font-size: 1.7rem !important;
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end ?>;
     }
 
     .card h5.card-title,
     #busca_profissional label {
         font-weight: bold;
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end ?>;
     }
 
     .card .list-group-item {
@@ -261,11 +254,11 @@ if (count($availableProviders) % 2 == 1) {
     }
 
     .modal .card .list-group-item {
-        color: <?php echo '#' . $color_front_end; ?>;
+        color: <?= '#' . $color_front_end ?>;
     }
 
     .card_professional {
-        border-color: <?php echo '#' . $color_front_end; ?>;
+        border-color: <?= '#' . $color_front_end ?>;
         background-color: #eee !important;
     }
 
@@ -355,7 +348,7 @@ if (count($availableProviders) % 2 == 1) {
 </style>
 
 <div class="banner-slider"
-     style="background-image: url(<?php echo BASE_URL; ?>assets/uploads/<?php echo $banner; ?>)">
+     style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $banner ?>)">
     <div class="bg"></div>
     <div class="bannder-table">
         <div class="banner-text">
@@ -464,8 +457,8 @@ if (count($availableProviders) % 2 == 1) {
                                     <div class="row">
                                         <div class="col-6 col-md-12">
                                             <img src="assets/uploads/<?= $availableProvider['photo'] ?? 'no-photo.jpg' ?>"
-                                                    class="card-img" alt="assets/uploads/no-photo.jpg"
-                                                    style="max-width: 132px;">
+                                                 class="card-img" alt="assets/uploads/no-photo.jpg"
+                                                 style="max-width: 132px;">
                                         </div>
                                         <div class="col-6 col-md-12">
                                             <h5 class="card-title mt-md-2 mr-2"><?= $availableProvider['name'] ?></h5>
@@ -545,7 +538,7 @@ if (count($availableProviders) % 2 == 1) {
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" style="font-weight: bold; color: <?php echo '#' . $color_front_end; ?>"><span
+                <h4 class="modal-title" style="font-weight: bold; color: <?= '#' . $color_front_end ?>"><span
                             id="product_company" class="profile_input"></span></h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
@@ -554,7 +547,7 @@ if (count($availableProviders) % 2 == 1) {
             <div class="modal-body">
                 <div class="row">
                     <div class="col col-md-8">
-                        <h4 style="font-weight: bold; color: <?php echo '#' . $color_front_end; ?>"><span
+                        <h4 style="font-weight: bold; color: <?= '#' . $color_front_end ?>"><span
                                     id="product_name" class="profile_input"></span></h4>
                         <br>
                         <div class="card mb-2 d-md-none">
