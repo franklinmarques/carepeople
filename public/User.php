@@ -63,6 +63,9 @@ switch ($function) {
     case 'savePersonalData':
         echo savePersonalData($pdo);
         break;
+    case 'saveReferences':
+        echo saveReferences($pdo);
+        break;
     case 'getLocalization':
         echo getLocalization($pdo);
         break;
@@ -1083,6 +1086,61 @@ function savePersonalData($pdo): false|string
 
     $_SESSION['user'] = $user;
 
+    return json_encode(['status' => true]);
+}
+
+//==========================================================================
+
+function saveReferences($pdo): false|string
+{
+    $id = $POST['id'] ?? null;
+    $userId = $_SESSION['user']['id'] ?? null;
+    $name = $_POST['contact_name'] ?? null;
+    $name2 = $_POST['contact_name_2'] ?? null;
+    $phone = $_POST['phone'] ?? null;
+    $phone2 = $_POST['phone_2'] ?? null;
+    $email = $_POST['email'] ?? null;
+    $email2 = $_POST['email_2'] ?? null;
+    $workingPeriod = $_POST['working_period'] ?? null;
+    $workingPeriod2 = $_POST['working_period_2'] ?? null;
+    $descriptionOfActivitiesCarriedOut = $_POST['description_of_activities_carried_out'] ?? null;
+    $descriptionOfActivitiesCarriedOut2 = $_POST['description_of_activities_carried_out_2'] ?? null;
+
+    $data = [
+        $userId,
+        $name,
+        $name2,
+        $phone,
+        $phone2,
+        $email,
+        $email2,
+        $workingPeriod,
+        $workingPeriod2,
+        $descriptionOfActivitiesCarriedOut,
+        $descriptionOfActivitiesCarriedOut2,
+    ];
+
+    if ($id) {
+        $data[] = $id;
+        $statement1 = $pdo->prepare("UPDATE tbl_professional_references 
+                                    SET user_id=?,contact_name=?, contact_name_2=?, 
+                                        phone=?, phone_2=?, email=?, email_2=?, 
+                                        working_period=?, working_period_2=?,
+                                        description_of_activities_carried_out=?,
+                                        description_of_activities_carried_out_2=?, 
+                                        updated_at=NOW() 
+                                    WHERE id=?");
+        $statement1->execute($data);
+    } else {
+        $statement1 = $pdo->prepare("INSERT INTO tbl_professional_references 
+                                        (user_id, contact_name, contact_name_2, 
+                                        phone, phone_2, email, email_2, 
+                                        working_period, working_period_2,
+                                        description_of_activities_carried_out,
+                                        description_of_activities_carried_out_2, 
+                                        created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,NOW(),NOW())");
+        $statement1->execute($data);
+    }
     return json_encode(['status' => true]);
 }
 

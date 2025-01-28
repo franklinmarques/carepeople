@@ -10,13 +10,15 @@ require_once('header.php');
 
 $tab = $_GET['tab'] ?? '1';
 
-$tab_access_data = 2;
-$tab_photo_video = 3;
-$tab_service = 5;
-$tab_course = 6;
-$tab_experience = 7;
-$tab_preference = 8;
-$tab_restriction = 9;
+$tab_references = 2;
+$tab_access_data = 3;
+$tab_photo_video = 4;
+$tab_area_of_activity = 5;
+$tab_specialties = 6;
+$tab_course = 7;
+$tab_experience = 8;
+$tab_preference = 9;
+$tab_restriction = 10;
 
 
 $statement = $pdo->prepare("SELECT * FROM tbl_user WHERE id=?");
@@ -487,6 +489,11 @@ if (strlen($result['investment_value_company']) > 0) {
     $investmentValueCompany = number_format($result['investment_value_company'], 2, ',', '.');
 }
 
+
+$statement = $pdo->prepare("SELECT * FROM tbl_professional_references WHERE user_id=?");
+$statement->execute([$_SESSION['user']['id'] ?? null]);
+$references = $statement->fetch();
+
 ?>
 
     <style>
@@ -837,84 +844,83 @@ if (strlen($result['investment_value_company']) > 0) {
                                         </div>
                                     </div>
                                     <form action="#" id="form_references" class="form-horizontal" autocomplete="off">
+                                        <input type="hidden" name="id" value="<?= $references['id'] ?? '' ?>"/>
                                         <div class="row">
                                             <div class="col-12 col-md-6 mb-3">
-                                                <label for="form_personal_data_professional_registration">Nome para
-                                                    contato</label>
-                                                <input type="text" id="form_personal_data_professional_registration"
-                                                       name="professional_registration" class="form-control"
-                                                       value="">
+                                                <label for="form_references_contact_name">Nome para contato</label>
+                                                <input type="text" id="form_references_contact_name" name="contact_name"
+                                                       class="form-control"
+                                                       value="<?= $references['contact_name'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-6 mb-3">
-                                                <label for="form_personal_data_professional_registration">Telefone/WhatsApp</label>
-                                                <input type="text" id="form_personal_data_professional_registration"
-                                                       name="professional_registration" class="form-control"
-                                                       value="" placeholder="(DDD) 9xxxx-xxxx">
+                                                <label for="form_references_phone">Telefone/WhatsApp</label>
+                                                <input type="text" id="form_references_phone" name="phone"
+                                                       class="form-control" value="<?= $references['phone'] ?? '' ?>"
+                                                       placeholder="(DDD) 9xxxx-xxxx">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-6 mb-3">
-                                                <label for="form_personal_data_professional_registration">E-mail</label>
-                                                <input type="text" id="form_personal_data_professional_registration"
-                                                       name="professional_registration" class="form-control"
-                                                       value="">
+                                                <label for="form_references_email">E-mail</label>
+                                                <input type="text" id="form_references_email" name="email"
+                                                       class="form-control" value="<?= $references['email'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-6 mb-3">
-                                                <label for="form_personal_data_professional_registration">Período de
-                                                    trabalho</label>
-                                                <input type="text" id="form_personal_data_professional_registration"
-                                                       name="professional_registration" class="form-control"
-                                                       value="">
+                                                <label for="form_references_working_period">Período de trabalho</label>
+                                                <input type="text" id="form_references_working_period"
+                                                       name="working_period" class="form-control"
+                                                       value="<?= $references['working_period'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 mb-3">
-                                                <label for="form_personal_data_professional_registration">Descrição das
+                                                <label for="form_references_description_of_activities_carried_out">Descrição
+                                                    das
                                                     atividades realizadas</label>
-                                                <textarea id="form_personal_data_professional_registration"
-                                                          name="professional_registration"
-                                                          class="form-control" rows="3"></textarea>
+                                                <textarea id="form_references_description_of_activities_carried_out"
+                                                          name="description_of_activities_carried_out"
+                                                          class="form-control"
+                                                          rows="3"><?= $references['description_of_activities_carried_out'] ?? '' ?></textarea>
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
                                         <hr style="border-width: .25rem;">
                                         <div class="row">
                                             <div class="col-12 col-md-6 mb-3">
-                                                <label for="form_personal_data_professional_registration">Nome para
-                                                    contato</label>
-                                                <input type="text" id="form_personal_data_professional_registration"
-                                                       name="professional_registration" class="form-control"
-                                                       value="">
+                                                <label for="form_reference_contact_name_2">Nome para contato</label>
+                                                <input type="text" id="form_reference_contact_name_2"
+                                                       name="contact_name_2" class="form-control"
+                                                       value="<?= $references['contact_name_2'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-6 mb-3">
-                                                <label for="form_personal_data_professional_registration">Telefone/WhatsApp</label>
-                                                <input type="text" id="form_personal_data_professional_registration"
-                                                       name="professional_registration" class="form-control"
-                                                       value="" placeholder="(DDD) 9xxxx-xxxx">
+                                                <label for="form_references_phone_2">Telefone/WhatsApp</label>
+                                                <input type="text" id="form_references_phone_2" name="phone_2"
+                                                       class="form-control" value="<?= $references['phone_2'] ?? '' ?>"
+                                                       placeholder="(DDD) 9xxxx-xxxx">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-6 mb-3">
-                                                <label for="form_personal_data_professional_registration">E-mail</label>
-                                                <input type="text" id="form_personal_data_professional_registration"
-                                                       name="professional_registration" class="form-control"
-                                                       value="">
+                                                <label for="form_references_email_2">E-mail</label>
+                                                <input type="text" id="form_references_email_2" name="email_2"
+                                                       class="form-control" value="<?= $references['email_2'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-6 mb-3">
-                                                <label for="form_personal_data_professional_registration">Período de
+                                                <label for="form_references_working_period_2">Período de
                                                     trabalho</label>
-                                                <input type="text" id="form_personal_data_professional_registration"
-                                                       name="professional_registration" class="form-control"
-                                                       value="">
+                                                <input type="text" id="form_references_working_period_2"
+                                                       name="working_period_2" class="form-control"
+                                                       value="<?= $references['working_period_2'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 mb-3">
-                                                <label for="form_personal_data_professional_registration">Descrição das
-                                                    atividades realizadas</label>
-                                                <textarea id="form_personal_data_professional_registration"
-                                                          name="professional_registration"
-                                                          class="form-control" rows="3"></textarea>
+                                                <label for="form_references_description_of_activities_carried_out_2">Descrição
+                                                    das atividades realizadas</label>
+                                                <textarea id="form_references_description_of_activities_carried_out_2"
+                                                          name="description_of_activities_carried_out_2"
+                                                          class="form-control"
+                                                          rows="3"><?= $references['description_of_activities_carried_out_2'] ?? '' ?></textarea>
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
@@ -1022,14 +1028,14 @@ if (strlen($result['investment_value_company']) > 0) {
                                     <div class="row">
                                         <div class="col-12 col-md">
                                             <div class="row justify-content-between">
-                                                <div class="col">\
+                                                <div class="col">
                                                     <h6>Assinale as categorias as quais você deseja atuar (máximo
                                                         3)</h6>
                                                 </div>
                                                 <div class="col-auto">
                                                     <button type="button" class="btn btn-success"
                                                             id="btn_save_professional_services"
-                                                            onclick="save_professional_services();">Salvar
+                                                            onclick="save_area_of_activity();">Salvar
                                                     </button>
                                                 </div>
                                             </div>
@@ -1117,7 +1123,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                 <div class="modal-footer">
                                                     <button type="button" class="btn btn-success"
                                                             id="btn_save_professional_service_provided"
-                                                            onclick="save_professional_service_provided();">Salvar
+                                                            onclick="save_specialties();">Salvar
                                                     </button>
                                                     <button type="button" class="btn btn-light" data-dismiss="modal">
                                                         Cancelar
@@ -2820,7 +2826,32 @@ if (strlen($result['investment_value_company']) > 0) {
         }
 
         function save_references() {
-
+            $.ajax({
+                'url': '<?= BASE_URL . 'User.php/saveReferences' ?>',
+                'type': 'POST',
+                'data': $('#form_references').serialize(),
+                'beforeSend': function () {
+                    $('#btn_save_references').prop('disabled', true);
+                },
+                'success': function (json) {
+                    if (json.status) {
+                        location.href = 'about.php?tab=<?= $tab_references ?>';
+                    } else {
+                        $.each(json, function (key, value) {
+                            let elem = '#form_references [name="' + key + '"]';
+                            if (key === 'user_id') {
+                                alert(value);
+                            } else {
+                                $(elem).parent('.form-group').addClass('has-error');
+                                $(elem + ' ~ span.help-block').text(value);
+                            }
+                        });
+                    }
+                },
+                'complete': function () {
+                    $('#btn_save_access_data').prop('disabled', false);
+                }
+            });
         }
 
         function save_access_data() {
@@ -2904,7 +2935,7 @@ if (strlen($result['investment_value_company']) > 0) {
         });
 
 
-        function save_professional_services() {
+        function save_area_of_activity() {
             $.ajax({
                 'url': '<?= BASE_URL . 'Professional.php/saveProfessionalServices' ?>',
                 'type': 'POST',
@@ -2915,7 +2946,7 @@ if (strlen($result['investment_value_company']) > 0) {
                 'success': function (json) {
                     if (json.status) {
                         // $('#modal_professional_service').modal('hide');
-                        location.href = 'about.php?tab=<?= $tab_service ?>';
+                        location.href = 'about.php?tab=<?= $tab_area_of_activity ?>';
                     } else {
                         $.each(json, function (key, value) {
                             let elem = '#form_professional_service [name="' + key + '"]';
@@ -2964,7 +2995,7 @@ if (strlen($result['investment_value_company']) > 0) {
         }
 
 
-        function save_professional_service_provided() {
+        function save_specialties() {
             $.ajax({
                 'url': '<?= BASE_URL . 'Professional.php/saveProfessionalServiceProvided' ?>',
                 'type': 'POST',
@@ -2975,7 +3006,7 @@ if (strlen($result['investment_value_company']) > 0) {
                 'success': function (json) {
                     if (json.status) {
                         $('#modal_professional_service_provided').modal('hide');
-                        location.href = 'about.php?tab=<?= $tab_service ?>';
+                        location.href = 'about.php?tab=<?= $tab_specialties ?>';
                     } else {
                         $.each(json, function (key, value) {
                             let elem = '#form_professional_service_provided [name="' + key + '"]';
@@ -3002,7 +3033,7 @@ if (strlen($result['investment_value_company']) > 0) {
                     'data': {'id': id},
                     'success': function (json) {
                         if (json.status) {
-                            location.href = 'about.php?tab=<?= $tab_service ?>';
+                            location.href = 'about.php?tab=<?= $tab_area_of_activity ?>';
                         } else if (json.erro) {
                             alert(json.erro);
                         }
