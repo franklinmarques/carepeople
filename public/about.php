@@ -477,6 +477,13 @@ $statement->execute([$_SESSION['user']['id'] ?? null]);
 $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 
+$statement = $pdo->prepare("SELECT a.id, a.description, b.id AS checked 
+                                            FROM tbl_specialties a 
+                                    LEFT JOIN tbl_professional_specialties b ON b.specialty_id = a.id AND b.user_id = ?
+                                    ORDER BY a.description ASC");
+$statement->execute([$_SESSION['user']['id'] ?? null]);
+$professionalSpecialties = $statement->fetchAll(PDO::FETCH_ASSOC);
+
 $statement = $pdo->prepare("SELECT investment_value, investment_value_company  FROM tbl_settings WHERE id=1");
 $statement->execute();
 $result = $statement->fetch();
@@ -1064,15 +1071,16 @@ $references = $statement->fetch();
                                         <div class="col-12 col-md">
                                             <div class="row justify-content-between">
                                                 <div class="col">
-                                                    <h6>Clique no botão <span class="text-nowrap">"+ Serviço"</span> e
-                                                        informe a seus clientes suas habilidades ou atividades especiais
-                                                        que você está apto a executar</h6>
+                                                    <h6>Clique no botão <span
+                                                                class="text-nowrap">"+ Especialidade"</span> e
+                                                        informe a seus clientes suas especialidades ou atividades
+                                                        especiais que você está apto a executar</h6>
                                                 </div>
                                                 <div class="col-auto">
                                                     <button type="button" class="btn btn-outline-primary"
                                                             onclick="add_professional_service_provided();">
                                                         <span class="d-none d-sm-block">
-                                                            <i class="fa fa-plus"></i> Serviço</span>
+                                                            <i class="fa fa-plus"></i> Especialidade</span>
                                                         <span class="d-block d-sm-none"><i
                                                                     class="fa fa-plus"></i></span>
                                                     </button>
@@ -1226,32 +1234,58 @@ $references = $statement->fetch();
 
                                 <div class="tab-pane <?= $tab === '8' ? 'active' : ''; ?>" id="tab_8">
                                     <div class="row justify-content-between">
-                                        <div class="col">
-                                            <!--                                            <h4>Experiências/Vivências</h4>-->
-                                            <h6>Clique no botão "+ Experiência/Vivência" e informe a seus clientes as
-                                                suas experiências e vivências profissionais</h6>
-                                        </div>
-                                        <div class="col-auto">
-                                            <button type="button" class="btn btn-outline-primary"
-                                                    onclick="add_professional_experience();">
+                                        <div class="col-12 col-md">
+                                            <div class="col">
+                                                <h6>Clique no botão "+ Experiência/Vivência" e informe a seus clientes,
+                                                    as suas experiências e vivências profissionais diferenciais</h6>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="button" class="btn btn-outline-primary"
+                                                        onclick="add_professional_experience();">
                                                 <span class="d-none d-sm-block">
                                                     <i class="fa fa-plus"></i> Experiência/Vivência</span>
-                                                <span class="d-block d-sm-none"><i class="fa fa-plus"></i></span>
-                                            </button>
+                                                    <span class="d-block d-sm-none"><i class="fa fa-plus"></i></span>
+                                                </button>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table id="table_professional_experiences"
+                                                       class="table table-striped table-sm"
+                                                       style="width: 100%">
+                                                    <thead>
+                                                    <tr>
+                                                        <th scope="col">Experiência/vivência</th>
+                                                        <th scope="col">Ações</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody></tbody>
+                                                </table>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="table-responsive">
-                                        <table id="table_professional_experiences" class="table table-striped table-sm"
-                                               style="width: 100%">
-                                            <thead>
-                                            <tr>
-                                                <th scope="col">Experiência</th>
-                                                <!--                                                <th scope="col">Ano</th>-->
-                                                <th scope="col">Ações</th>
-                                            </tr>
-                                            </thead>
-                                            <tbody></tbody>
-                                        </table>
+                                        <div class="col-12 col-md">
+                                            <hr class="d-block d-md-none">
+                                            <div class="alert alert-primary"><strong>Selecione das opções abaixo as
+                                                    habilidades
+                                                    específicas para cuidadores, auxiliares de enfermagem e
+                                                    enfermeiros</strong></div>
+                                            <br>
+                                            <button type="button" class="btn btn-success" id="btn_save_professional_specialties" onclick="save_specialties();">Salvar
+                                            </button>
+                                            <form id="form_professional_service" class="form" action="#" method="post"
+                                                  autocomplete="off">
+                                                <?php foreach ($professionalSpecialties as $professionalSpecialty): ?>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox"
+                                                               name="specialty_id[<?= $professionalSpecialty['id'] ?>]"
+                                                               id="specialty_id_<?= $professionalSpecialty['id'] ?>"
+                                                               value="<?= $professionalSpecialty['id'] ?>" <?= $professionalSpecialty['checked'] ? 'checked' : '' ?>>
+                                                        <label class="form-check-label"
+                                                               for="specialty_id_<?= $professionalSpecialty['id'] ?>">
+                                                            <?= $professionalSpecialty['description'] ?>
+                                                        </label>
+                                                    </div>
+                                                <?php endforeach; ?>
+                                            </form>
+                                        </div>
                                     </div>
                                     <div id="modal_professional_experience" class="modal fade" tabindex="-1"
                                          role="dialog">
