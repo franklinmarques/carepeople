@@ -1179,11 +1179,10 @@ $advertisers = $q->fetchAll();
 </div>
 
 <div id="modal_view_profile" class="modal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header pb-0">
-                <h4 class="modal-title text-center w-100"
-                    style="font-weight: bold; color: <?= '#' . $color_front_end; ?>"><span
+                <h4 class="modal-title w-100" style="font-weight: bold; color: <?= '#' . $color_front_end; ?>"><span
                             id="profile_name" class="profile_input"></span></h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
@@ -1192,188 +1191,280 @@ $advertisers = $q->fetchAll();
             <div class="modal-body">
                 <div class="d-none d-md-block">
                     <div class="row">
-                        <div class="col">
-                            <div class="card h-100 mb-3 bg-transparent border-0 align-items-center">
-                                <img src="assets/uploads/no-photo.jpg"
-                                     class="card-img rounded-circle border img-fluid"
-                                     alt="assets/uploads/no-photo.jpg"
-                                     style="width: 10rem; height: 10rem; object-fit: cover; border-color: #17435E !important;">
+                        <div class="col-auto">
+                            <div class="nav flex-column nav-pills" id="myTab" role="tablist"
+                                 aria-orientation="vertical">
+                                <button class="nav-link btn-primary rounded-0 active" id="nav_photo_tab"
+                                        data-toggle="pill"
+                                        data-target="#nav_photo" type="button" role="tab" aria-controls="nav_photo"
+                                        aria-selected="true">Foto
+                                </button>
+                                <button class="nav-link btn-primary rounded-0" id="nav_personal_data_tab"
+                                        data-toggle="pill"
+                                        data-target="#nav_personal_data" type="button" role="tab"
+                                        aria-controls="nav_personal_data" aria-selected="false">Dados pessoais
+                                </button>
+                                <button class="nav-link btn-primary rounded-0" id="nav_contact_tab" data-toggle="pill"
+                                        data-target="#nav_contact" type="button" role="tab" aria-controls="nav_contact"
+                                        aria-selected="false">Contato
+                                </button>
+                                <button class="nav-link btn-primary rounded-0" id="nav_references_tab"
+                                        data-toggle="pill"
+                                        data-target="#nav_references" type="button" role="tab"
+                                        aria-controls="nav_references" aria-selected="false">Referências
+                                </button>
+                                <button class="nav-link btn-primary rounded-0" id="nav_acting_tab" data-toggle="pill"
+                                        data-target="#nav_acting" type="button" role="tab" aria-controls="nav_acting"
+                                        aria-selected="false">Atuação
+                                </button>
+                                <button class="nav-link btn-primary rounded-0" id="nav_specialties_tab"
+                                        data-toggle="pill"
+                                        data-target="#nav_specialties" type="button" role="tab"
+                                        aria-controls="nav_specialties" aria-selected="false">Especialidades
+                                </button>
+                                <button class="nav-link btn-primary rounded-0" id="nav_training_tab" data-toggle="pill"
+                                        data-target="#nav_training" type="button" role="tab"
+                                        aria-controls="nav_training" aria-selected="false">Formação
+                                </button>
+                                <button class="nav-link btn-primary rounded-0" id="nav_experiences_tab"
+                                        data-toggle="pill"
+                                        data-target="#nav_experiences" type="button" role="tab"
+                                        aria-controls="nav_experiences" aria-selected="false">Experiências
+                                </button>
+                                <button class="nav-link btn-primary rounded-0" id="nav_preferences_tab"
+                                        data-toggle="pill"
+                                        data-target="#nav_preferences" type="button" role="tab"
+                                        aria-controls="nav_preferences" aria-selected="false">Preferências
+                                </button>
+                                <button class="nav-link btn-primary rounded-0" id="nav_restrictions_tab"
+                                        data-toggle="pill"
+                                        data-target="#nav_restrictions" type="button" role="tab"
+                                        aria-controls="nav_restrictions" aria-selected="false">Restrições
+                                </button>
                             </div>
+
+                            <!--<ul class="nav flex-column nav-pills" id="myTab" role="tablist" aria-orientation="vertical">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="nav_photo_tab" data-toggle="tab"
+                                            data-target="#nav_photo" type="button" role="tab"
+                                            aria-controls="nav_photo" aria-selected="true">Foto
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="nav_personal_data_tab" data-toggle="tab"
+                                            data-target="#nav_personal_data" type="button" role="tab"
+                                            aria-controls="nav_personal_data" aria-selected="true">Dados pessoais
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="nav_contact_tab" data-toggle="tab"
+                                            data-target="#nav_contact" type="button" role="tab" aria-controls="nav_contact"
+                                            aria-selected="true">Contato
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="nav_references_tab" data-toggle="tab"
+                                            data-target="#nav_references" type="button" role="tab"
+                                            aria-controls="nav_references"
+                                            aria-selected="false">Referências
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="nav_acting_tab" data-toggle="tab"
+                                            data-target="#nav_acting" type="button" role="tab"
+                                            aria-controls="nav_acting"
+                                            aria-selected="false">Atuação
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="nav_specialties_tab" data-toggle="tab"
+                                            data-target="#nav_specialties" type="button" role="tab"
+                                            aria-controls="nav_specialties"
+                                            aria-selected="false">Especialidades
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="nav_training_tab" data-toggle="tab"
+                                            data-target="#nav_training"
+                                            type="button" role="tab" aria-controls="nav_training" aria-selected="false">
+                                        Formação
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="nav_experiences_tab" data-toggle="tab"
+                                            data-target="#nav_experiences" type="button" role="tab"
+                                            aria-controls="nav_experiences"
+                                            aria-selected="false">Experiências
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="nav_preferences_tab" data-toggle="tab"
+                                            data-target="#nav_preferences" type="button" role="tab"
+                                            aria-controls="nav_preferences"
+                                            aria-selected="false">Preferências
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="nav_restrictions_tab" data-toggle="tab"
+                                            data-target="#nav_restrictions" type="button" role="tab"
+                                            aria-controls="nav_restrictions" aria-selected="false">Restrições
+                                    </button>
+                                </li>
+                            </ul>-->
                         </div>
-                    </div>
-                    <ul class="nav nav-tabs" id="myTab" role="tablist">
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link active" id="nav_personal_data_tab" data-toggle="tab"
-                                    data-target="#nav_personal_data" type="button" role="tab"
-                                    aria-controls="nav_personal_data" aria-selected="true">Dados pessoais
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="nav_contact_tab" data-toggle="tab"
-                                    data-target="#nav_contact" type="button" role="tab" aria-controls="nav_contact"
-                                    aria-selected="true">Contato
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="nav_preferences_tab" data-toggle="tab"
-                                    data-target="#nav_preferences" type="button" role="tab"
-                                    aria-controls="nav_preferences"
-                                    aria-selected="false">Preferências
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="nav_specialties_tab" data-toggle="tab"
-                                    data-target="#nav_specialties" type="button" role="tab"
-                                    aria-controls="nav_specialties"
-                                    aria-selected="false">Especialidades
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="nav_restrictions_tab" data-toggle="tab"
-                                    data-target="#nav_restrictions" type="button" role="tab"
-                                    aria-controls="nav_restrictions" aria-selected="false">Restrições
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="nav_experiences_tab" data-toggle="tab"
-                                    data-target="#nav_experiences" type="button" role="tab"
-                                    aria-controls="nav_experiences"
-                                    aria-selected="false">Vivências
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="nav_training_tab" data-toggle="tab"
-                                    data-target="#nav_training"
-                                    type="button" role="tab" aria-controls="nav_training" aria-selected="false">
-                                Formação
-                            </button>
-                        </li>
-                    </ul>
-                    <div class="tab-content" id="myTabContent">
-                        <div class="tab-pane fade show active" id="nav_personal_data" role="tabpanel"
-                             aria-labelledby="nav_personal_data_tab">
-                            <div class="card mb-3">
-                                <div class="card-body">
+                        <div class="col">
+                            <div class="tab-content" id="myTabContent">
+                                <div class="tab-pane fade show active" id="nav_photo" role="tabpanel"
+                                     aria-labelledby="nav_photo_tab">
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="card h-100 mb-3 bg-transparent border-0">
+                                                <img src="assets/uploads/no-photo.jpg"
+                                                     class="card-img rounded-circle border img-fluid"
+                                                     alt="assets/uploads/no-photo.jpg"
+                                                     style="width: 10rem; height: 10rem; object-fit: cover; border-color: #17435E !important;">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="nav_personal_data" role="tabpanel"
+                                     aria-labelledby="nav_personal_data_tab">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
                                         <span class="card-text"
                                               style="word-break: break-all;">Registro profissional: <span
                                                     id="profile_professional_registration"
                                                     class="profile_input"></span>
                                         </span>
-                                    <br>
-                                    <span class="card-text"
-                                          style="word-break: break-all;">Órgão regulamentador: <span
-                                                id="profile_regulatory_body"
-                                                class="profile_input"></span>
+                                            <br>
+                                            <span class="card-text"
+                                                  style="word-break: break-all;">Órgão regulamentador: <span
+                                                        id="profile_regulatory_body"
+                                                        class="profile_input"></span>
                                         </span>
-                                    <br>
-                                    <span class="card-text" style="word-break: break-all;">Estado: <span
-                                                id="profile_state"
-                                                class="profile_input"></span>
+                                            <br>
+                                            <span class="card-text" style="word-break: break-all;">Estado: <span
+                                                        id="profile_state"
+                                                        class="profile_input"></span>
                                         </span>
-                                    <br>
-                                    <span class="card-text" style="word-break: break-all;">Cidade: <span
-                                                id="profile_city"
-                                                class="profile_input"></span>
+                                            <br>
+                                            <span class="card-text" style="word-break: break-all;">Cidade: <span
+                                                        id="profile_city"
+                                                        class="profile_input"></span>
                                         </span>
-                                    <br>
-                                    <span class="card-text" style="word-break: break-all;">Bairro: <span
-                                                id="profile_neighborhood"
-                                                class="profile_input"></span>
+                                            <br>
+                                            <span class="card-text" style="word-break: break-all;">Bairro: <span
+                                                        id="profile_neighborhood"
+                                                        class="profile_input"></span>
                                         </span>
-                                    <br>
-                                    <span class="card-text" style="word-break: break-all;">CEP: <span
-                                                id="profile_zip_code"
-                                                class="profile_input"></span>
+                                            <br>
+                                            <span class="card-text" style="word-break: break-all;">CEP: <span
+                                                        id="profile_zip_code"
+                                                        class="profile_input"></span>
                                         </span>
-                                    <br>
-                                    <span class="card-text" style="word-break: break-all;">ID: <span
-                                                id="profile_id" class="profile_input"></span>
+                                            <br>
+                                            <span class="card-text" style="word-break: break-all;">ID: <span
+                                                        id="profile_id" class="profile_input"></span>
                                         </span>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="tab-pane fade" id="nav_contact" role="tabpanel"
-                             aria-labelledby="nav_contact_tab">
-                            <div class="card mb-3">
-                                <div class="card-body">
+                                <div class="tab-pane fade" id="nav_contact" role="tabpanel"
+                                     aria-labelledby="nav_contact_tab">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
                                 <span class="card-text" style="word-break: break-all;">Telefone (WhatsApp): <span
                                             id="profile_phone_2"
                                             class="profile_input"></span>
                                 </span>
-                                    <br>
-                                    <span class="card-text" style="word-break: break-all;">E-mail: <span
-                                                id="profile_email_2"
-                                                class="profile_input"></span>
+                                            <br>
+                                            <span class="card-text" style="word-break: break-all;">E-mail: <span
+                                                        id="profile_email_2"
+                                                        class="profile_input"></span>
                                 </span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="tab-pane fade" id="nav_preferences" role="tabpanel"
-                             aria-labelledby="nav_preferences_tab">
-                            <div class="card mb-3">
-                                <div class="card-body">
-                                    <div class="row form-group">
-                                        <div class="col-12"> Homem</div>
-                                        <div class="col-12"><i class="fa fa-check text-success"></i> Mulher</div>
-                                        <div class="col-12"><i class="fa fa-check text-success"></i> Adulto</div>
-                                        <div class="col-12"> Criança</div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="tab-pane fade" id="nav_specialties" role="tabpanel"
-                             aria-labelledby="nav_specialties_tab">
-                            <div class="card mb-3">
-                                <div class="card-body">
-                                    <div class="list-group list-group-flush profile_input" id="profile_services">
-                                        <div class="list-group-item">
-                                            <div class="d-flex w-100 justify-content-between"
-                                                 style="word-break: break-all;">
-                                                <h6>Serviço 1</h6>
-                                            </div>
-                                        </div>
-                                        <div class="list-group-item">
-                                            <div class="d-flex w-100 justify-content-between"
-                                                 style="word-break: break-all;">
-                                                <h6>Serviço 2</h6>
-                                            </div>
-                                        </div>
-                                        <div class="list-group-item">
-                                            <div class="d-flex w-100 justify-content-between"
-                                                 style="word-break: break-all;">
-                                                <h6>Serviço 3</h6>
+                                <div class="tab-pane fade" id="nav_references" role="tabpanel"
+                                     aria-labelledby="nav_references_tab">Referências
+                                </div>
+                                <div class="tab-pane fade" id="nav_acting" role="tabpanel"
+                                     aria-labelledby="nav_acting_tab">
+                                    Atuação
+                                </div>
+                                <div class="tab-pane fade" id="nav_specialties" role="tabpanel"
+                                     aria-labelledby="nav_specialties_tab">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <div class="list-group list-group-flush profile_input"
+                                                 id="profile_services">
+                                                <div class="list-group-item">
+                                                    <div class="d-flex w-100 justify-content-between"
+                                                         style="word-break: break-all;">
+                                                        <h6>Serviço 1</h6>
+                                                    </div>
+                                                </div>
+                                                <div class="list-group-item">
+                                                    <div class="d-flex w-100 justify-content-between"
+                                                         style="word-break: break-all;">
+                                                        <h6>Serviço 2</h6>
+                                                    </div>
+                                                </div>
+                                                <div class="list-group-item">
+                                                    <div class="d-flex w-100 justify-content-between"
+                                                         style="word-break: break-all;">
+                                                        <h6>Serviço 3</h6>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="tab-pane fade" id="nav_restrictions" role="tabpanel"
-                             aria-labelledby="nav_restrictions_tab">
-                            <div class="card mb-3">
-                                <div class="card-body">
-                                    <p class="card-text profile_input" id="profile_restrictions">Lorem ipsum dolor
-                                        sit amet, consectetur adipiscing elit. Praesent fringilla, mauris non
-                                        hendrerit efficitur, leo justo tincidunt elit, vel vehicula risus leo at
-                                        ipsum.</p>
+                                <div class="tab-pane fade" id="nav_training" role="tabpanel"
+                                     aria-labelledby="nav_training_tab">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <p class="card-text profile_input" id="profile_courses">Nossos entes idosos
+                                                merecem toda nossa atenção, carinho, cuidado e atenção.</p>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="tab-pane fade" id="nav_experiences" role="tabpanel"
-                             aria-labelledby="nav_experiences_tab">
-                            <div class="card mb-3">
-                                <div class="card-body">
-                                    <p class="card-text profile_input" id="profile_experiences">Nossos entes idosos
-                                        merecem toda nossa atenção, carinho, cuidado e atenção.</p>
+                                <div class="tab-pane fade" id="nav_experiences" role="tabpanel"
+                                     aria-labelledby="nav_experiences_tab">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <p class="card-text profile_input" id="profile_experiences">Nossos entes
+                                                idosos
+                                                merecem toda nossa atenção, carinho, cuidado e atenção.</p>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="tab-pane fade" id="nav_training" role="tabpanel"
-                             aria-labelledby="nav_training_tab">
-                            <div class="card mb-3">
-                                <div class="card-body">
-                                    <p class="card-text profile_input" id="profile_courses">Nossos entes idosos
-                                        merecem toda nossa atenção, carinho, cuidado e atenção.</p>
+                                <div class="tab-pane fade" id="nav_preferences" role="tabpanel"
+                                     aria-labelledby="nav_preferences_tab">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <div class="row form-group">
+                                                <div class="col-12"> Homem</div>
+                                                <div class="col-12"><i class="fa fa-check text-success"></i> Mulher
+                                                </div>
+                                                <div class="col-12"><i class="fa fa-check text-success"></i> Adulto
+                                                </div>
+                                                <div class="col-12"> Criança</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="nav_restrictions" role="tabpanel"
+                                     aria-labelledby="nav_restrictions_tab">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <p class="card-text profile_input" id="profile_restrictions">Lorem ipsum
+                                                dolor
+                                                sit amet, consectetur adipiscing elit. Praesent fringilla, mauris non
+                                                hendrerit efficitur, leo justo tincidunt elit, vel vehicula risus leo at
+                                                ipsum.</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1433,31 +1524,10 @@ $advertisers = $q->fetchAll();
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-12 col-md-3 d-none d-md-block">
-                                    <div class="card h-100 rounded mb-3">
-                                        <div class="card-body">
-                                            <h5 class="card-title">Dados para contato</h5>
-                                            <!--<span class="card-text">Whatsapp: <span id="profile_whatsapp_2" class="profile_input"></span>
-                                            </span>-->
-                                            <span class="card-text" style="word-break: break-all;">Telefone: <span
-                                                        id="profile_phone_2"
-                                                        class="profile_input"></span>
-                                </span>
-                                            <br>
-                                            <span class="card-text" style="word-break: break-all;">E-mail: <span
-                                                        id="profile_email_2"
-                                                        class="profile_input"></span>
-                                </span>
-                                        </div>
-                                    </div>
-                                </div>
                                 <div class="col-12 col-md-3 mb-3 d-md-none">
                                     <div class="card h-100 rounded mb-3">
                                         <div class="card-body">
-                                            <h5 class="card-title">Dados para contato</h5>
-                                            <!--<p class="card-text">Fone/Whats: <span id="profile_whatsapp"
-                                                                                 class="profile_input"></span>
-                                            </p>-->
+                                            <h5 class="card-title">Contato</h5>
                                             <p class="card-text" style="word-break: break-all;">Fone/Whats: <span
                                                         id="profile_phone"
                                                         class="profile_input"></span>
@@ -1472,15 +1542,14 @@ $advertisers = $q->fetchAll();
                                 <div class="col-12 col-md-3 mb-3">
                                     <div class="card h-100 rounded mb-3">
                                         <div class="card-body">
-                                            <h5 class="card-title">Preferências</h5>
-                                            <div class="row form-group">
-                                                <div class="col-12"> Homem</div>
-                                                <div class="col-12"><i class="fa fa-check text-success"></i> Mulher
-                                                </div>
-                                                <div class="col-12"><i class="fa fa-check text-success"></i> Adulto
-                                                </div>
-                                                <div class="col-12"> Criança</div>
-                                            </div>
+                                            <h5 class="card-title">Referências</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-3 mb-3">
+                                    <div class="card h-100 rounded mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Atuação</h5>
                                         </div>
                                     </div>
                                 </div>
@@ -1508,6 +1577,39 @@ $advertisers = $q->fetchAll();
                                                         <h6>Serviço 3</h6>
                                                     </div>
                                                 </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="card rounded mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Formação</h5>
+                                            <p class="card-text profile_input" id="profile_courses_2">Nossos entes
+                                                idosos merecem toda nossa atenção, carinho, cuidado e atenção.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="card rounded mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Experiˆ</h5>
+                                            <p class="card-text profile_input" id="profile_experiences_2">Nossos entes
+                                                idosos merecem toda nossa atenção, carinho, cuidado e atenção.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-3 mb-3">
+                                    <div class="card h-100 rounded mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Preferências</h5>
+                                            <div class="row form-group">
+                                                <div class="col-12"> Homem</div>
+                                                <div class="col-12"><i class="fa fa-check text-success"></i> Mulher
+                                                </div>
+                                                <div class="col-12"><i class="fa fa-check text-success"></i> Adulto
+                                                </div>
+                                                <div class="col-12"> Criança</div>
                                             </div>
                                         </div>
                                     </div>
@@ -1569,25 +1671,8 @@ $advertisers = $q->fetchAll();
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-12">
-                                    <div class="card rounded mb-3">
-                                        <div class="card-body">
-                                            <h5 class="card-title">Vivências</h5>
-                                            <p class="card-text profile_input" id="profile_experiences_2">Nossos entes
-                                                idosos merecem toda nossa atenção, carinho, cuidado e atenção.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="card rounded mb-3">
-                                        <div class="card-body">
-                                            <h5 class="card-title">Cursos/Formação</h5>
-                                            <p class="card-text profile_input" id="profile_courses_2">Nossos entes
-                                                idosos
-                                                merecem toda nossa atenção, carinho, cuidado e atenção.</p>
-                                        </div>
-                                    </div>
-                                </div>
+
+
                                 <!--<div class="col-12">
                                     <div class="card rounded mb-3">
                                         <div class="card-body">
