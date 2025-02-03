@@ -57,6 +57,9 @@ switch ($function) {
     case 'deleteProfessionalExperience':
         echo deleteProfessionalExperience($pdo);
         break;
+    case 'saveProfessionalSpecialties':
+        echo saveProfessionalSpecialties($pdo);
+        break;
     case 'editProfessionalPreference':
         echo editProfessionalPreference($pdo);
         break;
@@ -554,6 +557,45 @@ function deleteProfessionalExperience($pdo)
 {
     $statement = $pdo->prepare("DELETE FROM tbl_professional_experiences WHERE id=?");
     $statement->execute([$_POST['id'] ?? null]);
+    return json_encode(['status' => true]);
+}
+
+
+function saveProfessionalSpecialties($pdo): false|string
+{
+    $userId = $_SESSION['user']['id'] ?? null;
+    $specialtyIds = $_POST['specialtyIds'] ?? null;
+    $response = [];
+    if (strlen($userId) == 0) {
+        $response['user_id'] = 'Profissional não encontrado.';
+    }
+    if ($response) {
+        return (json_encode($response));
+    }
+
+    $statement = $pdo->prepare("SELECT * FROM tbl_professional_specialties WHERE user_id=?");
+    $statement->execute([$_POST['id'] ?? null]);
+    $oldData = $statement->fetchAll(PDO::FETCH_ASSOC);
+    $oldSpecialtyIds = array_column($oldData, 'specialty_id');
+    $newSpecialtyIds = array_diff($specialtyIds, $oldSpecialtyIds);
+
+    $data = [];
+    foreach ($newSpecialtyIds as $newSpecialtyId) {
+        array_push($data, $userId, $newSpecialtyId);
+    }
+    if ($data) {
+        $values = implode(', ', array_fill(0, count($newSpecialtyIds), '(?,?,NOW())'));
+        $statement = $pdo->prepare("INSERT INTO tbl_professional_specialties (user_id, specialty_id, created_at) VALUES $values");
+        $statement->execute($data);
+    }
+
+    if ($oldValues = array_diff($oldSpecialtyIds, $specialtyIds)) {
+        $where = implode(',', array_fill(0, count($oldSpecialtyIds), '?'));
+        array_unshift($oldValues, $userId);
+        $statement = $pdo->prepare("DELETE FROM tbl_professional_specialties WHERE user_id=? AND specialty_id IN ($where)");
+        $statement->execute($oldValues);
+    }
+
     return json_encode(['status' => true]);
 }
 

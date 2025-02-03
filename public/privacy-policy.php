@@ -2887,9 +2887,9 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                     'beforeSend': function () {
                         $('#st, #ct').prop('disabled', true);
                     },
-                    'success': function (json) {
-                        $('#st').val(json.state.state_code);
-                        $('#ct').html(json.allCities).val(json.city.city_name);
+                    'success': function ({state_code, allCities, city_name}) {
+                        $('#st').val(state_code);
+                        $('#ct').html(allCities).val(city_name);
                     },
                     'complete': function () {
                         $('#st, #ct').prop('disabled', false);

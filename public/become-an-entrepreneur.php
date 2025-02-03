@@ -123,7 +123,7 @@ $color_front_end = $result['color_front_end'];
 
     <!--Banner Start-->
     <div class="banner-slider"
-         style="background-image: url(<?= BASE_URL . 'assets/uploads/c2.jpg' ?>)">
+         style="background-image: url(<?= BASE_URL . 'assets/uploads/c2.jpg' ?>);">
         <div class="bg"></div>
         <div class="bannder-table">
             <div class="banner-text">

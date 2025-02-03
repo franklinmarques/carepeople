@@ -1,18 +1,18 @@
 <?php
 
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
-
 require_once('header.php');
+
+/**
+ * @var PDO $pdo
+ * @var string $color_front_end
+ */
 
 // Getting the detailed data of a page from page slug
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
-$statement->execute(array(1));
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $banner = $row['banner'];
-    $status = $row['status'];
-}
+$statement->execute([1]);
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$banner = $row['banner'] ?? '';
+$status = $row['status'] ?? '';
 
 // If a page is not active, redirect the user while direct URL press
 if ($status == 'Inactive') {
@@ -29,7 +29,7 @@ $buscaEstados = array_column($rowsEstados, 'state_code');
 $statement = $pdo->prepare('SELECT a.state_code, b.city_name FROM tbl_states a
                                   LEFT JOIN tbl_cities b ON b.state_id = a.state_id
                                   WHERE a.state_id=? AND b.city_id=?');
-$statement->execute([$_SESSION['user']['state_id'], $_SESSION['user']['city_id']]);
+$statement->execute([$_SESSION['user']['state_id'] ?? null, $_SESSION['user']['city_id'] ?? null]);
 $rowUserLc = $statement->fetch(PDO::FETCH_ASSOC);
 $buscaEstados = array_column($rowsEstados, 'state_code');
 
@@ -41,13 +41,13 @@ $companyProducts = array_column($companyProductsResult, 'name');
 
 $st = $_GET['st'] ?? $rowUserLc['state_code'] ?? 'SP';
 $ct = $_GET['ct'] ?? $rowUserLc['city_name'] ?? 'São Paulo';
-$pd = $_GET['pd'] ?? null;
-$lc = $_GET['lc'] ?? $_SESSION['user']['neighborhood'] ?? null;
+$pd = $_GET['pd'] ?? '';
+$lc = $_GET['lc'] ?? $_SESSION['user']['neighborhood'] ?? '';
 $page = $_GET['p'] ?? 1;
 $minPage = 1;
 $maxPage = 1;
 $totalPages = 1;
-$url = BASE_URL . "contratar-cuidador.php?pd={$pd}&lc={$lc}";
+$url = BASE_URL . "contratar-cuidador.php?pd=$pd&lc=$lc";
 
 
 $statement = $pdo->prepare('SELECT a.city_name 
@@ -82,13 +82,8 @@ if ($pd) {
 }
 if ($lc) {
     $sqlCompanies .= " AND b.neighborhood LIKE ?";
-//    $whereCompanies[] = substr($lc, 0, 5) . '%';
     $whereCompanies[] = '%' . $lc . '%';
 }
-//elseif (!empty($_SESSION['user']['neighborhood'])) {
-//    $sqlCompanies .= " AND b.neighborhood LIKE ?";
-//    $whereCompanies[] = substr($_SESSION['user']['neighborhood'], 0, 5) . '%';
-//}
 $sqlCompanies .= " GROUP BY b.id";
 
 $statement = $pdo->prepare($sqlCompanies);
@@ -116,7 +111,7 @@ $sqlProfessionalServices = "SELECT a.user_id, c.name
                             LEFT JOIN tbl_service c ON c.id = a.service_id
                             WHERE 1";
 if ($idCompanies) {
-    $sqlProfessionalServices .= " AND b.id IN ({$indexesCompanies})";
+    $sqlProfessionalServices .= " AND b.id IN ($indexesCompanies)";
 }
 $sqlProfessionalServices .= " GROUP BY a.id";
 $statement = $pdo->prepare($sqlProfessionalServices);
@@ -136,7 +131,7 @@ $sqlProfessionalExperiences = "SELECT a.user_id, a.description
 
 $whereProfessionalExperiences = [1];
 if ($idCompanies) {
-    $whereProfessionalExperiences + $idCompanies;
+    $whereProfessionalExperiences = $whereProfessionalExperiences + $idCompanies;
     $sqlProfessionalExperiences .= " AND b.id IN ({$indexesCompanies})";
 }
 $sqlProfessionalExperiences .= " GROUP BY a.id LIMIT 5";
@@ -151,16 +146,16 @@ foreach ($rowsProfessionalExperiences as $rowProfessionalExperience) {
 
 $availableCompanies = [];
 foreach ($rowsCompanies as $rowCompany) {
-    $sevices = $professionalServices[$rowCompany['id']];
-    $serviceLength = count($sevices) / 2 + (count($sevices) % 2);
+    $services = $professionalServices[$rowCompany['id']] ?? [];
+    $serviceLength = count($services) / 2 + (count($services) % 2);
 
-    $experiences = $professionalExperiences[$rowCompany['id']];
+    $experiences = $professionalExperiences[$rowCompany['id']] ?? [];
 
     $availableCompanies[$rowCompany['id']] = [
         'name' => $rowCompany['name'],
         'photo' => $rowCompany['photo'],
-        'services1' => array_slice($sevices, 0, $serviceLength),
-        'services2' => array_slice($sevices, $serviceLength),
+        'services1' => array_slice($services, 0, $serviceLength),
+        'services2' => array_slice($services, $serviceLength),
         'experiences' => $experiences,
     ];
 }
@@ -168,8 +163,7 @@ if (count($availableCompanies) % 2 == 1) {
     $availableCompanies[] = null;
 }
 
-//var_dump($availableCompanies);exit;
-
+$cat = $_GET['cat'] ?? '';
 $page2 = $cat == 'product' ? ($_GET['p'] ?? 1) : 1;
 
 $sqlProviders = "SELECT a.id, a.name, a.meta_description, b.name AS company, b.photo
@@ -179,21 +173,22 @@ $sqlProviders = "SELECT a.id, a.name, a.meta_description, b.name AS company, b.p
                      LEFT JOIN tbl_cities d ON d.city_id = b.city_id
                      WHERE ?";
 $whereProviders = [1];
-if ($est) {
+if ($st) {
     $sqlProviders .= " AND c.state_code = ?";
-    $whereProviders[] = $est;
+    $whereProviders[] = $st;
 }
-if ($cid) {
+if ($ct) {
     $sqlProviders .= " AND d.city_name = ?";
-    $whereProviders[] = $cid;
+    $whereProviders[] = $ct;
 }
+$prof = $_GET['prof'] ?? '';
 if ($prof) {
     $sqlProviders .= " AND b.name LIKE ?";
     $whereProviders[] = '%' . $prof . '%';
 }
-if ($prod) {
+if ($pd) {
     $sqlProviders .= " AND a.name LIKE ?";
-    $whereProviders[] = '%' . $prod . '%';
+    $whereProviders[] = '%' . $pd . '%';
 }
 if ($lc) {
     $sqlProviders .= " AND b.neighborhood LIKE ?";
@@ -236,7 +231,7 @@ if (count($availableProviders) % 2 == 1) {
     }
 
     #how_to_it_works_title {
-        font-family: "Times New Roman";
+        font-family: 'Times New Roman', serif;
         font-style: italic;
         font-weight: bold;
         font-size: 1.7rem !important;
@@ -287,7 +282,6 @@ if (count($availableProviders) % 2 == 1) {
     }
 
     .contact-area .card {
-        /*border-width: 0;*/
         background-color: transparent;
     }
 
@@ -348,7 +342,7 @@ if (count($availableProviders) % 2 == 1) {
 </style>
 
 <div class="banner-slider"
-     style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $banner ?>)">
+     style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $banner ?>);">
     <div class="bg"></div>
     <div class="bannder-table">
         <div class="banner-text">
@@ -361,9 +355,6 @@ if (count($availableProviders) % 2 == 1) {
     <div class="container">
         <form id="busca_profissional" class="form-horizontal">
             <div class="form-row">
-
-            </div>
-            <div class="form-row">
                 <div class="col-12 col-md">
                     <label for="tipo_produto_servico">Tipo de produto/serviço desejado</label>
                     <div class="input-group input-group-sm">
@@ -375,7 +366,7 @@ if (count($availableProviders) % 2 == 1) {
                         <select name="pd" id="tipo_produto_servico" class="form-control">
                             <option value="" <?= strlen($pd) == 0 ? 'selected' : '' ?>>Todos</option>
                             <?php foreach ($companyProducts as $companyProduct): ?>
-                                <option value="<?= $companyProduct ?>" <?= $pd === $companyProduct ? 'selected' : '' ?>><?= $companyProduct ?></option>
+                                <option value="<?= $companyProduct ?>"<?= $pd === $companyProduct ? ' selected' : '' ?>><?= $companyProduct ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
@@ -392,7 +383,7 @@ if (count($availableProviders) % 2 == 1) {
                                 onchange="search_cities_professionals();">
                             <option value="" <?= strlen($st) == 0 ? 'selected' : '' ?>>Todos</option>
                             <?php foreach ($buscaEstados as $buscaEstado): ?>
-                                <option value="<?= $buscaEstado ?>" <?= $st === $buscaEstado ? 'selected' : '' ?>><?= $buscaEstado ?></option>
+                                <option value="<?= $buscaEstado ?>"<?= $st === $buscaEstado ? ' selected' : '' ?>><?= $buscaEstado ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
@@ -410,32 +401,13 @@ if (count($availableProviders) % 2 == 1) {
                                 <select name="ct" id="city_name" class="form-control">
                                     <option value="" <?= strlen($ct) == 0 ? 'selected' : '' ?>>Todas</option>
                                     <?php foreach ($buscaCidades as $buscaCidade): ?>
-                                        <option value="<?= $buscaCidade ?>" <?= $ct === $buscaCidade ? 'selected' : '' ?>><?= $buscaCidade ?></option>
+                                        <option value="<?= $buscaCidade ?>"<?= $ct === $buscaCidade ? ' selected' : '' ?>><?= $buscaCidade ?></option>
                                     <?php endforeach; ?>
                                 </select>
                             </div>
                         </div>
                     </div>
                 </div>
-                <!-- <div class="col-12 col-md-auto">
-                    <div class="row">
-                        <div class="col">
-                            <label for="lc">Bairro</label>
-                            <div class="input-group input-group-sm">
-                                <div class="input-group-prepend">
-                                <span class="input-group-text bg-white">
-                                    <i class="fa fa-map-marker"></i>
-                                </span>
-                                </div>
-                                <input autocomplete="off" type="text" id="lc" name="lc" class="form-control"
-                                       value="<?php //= $lc ?? $_SESSION['user']['neighborhood'] ?? '' ?>">
-                            </div>
-                        </div>
-                        <div class="col-auto align-self-end">
-                            <button type="submit" class="btn btn-sm btn-primary mb-1">Buscar</button>
-                        </div>
-                    </div>
-                </div> -->
             </div>
         </form>
 
@@ -498,29 +470,25 @@ if (count($availableProviders) % 2 == 1) {
                     <div class="pagination" style="margin-top: 0 !important;">
 
                         <?php if ($page > 1): ?>
-                            <a href="<?= $url ?>&p=<?= $page - 1 ?>" style="margin-right:10px;">Anterior</a>
+                            <a href="<?= $url ?>&p=<?= $page - 1 ?>" style="margin-right: 10px;">Anterior</a>
                         <?php endif; ?>
 
-                        <?php if ($minPage > 1) {
-                            echo ' ... ';
-                        } ?>
+                        <?= $minPage > 1 ? ' ... ' : '' ?>
 
                         <?php for ($i = $minPage; $i < $page; $i++): ?>
-                            <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right:10px;"><?= $i ?></a>
+                            <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right: 10px;"><?= $i ?></a>
                         <?php endfor; ?>
 
-                        <a role="button" style="margin-right:10px;"><?= $page ?></a>
+                        <a role="button" style="margin-right: 10px;"><?= $page ?></a>
 
                         <?php for ($i = $page + 1; $i <= $maxPage; $i++): ?>
-                            <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right:10px;"><?= $i ?></a>
+                            <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right: 10px;"><?= $i ?></a>
                         <?php endfor; ?>
 
-                        <?php if ($maxPage < $totalPages) {
-                            echo ' ... ';
-                        } ?>
+                        <?= $maxPage < $totalPages ? ' ... ' : '' ?>
 
                         <?php if ($page < $totalPages): ?>
-                            <a href="<?= $url ?>&p=<?= $page + 1 ?>" style="margin-right:10px;">Próxima</a>
+                            <a href="<?= $url ?>&p=<?= $page + 1 ?>" style="margin-right: 10px;">Próxima</a>
                         <?php endif; ?>
 
                     </div>
@@ -538,7 +506,7 @@ if (count($availableProviders) % 2 == 1) {
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" style="font-weight: bold; color: <?= '#' . $color_front_end ?>"><span
+                <h4 class="modal-title" style="font-weight: bold; color: <?= '#' . $color_front_end ?>;"><span
                             id="product_company" class="profile_input"></span></h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
@@ -547,7 +515,7 @@ if (count($availableProviders) % 2 == 1) {
             <div class="modal-body">
                 <div class="row">
                     <div class="col col-md-8">
-                        <h4 style="font-weight: bold; color: <?= '#' . $color_front_end ?>"><span
+                        <h4 style="font-weight: bold; color: <?= '#' . $color_front_end ?>;"><span
                                     id="product_name" class="profile_input"></span></h4>
                         <br>
                         <div class="card mb-2 d-md-none">
@@ -612,48 +580,47 @@ if (count($availableProviders) % 2 == 1) {
 
 <script>
     $('.date').inputmask({
-        'alias': 'datetime',
-        'inputFormat': 'dd/mm/yyyy',
-        'placeholder': 'dd/mm/aaaa',
-        'showMaskOnHover': false,
-        'showMaskOnFocus': false
+        alias: 'datetime',
+        inputFormat: 'dd/mm/yyyy',
+        placeholder: 'dd/mm/aaaa',
+        showMaskOnHover: false,
+        showMaskOnFocus: false
     });
 
 
     function get_available_product_service(id) {
         $.ajax({
-            'url': '<?= BASE_URL . 'Professional.php/getAvailableProduct' ?>',
-            'type': 'GET',
-            'data': {'id': id},
-            'beforeSend': function () {
+            url: '<?= BASE_URL . 'Professional.php/getAvailableProduct' ?>',
+            type: 'GET',
+            data: {id: id},
+            beforeSend: function () {
                 $('.product_input').html('');
                 $('#modal_view_product .modal-body img').prop('src', '<?= BASE_URL . 'assets/uploads/no-photo.jpg'?>');
             },
-            'success': function (json) {
-                $('#product_company').html(json.company);
-                $('#product_name').html(json.name);
+            success: function ({company, name, photo, photo2, photo3, meta_description, phone, email}) {
+                $('#product_company').html(company);
+                $('#product_name').html(name);
 
-                if (json.photo) {
-                    $('#product_photo').html('<img src="assets/uploads/' + json.photo + '" class="img-thumbnail">');
+                if (photo) {
+                    $('#product_photo').html('<img src="assets/uploads/' + photo + '" class="img-thumbnail">');
                 } else {
                     $('#product_photo').html('<img src="assets/uploads/no-photo1.jpg" class="img-thumbnail">');
                 }
-                if (json.photo2) {
-                    $('#product_photo2').html('<img src="assets/uploads/' + json.photo2 + '" class="img-thumbnail">');
+                if (photo2) {
+                    $('#product_photo2').html('<img src="assets/uploads/' + photo2 + '" class="img-thumbnail">');
                 } else {
                     $('#product_photo2').html('<img src="assets/uploads/no-photo1.jpg" class="img-thumbnail">');
                 }
-                if (json.photo3) {
-                    $('#product_photo3').html('<img src="assets/uploads/' + json.photo3 + '" class="img-thumbnail">');
+                if (photo3) {
+                    $('#product_photo3').html('<img src="assets/uploads/' + photo3 + '" class="img-thumbnail">');
                 } else {
                     $('#product_photo3').html('<img src="assets/uploads/no-photo1.jpg" class="img-thumbnail">');
                 }
 
-                $('#product_description').html(json.meta_description);
+                $('#product_description').html(meta_description);
 
-                // $('#product_whatsapp, #product_whatsapp_2').html(json.whatsapp);
-                $('#product_phone, #product_phone_2').html(json.phone);
-                $('#product_email, #product_email_2').html(json.email);
+                $('#product_phone, #product_phone_2').html(phone);
+                $('#product_email, #product_email_2').html(email);
 
 
                 $('#modal_view_product').modal('show');
@@ -665,16 +632,16 @@ if (count($availableProviders) % 2 == 1) {
     function search_cities_professionals() {
         let uf = $('#state_code').val();
         $.ajax({
-            'url': '<?= BASE_URL . 'User.php/searchCitiesByName' ?>',
-            'type': 'GET',
-            'data': {'uf': uf},
-            'beforeSend': function () {
+            url: '<?= BASE_URL . 'User.php/searchCitiesByName' ?>',
+            type: 'GET',
+            data: {uf: uf},
+            beforeSend: function () {
                 $('#state_code, #city_name').prop('disabled', true);
             },
-            'success': function (json) {
-                $('#city_name').html(json.cities);
+            success: function ({cities}) {
+                $('#city_name').html(cities);
             },
-            'complete': function () {
+            complete: function () {
                 $('#state_code, #city_name').prop('disabled', false);
             }
         });

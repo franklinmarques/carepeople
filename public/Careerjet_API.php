@@ -331,7 +331,7 @@ class Careerjet_API
      *    'v'    - voluntary<br>
      *    Default: none (all contract types)
      *  - <b>contractperiod:</b><br>
-     *    Character code for contract contract periods:<br>
+     *    Character code for contract periods:<br>
      *    'f'     - Full time<br>
      *    'p'     - Part time<br>
      *    Default: none (all contract periods)
@@ -348,5 +348,3 @@ class Careerjet_API
         return $result;
     }
 }
-
-?>

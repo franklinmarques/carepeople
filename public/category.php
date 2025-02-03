@@ -162,7 +162,7 @@ if ($lastpage > 1) {
                         <div class="col-md-4 col-sm-6 blog-item">
                             <div class="latest-item">
                                 <div class="latest-photo"
-                                     style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>)"></div>
+                                     style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>);"></div>
                                 <div class="latest-text">
                                     <h2>
                                         <a href="<?= BASE_URL . 'news-single.php?id=' . $row['news_id'] ?>"><?= $row['news_title'] ?></a>

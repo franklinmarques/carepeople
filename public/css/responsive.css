@@ -68,18 +68,13 @@
 @media only screen and (max-width: 767px) {
     .top-header a {
         text-align: center;
-        font-size: xx-small !important;
+        font-size: 11px !important;
     }
-
-    /* .top-header-right {
-        float: none;
-    } */
 
     .top-header-right a,
     .top-header-left a {
-        /* display: block; */
-        margin-left: 0;
-        font-size: xx-small;
+        margin: 0;
+        font-size: 11px;
     }
 
     .top-header-left p {
@@ -195,6 +190,12 @@
         line-height: 370px;
     }
 
+}
+
+@media (max-width: 575px) {
+    .modal {
+        padding: 0 15px;
+    }
 }
 
 @media only screen and (max-width: 540px) {

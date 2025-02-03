@@ -97,9 +97,6 @@ switch ($function) {
     case 'getProduct':
         echo getProduct($pdo);
         break;
-    /*case 'product':
-        echo product($pdo);
-        break;*/
     case 'editProduct':
         echo editProduct($pdo);
         break;
@@ -168,7 +165,7 @@ switch ($function) {
 //==========================================================================
 
 
-function findZipCode($zipCode = null)
+function findZipCode($zipCode = null): false|string
 {
     $formatedZipCode = preg_replace("/[^0-9\-]/", "", ($zipCode ?? ($_GET['zip_code'] ?? '')));
 
@@ -206,7 +203,7 @@ function findZipCode($zipCode = null)
 
 //==========================================================================
 
-function checkCurriculumVitae($pdo, $userId)
+function checkCurriculumVitae($pdo, $userId): void
 {
     $statement = $pdo->prepare("SELECT * FROM tbl_curriculum_vitae WHERE user_id=?");
     $statement->execute([$userId]);
@@ -221,7 +218,7 @@ function checkCurriculumVitae($pdo, $userId)
 //==========================================================================
 
 
-function identification($pdo)
+function identification($pdo): false|string
 {
     $userId = $_POST['user_id'] ?? null;
     $cpf = preg_replace('/[^0-9]/', '', ($_POST['cpf'] ?? ''));
@@ -311,7 +308,7 @@ function identification($pdo)
 //==========================================================================
 
 
-function localization($pdo)
+function localization($pdo): false|string
 {
     $userId = $_POST['user_id'] ?? null;
     $zipCode = $_POST['zip_code'] ?? null;
@@ -362,7 +359,7 @@ function getUser($pdo)
     $data = $statement->fetch(PDO::FETCH_ASSOC);
 
     if (empty($data)) {
-        exit(json_encode(['erro' => 'Registro não encontrado.']));
+        exit(json_encode(['erro' => 'Usuário não encontrado.']));
     }
 
     $_POST['state_id'] = $data['state_id'];
@@ -411,7 +408,7 @@ function getJobVacancy($pdo)
 //==========================================================================
 
 
-function jobVacancy($pdo)
+function jobVacancy($pdo): false|string
 {
     $id = $_POST['vacancy_id'] ?? null;
     $companyId = $_POST['company_id'] ?? null;
@@ -610,7 +607,7 @@ function getJobExchange($pdo)
 //==========================================================================
 
 
-function jobExchange($pdo)
+function jobExchange($pdo): false|string
 {
     $id = $_POST['exchange_id'] ?? null;
     $companyId = $_POST['company_id'] ?? null;
@@ -830,7 +827,7 @@ function getJobOffer($pdo)
 //==========================================================================
 
 
-function searchCities($pdo)
+function searchCities($pdo): false|string
 {
     $statement = $pdo->prepare("SELECT a.city_id, a.city_name
                                 FROM tbl_cities a 
@@ -858,7 +855,7 @@ function searchCities($pdo)
 //==========================================================================
 
 
-function searchOffices($pdo)
+function searchOffices($pdo): false|string
 {
     $statement = $pdo->prepare("SELECT a.office
                                 FROM tbl_cv_professional_experience a 
@@ -882,7 +879,7 @@ function searchOffices($pdo)
 //==========================================================================
 
 
-function getAllProfessionals($pdo)
+function getAllProfessionals($pdo): false|string
 {
     $length = $_POST['length'] ?? -1;
     $offset = $_POST['start'] ?? 0;
@@ -941,7 +938,7 @@ function getProfessional($pdo)
 //==========================================================================
 
 
-function getLocaleByZipCode($pdo)
+function getLocaleByZipCode($pdo): false|string
 {
     $zipCode = json_decode(findZipCode($_POST['zip_code']));
 
@@ -971,7 +968,7 @@ function getLocaleByZipCode($pdo)
 //==========================================================================
 
 
-function jobOffer($pdo)
+function jobOffer($pdo): false|string
 {
     $id = $_POST['id'] ?? null;
     $companyUserId = $_POST['company_user_id'] ?? null;
@@ -1068,10 +1065,6 @@ function jobOffer($pdo)
         $response['usual_value'] = 'O valor usual é obrigatório.';
     }
 
-//    if (strlen($discountValue) == 0) {
-//        $response['discount_value'] = 'O valor do desconto é obrigatório.';
-//    }
-
     if ($discountValue > $usualValue and !empty($usualValue)) {
         $response['discount_value'] = 'O valor de desconto não deve ser maior do que o valor usual.';
     }
@@ -1147,7 +1140,7 @@ function jobOffer($pdo)
 //==========================================================================
 
 
-function filterCities($pdo)
+function filterCities($pdo): false|string
 {
     $statement = $pdo->prepare("SELECT a.city_id, a.city_name
                                 FROM tbl_cities a 
@@ -1186,7 +1179,7 @@ function deleteJobOffer($pdo)
 //==========================================================================
 
 
-function deleteOfferPhoto($pdo)
+function deleteOfferPhoto($pdo): false|string
 {
     $field = htmlspecialchars($_POST['field']);
 
@@ -1225,48 +1218,6 @@ function getProduct($pdo)
 //==========================================================================
 
 
-/*function product($pdo)
-{
-    $id = $_POST['id'] ?? null;
-    $cvUserId = $_POST['cv_user_id'] ?? null;
-    $product = $_POST['product'] ?? null;
-    $level = $_POST['level'] ?? null;
-
-    $response = [];
-
-    if (strlen($product) == 0) {
-        $response['product'] = 'O idioma é obrigatório.';
-    }
-    if (strlen($level) == 0) {
-        $response['level'] = 'O nível é obrigatório.';
-    }
-
-    if (count($response) > 0) {
-        return (json_encode($response));
-    }
-
-    $data = [
-        strlen($cvUserId) > 0 ? $cvUserId : $_SESSION['user']['id'],
-        $product,
-        $level,
-        $id
-    ];
-
-    checkCurriculumVitae($pdo, $cvUserId);
-    if (!empty($id)) {
-        $statement2 = $pdo->prepare("UPDATE tbl_cv_products SET cv_user_id=?,product=?,level=?  WHERE id=?");
-    } else {
-        $statement2 = $pdo->prepare("INSERT INTO tbl_cv_products (cv_user_id,product,level,id) VALUES (?,?,?,?)");
-    }
-    $statement2->execute($data);
-
-    return json_encode(['status' => true]);
-}*/
-
-
-//==========================================================================
-
-
 function editProduct($pdo)
 {
     $statement = $pdo->prepare("SELECT * FROM tbl_products WHERE category = 'Product' AND id=?");
@@ -1286,7 +1237,7 @@ function editProduct($pdo)
 
 //==========================================================================
 
-function saveProduct($pdo)
+function saveProduct($pdo): false|string
 {
     $companyUserId = $_SESSION['user']['id'];
 
@@ -1390,7 +1341,7 @@ function saveProduct($pdo)
 //==========================================================================
 
 
-function deleteProductPhoto($pdo)
+function deleteProductPhoto($pdo): false|string
 {
     $id = $_POST['id'] ?? null;
     $photoId = $_POST['photo_id'] ?? null;
@@ -1469,7 +1420,7 @@ function editService($pdo)
 
 //==========================================================================
 
-function saveService($pdo)
+function saveService($pdo): false|string
 {
     $companyUserId = $_SESSION['user']['id'];
 
@@ -1618,7 +1569,7 @@ function getCourse($pdo)
 //==========================================================================
 
 
-function filterCourseSpecialization($pdo)
+function filterCourseSpecialization($pdo): false|string
 {
     $statement = $pdo->prepare("SELECT * FROM tbl_courses_specializations WHERE knowledge_area_id=?");
     $statement->execute([$_POST['knowledge_area_id'] ?? null]);
@@ -1638,7 +1589,7 @@ function filterCourseSpecialization($pdo)
 //==========================================================================
 
 
-function course($pdo)
+function course($pdo): false|string
 {
     $id = $_POST['id'] ?? null;
     $companyId = $_POST['company_id'] ?? $_SESSION['user']['id'] ?? null;
@@ -1721,7 +1672,7 @@ function deleteCourse($pdo)
 //==========================================================================
 
 
-function professionalGoals($pdo)
+function professionalGoals($pdo): false|string
 {
     $userId = $_POST['user_id'] ?? null;
     $summary = $_POST['summary'] ?? null;
@@ -1768,7 +1719,7 @@ function professionalGoals($pdo)
 //==========================================================================
 
 
-function socialMedia($pdo)
+function socialMedia($pdo): false|string
 {
     $userId = $_POST['user_id'] ?? null;
     $linkedin = $_POST['linkedin'] ?? null;
@@ -1804,7 +1755,7 @@ function socialMedia($pdo)
 //==========================================================================
 
 
-function additionalInformation($pdo)
+function additionalInformation($pdo): false|string
 {
     $userId = $_POST['user_id'] ?? null;
     $abilities = $_POST['abilities'] ?? null;
@@ -1876,10 +1827,8 @@ function viewBudgetRequest($pdo)
 }
 
 
-//===============================================
-
-
 //==========================================================================
+
 
 function getJobOfferMedia($pdo, $id): array
 {
@@ -1917,7 +1866,7 @@ function editJobOfferMedia($pdo)
 
 //==========================================================================
 
-function saveJobOfferMedia($pdo)
+function saveJobOfferMedia($pdo): false|string
 {
     $id = $_POST['media_id'] ?? null;
     $offerId = $_POST['id'] ?? null;
@@ -1982,9 +1931,11 @@ function saveJobOfferMedia($pdo)
     return json_encode(['media' => $media]);
 }
 
+
 //==========================================================================
 
-function reorderJobOfferMedia($pdo)
+
+function reorderJobOfferMedia($pdo): false|string
 {
     $offerId = $_POST['offer_id'];
 
@@ -2012,7 +1963,9 @@ function reorderJobOfferMedia($pdo)
     return json_encode(['media' => $data]);
 }
 
+
 //==========================================================================
+
 
 function deleteJobOfferMedia($pdo)
 {
@@ -2033,7 +1986,7 @@ function deleteJobOfferMedia($pdo)
 
 //==========================================================================
 
-function getAllProfessionalsViews($pdo)
+function getAllProfessionalsViews($pdo): false|string
 {
     $length = $_POST['length'] ?? -1;
     $offset = $_POST['start'] ?? 0;
@@ -2072,7 +2025,7 @@ function getAllProfessionalsViews($pdo)
 
 //==========================================================================
 
-function createProfessionalView($pdo)
+function createProfessionalView($pdo): false|string
 {
     $companyId = $_POST['company_id'] ?? null;
     $name = $_POST['name'] ?? null;
@@ -2157,7 +2110,7 @@ function editJobBanner($pdo)
 
 //==========================================================================
 
-function saveJobBanner($pdo)
+function saveJobBanner($pdo): false|string
 {
     $id = $_POST['adv_id'] ?? null;
     $companyId = $_POST['company_id'] ?? $_SESSION['user']['id'] ?? null;

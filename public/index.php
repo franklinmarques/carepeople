@@ -708,7 +708,26 @@ $cities = array_column($result, 'city_name', 'city_name');
         /* text-shadow: 1px 1px 1px
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                       ; */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                          ; */
         font-size: 1.3rem;
     }
 
@@ -719,7 +738,26 @@ $cities = array_column($result, 'city_name', 'city_name');
         /* text-shadow: 1px 1px 1px
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                       ; */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                          ; */
         font-size: 1.2rem;
     }
 
@@ -881,10 +919,7 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
 <style>
 
     .how_to_it_works_title {
-        /*font-family: "Times New Roman";*/
-        /*font-style: italic;*/
         font-weight: bold;
-        /*font-size: 1.7rem !important;*/
         color: <?= '#' . $color_front_end ?>;
     }
 
@@ -915,9 +950,6 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
 
     #search_opportunities label {
         margin-bottom: 0;
-        /* color:
-
-    <?= '#' . $color_front_end ?>                                                                                                                                       ; */
     }
 
 
@@ -1024,6 +1056,10 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
             font-size: 1.3rem;
             margin-bottom: 0;
         }
+
+        .top-header a {
+            font-weight: bold;
+        }
     }
 
     #search_opportunities .input-group-text,
@@ -1120,13 +1156,16 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
                 <div class="top-header-left">
                     <a href="javascript:void(0);" role="button" class="pr-2 text-white"
                        onclick="exibirModalBoasVindas();">Quem somos</a>
-                    <a href="javascript:void(0);" class="pl-2 text-white">Divulgar produtos/serviços</a>
+                    <a href="javascript:void(0);" role="button" class="pl-2 text-white"
+                       onclick="exibirModalDivulgacao();">Divulgar produtos/serviços</a>
                 </div>
             </div>
             <div class="col-auto text-right">
                 <div class="top-header-right">
-                    <a href="javascript:void(0);" class="px-2">Afiliados</a>
-                    <a href="javascript:void(0);" class="px-2" onclick="executarAudioBoasVindas();">
+                    <a href="javascript:void(0);" role="button" class="px-2"
+                       onclick="exibirModalAfiliados();">Afiliados</a>
+                    <a href="javascript:void(0);" role="button" class="px-2" id="btnAudioBoasVindas"
+                       onclick="executarAudioBoasVindas();">
                         <i class="fa fa-volume-up text-white"></i>
                     </a>
                 </div>
@@ -1179,7 +1218,7 @@ $advertisers = $q->fetchAll();
     <div class="container text-center">
         <!-- <hr class="mt-1 mb-1" style="border: 1px solid <?php // '#' . ($color_front_end ?? 000) ?>;"> -->
         <!-- <h3 class="how_to_it_works_title">O que é CarePeople?</h3> -->
-        <h3 class="text-info mb-0" style="font-weight: bold;"><?= $portal_mission ?></h3>
+        <h3 class="text-info mb-0 py-3" style="font-weight: bold;"><?= $portal_mission ?></h3>
         <!-- <span class="d-none d-md-block"><br></span> -->
         <!-- <h3 class="how_to_it_works_title">O que Fazemos?</h3>
         <h4 class="text-info" style="font-weight: bold;">Aproximamos clientes de profissionais - compradores de
@@ -1975,13 +2014,24 @@ foreach ($submenuPrivacy as $k => $submenu) {
 <?php endif; ?>
 
 <div id="modal_boas_vindas" class="modal fade" tabindex="-1" role="dialog">
-    <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><span id="welcome_username" class="text-primary uppercase">Bem vindos ao portal CarePeole</span>
+                <h4 class="modal-title">
+                    <span class="text-primary uppercase">CarePeople - Bem vindos</span>
                 </h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
             <div class="modal-body">
+                <div class="text-center">
+                    <video width="100%" height="240" controls>
+                        <source src="./assets/uploads/home.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <br>
                 <p style="font-size: 18px;">Aqui você encontra:</p>
                 <ul>
                     <li>
@@ -2018,6 +2068,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                         E muito mais.
                     </li>
                 </ul>
+                <br>
                 <p style="font-size: 18px;">Para acessar os serviços, basta se cadastrar e entrar.</p>
             </div>
             <div class="modal-footer">
@@ -2027,11 +2078,147 @@ foreach ($submenuPrivacy as $k => $submenu) {
                                 data-toggle="modal" data-target="#modal_register">Cadastre-se gratuitamente
                         </button>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal_divulgacao" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <span class="text-primary uppercase">Divulgar produtos e serviços</span>
+                </h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center">
+                    <video width="100%" height="240" controls>
+                        <source src="./assets/uploads/home.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <br>
+                <p style="font-size: 18px;">Aqui você encontra:</p>
+                <ul>
+                    <li>
+                        Profissionais das áreas da saúde e cuidados pessoais;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        Produtos de saúde;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        Cadastra plantões e encontra vagas de plantões;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        Cadastra vagas e encontra vagas de emprego;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        Encontra dicas de especialistas em saúde;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        Encontra cursos gratuitos;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        E muito mais.
+                    </li>
+                </ul>
+                <br>
+                <p style="font-size: 18px;">Para acessar os serviços, basta se cadastrar e entrar.</p>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
                     <div class="col">
-                        <button id="welcome_role" type="button" class="btn btn-default" data-dismiss="modal">
-                            Fechar
+                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                                data-toggle="modal" data-target="#modal_register">Cadastre-se gratuitamente
                         </button>
-                        <br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal_afiliados" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <span class="text-primary uppercase">Torne-se um afiliado</span>
+                </h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center">
+                    <video width="100%" height="240" controls>
+                        <source src="./assets/uploads/home.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <br>
+                <p style="font-size: 18px;">Aqui você encontra:</p>
+                <ul>
+                    <li>
+                        Profissionais das áreas da saúde e cuidados pessoais;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        Produtos de saúde;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        Cadastra plantões e encontra vagas de plantões;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        Cadastra vagas e encontra vagas de emprego;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        Encontra dicas de especialistas em saúde;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        Encontra cursos gratuitos;
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        E muito mais.
+                    </li>
+                </ul>
+                <br>
+                <p style="font-size: 18px;">Para acessar os serviços, basta se cadastrar e entrar.</p>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <div class="col">
+                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                                data-toggle="modal" data-target="#modal_register">Cadastre-se gratuitamente
+                        </button>
                     </div>
                 </div>
             </div>
@@ -2050,8 +2237,16 @@ require_once('scripts_js.php');
         $('#modal_boas_vindas').modal('show');
     }
 
+    function exibirModalDivulgacao() {
+        $('#modal_divulgacao').modal('show');
+    }
 
-    function executarAudioBoasVindas(exibirModal = false) {
+    function exibirModalAfiliados() {
+        $('#modal_afiliados').modal('show');
+    }
+
+
+    function executarAudioBoasVindas() {
         const background_music = document.getElementById('background_music');
         if (background_music !== null) {
             if (!background_music.paused) {
@@ -2062,13 +2257,6 @@ require_once('scripts_js.php');
                 $('#btnAudioBoasVindas i').removeClass('fa-volume-up').addClass('fa-volume-off');
             }
         }
-        /*let theme = sessionStorage.getItem('carepeople_welcome');
-        if (exibirModal && theme === null) {
-            setTimeout(function () {
-                $('#modal_boas_vindas').modal('show');
-                sessionStorage.setItem('carepeople_welcome', 'ok');
-            }, 5000);
-        }*/
     }
 
 
@@ -2093,14 +2281,12 @@ require_once('scripts_js.php');
     $('#publicize_my_profile').on('change', function () {
         $('#select_professional').show();
         $('#select_product').hide();
-        //$('#search_opportunities').prop('action', '<?php //echo BASE_URL . 'contratar-cuidador.php?cat=profile'; ?>//');
         $('#search_opportunities').prop('action', '<?= BASE_URL . 'quero-ser-cuidador.php?cat=profile'; ?>');
     });
 
     $('#promote_my_products').on('change', function () {
         $('#select_product').show();
         $('#select_professional').hide();
-        //$('#search_opportunities').prop('action', '<?php //echo BASE_URL . 'encontrar-produto-servico.php?cat=product'; ?>//');
         $('#search_opportunities').prop('action', '<?= BASE_URL . 'quero-ser-cuidador.php?cat=disclosure'; ?>');
     });
 

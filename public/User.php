@@ -1153,7 +1153,7 @@ function getLocalization($pdo): false|string
     $state = $statement->fetch(PDO::FETCH_ASSOC);
 
     $statement = $pdo->prepare("SELECT * FROM tbl_cities WHERE city_name = ? AND state_id = ?");
-    $statement->execute([$result->city, $state['state_id']]);
+    $statement->execute([$result->city, $state['state_id'] ?? null]);
     $city = $statement->fetch(PDO::FETCH_ASSOC);
 
     $statement = $pdo->prepare('SELECT a.*
@@ -1162,15 +1162,15 @@ function getLocalization($pdo): false|string
                                 LEFT JOIN tbl_states c ON c.state_id = b.state_id AND b.state_capital_id = a.city_id
                                 WHERE b.state_id = ? 
                                 ORDER BY c.state_id DESC, a.city_name');
-    $statement->execute([$state['state_id']]);
+    $statement->execute([$state['state_id'] ?? null]);
     $cities = $statement->fetchAll(PDO::FETCH_ASSOC);
     $allCities = ['<option value="">Todas</option>'];
     foreach ($cities as $ct) {
         $allCities[] = '<option value="' . $ct['city_name'] . '">' . $ct['city_name'] . '</option>';
     }
     $result = [
-        'state' => $state,
-        'city' => $city,
+        'state_code' => $state['state_code'] ?? null,
+        'city_name' => $city['city_name'] ?? null,
         'allCities' => $allCities
     ];
     return json_encode($result);

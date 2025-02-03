@@ -2,23 +2,23 @@
 
 require_once('header.php');
 
+/**
+ * @var PDO $pdo
+ */
+
 $statement = $pdo->prepare("SELECT color_front_end FROM tbl_settings WHERE id=1");
 $statement->execute();
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $color_front_end = $row['color_front_end'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$color_front_end = $row['color_front_end'] ?? '000';
 
 // Getting the detailed data of a page from page slug
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
-$statement->execute(array(7));
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $page_name = $row['page_name'];
-    $page_content = $row['page_content'];
-    $banner = $row['banner'];
-    $status = $row['status'];
-}
+$statement->execute([7]);
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$page_name = $row['page_name'] ?? '';
+$page_content = $row['page_content'] ?? '';
+$banner = $row['banner'] ?? '';
+$status = $row['status'] ?? '';
 
 // If a page is not active, redirect the user while direct URL press
 /*if ($status == 'Inactive') {
@@ -38,12 +38,12 @@ foreach ($result as $row) {
 
 <!--Banner Start-->
 <div class="banner-slider"
-     style="background-image: url(<?= BASE_URL; ?>assets/uploads/<?= $banner; ?>)">
+     style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $banner ?>);">
     <div class="bg"></div>
-    <div class="bannder-table">
+    <div class="banner-table">
         <div class="banner-text text-white">
-            <h2 class="d-none d-md-block"><?= $page_name; ?></h2>
-            <h4 class="d-block d-md-none"><?= $page_name; ?></h4>
+            <h2 class="d-none d-md-block"><?= $page_name ?></h2>
+            <h4 class="d-block d-md-none"><?= $page_name ?></h4>
         </div>
     </div>
 </div>
@@ -59,7 +59,7 @@ foreach ($result as $row) {
         </div>
         <div class="row-cols-12 mx-4">
             <div class="about-text">
-                <?= $page_content; ?>
+                <?= $page_content ?>
             </div>
         </div>
         <div class="row-cols-12 m-4">

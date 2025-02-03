@@ -2,10 +2,20 @@
 
 require_once('header.php');
 
+/**
+ * @var PDO $pdo
+ * @var CSRF_Protect $csrf
+ */
+
+if (empty($_SESSION['user']['id'])) {
+    header('location: ' . BASE_URL);
+    exit;
+}
 
 $statement = $pdo->prepare("SELECT * FROM tbl_user WHERE id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$_SESSION['user']['id']]);
 $user = $statement->fetch(PDO::FETCH_ASSOC);
+
 
 switch ($user['role']) {
     case 'Company':
@@ -29,11 +39,9 @@ switch ($user['role']) {
 
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $search_photo = $row['search_photo'];
-    $color_front_end = $row['color_front_end'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$search_photo = $row['search_photo'] ?? '';
+$color_front_end = $row['color_front_end'] ?? '000';
 
 $languageList = [
     'af' => 'Africâner',
@@ -202,8 +210,8 @@ $levelAcademicTraining = [
     '1' => 'Médio',
     '2' => 'Superior',
     '3' => 'Pós-Graduação',
-    '3' => 'Mestrado',
-    '3' => 'Doutorado'
+    '4' => 'Mestrado',
+    '5' => 'Doutorado'
 ];
 
 $statusAcademicTraining = [
@@ -323,7 +331,6 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         .headline {
             margin-top: -5px;
             margin-bottom: 20px;
-            /*padding-bottom: 8px;*/
             font-weight: 500;
             border-bottom: 1px solid #c5c5c5;
         }
@@ -339,23 +346,11 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
             border-radius: 8px;
         }
 
-        /*.headline h3 {
-            margin-top: 0;
-            margin-bottom: 20px;
-            !*padding-bottom: 8px;*!
-            font-weight: 600;
-            border-bottom: 1px solid
-        <?php //echo '#' . $color_front_end; ?>
-        ;
-                }*/
-
         .single-cv {
             border: 1px solid #ddd;
             background: #fff;
             padding: 5px;
-            /*margin-top: 10px;*/
         }
-
 
         table.dataTable thead {
             background: <?= '#' . $color_front_end ?>;
@@ -379,7 +374,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         div.list-group a.free.active::before {
             position: absolute;
             content: '\47';
-            font-family: Fontawesome;
+            font-family: Fontawesome sans-serif;
             top: 12px;
             left: 0;
             font-size: 12px;
@@ -390,7 +385,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         div.list-group a.free::before {
             position: absolute;
             content: '\47';
-            font-family: Fontawesome;
+            font-family: Fontawesome sans-serif;
             top: 12px;
             left: 0;
             font-size: 12px;
@@ -401,7 +396,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         div.list-group a.active::before {
             position: absolute;
             content: '\f155';
-            font-family: Fontawesome;
+            font-family: Fontawesome sans-serif;
             top: 12px;
             left: 0;
             font-size: 12px;
@@ -412,7 +407,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         div.list-group a::before {
             position: absolute;
             content: '\f155';
-            font-family: Fontawesome;
+            font-family: Fontawesome sans-serif;
             top: 12px;
             left: 0;
             font-size: 12px;
@@ -497,8 +492,8 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                 </div>
                 <div class="col-12 col-sm text-right">
                     <?php if ($userPage): ?>
-                        <a href="<?= BASE_URL . $userPage; ?>" class="btn btn-sm btn-primary">
-                            <i class="fa fa-long-arrow-left"></i> Área <?= $userLabel; ?>
+                        <a href="<?= BASE_URL . $userPage ?>" class="btn btn-sm btn-primary">
+                            <i class="fa fa-long-arrow-left"></i> Área <?= $userLabel ?>
                         </a>
                     <?php endif; ?>
                 </div>
@@ -509,38 +504,16 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                         <div class="d-block d-md-none">
                             <div class="row justify-content-around" style="font-size: 1.5rem;">
                                 <a id="btn_collapse_1" href="#list-tab" data-toggle="collapse" role="button"
-                                   aria-expanded="false"
-                                   aria-controls="list-tab"><i class="fa fa-caret-down"></i></a>
+                                   aria-expanded="false" aria-controls="list-tab"><i class="fa fa-caret-down"></i></a>
                                 <small class="form-text">Serviço: G - Gratuito; $ - Pago</small>
                                 <a id="btn_collapse_2" href="#list-tab" data-toggle="collapse" role="button"
-                                   aria-expanded="false"
-                                   aria-controls="list-tab"><i class="fa fa-caret-up"></i></a>
+                                   aria-expanded="false" aria-controls="list-tab"><i class="fa fa-caret-up"></i></a>
                             </div>
                         </div>
                         <div class="list-group collapse show list-group-flush" id="list-tab" role="tablist">
                             <a id="id_tab_1" role="tab" aria-controls="tab_1"
                                class="list-group-item list-group-item-action free active" href="#tab_1"
                                data-toggle="list">Solicitar cotação/orçamento</a>
-                            <!--<a id="id_tab_3" role="tab" aria-controls="tab_3"
-                               class="list-group-item list-group-item-action free" href="#tab_3"
-                               data-toggle="list">Solicite orçamento serviços</a>
-                            <a id="id_tab_2" role="tab" aria-controls="tab_2"
-                               class="list-group-item list-group-item-action free" href="<?php //echo BASE_URL; ?>index.php/#btn_vagas">Encontre
-                                ofertas...</a>-->
-                            <!--<a id="id_tab_3" role="tab" aria-controls="tab_3"
-                               class="list-group-item list-group-item-action free" href="#tab_3" data-toggle="list">3.
-                                Encontre produtos</a>
-                            <a id="id_tab_4" role="tab" aria-controls="tab_4"
-                               class="list-group-item list-group-item-action free" href="#tab_4" data-toggle="list">4.
-                                Encontre serviços</a>-->
-                            <!--<a class="list-group-item list-group-item-action free" href="<?php //echo BASE_URL; ?>search-product.php">Catálogo
-                                de produtos...</a>
-                            <a class="list-group-item list-group-item-action free" href="<?php //echo BASE_URL; ?>search-service.php">Catálogo
-                                de serviços...</a>
-                            <a class="list-group-item list-group-item-action free" href="#tab_5" data-toggle="list">Aprimorar
-                                perfil</a>-->
-                            <!--                            <a class="list-group-item list-group-item-action" href="<?php //echo BASE_URL; ?>rh-platform.php">Plataforma de-->
-                            <!--                                RH...</a>-->
                         </div>
                         <div class="text-center d-none d-md-block">
                             <small class="form-text">Serviço: G - Gratuito; $ - Pago</small>
@@ -597,28 +570,19 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                         <input type="hidden" name="id" value="">
                                                         <input type="hidden" name="purchaser_id"
                                                         <input type="hidden" name="request_number"
-                                                               value="<?= $_SESSION['user']['id']; ?>">
+                                                               value="<?= $_SESSION['user']['id'] ?? null ?>">
                                                         <div class="row">
                                                             <div class="col-12 col-md form-group">
-                                                                <label>Selecione a categoria do produto desejado</label>
+                                                                <label for="category_offer">Selecione a categoria do
+                                                                    produto desejado</label>
                                                                 <select id="category_offer" name="product_category"
                                                                         class="form-control"
                                                                         onchange="search_products();">
                                                                     <option value="">Selecione a categoria</option>
-                                                                    <?php
-                                                                    foreach ($categoryOffers as $category) {
-                                                                        $selected = $category === $cg_value ? ' selected' : '';
-                                                                        echo '<option value="' . $category . '"' . $selected . '>' . $category . '</option>';
-                                                                    }
-                                                                    ?>
+                                                                    <?php foreach ($categoryOffers as $category): ?>
+                                                                        <option value="<?= $category ?>"<?= $category === $cg_value ? ' selected' : '' ?>><?= $category ?></option>
+                                                                    <?php endforeach; ?>
                                                                 </select>
-                                                                <!--<label>Status da pesquisa</label>
-                                                                <select name="survey_status" class="form-control">
-                                                                    <option value="Requested">Orçamento solicitado
-                                                                    </option>
-                                                                    <option value="Available">Orçamento disponível
-                                                                    </option>
-                                                                </select>-->
                                                             </div>
                                                             <div class="col-12 col-md align-self-center">
                                                                 <label><strong>Como deseja receber os
@@ -631,9 +595,10 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                                     <label class="form-check-label"
                                                                            for="form_of_receipt_email">Receber orçamento
                                                                         por e-mail</label>
+                                                                    <label for="email_receipt"></label>
                                                                     <input type="text"
                                                                            class="form-control form-control-sm"
-                                                                           name="email_receipt"
+                                                                           name="email_receipt" id="email_receipt"
                                                                            placeholder="E-mail para receber proposta">
                                                                 </div>
                                                                 <div class="form-check">
@@ -643,10 +608,12 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                                     <label class="form-check-label"
                                                                            for="form_of_receipt_contact">Receber contato
                                                                         dos fornecedores</label>
-                                                                    <input type="text"
-                                                                           class="form-control form-control-sm"
-                                                                           name="phone_receipt"
-                                                                           placeholder="Telefone para receber proposta">
+                                                                    <label>
+                                                                        <input type="text"
+                                                                               class="form-control form-control-sm"
+                                                                               name="phone_receipt"
+                                                                               placeholder="Telefone para receber proposta">
+                                                                    </label>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -658,29 +625,27 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                                      data-toggle="buttons">
                                                                     <?php
                                                                     $letters = array_merge(['#'], range('A', 'Z'));
-                                                                    foreach ($letters as $letter) {
-                                                                        echo '<label class="btn btn-primary btn-sm">';
-                                                                        echo '<input type="radio" name="id" class="letter_offer" value="' . $letter . '">' . $letter;
-                                                                        echo '</label>&nbsp;<br>';
-                                                                    }
-                                                                    ?>
+                                                                    foreach ($letters as $letter): ?>
+                                                                        <label class="btn btn-primary btn-sm">
+                                                                            <input type="radio" name="id"
+                                                                                   class="letter_offer"
+                                                                                   value="<?= $letter ?>"><?= $letter ?>
+                                                                        </label>&nbsp;<br>
+                                                                    <?php endforeach; ?>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12 col-md form-group">
+                                                                <label for="product_offer"></label>
                                                                 <select id="product_offer" class="form-control"
                                                                         name="product_name"
                                                                         onchange="$('#kw').val(this.value);">
-                                                                    <option value=""> Selecione o
-                                                                        produto/palavra-chave
+                                                                    <option value="">Selecione o produto/palavra-chave
                                                                     </option>
-                                                                    <?php
-                                                                    foreach ($productOffers as $product) {
-                                                                        $selected = $product === $kw_value ? ' selected' : '';
-                                                                        echo '<option value="' . $product . '"' . $selected . '>' . $product . '</option>';
-                                                                    }
-                                                                    ?>
+                                                                    <?php foreach ($productOffers as $product): ?>
+                                                                        <option value="<?= $product ?>"<?= $product === $kw ? ' selected' : '' ?>><?= $product ?></option>
+                                                                    <?php endforeach; ?>
                                                                 </select>
                                                             </div>
                                                             <div class="col-12 col-md form-group">
@@ -692,27 +657,23 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12 col-md-2">
-                                                                <label for="">Estado</label>
-                                                                <select name="state_id" class="form-control"
+                                                                <label for="state_id">Estado</label>
+                                                                <select name="state_id" id="state_id"
+                                                                        class="form-control"
                                                                         onchange="search_cities();">
-                                                                    <?php
-                                                                    foreach ($states as $stateId => $stateCode) {
-                                                                        $selected = $_SESSION['user']['state_id'] === $stateId ? ' selected' : '';
-                                                                        echo '<option value="' . $stateId . '"' . $selected . '>' . $stateCode . '</option>';
-                                                                    }
-                                                                    ?>
+                                                                    <?php foreach ($states as $stateId => $stateCode): ?>
+                                                                        <option value="<?= $stateId ?>"<?= $_SESSION['user']['state_id'] === $stateId ? ' selected' : '' ?>><?= $stateCode ?></option>
+                                                                    <?php endforeach; ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-md-10">
-                                                                <label for="">Cidade</label>
-                                                                <select name="city_id" class="form-control">
-                                                                    <?php
-                                                                    foreach ($cities as $cityId => $cityName) {
-                                                                        $selected = $_SESSION['user']['city_id'] === $cityId ? ' selected' : '';
-                                                                        echo '<option value="' . $cityId . '"' . $selected . '>' . $cityName . '</option>';
-                                                                    }
-                                                                    ?>
+                                                                <label for="city_id">Cidade</label>
+                                                                <select name="city_id" id="city_id"
+                                                                        class="form-control">
+                                                                    <?php foreach ($cities as $cityId => $cityName): ?>
+                                                                        <option value="<?= $cityId ?>"<?= $_SESSION['user']['city_id'] === $cityId ? ' selected' : '' ?>><?= $cityName ?></option>
+                                                                    <?php endforeach; ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
@@ -720,23 +681,25 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                         <hr>
                                                         <div class="row">
                                                             <div class="col-12 col-md-3">
-                                                                <label for="">Quantidade de produtos</label>
+                                                                <label for="product_quantity">Quantidade de
+                                                                    produtos</label>
                                                                 <input type="text" class="form-control number"
-                                                                       name="product_quantity"
+                                                                       name="product_quantity" id="product_quantity"
                                                                        placeholder="Somente números">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-md-3">
-                                                                <label for="">Prazo de entrega</label>
-                                                                <input type="text"
-                                                                       class="form-control text-center date"
-                                                                       name="delivery_time"
+                                                                <label for="delivery_time">Prazo de entrega</label>
+                                                                <input type="text" class="form-control text-center date"
+                                                                       name="delivery_time" id="delivery_time"
                                                                        placeholder="dd/mm/aaaa">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-md-3">
-                                                                <label for="">Forma de pagamento</label>
-                                                                <select name="payment_conditions" class="form-control">
+                                                                <label for="payment_conditions">Forma de
+                                                                    pagamento</label>
+                                                                <select name="payment_conditions"
+                                                                        id="payment_conditions" class="form-control">
                                                                     <option value="Dinheiro">Dinheiro</option>
                                                                     <option value="Débito">Débito</option>
                                                                     <option value="Crédito">Crédito</option>
@@ -749,14 +712,15 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-md-3">
-                                                                <label for="">Verba disponível para
-                                                                    aquisição (opiconal)</label>
+                                                                <label for="funds_available_for_purchase">Verba
+                                                                    disponível para aquisição (opcional)</label>
                                                                 <div class="input-group">
                                                                     <div class="input-group-prepend">
                                                                         <span class="input-group-text">$</span>
                                                                     </div>
                                                                     <input type="text" class="form-control money"
                                                                            name="funds_available_for_purchase"
+                                                                           id="funds_available_for_purchase"
                                                                            maxlength="12">
                                                                 </div>
                                                                 <span class="help-block text-danger"></span><br>
@@ -764,19 +728,13 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                         </div>
                                                         <div class="row">
                                                             <div class="col">
+                                                                <label for="product_details"></label>
                                                                 <textarea class="form-control" name="product_details"
+                                                                          id="product_details"
                                                                           placeholder="Detalhes do produto desejado"></textarea>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
-                                                        <!--<div class="row">
-                                                            <div class="col">
-                                                                <label for="">Observações extras</label>
-                                                                <textarea class="form-control"
-                                                                          name="extra_notes"></textarea>
-                                                                <span class="help-block text-danger"></span>
-                                                            </div>
-                                                        </div>-->
                                                     </form>
                                                 </div>
                                                 <div class="modal-footer">
@@ -801,12 +759,13 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                     <form id="form_localization" class="form" method="post">
                                         <?php $csrf->echoInputField(); ?>
                                         <input type="hidden" name="user_id"
-                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id']; ?>">
+                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id'] ?? null ?>">
                                         <div class="row">
                                             <div class="col col-sm-2">
-                                                <label for="">CEP*</label>
+                                                <label for="zip_code">CEP*</label>
                                                 <input type="text" class="form-control zip_code" name="zip_code"
-                                                       value="<?= $curriculumVitae['zip_code'] ?? ($user['zip_code'] ?? ''); ?>">
+                                                       id="zip_code"
+                                                       value="<?= $curriculumVitae['zip_code'] ?? ($user['zip_code'] ?? '') ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col col-sm-3">
@@ -820,64 +779,67 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                         </div>
                                         <div class="row">
                                             <div class="col-sm-6">
-                                                <label for="">Endereço*</label>
-                                                <input type="text" class="form-control" name="address"
-                                                       value="<?= $curriculumVitae['address'] ?? ''; ?>"
+                                                <label for="address">Endereço*</label>
+                                                <input type="text" class="form-control" name="address" id="address"
+                                                       value="<?= $curriculumVitae['address'] ?? '' ?>"
                                                        placeholder="Logradouro (rua, avenida, travessa, etc)">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-2">
-                                                <label for="">Número</label>
-                                                <input type="text" class="form-control number" name="number"
-                                                       value="<?= $curriculumVitae['number'] ?? ''; ?>">
+                                                <label for="number">Número</label>
+                                                <input type="text" class="form-control number" name="number" id="number"
+                                                       value="<?= $curriculumVitae['number'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-4">
-                                                <label for="">Complemento</label>
+                                                <label for="complement">Complemento</label>
                                                 <input type="text" class="form-control" name="complement"
-                                                       value="<?= $curriculumVitae['complement'] ?? ''; ?>">
+                                                       id="complement"
+                                                       value="<?= $curriculumVitae['complement'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-6">
-                                                <label for="">Bairro</label>
-                                                <input type="text" class="form-control" name="district"
-                                                       value="<?= $curriculumVitae['district'] ?? ''; ?>">
+                                                <label for="district">Bairro</label>
+                                                <input type="text" class="form-control" name="district" id="district"
+                                                       value="<?= $curriculumVitae['district'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-6">
-                                                <label for="">Cidade*</label>
-                                                <input type="text" class="form-control" name="city"
-                                                       value="<?= $curriculumVitae['city'] ?? ''; ?>">
+                                                <label for="city">Cidade*</label>
+                                                <input type="text" class="form-control" name="city" id="city"
+                                                       value="<?= $curriculumVitae['city'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-6">
-                                                <label for="">Estado*</label>
-                                                <input type="text" class="form-control" name="state"
-                                                       value="<?= $curriculumVitae['state'] ?? ''; ?>">
+                                                <label for="state">Estado*</label>
+                                                <input type="text" class="form-control" name="state" id="state"
+                                                       value="<?= $curriculumVitae['state'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-6">
-                                                <label for="">País*</label>
-                                                <input type="text" class="form-control" name="country"
-                                                       value="<?= $curriculumVitae['country'] ?? ''; ?>">
+                                                <label for="country">País*</label>
+                                                <input type="text" class="form-control" name="country" id="country"
+                                                       value="<?= $curriculumVitae['country'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-4">
-                                                <label for="">Telefone</label>
+                                                <label for="phone_number">Telefone</label>
                                                 <input type="text" class="form-control" name="phone_number"
-                                                       value="<?= $curriculumVitae['phone_number'] ?? ($user['phone'] ?? ''); ?>">
+                                                       id="phone_number"
+                                                       value="<?= $curriculumVitae['phone_number'] ?? ($user['phone'] ?? '') ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-4">
-                                                <label for="">Celular</label>
+                                                <label for="cell_phone_number">Celular</label>
                                                 <input type="text" class="form-control" name="cell_phone_number"
-                                                       value="<?= $curriculumVitae['cell_phone_number'] ?? ''; ?>">
+                                                       id="cell_phone_number"
+                                                       value="<?= $curriculumVitae['cell_phone_number'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-4 align-self-center">
@@ -915,7 +877,8 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                         </div>
                                     </div>
                                     <div class="table-responsive">
-                                        <table id="table_job_offer" class="table table-striped table-sm" width="100%">
+                                        <table id="table_job_offer" class="table table-striped table-sm"
+                                               style="width: 100%;">
                                             <thead>
                                             <tr>
                                                 <th scope="col">Instituição</th>
@@ -946,77 +909,83 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                         <?php $csrf->echoInputField(); ?>
                                                         <input type="hidden" name="id" value="">
                                                         <input type="hidden" name="cv_user_id"
-                                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id']; ?>">
+                                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id'] ?? null ?>">
                                                         <div class="row">
                                                             <div class="col-12">
-                                                                <label for="">Instituição</label>
+                                                                <label for="institution_name">Instituição</label>
                                                                 <input type="text" class="form-control"
-                                                                       name="institution_name"
+                                                                       name="institution_name" id="institution_name"
                                                                        placeholder="Nome da instituição">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-6">
-                                                                <label for="">Nível</label>
+                                                                <label for="level">Nível</label>
                                                                 <input type="text" class="form-control" name="level"
-                                                                       placeholder="Nível">
+                                                                       id="level" placeholder="Nível">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-6">
-                                                                <label for="">Curso</label>
+                                                                <label for="course">Curso</label>
                                                                 <input type="text" class="form-control" name="course"
-                                                                       placeholder="Nome do curso">
+                                                                       id="course" placeholder="Nome do curso">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-4">
-                                                                <label for="">País</label>
-                                                                <input type="text" class="form-control" name="country">
+                                                                <label for="country2">País</label>
+                                                                <input type="text" class="form-control" name="country"
+                                                                       id="country2">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-4">
-                                                                <label for="">Estado</label>
-                                                                <input type="text" class="form-control" name="state">
+                                                                <label for="state2">Estado</label>
+                                                                <input type="text" class="form-control" name="state"
+                                                                       id="state2">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-4">
-                                                                <label for="">Cidade</label>
-                                                                <input type="text" class="form-control" name="city">
+                                                                <label for="city2">Cidade</label>
+                                                                <input type="text" class="form-control" name="city"
+                                                                       id="city">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col">
-                                                                <label for="">Mês de início</label>
-                                                                <select class="form-control" name="start_month">
+                                                                <label for="start_month">Mês de início</label>
+                                                                <select class="form-control" name="start_month"
+                                                                        id="start_month">
                                                                     <?= $optionMonths ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col">
-                                                                <label for="">Ano de início</label>
+                                                                <label for="start_year">Ano de início</label>
                                                                 <input type="text" class="form-control text-center year"
-                                                                       name="start_year" placeholder="aaaa">
+                                                                       name="start_year" id="start_year"
+                                                                       placeholder="aaaa">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col">
-                                                                <label for="">Mês de término</label>
-                                                                <select class="form-control" name="end_month">
+                                                                <label for="end_month">Mês de término</label>
+                                                                <select class="form-control" name="end_month"
+                                                                        id="end_month">
                                                                     <?= $optionMonths ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col">
-                                                                <label for="">Ano de término</label>
+                                                                <label for="end_year">Ano de término</label>
                                                                 <input type="text" class="form-control text-center year"
-                                                                       name="end_year" placeholder="aaaa">
+                                                                       name="end_year" id="end_year" placeholder="aaaa">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col">
-                                                                <label for="">Status</label>
-                                                                <select name="status" class="form-control">
+                                                                <label for="status">Status</label>
+                                                                <select name="status" id="status" class="form-control">
                                                                     <option value="0">Cursando</option>
                                                                     <option value="1">Concluído</option>
                                                                     <option value="-1">Trancado</option>
@@ -1051,46 +1020,50 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                   autocomplete="on">
                                                 <div class="row">
                                                     <div class="col-12 col-md form-group">
-                                                        <select name="ka" class="form-control form-control-sm"
-                                                                onchange="filter_course_specialization(this);">
-                                                            <option value="" <?= strlen($ka) == 0 ? 'selected' : ''; ?>>
-                                                                Selecione a área de conhecimento
-                                                            </option>
-                                                            <?php
-                                                            foreach ($coursesKnowledgeAreasList as $knowledgeArea) {
-                                                                $selected = $knowledgeArea === $ka ? ' selected' : '';
-                                                                echo '<option value="' . $knowledgeArea . '"' . $selected . '>' . $knowledgeArea . '</option>';
-                                                            }
-                                                            ?>
-                                                        </select>
+                                                        <label>
+                                                            <select name="ka" class="form-control form-control-sm"
+                                                                    onchange="filter_course_specialization(this);">
+                                                                <option value="" <?= strlen($ka) == 0 ? 'selected' : ''; ?>>
+                                                                    Selecione a área de conhecimento
+                                                                </option>
+                                                                <?php foreach ($coursesKnowledgeAreasList as $knowledgeArea): ?>
+                                                                    <option value="<?= $knowledgeArea ?>"<?= $knowledgeArea === $ka ? ' selected' : '' ?>><?= $knowledgeArea ?></option>
+                                                                <?php endforeach; ?>
+                                                            </select>
+                                                        </label>
                                                     </div>
                                                     <div class="col-12 col-md form-group">
-                                                        <select name="sp" class="form-control form-control-sm">
-                                                            <option value="" <?= strlen($sp) == 0 ? 'selected' : ''; ?>>
-                                                                Selecione o curso/especialização
-                                                            </option>
-                                                            <?php
-                                                            foreach ($coursesSpecializationsList as $specialization) {
-                                                                $selected = $specialization === $sp ? ' selected' : '';
-                                                                echo '<option value="' . $specialization . '"' . $selected . '>' . $specialization . '</option>';
-                                                            }
-                                                            ?>
-                                                        </select>
+                                                        <label>
+                                                            <select name="sp" class="form-control form-control-sm">
+                                                                <option value="" <?= strlen($sp) == 0 ? 'selected' : ''; ?>>
+                                                                    Selecione o curso/especialização
+                                                                </option>
+                                                                <?php foreach ($coursesSpecializationsList as $specialization): ?>
+                                                                    <option value="<?= $specialization ?>"<?= $specialization === $sp ? ' selected' : '' ?>><?= $specialization ?></option>
+                                                                <?php endforeach; ?>
+                                                            </select>
+                                                        </label>
                                                     </div>
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-12 col-md-4 form-group">
-                                                        <select name="tp" class="form-control form-control-sm">
-                                                            <option value="">Todas as modalidades</option>
-                                                            <option value="Presencial">Presencial</option>
-                                                            <option value="À distancia (EAD)">À distancia (EAD)</option>
-                                                            <option value="Semi-presencial">Semi-presencial</option>
-                                                        </select>
+                                                        <label>
+                                                            <select name="tp" class="form-control form-control-sm">
+                                                                <option value="">Todas as modalidades</option>
+                                                                <option value="Presencial">Presencial</option>
+                                                                <option value="À distancia (EAD)">À distancia (EAD)
+                                                                </option>
+                                                                <option value="Semi-presencial">Semi-presencial</option>
+                                                            </select>
+                                                        </label>
                                                     </div>
                                                     <div class="col-12 col-md form-group">
-                                                        <input type="text" name="kw"
-                                                               class="form-control form-control-sm" value="<?= $kw; ?>"
-                                                               placeholder="Digite a palavra-chave ou nome">
+                                                        <label>
+                                                            <input type="text" name="kw"
+                                                                   class="form-control form-control-sm"
+                                                                   value="<?= $kw ?>"
+                                                                   placeholder="Digite a palavra-chave ou nome">
+                                                        </label>
                                                     </div>
                                                     <div class="col-12 col-md-auto form-group text-center">
                                                         <button id="btn_search_offer" class="btn btn-sm btn-secondary"
@@ -1109,15 +1082,11 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 
                                     <div class="row">
-                                        <?php
-                                        if ($courses == ''):
-                                            ?>
+                                        <?php if ($courses == ''): ?>
                                             <div class="col-md-12" style="color: red;font-size: 18px;">
                                                 Desculpe! Nenhum resultado foi encontrado.
                                             </div>
-                                        <?php
-                                        else:
-                                            ?>
+                                        <?php else: ?>
                                             <div class="col-md-12">
 
                                                 <div class="grid-view">
@@ -1128,7 +1097,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                                     <div class="row no-gutters">
                                                                         <div class="col-2">
                                                                             <?php if ($course['photo']): ?>
-                                                                                <img src="assets/uploads/<?= $course['photo']; ?>"
+                                                                                <img src="assets/uploads/<?= $course['photo'] ?>"
                                                                                      class="card-img p-2 pt-4"
                                                                                      alt="...">
                                                                             <?php else: ?>
@@ -1141,34 +1110,29 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                                             <div class="card-body">
                                                                                 <div class="row justify-content-between">
                                                                                     <div class="col">
-                                                                                        <h5 class="card-title"><?= $course['ka'] . ' - ' . $course['sp']; ?></h5>
-                                                                                        <p class="card-text"><?= $course['description']; ?></p>
+                                                                                        <h5 class="card-title"><?= $course['ka'] . ' - ' . $course['sp'] ?></h5>
+                                                                                        <p class="card-text"><?= $course['description'] ?></p>
                                                                                         <div class="row justify-content-between">
                                                                                             <p class="card-text">Carga
-                                                                                                horária: <?= $course['f_course_load']; ?>
+                                                                                                horária: <?= $course['f_course_load'] ?>
                                                                                                 h</p>
                                                                                             <p class="card-text">
-                                                                                                Modalidade: <?= $course['type']; ?></p>
+                                                                                                Modalidade: <?= $course['type'] ?></p>
                                                                                             <p class="card-text">
                                                                                                 Valor:
-                                                                                                R$ <?= number_format($course['usual_value'], 2, ',', '.'); ?></p>
+                                                                                                R$ <?= number_format($course['usual_value'], 2, ',', '.') ?></p>
                                                                                         </div>
                                                                                     </div>
                                                                                     <div class="col-auto">
                                                                                         <button class="btn btn-sm btn-outline-primary"
-                                                                                                onclick="prepare_course_information_request(<?= $course['id']; ?>)">
+                                                                                                onclick="prepare_course_information_request(<?= $course['id'] ?>);">
                                                                                             <?php if ($course['requested']): ?>
-                                                                                                <i class="fa fa-check text-success"></i><?php endif; ?>
+                                                                                                <i class="fa fa-check text-success"></i>
+                                                                                            <?php endif; ?>
                                                                                             Solicitar informações
                                                                                         </button>
                                                                                     </div>
                                                                                 </div>
-                                                                                <!--<br>
-                                                                                <?php /*$courseKeywords = explode(',', $course['keywords']); */ ?>
-                                                                                <?php /*foreach ($courseKeywords as $courseKeyword): */ ?>
-                                                                                    <a href="?kw=<? /*= $courseKeyword; */ ?>"
-                                                                                       class="badge badge-secondary"><? /*= $courseKeyword; */ ?></a>
-                                                                                --><?php /*endforeach; */ ?>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -1186,86 +1150,67 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                 <div class="pagination">
 
                                                     <?php if ($coursesPage > 1): ?>
-                                                        <a href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']) ?>&tp=<?= strip_tags($_REQUEST['tp']) ?>&kw=<?= $_REQUEST['kw'] ?>&p=<?= $coursesPage - 1 ?>"
+                                                        <a href="about.php?ka=<?= strip_tags($_REQUEST['ka']) ?>&sp=<?= strip_tags($_REQUEST['sp']) ?>&tp=<?= strip_tags($_REQUEST['tp']) ?>&kw=<?= $_REQUEST['kw'] ?>&p=<?= $coursesPage - 1 ?>"
                                                            style="margin-right:10px;">Anterior</a>
                                                     <?php endif; ?>
 
-                                                    <?php
-                                                    if ($totalCoursesPages <= 10) {
-                                                        for ($i = 1; $i <= $totalCoursesPages; $i++) {
-                                                            ?><a
-                                                            href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=<?= $i; ?>"
-                                                            style="margin-right:10px;"><?php
-                                                            echo $i;
-                                                            ?></a><?php
-                                                        }
-                                                    } else {
-                                                        if ($coursesPage <= 5) {
 
-                                                            for ($i = 1; $i <= 5; $i++) {
-                                                                ?><a
-                                                                href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=<?= $i; ?>"
-                                                                style="margin-right:10px;"><?php
-                                                                echo $i;
-                                                                ?></a><?php
-                                                            }
-                                                            echo ' ... ';
-                                                            ?><a
-                                                            href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=<?= $totalCoursesPages; ?>"
-                                                            style="margin-right:10px;"><?php
-                                                            echo $totalCoursesPages;
-                                                            ?></a><?php
-
-                                                        } elseif ($coursesPage > ($totalCoursesPages - 5)) {
-
-
-                                                            ?><a
-                                                            href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=1"
-                                                            style="margin-right:10px;">1</a><?php
-                                                            echo ' ... ';
-
-                                                            $start_point = $totalCoursesPages - 5;
-
-                                                            for ($i = $start_point; $i <= $totalCoursesPages; $i++) {
-                                                                ?><a
-                                                                href="search-result.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=<?= $i; ?>"
-                                                                style="margin-right:10px;"><?php
-                                                                echo $i;
-                                                                ?></a><?php
-                                                            }
-
-
-                                                        } else {
-                                                            ?><a
-                                                            href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=1"
-                                                            style="margin-right:10px;">1</a><?php
-                                                            echo ' ... ';
-
-                                                            $start_point = $coursesPage - 3;
-
-                                                            $m = 0;
-                                                            for ($i = $start_point; ; $i++) {
-                                                                $m++;
-                                                                if ($m > 7) {
-                                                                    break;
-                                                                }
-                                                                ?><a
-                                                                href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=<?= $i; ?>"
-                                                                style="margin-right:10px;"><?php
-                                                                echo $i;
-                                                                ?></a><?php
-                                                            }
-
-                                                            echo ' ... ';
-                                                            ?><a
-                                                            href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=<?= $totalCoursesPages; ?>"
-                                                            style="margin-right:10px;"><?= $totalCoursesPages; ?></a><?php
-                                                        }
-                                                    }
-                                                    ?>
+                                                    <?php if ($totalCoursesPages <= 10): ?>
+                                                        <?php for ($i = 1; $i <= $totalCoursesPages; $i++): ?>
+                                                            <a href="about.php?ka=<?= strip_tags($_REQUEST['ka']) ?>&sp=<?= strip_tags($_REQUEST['sp']) ?>&tp=<?= strip_tags($_REQUEST['tp']) ?>&kw=<?= $_REQUEST['kw'] ?>&p=<?= $i ?>"
+                                                               style="margin-right: 10px;">
+                                                                <?= $i ?>
+                                                            </a>
+                                                        <?php endfor; ?>
+                                                    <?php elseif ($coursesPage <= 5): ?>
+                                                        <?php for ($i = 1; $i <= 5; $i++): ?>
+                                                            <a href="about.php?ka=<?= strip_tags($_REQUEST['ka']) ?>&sp=<?= strip_tags($_REQUEST['sp']) ?>&tp=<?= strip_tags($_REQUEST['tp']) ?>&kw=<?= $_REQUEST['kw'] ?>&p=<?= $i ?>"
+                                                               style="margin-right: 10px;">
+                                                                <?= $i ?>
+                                                            </a>
+                                                        <?php endfor; ?>
+                                                        ...
+                                                        <a href="about.php?ka=<?= strip_tags($_REQUEST['ka']) ?>&sp=<?= strip_tags($_REQUEST['sp']) ?>&tp=<?= strip_tags($_REQUEST['tp']) ?>&kw=<?= $_REQUEST['kw'] ?>&p=<?= $totalCoursesPages ?>"
+                                                           style="margin-right: 10px;">
+                                                            <?= $totalCoursesPages ?>
+                                                        </a>
+                                                    <?php elseif ($coursesPage > ($totalCoursesPages - 5)): ?>
+                                                        <a href="about.php?ka=<?= strip_tags($_REQUEST['ka']) ?>&sp=<?= strip_tags($_REQUEST['sp']) ?>&tp=<?= strip_tags($_REQUEST['tp']) ?>&kw=<?= $_REQUEST['kw'] ?>&p=1"
+                                                           style="margin-right: 10px;">
+                                                            1
+                                                        </a>...
+                                                        <?php $start_point = $totalCoursesPages - 5;
+                                                        for ($i = $start_point; $i <= $totalCoursesPages; $i++): ?>
+                                                            <a href="search-result.php?ka=<?= strip_tags($_REQUEST['ka']) ?>&sp=<?= strip_tags($_REQUEST['sp']) ?>&tp=<?= strip_tags($_REQUEST['tp']) ?>&kw=<?= $_REQUEST['kw'] ?>&p=<?= $i ?>"
+                                                               style="margin-right: 10px;">
+                                                                <?= $i ?>
+                                                            </a>
+                                                        <?php endfor; ?>
+                                                    <?php else: ?>
+                                                        <a href="about.php?ka=<?= strip_tags($_REQUEST['ka']) ?>&sp=<?= strip_tags($_REQUEST['sp']) ?>&tp=<?= strip_tags($_REQUEST['tp']) ?>&kw=<?= $_REQUEST['kw'] ?>&p=1"
+                                                           style="margin-right: 10px;">
+                                                            1
+                                                        </a>...
+                                                        <?php $m = 0;
+                                                        $start_point = $coursesPage - 3;
+                                                        for ($i = $start_point; ; $i++):
+                                                            $m++;
+                                                            if ($m > 7) {
+                                                                break;
+                                                            } ?>
+                                                            <a href="about.php?ka=<?= strip_tags($_REQUEST['ka']) ?>&sp=<?= strip_tags($_REQUEST['sp']) ?>&tp=<?= strip_tags($_REQUEST['tp']) ?>&kw=<?= $_REQUEST['kw'] ?>&p=<?= $i ?>"
+                                                               style="margin-right: 10px;">
+                                                                <?= $i ?>
+                                                            </a>...
+                                                        <?php endfor; ?>
+                                                        <a href="about.php?ka=<?= strip_tags($_REQUEST['ka']) ?>&sp=<?= strip_tags($_REQUEST['sp']) ?>&tp=<?= strip_tags($_REQUEST['tp']) ?>&kw=<?= $_REQUEST['kw'] ?>&p=<?= $totalCoursesPages ?>"
+                                                           style="margin-right: 10px;">
+                                                            <?= $totalCoursesPages ?>
+                                                        </a>
+                                                    <?php endif; ?>
 
                                                     <?php if ($coursesPage != $totalCoursesPages): ?>
-                                                        <a href="about.php?ka=<?= strip_tags($_REQUEST['ka']); ?>&sp=<?= strip_tags($_REQUEST['sp']); ?>&tp=<?= strip_tags($_REQUEST['tp']); ?>&kw=<?= $_REQUEST['kw']; ?>&p=<?= $coursesPage + 1; ?>"
+                                                        <a href="about.php?ka=<?= strip_tags($_REQUEST['ka']) ?>&sp=<?= strip_tags($_REQUEST['sp']) ?>&tp=<?= strip_tags($_REQUEST['tp']) ?>&kw=<?= $_REQUEST['kw'] ?>&p=<?= $coursesPage + 1 ?>"
                                                            style="margin-right:10px;">Próxima</a>
                                                     <?php endif; ?>
 
@@ -1302,36 +1247,40 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12">
-                                                                <label for="">Sobrenome</label>
+                                                                <label for="last_name">Sobrenome</label>
                                                                 <input type="text" class="form-control"
-                                                                       name="last_name">
+                                                                       name="last_name" id="last_name">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12">
-                                                                <label for="">Telefone/WhatsApp</label>
-                                                                <input type="text" class="form-control" name="phone">
+                                                                <label for="phone">Telefone/WhatsApp</label>
+                                                                <input type="text" class="form-control" name="phone"
+                                                                       id="phone">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12">
-                                                                <label for="">E-mail</label>
-                                                                <input type="text" class="form-control" name="email">
+                                                                <label for="email">E-mail</label>
+                                                                <input type="text" class="form-control" name="email"
+                                                                       id="email">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12 col-md--4">
-                                                                <label for="">CEP</label>
+                                                                <label for="zip_code2">CEP</label>
                                                                 <input type="text" class="form-control zip_code"
-                                                                       name="zip_code">
+                                                                       name="zip_code" id="zip_code2">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-md-5">
-                                                                <label for="">Desejo ser contatado por</label>
-                                                                <select class="form-control" name="contact_type">
+                                                                <label for="contact_type">Desejo ser contatado
+                                                                    por</label>
+                                                                <select class="form-control" name="contact_type"
+                                                                        id="contact_type">
                                                                     <option value="">Indiferente</option>
                                                                     <option value="Phone">Telefone</option>
                                                                     <option value="Email">E-mail</option>
@@ -1364,16 +1313,16 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 <?php require_once('scripts_js.php'); ?>
 
-    <script src="<?= BASE_URL; ?>js/jquery.inputmask.js"></script>
-    <script src="<?= BASE_URL; ?>js/inputmask.extensions.js"></script>
-    <script src="<?= BASE_URL; ?>js/inputmask.date.extensions.js"></script>
-    <script src="<?= BASE_URL; ?>js/jquery.maskMoney.min.js"></script>
+    <script src="<?= BASE_URL ?>js/jquery.inputmask.js"></script>
+    <script src="<?= BASE_URL ?>js/inputmask.extensions.js"></script>
+    <script src="<?= BASE_URL ?>js/inputmask.date.extensions.js"></script>
+    <script src="<?= BASE_URL ?>js/jquery.maskMoney.min.js"></script>
 
     <script>
         $(document).ready(function () {
-            var search = document.location.search;
+            const search = document.location.search;
             if (search) {
-                var tab = document.getElementById(search.replace('/#tab=', 'id_tab_'));
+                const tab = document.getElementById(search.replace('/#tab=', 'id_tab_'));
                 if (tab) {
                     tab.click();
                 }
@@ -1382,43 +1331,43 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
     </script>
 
     <script>
-        $('.cpf').inputmask({'mask': '999.999.999-99', 'greedy': false});
-        $('.zip_code').inputmask({'mask': '99999-999', 'clearIncomplete': false});
+        $('.cpf').inputmask({mask: '999.999.999-99', greedy: false});
+        $('.zip_code').inputmask({mask: '99999-999', clearIncomplete: false});
         $('.date').inputmask({
-            'alias': 'datetime',
-            'inputFormat': 'dd/mm/yyyy',
-            'placeholder': 'dd/mm/aaaa',
-            'showMaskOnHover': false,
-            'showMaskOnFocus': false
+            alias: 'datetime',
+            inputFormat: 'dd/mm/yyyy',
+            placeholder: 'dd/mm/aaaa',
+            showMaskOnHover: false,
+            showMaskOnFocus: false
         });
-        $('.number').inputmask({'mask': '999999999999', 'greedy': false, 'placeholder': ''});
-        $('.year').inputmask({'mask': '9999', 'greedy': false});
-        $(".money").maskMoney({
-            'decimal': ',',
-            'thousands': '.'
+        $('.number').inputmask({mask: '999999999999', greedy: false, placeholder: ''});
+        $('.year').inputmask({mask: '9999', greedy: false});
+        $('.money').maskMoney({
+            decimal: ',',
+            thousands: '.'
         });
-        $("#form_budgeting .money").maskMoney({
-            'allowZero': true,
-            'decimal': ',',
-            'thousands': '.'
+        $('#form_budgeting .money').maskMoney({
+            allowZero: true,
+            decimal: ',',
+            thousands: '.'
         });
 
 
         function find_zip_code() {
-            var zip_code = $('#tab_2 input[name="zip_code"]').val();
+            const zip_code = $('#tab_2 input[name="zip_code"]').val();
             if (zip_code.length === 0) {
                 $('#tab_2 form [name="zip_code"]').parent('.form-group').addClass('has-error');
                 $('#tab_2 form [name="zip_code"] + span.help-block').html('O CEP é obrigatório');
                 return false;
             }
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/findZipCode'; ?>',
-                'data': {'zip_code': zip_code},
-                'type': 'GET',
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/findZipCode' ?>',
+                data: {zip_code: zip_code},
+                type: 'GET',
+                beforeSend: function () {
                     $('#btn_find_zip_code').html('<i class="fa fa-search"></i> Buscando...').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.erro) {
                         $('#tab_2 form [name="zip_code"]').parent('.form-group').addClass('has-error');
                         $('#tab_2 form [name="zip_code"] + span.help-block').html(json.erro);
@@ -1431,7 +1380,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_find_zip_code').html('<i class="fa fa-search"></i> Buscar CEP').prop('disabled', false);
                 }
             });
@@ -1439,64 +1388,64 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 
         $('#table_budgets').DataTable({
-            'info': false,
-            'searching': false,
-            'data': <?= json_encode($budgets); ?>,
-            'columnDefs': [
+            info: false,
+            searching: false,
+            data: <?= json_encode($budgets) ?>,
+            columnDefs: [
                 {
-                    'visible': false,
-                    'targets': [0, 3]
+                    visible: false,
+                    targets: [0, 3]
                 },
                 {
-                    'width': '50%',
-                    'targets': [0, 1]
+                    width: '50%',
+                    targets: [0, 1]
                 },
                 {
-                    'className': 'text-center',
-                    'targets': [2, 3]
+                    className: 'text-center',
+                    targets: [2, 3]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
 
 
         $('#table_job_offer').dataTable({
-            'searching': false,
-            'data': <?= json_encode($academicTraining); ?>,
-            'columnDefs': [
+            searching: false,
+            data: <?= json_encode($academicTraining) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: 0
                 },
                 {
-                    'className': 'text-center',
-                    'targets': [1, 2, 3, 4]
+                    className: 'text-center',
+                    target: [1, 2, 3, 4]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: -1
                 }
             ]
         });
 
 
         $('#table_product').dataTable({
-            'searching': false,
-            'data': <?= json_encode($language); ?>,
-            'columnDefs': [
+            searching: false,
+            data: <?= json_encode($language) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: [0]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: [-1]
                 }
             ]
         });
@@ -1504,13 +1453,13 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function add_budgeting() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Purchaser.php/newBudgeting'; ?>',
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Purchaser.php/newBudgeting' ?>',
+                beforeSend: function () {
                     $('#form_budgeting')[0].reset();
                     $('#form_budgeting input[name="id"]').val('');
                     $('#form_budgeting span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -1528,9 +1477,9 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function edit_budgeting(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Purchaser.php/getBudgeting'; ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'Purchaser.php/getBudgeting' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -1552,7 +1501,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         }
 
 
-        var letter_offer = null;
+        let letter_offer = null;
 
         $('#category_offer').on('change', function () {
             $('.letter_offer').prop('checked', false);
@@ -1583,22 +1532,22 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 
         function search_products() {
-            var lt = $('.letter_offer:checked').val();
+            const lt = $('.letter_offer:checked').val();
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/searchProducts'; ?>',
-                'data': {
-                    'cg': $('#category_offer').val(),
-                    'lt': (lt === undefined ? null : lt)
+                url: '<?= BASE_URL . 'User.php/searchProducts' ?>',
+                data: {
+                    cg: $('#category_offer').val(),
+                    lt: (lt === undefined ? null : lt)
                 },
-                'type': 'GET',
-                'beforeSend': function () {
+                type: 'GET',
+                beforeSend: function () {
                     $('#letter_offer, #product_offer, #form_budgeting input[name="product_name"], .btn_offer').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     $('#product_offer').html(json.products).val(json.product);
                     $('#form_budgeting input[name="product_name"]').val($('#product_offer').val());
                 },
-                'complete': function () {
+                complete: function () {
                     $('#letter_offer, #product_offer, #form_budgeting input[name="product_name"], .btn_offer').prop('disabled', false);
                 }
             });
@@ -1607,18 +1556,18 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function search_cities() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Purchaser.php/searchCities'; ?>',
-                'data': {
-                    'uf': $('#form_budgeting select[name="state_id"]').val()
+                url: '<?= BASE_URL . 'Purchaser.php/searchCities' ?>',
+                data: {
+                    uf: $('#form_budgeting select[name="state_id"]').val()
                 },
-                'type': 'GET',
-                'beforeSend': function () {
+                type: 'GET',
+                beforeSend: function () {
                     $('#form_budgeting select[name="state_id"], #form_budgeting select[name="city_id"], .btn_offer').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     $('#form_budgeting select[name="city_id"]').html(json.cities);
                 },
-                'complete': function () {
+                complete: function () {
                     $('#form_budgeting select[name="state_id"], #form_budgeting select[name="city_id"], .btn_offer').prop('disabled', false);
                 }
             });
@@ -1627,9 +1576,9 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function edit_job_offer(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/getAcademicTraining'; ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'UserCV.php/getAcademicTraining' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -1646,9 +1595,9 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function edit_product(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/getLanguage'; ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'UserCV.php/getLanguage' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -1665,15 +1614,15 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_identification() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/identification'; ?>',
-                'data': $('#form_identification').serialize(),
-                'dataType': 'json',
-                'type': 'POST',
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/identification' ?>',
+                data: $('#form_identification').serialize(),
+                dataType: 'json',
+                type: 'POST',
+                beforeSend: function () {
                     $('#form_identification .form-group').removeClass('has-error');
                     $('#form_identification span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.reload();
                     } else {
@@ -1688,13 +1637,13 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_localization() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/localization'; ?>',
-                'data': $('#form_localization').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/localization' ?>',
+                data: $('#form_localization').serialize(),
+                beforeSend: function () {
                     $('#form_localization .form-group').removeClass('has-error');
                     $('#form_localization span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.reload();
                     } else {
@@ -1710,13 +1659,13 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_budgeting() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Purchaser.php/saveBudgeting'; ?>',
-                'data': $('#form_budgeting').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Purchaser.php/saveBudgeting' ?>',
+                data: $('#form_budgeting').serialize(),
+                beforeSend: function () {
                     $('#form_budgeting .form-group').removeClass('has-error');
                     $('#form_budgeting span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.result) {
                         if (json.status) {
                             alert(json.status);
@@ -1737,13 +1686,13 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_job_offer() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/academicTraining'; ?>',
-                'data': $('#form_job_offer').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/academicTraining' ?>',
+                data: $('#form_job_offer').serialize(),
+                beforeSend: function () {
                     $('#form_job_offer .form-group').removeClass('has-error');
                     $('#form_job_offer span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.result) {
                         $('#modal_job_offer').modal('hide');
                         location.reload();
@@ -1760,13 +1709,13 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_product() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/language'; ?>',
-                'data': $('#form_product').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/language' ?>',
+                data: $('#form_product').serialize(),
+                beforeSend: function () {
                     $('#form_product .form-group').removeClass('has-error');
                     $('#form_product span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         $('#modal_product').modal('hide');
 
@@ -1784,13 +1733,13 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_professional_goals() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/professionalGoals'; ?>',
-                'data': $('#form_professional_goals').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/professionalGoals' ?>',
+                data: $('#form_professional_goals').serialize(),
+                beforeSend: function () {
                     $('#form_professional_goals .form-group').removeClass('has-error');
                     $('#form_professional_goals span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.reload();
                     } else {
@@ -1806,13 +1755,13 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_social_media() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/socialMedia'; ?>',
-                'data': $('#form_social_media').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/socialMedia' ?>',
+                data: $('#form_social_media').serialize(),
+                beforeSend: function () {
                     $('#form_social_media .form-group').removeClass('has-error');
                     $('#form_social_media span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.reload();
                     } else {
@@ -1828,13 +1777,13 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_additional_information() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/additionalInformation'; ?>',
-                'data': $('#form_additional_information').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/additionalInformation' ?>',
+                data: $('#form_additional_information').serialize(),
+                beforeSend: function () {
                     $('#form_additional_information .form-group').removeClass('has-error');
                     $('#form_additional_information span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.reload();
                     } else {
@@ -1851,9 +1800,9 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         function delete_vacancy_job(id) {
             if (confirm('Deseja excluir a experiência profissional da lista?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'UserCV.php/deleteProfessionalExperience'; ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
+                    url: '<?= BASE_URL . 'UserCV.php/deleteProfessionalExperience' ?>',
+                    data: {id: id},
+                    success: function (json) {
                         if (json.status) {
                             location.reload();
                         } else if (json.erro) {
@@ -1868,9 +1817,9 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         function delete_budgeting(id) {
             if (confirm('Deseja excluir o orçamento solicitado da lista?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'Purchaser.php/deleteBudgeting'; ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
+                    url: '<?= BASE_URL . 'Purchaser.php/deleteBudgeting' ?>',
+                    data: {id: id},
+                    success: function (json) {
                         if (json.status) {
                             location.reload();
                         } else if (json.erro) {
@@ -1885,9 +1834,9 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         function delete_job_offer(id) {
             if (confirm('Deseja excluir o nível acadêmico da lista?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'UserCV.php/deleteAcademicTraining'; ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
+                    url: '<?= BASE_URL . 'UserCV.php/deleteAcademicTraining' ?>',
+                    data: {id: id},
+                    success: function (json) {
                         if (json.status) {
                             location.reload();
                         } else if (json.erro) {
@@ -1902,9 +1851,9 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         function delete_product(id) {
             if (confirm('Deseja excluir o idioma da lista?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'UserCV.php/deleteLanguage'; ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
+                    url: '<?= BASE_URL . 'UserCV.php/deleteLanguage' ?>',
+                    data: {id: id},
+                    success: function (json) {
                         if (json.status) {
                             location.reload();
                         } else if (json.erro) {
@@ -1918,9 +1867,9 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function prepare_course_information_request(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Purchaser.php/prepareCourseInformationRequest'; ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'Purchaser.php/prepareCourseInformationRequest' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -1937,9 +1886,9 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function save_course_information_request() {
             $.ajax({
-                'url': '<?= BASE_URL . 'Purchaser.php/saveCourseInformationRequest'; ?>',
-                'data': $('#form_course_information_request').serialize(),
-                'success': function (json) {
+                url: '<?= BASE_URL . 'Purchaser.php/saveCourseInformationRequest' ?>',
+                data: $('#form_course_information_request').serialize(),
+                success: function (json) {
                     if (json.status) {
                         $('#modal_course_information_request').modal('hide');
                         location.reload();
@@ -1956,26 +1905,25 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         function clear_search_course() {
             $('#form_course')[0].reset();
-            // location.reload();
         }
 
 
         function filter_course_specialization(elem) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Professional.php/filterCourseSpecialization'; ?>',
-                'data': {'knowledge_area_id': elem.value},
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'Professional.php/filterCourseSpecialization' ?>',
+                data: {'knowledge_area_id': elem.value},
+                beforeSend: function () {
                     $(elem).prop('disabled', true);
                     $('#form_course [name="sp"]').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
                         $('#form_course [name="sp"]').html(json.specializations);
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $(elem).prop('disabled', false);
                     $('#form_course [name="sp"]').prop('disabled', false);
                 }

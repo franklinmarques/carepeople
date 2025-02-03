@@ -2,14 +2,17 @@
 
 require_once('header.php');
 
+/**
+ * @var PDO $pdo
+ * @var CSRF_Protect $csrf
+ */
+
 
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $search_photo = $row['search_photo'];
-    $color_front_end = $row['color_front_end'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$search_photo = $row['search_photo'] ?? '';
+$color_front_end = $row['color_front_end'] ?? '000';
 
 $languageList = [
     'af' => 'Africâner',
@@ -128,13 +131,13 @@ $statement->execute([$_SESSION['user']['id'] ?? null]);
 $curriculumVitae = $statement->fetch(PDO::FETCH_ASSOC);
 
 
-$completedIndexes = json_decode($curriculumVitae['completed_indexes']);
+$completedIndexes = json_decode($curriculumVitae['completed_indexes'] ?? '');
 if (is_null($completedIndexes)) {
     $completedIndexes = [];
 }
 $activePill = 0;
 for ($i = 0; $i < 8; $i++) {
-    if (in_array($i + 1, $completedIndexes) == false) {
+    if (!in_array($i + 1, $completedIndexes)) {
         $activePill = $i;
         break;
     }
@@ -158,11 +161,7 @@ $statement = $pdo->prepare("SELECT a.city_id, a.city_name
                                       ORDER BY b.state_id DESC, a.city_name ASC");
 $statement->execute([$curriculumVitae['state_id'] ?? $_SESSION['user']['state_id'] ?? null]);
 $result = $statement->fetch(PDO::FETCH_ASSOC);
-if ($result) {
-    $cities = array_column($result, 'city_name', 'city_id');
-} else {
-    $cities = [];
-}
+$cities = $result ? array_column($result, 'city_name', 'city_id') : [];
 
 
 $statement = $pdo->prepare("SELECT * FROM tbl_cv_professional_experience WHERE cv_user_id=?");
@@ -176,8 +175,6 @@ foreach ($result as $row) {
         implode('/', array_filter([$months[$row['end_month']] ?? '', $row['end_year']])),
         $row['office'],
         strlen($row['salary']) > 0 ? number_format($row['salary'], 2, ',', '.') : null,
-//        $row['actual_job'] ? '<i class="fa fa-check text-success"></i>' : '<i class="fa fa-times text-danger"></i>',
-//        $row['hide_for_companies'] ? '<i class="fa fa-check text-success"></i>' : '<i class="fa fa-times text-danger"></i>',
         '<button class="btn btn-info btn-sm" onclick="edit_professional_experience(' . $row['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_professional_experience(' . $row['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
         $row['id']
@@ -232,20 +229,18 @@ foreach ($result as $row) {
 
 ?>
 
-    <link rel="stylesheet" href="<?= BASE_URL; ?>css/tagsinput.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/tagsinput.css">
     <style>
 
         .single-cv {
             border: 1px solid #ddd;
             background: #fff;
             padding: 15px;
-            /*margin-top: 10px;*/
         }
 
         .headline {
             margin-top: -5px;
             margin-bottom: 20px;
-            /*padding-bottom: 8px;*/
             font-weight: 500;
             border-bottom: 1px solid #c5c5c5;
         }
@@ -255,7 +250,7 @@ foreach ($result as $row) {
         }
 
         table.dataTable thead {
-            background: <?= '#' . $color_front_end; ?>;
+            background: <?= '#' . $color_front_end ?>;
             color: #fff;
         }
 
@@ -269,14 +264,14 @@ foreach ($result as $row) {
         }
 
         .list-group-item.active {
-            background-color: <?= '#' . $color_front_end; ?>;
-            border-color: <?= '#' . $color_front_end; ?>;
+            background-color: <?= '#' . $color_front_end ?>;
+            border-color: <?= '#' . $color_front_end ?>;
         }
 
         div.list-group a.active::before {
             position: absolute;
             content: '\f054';
-            font-family: Fontawesome;
+            font-family: Fontawesome sans-serif;
             top: 12px;
             left: 0;
             font-size: 12px;
@@ -287,11 +282,11 @@ foreach ($result as $row) {
         div.list-group a::before {
             position: absolute;
             content: '\f054';
-            font-family: Fontawesome;
+            font-family: Fontawesome sans-serif;
             top: 12px;
             left: 0;
             font-size: 12px;
-            color: <?= '#' . $color_front_end; ?>;
+            color: <?= '#' . $color_front_end ?>;
             padding: 0 8px;
         }
 
@@ -302,8 +297,8 @@ foreach ($result as $row) {
 
         .headline .btn-primary, form .btn-primary, form .btn-primary:hover {
             color: #fff;
-            background-color: <?= '#' . $color_front_end; ?>;
-            border-color: <?= '#' . $color_front_end; ?>;
+            background-color: <?= '#' . $color_front_end ?>;
+            border-color: <?= '#' . $color_front_end ?>;
             border-radius: 8px;
         }
 
@@ -342,8 +337,8 @@ foreach ($result as $row) {
                 </div>
                 <div class="col-12 col-sm text-right">
                     <?php if ($userPage): ?>
-                        <a href="<?= BASE_URL . $userPage; ?>" class="btn btn-sm btn-primary">
-                            <i class="fa fa-long-arrow-left"></i> Área <?= $userLabel; ?>
+                        <a href="<?= BASE_URL . $userPage ?>" class="btn btn-sm btn-primary">
+                            <i class="fa fa-long-arrow-left"></i> Área <?= $userLabel ?>
                         </a>
                     <?php endif; ?>
                 </div>
@@ -406,7 +401,7 @@ foreach ($result as $row) {
                                     <form id="form_identification" class="form" enctype="multipart/form-data">
                                         <?php $csrf->echoInputField(); ?>
                                         <input type="hidden" name="user_id"
-                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id']; ?>">
+                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id'] ?>">
                                         <div class="row">
                                             <div class="col-6 d-block d-md-none">
                                                 <br>
@@ -417,9 +412,9 @@ foreach ($result as $row) {
                                             <div class="col-6 text-right d-block d-md-none">
                                                 <?php if (file_exists('assets/uploads/' . $user['photo'])): ?>
                                                     <img src="assets/uploads/<?= $user['photo'] ?>"
-                                                         class="existing-photo" style="width:140px;">
+                                                         class="existing-photo" style="width: 140px;" alt="">
                                                 <?php else: ?>
-                                                    <img src="assets/uploads/no-photo.jpg" style="width:140px;">
+                                                    <img src="assets/uploads/no-photo.jpg" style="width: 140px;" alt="">
                                                 <?php endif; ?>
                                             </div>
                                             <div class="col-12 col-sm-6">
@@ -428,7 +423,7 @@ foreach ($result as $row) {
                                                     <input type="file" class="custom-file-input" id="photo"
                                                            name="photo">
                                                     <label class="custom-file-label" for="photo"
-                                                           data-browse="Selecionar foto"><?= ($curriculumVitae['photo'] ?? $user['photo']); ?></label>
+                                                           data-browse="Selecionar foto"><?= ($curriculumVitae['photo'] ?? $user['photo']) ?></label>
                                                 </div>
                                                 <span class="help-block text-danger"></span>
                                             </div>
@@ -441,91 +436,83 @@ foreach ($result as $row) {
                                             <div class="col-12 col-sm-3 text-right d-none d-md-block">
                                                 <?php if ($user['photo']): ?>
                                                     <img src="assets/uploads/<?= $user['photo'] ?>"
-                                                         class="existing-photo" style="width:140px;">
+                                                         class="existing-photo" style="width: 140px;" alt="">
                                                 <?php else: ?>
-                                                    <img src="assets/uploads/no-photo.jpg" style="width:140px;">
+                                                    <img src="assets/uploads/no-photo.jpg" style="width: 140px;" alt="">
                                                 <?php endif; ?>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-sm">
-                                                <label for="">Nome*</label>
-                                                <input type="text" class="form-control" name="name" placeholder="Nome"
-                                                       value="<?= $curriculumVitae['name'] ?? ($user['name'] ?? ''); ?>">
+                                                <label for="name">Nome*</label>
+                                                <input type="text" class="form-control" name="name" id="name"
+                                                       placeholder="Nome"
+                                                       value="<?= $curriculumVitae['name'] ?? ($user['name'] ?? '') ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-sm">
-                                                <label for="">Sobrenome*</label>
-                                                <input type="text" class="form-control" name="last_name"
+                                                <label for="last_name">Sobrenome*</label>
+                                                <input type="text" class="form-control" name="last_name" id="last_name"
                                                        placeholder="Sobrenome"
-                                                       value="<?= $curriculumVitae['last_name'] ?? ''; ?>">
+                                                       value="<?= $curriculumVitae['last_name'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-md-4">
-                                                <label for="">RG*</label>
-                                                <input type="text" class="form-control" name="rg" placeholder="RG"
-                                                       value="<?= $curriculumVitae['rg'] ?? ($user['rg'] ?? ''); ?>">
+                                                <label for="rg">RG*</label>
+                                                <input type="text" class="form-control" name="rg" id="rg"
+                                                       placeholder="RG"
+                                                       value="<?= $curriculumVitae['rg'] ?? ($user['rg'] ?? '') ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-5">
-                                                <label for="">CPF*</label>
-                                                <input type="text" class="form-control" name="cpf"
-                                                       placeholder="CPF"
-                                                       value="<?= $curriculumVitae['cpf'] ?? ''; ?>">
+                                                <label for="cpf">CPF*</label>
+                                                <input type="text" class="form-control" name="cpf" id="cpf"
+                                                       placeholder="CPF" value="<?= $curriculumVitae['cpf'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-sm">
-                                                <label for="">Data de nascimento*</label>
+                                                <label for="birth_date">Data de nascimento*</label>
                                                 <input type="text" class="form-control text-center date"
-                                                       name="birth_date"
-                                                       placeholder="dd/mm/aaaa"
-                                                       value="<?= !empty($curriculumVitae['birth_date']) ? date('d/m/Y', strtotime($curriculumVitae['birth_date'])) : ''; ?>">
+                                                       name="birth_date" id="birth_date" placeholder="dd/mm/aaaa"
+                                                       value="<?= !empty($curriculumVitae['birth_date']) ? date('d/m/Y', strtotime($curriculumVitae['birth_date'])) : '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-sm">
-                                                <label for="">Sexo*</label>
-                                                <select class="form-control" name="gender">
+                                                <label for="gender">Sexo*</label>
+                                                <select class="form-control" name="gender" id="gender">
                                                     <option value="">Selecione...</option>
-                                                    <option value="M"
-                                                        <?= ($curriculumVitae['gender'] ?? '') === 'M' ? ' selected' : ''; ?>>
+                                                    <option value="M"<?= ($curriculumVitae['gender'] ?? '') === 'M' ? ' selected' : '' ?>>
                                                         Masculino
                                                     </option>
-                                                    <option value="F"
-                                                        <?= ($curriculumVitae['gender'] ?? '') === 'F' ? ' selected' : ''; ?>>
+                                                    <option value="F"<?= ($curriculumVitae['gender'] ?? '') === 'F' ? ' selected' : '' ?>>
                                                         Feminino
                                                     </option>
                                                 </select>
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-sm">
-                                                <label for="">Estado civil</label>
-                                                <select class="form-control" name="marital_status">
-                                                    <option value=""
-                                                        <?= ($curriculumVitae['marital_status'] ?? '') === '' ? ' selected' : ''; ?>>
+                                                <label for="marital_status">Estado civil</label>
+                                                <select class="form-control" name="marital_status" id="marital_status">
+                                                    <option value=""<?= ($curriculumVitae['marital_status'] ?? '') === '' ? ' selected' : '' ?>>
                                                         selecione...
                                                     </option>
-                                                    <option value="Solteiro(a)"
-                                                        <?= ($curriculumVitae['marital_status'] ?? '') === 'Solteiro(a)' ? ' selected' : ''; ?>>
+                                                    <option value="Solteiro(a)"<?= ($curriculumVitae['marital_status'] ?? '') === 'Solteiro(a)' ? ' selected' : '' ?>>
                                                         Solteiro(a)
                                                     </option>
-                                                    <option value="Casado(a)"
-                                                        <?= ($curriculumVitae['marital_status'] ?? '') === 'Casado(a)' ? ' selected' : ''; ?>>
+                                                    <option value="Casado(a)"<?= ($curriculumVitae['marital_status'] ?? '') === 'Casado(a)' ? ' selected' : '' ?>>
                                                         Casado(a)
                                                     </option>
-                                                    <option value="Separado(a)"
-                                                        <?= ($curriculumVitae['marital_status'] ?? '') === 'Separado(a)' ? ' selected' : ''; ?>>
+                                                    <option value="Separado(a)"<?= ($curriculumVitae['marital_status'] ?? '') === 'Separado(a)' ? ' selected' : '' ?>>
                                                         Separado(a)
                                                     </option>
-                                                    <option value="Divorciado(a)"
-                                                        <?= ($curriculumVitae['marital_status'] ?? '') === 'Divorciado(a)' ? ' selected' : ''; ?>>
+                                                    <option value="Divorciado(a)"<?= ($curriculumVitae['marital_status'] ?? '') === 'Divorciado(a)' ? ' selected' : '' ?>>
                                                         Divorciado(a)
                                                     </option>
-                                                    <option value="Viúvo(a)"
-                                                        <?= ($curriculumVitae['marital_status'] ?? '') === 'Viúvo(a)' ? ' selected' : ''; ?>>
+                                                    <option value="Viúvo(a)"<?= ($curriculumVitae['marital_status'] ?? '') === 'Viúvo(a)' ? ' selected' : '' ?>>
                                                         Viúvo(a)
                                                     </option>
                                                 </select>
@@ -534,24 +521,20 @@ foreach ($result as $row) {
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-md-5">
-                                                <label for="">Deficiência</label>
-                                                <select class="form-control" name="deficiency_id">
-                                                    <?php
-                                                    foreach ($deficiencies as $id => $name) {
-                                                        $selected = $id === intval($curriculumVitae['deficiency_id'] ?? $user['deficiency_id']) ? ' selected' : '';
-                                                        echo '<option value="' . $id . '"' . $selected . '>' . $name . '</option>';
-                                                    }
-                                                    ?>
+                                                <label for="deficiency_id">Deficiência</label>
+                                                <select class="form-control" name="deficiency_id" id="deficiency_id">
+                                                    <?php foreach ($deficiencies as $id => $name): ?>
+                                                        <option value="<?= $id ?>"<?= $id === intval($curriculumVitae['deficiency_id'] ?? $user['deficiency_id']) ? ' selected' : '' ?>><?= $name ?></option>
+                                                    <?php endforeach; ?>
                                                 </select>
                                             </div>
                                             <div class="col-12 col-md">
-                                                <label for="">Profissão</label>
-                                                <input type="text" class="form-control" name="office"
+                                                <label for="office">Profissão</label>
+                                                <input type="text" class="form-control" name="office" id="office"
                                                        placeholder="Profissão"
-                                                       value="<?= $curriculumVitae['office']; ?>">
+                                                       value="<?= $curriculumVitae['office'] ?>">
                                             </div>
                                         </div>
-
                                         <hr>
                                         <div class="row">
                                             <div class="col">
@@ -572,91 +555,92 @@ foreach ($result as $row) {
                                     <form id="form_localization" class="form" method="post">
                                         <?php $csrf->echoInputField(); ?>
                                         <input type="hidden" name="user_id"
-                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id']; ?>">
+                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id'] ?>">
                                         <div class="row">
                                             <div class="col col-sm-2">
-                                                <label for="">CEP*</label>
-                                                <input type="text" class="form-control" name="zip_code"
-                                                       value="<?= $curriculumVitae['zip_code'] ?? ($user['zip_code'] ?? ''); ?>">
+                                                <label for="zip_code">CEP*</label>
+                                                <input type="text" class="form-control" name="zip_code" id="zip_code"
+                                                       value="<?= $curriculumVitae['zip_code'] ?? ($user['zip_code'] ?? '') ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col col-sm-3">
                                                 <br>
-                                                <button id="btn_find_zip_code" type="button"
-                                                        class="btn btn-primary"
-                                                        onclick="find_zip_code()"><i class="fa fa-search"></i> Buscar
-                                                    CEP
+                                                <button id="btn_find_zip_code" type="button" class="btn btn-primary"
+                                                        onclick="find_zip_code()">
+                                                    <i class="fa fa-search"></i> Buscar CEP
                                                 </button>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-sm-6">
-                                                <label for="">Endereço*</label>
-                                                <input type="text" class="form-control" name="address"
-                                                       value="<?= $curriculumVitae['address'] ?? ''; ?>"
+                                                <label for="address">Endereço*</label>
+                                                <input type="text" class="form-control" name="address" id="address"
+                                                       value="<?= $curriculumVitae['address'] ?? '' ?>"
                                                        placeholder="Logradouro (rua, avenida, travessa, etc)">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-sm-2">
-                                                <label for="">Número</label>
-                                                <input type="text" class="form-control" name="number"
-                                                       value="<?= $curriculumVitae['number'] ?? ''; ?>">
+                                                <label for="number">Número</label>
+                                                <input type="text" class="form-control" name="number" id="number"
+                                                       value="<?= $curriculumVitae['number'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-sm-4">
-                                                <label for="">Complemento</label>
+                                                <label for="complement">Complemento</label>
                                                 <input type="text" class="form-control" name="complement"
-                                                       value="<?= $curriculumVitae['complement'] ?? ''; ?>">
+                                                       id="complement"
+                                                       value="<?= $curriculumVitae['complement'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-sm-6">
-                                                <label for="">Bairro</label>
-                                                <input type="text" class="form-control" name="district"
-                                                       value="<?= $curriculumVitae['district'] ?? ''; ?>">
+                                                <label for="district">Bairro</label>
+                                                <input type="text" class="form-control" name="district" id="district"
+                                                       value="<?= $curriculumVitae['district'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-sm-6">
-                                                <label for="">Cidade*</label>
-                                                <input type="text" class="form-control" name="city"
-                                                       value="<?= $curriculumVitae['city'] ?? ''; ?>">
+                                                <label for="city">Cidade*</label>
+                                                <input type="text" class="form-control" name="city" id="city"
+                                                       value="<?= $curriculumVitae['city'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-sm-6">
-                                                <label for="">Estado*</label>
-                                                <input type="text" class="form-control" name="state"
-                                                       value="<?= $curriculumVitae['state'] ?? ''; ?>">
+                                                <label for="state">Estado*</label>
+                                                <input type="text" class="form-control" name="state" id="state"
+                                                       value="<?= $curriculumVitae['state'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-sm-6">
-                                                <label for="">País*</label>
-                                                <input type="text" class="form-control" name="country"
-                                                       value="<?= $curriculumVitae['country'] ?? ''; ?>">
+                                                <label for="country">País*</label>
+                                                <input type="text" class="form-control" name="country" id="country"
+                                                       value="<?= $curriculumVitae['country'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-sm-4">
-                                                <label for="">Telefone</label>
+                                                <label for="phone_number">Telefone</label>
                                                 <input type="text" class="form-control" name="phone_number"
-                                                       value="<?= $curriculumVitae['phone_number'] ?? ($user['phone'] ?? ''); ?>">
+                                                       id="phone_number"
+                                                       value="<?= $curriculumVitae['phone_number'] ?? ($user['phone'] ?? '') ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-sm-4">
-                                                <label for="">Celular</label>
+                                                <label for="cell_phone_number">Celular</label>
                                                 <input type="text" class="form-control" name="cell_phone_number"
-                                                       value="<?= $curriculumVitae['cell_phone_number'] ?? ''; ?>">
+                                                       id="cell_phone_number"
+                                                       value="<?= $curriculumVitae['cell_phone_number'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-sm-4 align-self-center">
                                                 <div class="form-check">
                                                     <input class="form-check-input" type="checkbox"
                                                            name="whatsapp_notifications" id="whatsapp_notifications"
-                                                           value="1"
-                                                        <?= !empty($curriculumVitae['whatsapp_notifications']) ? 'checked' : ''; ?>>
+                                                           value="1"<?= !empty($curriculumVitae['whatsapp_notifications']) ? ' checked' : '' ?>>
                                                     <label class="form-check-label" for="whatsapp_notifications">
                                                         Notificações via WhatsApp
                                                     </label>
@@ -688,7 +672,7 @@ foreach ($result as $row) {
                                     </div>
                                     <div class="table-responsive">
                                         <table id="table_professional_experience" class="table table-striped table-sm"
-                                               width="100%">
+                                               style="width: 100%;">
                                             <thead>
                                             <tr>
                                                 <th scope="col">Empresa</th>
@@ -720,21 +704,21 @@ foreach ($result as $row) {
                                                         <?php $csrf->echoInputField(); ?>
                                                         <input type="hidden" name="id" value="">
                                                         <input type="hidden" name="cv_user_id"
-                                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id']; ?>">
+                                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id'] ?>">
                                                         <div class="row">
                                                             <div class="col-12">
-                                                                <label for="">Empresa</label>
+                                                                <label for="company_name">Empresa</label>
                                                                 <input type="text" class="form-control"
-                                                                       name="company_name"
+                                                                       name="company_name" id="company_name"
                                                                        placeholder="Nome da empresa">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12 col-sm-4">
-                                                                <label for="">Último Cargo</label>
+                                                                <label for="office">Último Cargo</label>
                                                                 <input type="text" class="form-control" name="office"
-                                                                       placeholder="Nome do último cargo">
+                                                                       id="office" placeholder="Nome do último cargo">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-sm-4">
@@ -766,9 +750,9 @@ foreach ($result as $row) {
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12 col-sm-4">
-                                                                <label for="">Penúltimo Cargo</label>
+                                                                <label for="penult_office">Penúltimo Cargo</label>
                                                                 <input type="text" class="form-control"
-                                                                       name="penult_office"
+                                                                       name="penult_office" id="penult_office"
                                                                        placeholder="Nome do penúltimo cargo">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
@@ -789,9 +773,10 @@ foreach ($result as $row) {
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12 col-sm-4">
-                                                                <label for="">Antepenúltimo Cargo</label>
+                                                                <label for="antepenult_office">Antepenúltimo
+                                                                    Cargo</label>
                                                                 <input type="text" class="form-control"
-                                                                       name="antepenult_office"
+                                                                       name="antepenult_office" id="antepenult_office"
                                                                        placeholder="Nome do antepenúltimo cargo">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
@@ -811,67 +796,54 @@ foreach ($result as $row) {
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <!--<div class="row">
-                                                            <div class="col-12 col-sm-4">
-                                                                <label for="">Hierarquia</label>
-                                                                <input type="text" class="form-control"
-                                                                       name="hierarchical_level">
-                                                                <span class="help-block text-danger"></span>
-                                                            </div>
-                                                            <div class="col-12 col-sm-4">
-                                                                <label for="">Área</label>
-                                                                <input type="text" class="form-control" name="area">
-                                                                <span class="help-block text-danger"></span>
-                                                            </div>
-                                                            <div class="col-12 col-sm-4">
-                                                                <label for="">Especialização</label>
-                                                                <input type="text" class="form-control"
-                                                                       name="specialization">
-                                                                <span class="help-block text-danger"></span>
-                                                            </div>
-                                                        </div>-->
                                                         <div class="row">
                                                             <div class="col-12 col-sm-4">
-                                                                <label for="">País</label>
-                                                                <input type="text" class="form-control" name="country">
+                                                                <label for="country2">País</label>
+                                                                <input type="text" class="form-control" name="country"
+                                                                       id="country2">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-sm-4">
-                                                                <label for="">Estado</label>
-                                                                <input type="text" class="form-control" name="state">
+                                                                <label for="state2">Estado</label>
+                                                                <input type="text" class="form-control" name="state"
+                                                                       id="state2">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-sm-4">
-                                                                <label for="">Cidade</label>
-                                                                <input type="text" class="form-control" name="city">
+                                                                <label for=city2"">Cidade</label>
+                                                                <input type="text" class="form-control" name="city"
+                                                                       id="city2">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12 col-sm-2">
-                                                                <label for="">Mês de início</label>
-                                                                <select class="form-control" name="start_month">
-                                                                    <?= $optionMonths; ?>
+                                                                <label for="start_month">Mês de início</label>
+                                                                <select class="form-control" name="start_month"
+                                                                        id="start_month">
+                                                                    <?= $optionMonths ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-sm-2">
-                                                                <label for="">Ano de início</label>
+                                                                <label for="start_year">Ano de início</label>
                                                                 <input type="text" class="form-control text-center year"
-                                                                       name="start_year" placeholder="aaaa">
+                                                                       name="start_year" id="start_year"
+                                                                       placeholder="aaaa">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-sm-2">
-                                                                <label for="">Mês de término</label>
-                                                                <select class="form-control" name="end_month">
-                                                                    <?= $optionMonths; ?>
+                                                                <label for="end_month">Mês de término</label>
+                                                                <select class="form-control" name="end_month"
+                                                                        id="end_month">
+                                                                    <?= $optionMonths ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-sm-2">
-                                                                <label for="">Ano de término</label>
+                                                                <label for="end_year">Ano de término</label>
                                                                 <input type="text" class="form-control text-center year"
-                                                                       name="end_year" placeholder="aaaa">
+                                                                       name="end_year" id="end_year" placeholder="aaaa">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-sm-4 align-self-center">
@@ -887,36 +859,42 @@ foreach ($result as $row) {
                                                         </div>
                                                         <div class="row">
                                                             <div class="col">
-                                                                <label for="">Descrição das atividades
+                                                                <label for="description_of_activities">Descrição das
+                                                                    atividades
                                                                     desenvolvidas no último cargo</label>
                                                                 <textarea type="text" class="form-control" rows="5"
-                                                                          name="description_of_activities"></textarea>
+                                                                          name="description_of_activities"
+                                                                          id="description_of_activities"></textarea>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col">
-                                                                <label for="">Descrição das atividades
+                                                                <label for="description_of_activities_penult">Descrição
+                                                                    das atividades
                                                                     desenvolvidas no penúltimo cargo</label>
                                                                 <textarea type="text" class="form-control" rows="5"
-                                                                          name="description_of_activities_penult"></textarea>
+                                                                          name="description_of_activities_penult"
+                                                                          id="description_of_activities_penult"></textarea>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col">
-                                                                <label for="">Descrição das atividades
+                                                                <label for="description_of_activities_antipenult">Descrição
+                                                                    das atividades
                                                                     desenvolvidas no antipenúltimo cargo</label>
                                                                 <textarea type="text" class="form-control" rows="5"
-                                                                          name="description_of_activities_antipenult"></textarea>
+                                                                          name="description_of_activities_antipenult"
+                                                                          id="description_of_activities_antipenult"></textarea>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col">
-                                                                <label for="">Palavras-chave do ultimo cargo (Palavras
-                                                                    importantes que serão utilizadas pelas empresas que
-                                                                    procuram profissionais)</label>
+                                                                <label for="keywords">Palavras-chave do último cargo
+                                                                    (Palavras importantes que serão utilizadas pelas
+                                                                    empresas que procuram profissionais)</label>
                                                                 <input type="text" class="form-control tagsinput"
                                                                        id="keywords" name="keywords">
                                                                 <span class="help-block text-danger"></span>
@@ -924,9 +902,9 @@ foreach ($result as $row) {
                                                         </div>
                                                         <div class="row">
                                                             <div class="col">
-                                                                <label for="">Palavras-chave do penúltimo cargo
-                                                                    (Palavras importantes que serão utilizadas pelas
-                                                                    empresas que procuram profissionais)</label>
+                                                                <label for="keywords_penult">Palavras-chave do penúltimo
+                                                                    cargo (Palavras importantes que serão utilizadas
+                                                                    pelas empresas que procuram profissionais)</label>
                                                                 <input type="text" class="form-control tagsinput"
                                                                        id="keywords_penult" name="keywords_penult">
                                                                 <span class="help-block text-danger"></span>
@@ -934,9 +912,10 @@ foreach ($result as $row) {
                                                         </div>
                                                         <div class="row">
                                                             <div class="col">
-                                                                <label for="">Palavras-chave da antipenúltimo
-                                                                    cargo (Palavras importantes que serão utilizadas
-                                                                    pelas empresas que procuram profissionais)</label>
+                                                                <label for="keywords_antipenult">Palavras-chave da
+                                                                    antipenúltimo cargo (Palavras importantes que serão
+                                                                    utilizadas pelas empresas que procuram
+                                                                    profissionais)</label>
                                                                 <input type="text" class="form-control tagsinput"
                                                                        id="keywords_antipenult"
                                                                        name="keywords_antipenult">
@@ -971,7 +950,7 @@ foreach ($result as $row) {
                                     </div>
                                     <div class="table-responsive">
                                         <table id="table_academic_training" class="table table-striped table-sm"
-                                               width="100%">
+                                               style="width: 100%;">
                                             <thead>
                                             <tr>
                                                 <th scope="col">Instituição</th>
@@ -1002,20 +981,20 @@ foreach ($result as $row) {
                                                         <?php $csrf->echoInputField(); ?>
                                                         <input type="hidden" name="id" value="">
                                                         <input type="hidden" name="cv_user_id"
-                                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id']; ?>">
+                                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id'] ?>">
                                                         <div class="row">
                                                             <div class="col-12">
-                                                                <label for="">Instituição</label>
+                                                                <label for="institution_name">Instituição</label>
                                                                 <input type="text" class="form-control"
-                                                                       name="institution_name"
+                                                                       name="institution_name" id="institution_name"
                                                                        placeholder="Nome da instituição">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12 col-sm-6">
-                                                                <label for="">Nível</label>
-                                                                <select name="level" class="form-control">
+                                                                <label for="level">Nível</label>
+                                                                <select name="level" id="level" class="form-control">
                                                                     <option value="Nenhum">Nenhum</option>
                                                                     <option value="Ensino fundamental">Ensino
                                                                         fundamental
@@ -1039,59 +1018,66 @@ foreach ($result as $row) {
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-sm-6">
-                                                                <label for="">Curso</label>
+                                                                <label for="course">Curso</label>
                                                                 <input type="text" class="form-control" name="course"
-                                                                       placeholder="Nome do curso">
+                                                                       id="course" placeholder="Nome do curso">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12 col-sm-4">
-                                                                <label for="">País</label>
-                                                                <input type="text" class="form-control" name="country">
+                                                                <label for="country3">País</label>
+                                                                <input type="text" class="form-control" name="country"
+                                                                       id="country3">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-sm-4">
-                                                                <label for="">Estado</label>
-                                                                <input type="text" class="form-control" name="state">
+                                                                <label for="state3">Estado</label>
+                                                                <input type="text" class="form-control" name="state"
+                                                                       id="state3">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-sm-4">
-                                                                <label for="">Cidade</label>
-                                                                <input type="text" class="form-control" name="city">
+                                                                <label for="city3">Cidade</label>
+                                                                <input type="text" class="form-control" name="city"
+                                                                       id="city3">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-12 col-sm">
-                                                                <label for="">Mês de início</label>
-                                                                <select class="form-control" name="start_month">
-                                                                    <?= $optionMonths; ?>
+                                                                <label for="start_month2">Mês de início</label>
+                                                                <select class="form-control" name="start_month"
+                                                                        id="start_month2">
+                                                                    <?= $optionMonths ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-sm">
-                                                                <label for="">Ano de início</label>
+                                                                <label for="start_year2">Ano de início</label>
                                                                 <input type="text" class="form-control text-center year"
-                                                                       name="start_year" placeholder="aaaa">
+                                                                       name="start_year" id="start_year2"
+                                                                       placeholder="aaaa">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-sm">
-                                                                <label for="">Mês de término</label>
-                                                                <select class="form-control" name="end_month">
-                                                                    <?= $optionMonths; ?>
+                                                                <label for="end_month2">Mês de término</label>
+                                                                <select class="form-control" name="end_month"
+                                                                        id="end_month2">
+                                                                    <?= $optionMonths ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-sm">
-                                                                <label for="">Ano de término</label>
+                                                                <label for="end_year2">Ano de término</label>
                                                                 <input type="text" class="form-control text-center year"
-                                                                       name="end_year" placeholder="aaaa">
+                                                                       name="end_year" id="end_year2"
+                                                                       placeholder="aaaa">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12">
-                                                                <label for="">Status</label>
-                                                                <select name="status" class="form-control">
+                                                                <label for="status">Status</label>
+                                                                <select name="status" id="status" class="form-control">
                                                                     <option value="0">Cursando</option>
                                                                     <option value="1">Concluído</option>
                                                                     <option value="-1">Trancado</option>
@@ -1125,7 +1111,8 @@ foreach ($result as $row) {
                                         </div>
                                     </div>
                                     <div class="table-responsive">
-                                        <table id="table_language" class="table table-striped table-sm" width="100%">
+                                        <table id="table_language" class="table table-striped table-sm"
+                                               style="width: 100%;">
                                             <thead>
                                             <tr>
                                                 <th scope="col">Idioma</th>
@@ -1153,25 +1140,24 @@ foreach ($result as $row) {
                                                         <?php $csrf->echoInputField(); ?>
                                                         <input type="hidden" name="id" value="">
                                                         <input type="hidden" name="cv_user_id"
-                                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id']; ?>">
+                                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id'] ?>">
                                                         <div class="row">
                                                             <div class="col">
-                                                                <label for="">Idioma</label>
-                                                                <select name="language" class="form-control">
+                                                                <label for="language">Idioma</label>
+                                                                <select name="language" id="language"
+                                                                        class="form-control">
                                                                     <option value="">Selecione...</option>
-                                                                    <?php
-                                                                    foreach ($languageList as $code => $languageName) {
-                                                                        echo '<option value="' . $code . '">' . $languageName . '</option>';
-                                                                    }
-                                                                    ?>
+                                                                    <?php foreach ($languageList as $code => $languageName): ?>
+                                                                        <option value="<?= $code ?>"><?= $languageName ?></option>
+                                                                    <?php endforeach; ?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col">
-                                                                <label for="">Nível</label>
-                                                                <select name="level" class="form-control">
+                                                                <label for="level2">Nível</label>
+                                                                <select name="level" id="level2" class="form-control">
                                                                     <option value="">Selecione...</option>
                                                                     <option value="0">Básico</option>
                                                                     <option value="1">Intermediário</option>
@@ -1205,19 +1191,11 @@ foreach ($result as $row) {
                                     <form id="form_professional_goals" class="form" method="post">
                                         <?php $csrf->echoInputField(); ?>
                                         <input type="hidden" name="user_id"
-                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id']; ?>">
-                                        <!--<div class="row">
-                                            <div class="col-12">
-                                                <label for="">Resumo das realizações</label>
-                                                <textarea type="text" class="form-control" rows="5"
-                                                          name="summary"><? /*= $curriculumVitae['summary'] ?? ''; */ ?></textarea>
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                        </div>-->
+                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id'] ?>">
                                         <div class="row">
                                             <div class="col-12 col-sm-6">
-                                                <label for="">Jornada de trabalho</label>
-                                                <select name="workday" class="form-control">
+                                                <label for="workday">Jornada de trabalho</label>
+                                                <select name="workday" id="workday" class="form-control">
                                                     <?php
                                                     $workday = [
                                                         '' => 'Selecione...',
@@ -1226,18 +1204,17 @@ foreach ($result as $row) {
                                                         '3' => 'Parcial tarde',
                                                         '4' => 'Parcial noite',
                                                         '5' => 'Parcial madrugada',
-                                                        '6' => 'Outro'
+                                                        '6' => 'Outro',
                                                     ];
-                                                    foreach ($workday as $value => $label) {
-                                                        echo '<option value="' . $value . '"' . (($curriculumVitae['workday'] ?? '') == $value ? ' selected' : '') . '>' . $label . '</option>';
-                                                    }
-                                                    ?>
+                                                    foreach ($workday as $value => $label): ?>
+                                                        <option value="<?= $value ?>"<?= ($curriculumVitae['workday'] ?? '') == $value ? ' selected' : '' ?>><?= $label ?></option>
+                                                    <?php endforeach; ?>
                                                 </select>
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-sm-6">
-                                                <label for="">Tipo de contratação</label>
-                                                <select name="form_of_hiring" class="form-control">
+                                                <label for="form_of_hiring">Tipo de contratação</label>
+                                                <select name="form_of_hiring" id="form_of_hiring" class="form-control">
                                                     <?php
                                                     $formOfHiring = [
                                                         '' => 'Selecione...',
@@ -1248,58 +1225,54 @@ foreach ($result as $row) {
                                                         '5' => 'Cooperado',
                                                         '6' => 'Treinamento',
                                                         '7' => 'Autônomo',
-                                                        '8' => 'Outro'
+                                                        '8' => 'Outro',
                                                     ];
-                                                    foreach ($formOfHiring as $value => $label) {
-                                                        echo '<option value="' . $value . '"' . (($curriculumVitae['form_of_hiring'] ?? '') == $value ? ' selected' : '') . '>' . $label . '</option>';
-                                                    }
-                                                    ?>
+                                                    foreach ($formOfHiring as $value => $label): ?>
+                                                        <option value="<?= $value ?>"<?= ($curriculumVitae['form_of_hiring'] ?? '') == $value ? ' selected' : '' ?>><?= $label ?></option>
+                                                    <?php endforeach; ?>
                                                 </select>
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <?php
-                                            $hierarchicalLevel = [
-                                                '' => 'Selecione...',
-                                                '1' => 'Jovem aprendiz',
-                                                '2' => 'Estagiário',
-                                                '3' => 'Auxiliar',
-                                                '4' => 'Operacional',
-                                                '5' => 'Assistente',
-                                                '6' => 'Trainee',
-                                                '7' => 'Encarregado',
-                                                '8' => 'Supervisor',
-                                                '9' => 'Coordenador',
-                                                '10' => 'Analista',
-                                                '11' => 'Especialista',
-                                                '12' => 'Consultor',
-                                                '13' => 'Representante',
-                                                '14' => 'Gerente',
-                                                '15' => 'Administrador',
-                                                '16' => 'Diretor',
-                                                '17' => 'Presidente'
-                                            ];
-                                            ?>
                                             <div class="col-12 col-sm-6">
-                                                <label for="">Hierarquia mínima</label>
-                                                <select name="minimum_hierarchical_level" class="form-control">
+                                                <label for="minimum_hierarchical_level">Hierarquia mínima</label>
+                                                <select name="minimum_hierarchical_level"
+                                                        id="minimum_hierarchical_level" class="form-control">
                                                     <?php
-                                                    foreach ($hierarchicalLevel as $value => $label) {
-                                                        echo '<option value="' . $value . '"' . (($curriculumVitae['minimum_hierarchical_level'] ?? '') == $value ? ' selected' : '') . '>' . $label . '</option>';
-                                                    }
-                                                    ?>
+                                                    $hierarchicalLevel = [
+                                                        '' => 'Selecione...',
+                                                        '1' => 'Jovem aprendiz',
+                                                        '2' => 'Estagiário',
+                                                        '3' => 'Auxiliar',
+                                                        '4' => 'Operacional',
+                                                        '5' => 'Assistente',
+                                                        '6' => 'Trainee',
+                                                        '7' => 'Encarregado',
+                                                        '8' => 'Supervisor',
+                                                        '9' => 'Coordenador',
+                                                        '10' => 'Analista',
+                                                        '11' => 'Especialista',
+                                                        '12' => 'Consultor',
+                                                        '13' => 'Representante',
+                                                        '14' => 'Gerente',
+                                                        '15' => 'Administrador',
+                                                        '16' => 'Diretor',
+                                                        '17' => 'Presidente',
+                                                    ];
+                                                    foreach ($hierarchicalLevel as $value => $label): ?>
+                                                        <option value="<?= $value ?>"<?= ($curriculumVitae['minimum_hierarchical_level'] ?? '') == $value ? ' selected' : '' ?>><?= $label ?></option>
+                                                    <?php endforeach; ?>
                                                 </select>
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-sm-6">
-                                                <label for="">Hierarquia máxima</label>
-                                                <select name="maximum_hierarchical_level" class="form-control">
-                                                    <?php
-                                                    foreach ($hierarchicalLevel as $value => $label) {
-                                                        echo '<option value="' . $value . '"' . (($curriculumVitae['maximum_hierarchical_level'] ?? '') == $value ? ' selected' : '') . '>' . $label . '</option>';
-                                                    }
-                                                    ?>
+                                                <label for="maximum_hierarchical_level">Hierarquia máxima</label>
+                                                <select name="maximum_hierarchical_level"
+                                                        id="maximum_hierarchical_level" class="form-control">
+                                                    <?php foreach ($hierarchicalLevel as $value => $label): ?>
+                                                        <option value="<?= $value ?>"<?= ($curriculumVitae['maximum_hierarchical_level'] ?? '') == $value ? ' selected' : '' ?>><?= $label ?></option>
+                                                    <?php endforeach; ?>
                                                 </select>
                                                 <span class="help-block text-danger"></span>
                                             </div>
@@ -1316,7 +1289,7 @@ foreach ($result as $row) {
                                                            class="form-control text-right money"
                                                            maxlength="13" aria-label="Pretensão salarial mínima"
                                                            aria-describedby="addon_minimum_wage_claim"
-                                                           value="<?= !empty($curriculumVitae['minimum_wage_claim']) ? number_format($curriculumVitae['minimum_wage_claim'], 2, ',', '.') : ''; ?>">
+                                                           value="<?= !empty($curriculumVitae['minimum_wage_claim']) ? number_format($curriculumVitae['minimum_wage_claim'], 2, ',', '.') : '' ?>">
                                                     <span class="help-block text-danger"></span>
                                                 </div>
                                             </div>
@@ -1331,33 +1304,21 @@ foreach ($result as $row) {
                                                            class="form-control text-right money"
                                                            maxlength="13" aria-label="Pretensão salarial máxima"
                                                            aria-describedby="addon_maximum_wage_claim"
-                                                           value="<?= !empty($curriculumVitae['maximum_wage_claim']) ? number_format($curriculumVitae['maximum_wage_claim'], 2, ',', '.') : ''; ?>">
+                                                           value="<?= !empty($curriculumVitae['maximum_wage_claim']) ? number_format($curriculumVitae['maximum_wage_claim'], 2, ',', '.') : '' ?>">
                                                     <span class="help-block text-danger"></span>
                                                 </div>
                                             </div>
                                         </div>
-                                        <!--<div class="row">
-                                            <div class="col">
-                                                <label for="">Competências técnicas (Matemática Financeira, Programação
-                                                    Web...)</label>
-                                                <textarea type="text" class="form-control tagsinput" rows="5"
-                                                          id="meta_keyword"
-                                                          name="meta_keyword"><? /*= $curriculumVitae['meta_keyword'] ?? ''; */ ?></textarea>
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                        </div>-->
                                         <div class="row">
                                             <div class="col">
-                                                <label for="">Áreas de atuação de interesse (Informática, Contabilidade,
-                                                    Recursos
-                                                    Humanos...)</label>
+                                                <label for="category_preferences">Áreas de atuação de interesse
+                                                    (Informática, Contabilidade, Recursos Humanos...)</label>
                                                 <textarea type="text" class="form-control tagsinput" rows="5"
                                                           id="category_preferences"
-                                                          name="category_preferences"><?= $curriculumVitae['category_preferences'] ?? ''; ?></textarea>
+                                                          name="category_preferences"><?= $curriculumVitae['category_preferences'] ?? '' ?></textarea>
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
-
                                         <hr>
                                         <div class="row">
                                             <div class="col-12">
@@ -1378,61 +1339,55 @@ foreach ($result as $row) {
                                     <form id="form_social_media" class="form" method="post">
                                         <?php $csrf->echoInputField(); ?>
                                         <input type="hidden" name="user_id"
-                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id']; ?>">
+                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id'] ?>">
 
                                         <div class="row justify-content-center">
                                             <div class="col-12">
-                                                <img src="<?= BASE_URL; ?>assets/uploads/social_media.png">
+                                                <img src="<?= BASE_URL ?>assets/uploads/social_media.png" alt="">
                                             </div>
                                         </div>
 
                                         <div class="row">
                                             <div class="col-12 col-sm-6">
-                                                <label for="">Linkedin</label>
-                                                <input type="text" class="form-control" name="linkedin"
-                                                       value="<?= $curriculumVitae['linkedin'] ?? ''; ?>">
+                                                <label for="linkedin">Linkedin</label>
+                                                <input type="text" class="form-control" name="linkedin" id="linkedin"
+                                                       value="<?= $curriculumVitae['linkedin'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-sm-6">
-                                                <label for="">Twitter</label>
-                                                <input type="text" class="form-control" name="twitter"
-                                                       value="<?= $curriculumVitae['twitter'] ?? ''; ?>">
+                                                <label for="twitter">Twitter</label>
+                                                <input type="text" class="form-control" name="twitter" id="twitter"
+                                                       value="<?= $curriculumVitae['twitter'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-sm-6">
-                                                <label for="">Facebook</label>
-                                                <input type="text" class="form-control" name="facebook"
-                                                       value="<?= $curriculumVitae['facebook'] ?? ''; ?>">
+                                                <label for="facebook">Facebook</label>
+                                                <input type="text" class="form-control" name="facebook" id="facebook"
+                                                       value="<?= $curriculumVitae['facebook'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-sm-6">
-                                                <label for="">Instagram</label>
-                                                <input type="text" class="form-control" name="instagram"
-                                                       value="<?= $curriculumVitae['instagram'] ?? ''; ?>">
+                                                <label for="instagram">Instagram</label>
+                                                <input type="text" class="form-control" name="instagram" id="instagram"
+                                                       value="<?= $curriculumVitae['instagram'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-sm-6">
-                                                <label for="">YouTube</label>
-                                                <input type="text" class="form-control" name="youtube"
-                                                       value="<?= $curriculumVitae['youtube'] ?? ''; ?>">
+                                                <label for="youtube">YouTube</label>
+                                                <input type="text" class="form-control" name="youtube" id="youtube"
+                                                       value="<?= $curriculumVitae['youtube'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-sm-6">
-                                                <label for="">Blog</label>
-                                                <input type="text" class="form-control" name="blog"
-                                                       value="<?= $curriculumVitae['blog'] ?? ''; ?>">
+                                                <label for="blog">Blog</label>
+                                                <input type="text" class="form-control" name="blog" id="blog"
+                                                       value="<?= $curriculumVitae['blog'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
-                                            <!--<div class="col-12 col-sm-6">
-                                                <label for="">Google+</label>
-                                                <input type="text" class="form-control" name="google_plus"
-                                                       value="<? /*= $curriculumVitae['google_plus'] ?? ''; */ ?>">
-                                                <span class="help-block text-danger"></span>
-                                            </div>-->
                                         </div>
                                         <hr>
                                         <div class="row">
@@ -1454,14 +1409,14 @@ foreach ($result as $row) {
                                     <form id="form_additional_information" class="form-horizontal" method="post">
                                         <?php $csrf->echoInputField(); ?>
                                         <input type="hidden" name="user_id"
-                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id']; ?>">
+                                               value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id'] ?>">
                                         <input type="hidden" name="full_age"
-                                               value="<?= date('Y') - date('Y', strtotime($curriculumVitae['birth_date'])); ?>">
+                                               value="<?= date('Y') - date('Y', strtotime($curriculumVitae['birth_date'])) ?>">
                                         <div class="form-group row">
                                             <div class="col">
                                                 <label for="abilities">Habilidades</label>
                                                 <textarea class="form-control tagsinput" rows="5" id="abilities"
-                                                          name="abilities"><?= $curriculumVitae['abilities'] ?? ''; ?></textarea>
+                                                          name="abilities"><?= $curriculumVitae['abilities'] ?? '' ?></textarea>
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
@@ -1472,31 +1427,31 @@ foreach ($result as $row) {
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="checkbox"
                                                            id="driving_license_a" name="driving_license_a" value="1"
-                                                        <?= ($curriculumVitae['driving_license_a'] ?? '') === '1' ? ' checked' : ''; ?>>
+                                                        <?= ($curriculumVitae['driving_license_a'] ?? '') === '1' ? ' checked' : '' ?>>
                                                     <label class="form-check-label" for="driving_license_a">A</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="checkbox"
                                                            id="driving_license_b" name="driving_license_b" value="1"
-                                                        <?= ($curriculumVitae['driving_license_b'] ?? '') === '1' ? ' checked' : ''; ?>>
+                                                        <?= ($curriculumVitae['driving_license_b'] ?? '') === '1' ? ' checked' : '' ?>>
                                                     <label class="form-check-label" for="driving_license_b">B</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="checkbox"
                                                            id="driving_license_c" name="driving_license_c" value="1"
-                                                        <?= ($curriculumVitae['driving_license_c'] ?? '') === '1' ? ' checked' : ''; ?>>
+                                                        <?= ($curriculumVitae['driving_license_c'] ?? '') === '1' ? ' checked' : '' ?>>
                                                     <label class="form-check-label" for="driving_license_c">C</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="checkbox"
                                                            id="driving_license_d" name="driving_license_d" value="1"
-                                                        <?= ($curriculumVitae['driving_license_d'] ?? '') === '1' ? ' checked' : ''; ?>>
+                                                        <?= ($curriculumVitae['driving_license_d'] ?? '') === '1' ? ' checked' : '' ?>>
                                                     <label class="form-check-label" for="driving_license_d">D</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="checkbox"
                                                            id="driving_license_e" name="driving_license_e" value="1"
-                                                        <?= ($curriculumVitae['driving_license_e'] ?? '') === '1' ? ' checked' : ''; ?>>
+                                                        <?= ($curriculumVitae['driving_license_e'] ?? '') === '1' ? ' checked' : '' ?>>
                                                     <label class="form-check-label" for="driving_license_e">E</label>
                                                 </div>
                                                 <span id="driving_license" class="help-block text-danger"></span>
@@ -1506,27 +1461,27 @@ foreach ($result as $row) {
                                             <label class="col-auto col-form-label" for="">Veículo próprio</label>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox"
-                                                           id="own_car" name="own_car" value="1"
-                                                        <?= ($curriculumVitae['own_car'] ?? '') === '1' ? ' checked' : ''; ?>>
+                                                    <input class="form-check-input" type="checkbox" id="own_car"
+                                                           name="own_car"
+                                                           value="1"<?= ($curriculumVitae['own_car'] ?? '') === '1' ? ' checked' : '' ?>>
                                                     <label class="form-check-label" for="own_car">Carro</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox"
-                                                           id="own_motorcycle" name="own_motorcycle" value="1"
-                                                        <?= ($curriculumVitae['own_motorcycle'] ?? '') === '1' ? ' checked' : ''; ?>>
+                                                    <input class="form-check-input" type="checkbox" id="own_motorcycle"
+                                                           name="own_motorcycle"
+                                                           value="1"<?= ($curriculumVitae['own_motorcycle'] ?? '') === '1' ? ' checked' : '' ?>>
                                                     <label class="form-check-label" for="own_motorcycle">Moto</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox"
-                                                           id="own_truck" name="own_truck" value="1"
-                                                        <?= ($curriculumVitae['own_truck'] ?? '') === '1' ? ' checked' : ''; ?>>
+                                                    <input class="form-check-input" type="checkbox" id="own_truck"
+                                                           name="own_truck"
+                                                           value="1"<?= ($curriculumVitae['own_truck'] ?? '') === '1' ? ' checked' : '' ?>>
                                                     <label class="form-check-label" for="own_truck">Caminhão</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="checkbox"
-                                                           id="other_own_vehicle" name="other_own_vehicle" value="1"
-                                                        <?= ($curriculumVitae['other_own_vehicle'] ?? '') === '1' ? ' checked' : ''; ?>>
+                                                           id="other_own_vehicle" name="other_own_vehicle"
+                                                           value="1"<?= ($curriculumVitae['other_own_vehicle'] ?? '') === '1' ? ' checked' : '' ?>>
                                                     <label class="form-check-label"
                                                            for="other_own_vehicle">Outro</label>
                                                 </div>
@@ -1539,16 +1494,14 @@ foreach ($result as $row) {
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="radio"
                                                            name="availability_for_travel" id="availability_for_travel_1"
-                                                           value="1"
-                                                        <?= ($curriculumVitae['availability_for_travel'] ?? '') === '1' ? ' checked' : ''; ?>>
+                                                           value="1"<?= ($curriculumVitae['availability_for_travel'] ?? '') === '1' ? ' checked' : '' ?>>
                                                     <label class="form-check-label"
                                                            for="availability_for_travel_1">Sim</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="radio"
                                                            name="availability_for_travel" id="availability_for_travel_0"
-                                                           value="0"
-                                                        <?= ($curriculumVitae['availability_for_travel'] ?? '') === '1' ? '' : ' checked'; ?>>
+                                                           value="0"<?= ($curriculumVitae['availability_for_travel'] ?? '') === '1' ? '' : ' checked' ?>>
                                                     <label class="form-check-label"
                                                            for="availability_for_travel_0">Não</label>
                                                 </div>
@@ -1562,19 +1515,15 @@ foreach ($result as $row) {
                                                     <input class="form-check-input" type="radio"
                                                            name="availability_for_relocation"
                                                            id="availability_for_relocation_1"
-                                                           value="1"
-                                                        <?= ($curriculumVitae['availability_for_relocation'] ?? '') === '1' ? ' checked' : ''; ?>>
-                                                    <label class="form-check-label"
-                                                           for="availability_for_relocation_1">Sim</label>
+                                                           value="1"<?= ($curriculumVitae['availability_for_relocation'] ?? '') === '1' ? ' checked' : '' ?>>
+                                                    <label class="form-check-label" for="availability_for_relocation_1">Sim</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="radio"
                                                            name="availability_for_relocation"
                                                            id="availability_for_relocation_0"
-                                                           value="0"
-                                                        <?= ($curriculumVitae['availability_for_relocation'] ?? '') === '1' ? '' : ' checked'; ?>>
-                                                    <label class="form-check-label"
-                                                           for="availability_for_relocation_0">Não</label>
+                                                           value="0"<?= ($curriculumVitae['availability_for_relocation'] ?? '') === '1' ? '' : ' checked' ?>>
+                                                    <label class="form-check-label" for="availability_for_relocation_0">Não</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -1601,24 +1550,22 @@ foreach ($result as $row) {
 
 <?php require_once('scripts_js.php'); ?>
 
-    <script src="<?= BASE_URL; ?>js/inputmask.extensions.js"></script>
-    <script src="<?= BASE_URL; ?>js/inputmask.date.extensions.js"></script>
-    <script src="<?= BASE_URL; ?>js/inputmask.js"></script>
-    <script src="<?= BASE_URL; ?>js/jquery.maskMoney.min.js"></script>
-    <script src="<?= BASE_URL; ?>js/tagsinput.js"></script>
+    <script src="<?= BASE_URL ?>js/inputmask.extensions.js"></script>
+    <script src="<?= BASE_URL ?>js/inputmask.date.extensions.js"></script>
+    <script src="<?= BASE_URL ?>js/inputmask.js"></script>
+    <script src="<?= BASE_URL ?>js/jquery.maskMoney.min.js"></script>
+    <script src="<?= BASE_URL ?>js/tagsinput.js"></script>
 
     <script>
-        $('ul.nav-pills li:eq(' + '<?= $activePill; ?>' + ') a').tab('show')
+        $('ul.nav-pills li:eq(' + '<?= $activePill ?>' + ') a').tab('show')
 
-        $('.tagsinput').tagsinput({
-            'trimValue': true
-        });
+        $('.tagsinput').tagsinput({trimValue: true});
 
         $(document).ready(function () {
             $('#meta_keyword, #category_preferences, #abilities').tagsinput('removeAll');
-            var meta_keyword = <?= json_encode(explode(',', $curriculumVitae['meta_keyword'] ?? '')); ?>;
-            var category_preferences = <?= json_encode(explode(',', $curriculumVitae['category_preferences'] ?? '')); ?>;
-            var abilities = <?= json_encode(explode(',', $curriculumVitae['abilities'] ?? '')); ?>;
+            const meta_keyword = <?= json_encode(explode(',', $curriculumVitae['meta_keyword'] ?? '')) ?>;
+            const category_preferences = <?= json_encode(explode(',', $curriculumVitae['category_preferences'] ?? '')) ?>;
+            const abilities = <?= json_encode(explode(',', $curriculumVitae['abilities'] ?? '')) ?>;
             $.each(meta_keyword, function (index, value) {
                 $('#meta_keyword').tagsinput('add', value);
             });
@@ -1630,50 +1577,28 @@ foreach ($result as $row) {
             });
         });
 
-
-        // $('.cpf').inputmask({'mask': '999.999.999-99', 'greedy': false});
-        // $('.rg').inputmask({'mask': '99.999.999-9', 'greedy': false});
-        // $('.zip_code').inputmask({'mask': '99999-999', 'clearIncomplete': false});
-        // $('.date').inputmask({
-        //     'showMaskOnHover': false,
-        //     'showMaskOnFocus': false
-        // });
-        $('.year').inputmask({'mask': '9999', 'greedy': false});
+        $('.year').inputmask({mask: '9999', greedy: false});
         $(".money").maskMoney({
-            'decimal': ',',
-            'thousands': '.'
+            decimal: ',',
+            thousands: '.'
         });
-
-        /*$('.money').inputmask({
-            'mask': '(.999){+|1},00',
-            'positionCaretOnClick': 'radixFocus',
-            'radixPoint': ',',
-            '_radixDance': true,
-            'numericInput': true,
-            'placeholder': '0',
-            'definitions': {
-                '0': {
-                    'validator': '[0-9\uFF11-\uFF19]'
-                }
-            }
-        });*/
 
 
         function find_zip_code() {
-            var zip_code = $('#tab_2 input[name="zip_code"]').val();
+            const zip_code = $('#tab_2 input[name="zip_code"]').val();
             if (zip_code.length === 0) {
                 $('#tab_2 form [name="zip_code"]').parent('.form-group').addClass('has-error');
                 $('#tab_2 form [name="zip_code"] + span.help-block').html('O CEP é obrigatório');
                 return false;
             }
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/findZipCode'; ?>',
-                'data': {'zip_code': zip_code},
-                'type': 'GET',
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/findZipCode' ?>',
+                data: {zip_code: zip_code},
+                type: 'GET',
+                beforeSend: function () {
                     $('#btn_find_zip_code').html('<i class="fa fa-search"></i> Buscando...').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.erro) {
                         $('#tab_2 form [name="zip_code"]').parent('.form-group').addClass('has-error');
                         $('#tab_2 form [name="zip_code"] + span.help-block').html(json.erro);
@@ -1686,7 +1611,7 @@ foreach ($result as $row) {
                         });
                     }
                 },
-                'complete': function () {
+                complete: function () {
                     $('#btn_find_zip_code').html('<i class="fa fa-search"></i> Buscar CEP').prop('disabled', false);
                 }
             });
@@ -1694,72 +1619,71 @@ foreach ($result as $row) {
 
 
         $('#table_professional_experience').dataTable({
-            'info': false,
-            'searching': false,
-            'lengthChange': false,
-            'data': <?= json_encode($professionalExperience); ?>,
-            'columnDefs': [
+            info: false,
+            searching: false,
+            lengthChange: false,
+            data: <?= json_encode($professionalExperience) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: 0
                 },
                 {
-                    'className': 'text-center',
-                    'targets': [1, 2, 3, 4]
+                    className: 'text-center',
+                    targets: [1, 2, 3, 4]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: -1
                 }
             ]
         });
 
 
         $('#table_academic_training').dataTable({
-            'info': false,
-            'searching': false,
-            'lengthChange': false,
-            'data': <?= json_encode($academicTraining); ?>,
-            'columnDefs': [
+            info: false,
+            searching: false,
+            lengthChange: false,
+            data: <?= json_encode($academicTraining) ?>,
+            columnDefs: [
                 {
-                    'width': '100%',
-                    'targets': [0]
+                    width: '100%',
+                    targets: 0
                 },
                 {
-                    'className': 'text-center',
-                    'targets': [1, 2, 3, 4]
+                    className: 'text-center',
+                    targets: [1, 2, 3, 4]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: -1
                 }
             ]
         });
 
 
         $('#table_language').dataTable({
-            'info': false,
-            'searching': false,
-            'lengthChange': false,
-            'data': <?= json_encode($language); ?>,
-            'columnDefs': [
+            info: false,
+            searching: false,
+            lengthChange: false,
+            data: <?= json_encode($language) ?>,
+            columnDefs: [
                 {
-                    'width': '50%',
-                    'targets': [0, 1]
+                    width: '50%',
+                    targets: [0, 1]
                 },
                 {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                    className: 'text-center text-nowrap',
+                    orderable: false,
+                    targets: -1
                 }
             ]
         });
 
 
         function add_professional_experience() {
-            //$('#form_professional_experience [name="office"]').val(<?//= $curriculumVitae['office'] ?? $_SESSION['user']['office'] ?? null; ?>//);
             $('#keywords, #keywords_penult, #keywords_antipenult').tagsinput('removeAll');
             $('#modal_professional_experience').modal('show');
         }
@@ -1767,9 +1691,9 @@ foreach ($result as $row) {
 
         function edit_professional_experience(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/getProfessionalExperience'; ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'UserCV.php/getProfessionalExperience' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -1802,9 +1726,9 @@ foreach ($result as $row) {
 
         function edit_academic_training(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/getAcademicTraining'; ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'UserCV.php/getAcademicTraining' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -1821,9 +1745,9 @@ foreach ($result as $row) {
 
         function edit_language(id) {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/getLanguage'; ?>',
-                'data': {'id': id},
-                'success': function (json) {
+                url: '<?= BASE_URL . 'UserCV.php/getLanguage' ?>',
+                data: {id: id},
+                success: function (json) {
                     if (json.erro) {
                         alert(json.erro);
                     } else {
@@ -1841,16 +1765,16 @@ foreach ($result as $row) {
         function delete_photo() {
             if (confirm('Deseja excluir a foto?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'UserCV.php/deletePhoto'; ?>',
-                    'data': {
-                        'user_id': $('#form_identification [name="user_id"]').val()
+                    url: '<?= BASE_URL . 'UserCV.php/deletePhoto' ?>',
+                    data: {
+                        user_id: $('#form_identification [name="user_id"]').val()
                     },
-                    'beforeSend': function () {
+                    beforeSend: function () {
                         $('#form_identification .btn').prop('disabled', true);
                         $('#form_identification .form-group').removeClass('has-error');
                         $('#form_identification span.help-block').text('');
                     },
-                    'success': function (json) {
+                    success: function (json) {
                         if (json.status) {
                             location.reload();
                         } else {
@@ -1860,7 +1784,7 @@ foreach ($result as $row) {
                             });
                         }
                     },
-                    'complete': function () {
+                    complete: function () {
                         $('#form_identification .btn').prop('disabled', false);
                     }
                 });
@@ -1870,19 +1794,19 @@ foreach ($result as $row) {
 
         function save_identification() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/identification'; ?>',
-                'data': new FormData($('#form_identification')[0]),
-                'enctype': 'multipart/form-data',
-                'processData': false,
-                'contentType': false,
-                'cache': false,
-                'dataType': 'json',
-                'type': 'POST',
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/identification' ?>',
+                data: new FormData($('#form_identification')[0]),
+                enctype: 'multipart/form-data',
+                processData: false,
+                contentType: false,
+                cache: false,
+                dataType: 'json',
+                type: 'POST',
+                beforeSend: function () {
                     $('#form_identification .form-group').removeClass('has-error');
                     $('#form_identification span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.reload();
                     } else {
@@ -1897,13 +1821,13 @@ foreach ($result as $row) {
 
         function save_localization() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/localization'; ?>',
-                'data': $('#form_localization').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/localization' ?>',
+                data: $('#form_localization').serialize(),
+                beforeSend: function () {
                     $('#form_localization .form-group').removeClass('has-error');
                     $('#form_localization span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.reload();
                     } else {
@@ -1919,16 +1843,15 @@ foreach ($result as $row) {
 
         function save_professional_experience() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/professionalExperience'; ?>',
-                'data': $('#form_professional_experience').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/professionalExperience' ?>',
+                data: $('#form_professional_experience').serialize(),
+                beforeSend: function () {
                     $('#form_professional_experience .form-group').removeClass('has-error');
                     $('#form_professional_experience span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.result) {
                         $('#modal_professional_experience').modal('hide');
-
                         location.reload();
                     } else {
                         $.each(json, function (key, value) {
@@ -1943,13 +1866,13 @@ foreach ($result as $row) {
 
         function save_academic_training() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/academicTraining'; ?>',
-                'data': $('#form_academic_training').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/academicTraining' ?>',
+                data: $('#form_academic_training').serialize(),
+                beforeSend: function () {
                     $('#form_academic_training .form-group').removeClass('has-error');
                     $('#form_academic_training span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.result) {
                         $('#modal_academic_training').modal('hide');
                         location.reload();
@@ -1966,16 +1889,15 @@ foreach ($result as $row) {
 
         function save_language() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/language'; ?>',
-                'data': $('#form_language').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/language' ?>',
+                data: $('#form_language').serialize(),
+                beforeSend: function () {
                     $('#form_language .form-group').removeClass('has-error');
                     $('#form_language span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         $('#modal_language').modal('hide');
-
                         location.reload();
                     } else {
                         $.each(json, function (key, value) {
@@ -1990,13 +1912,13 @@ foreach ($result as $row) {
 
         function save_professional_goals() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/professionalGoals'; ?>',
-                'data': $('#form_professional_goals').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/professionalGoals' ?>',
+                data: $('#form_professional_goals').serialize(),
+                beforeSend: function () {
                     $('#form_professional_goals .form-group').removeClass('has-error');
                     $('#form_professional_goals span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.reload();
                     } else {
@@ -2012,13 +1934,13 @@ foreach ($result as $row) {
 
         function save_social_media() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/socialMedia'; ?>',
-                'data': $('#form_social_media').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/socialMedia' ?>',
+                data: $('#form_social_media').serialize(),
+                beforeSend: function () {
                     $('#form_social_media .form-group').removeClass('has-error');
                     $('#form_social_media span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.reload();
                     } else {
@@ -2034,13 +1956,13 @@ foreach ($result as $row) {
 
         function save_additional_information() {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/additionalInformation'; ?>',
-                'data': $('#form_additional_information').serialize(),
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'UserCV.php/additionalInformation' ?>',
+                data: $('#form_additional_information').serialize(),
+                beforeSend: function () {
                     $('#form_additional_information .form-group').removeClass('has-error');
                     $('#form_additional_information span.help-block').text('');
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.status) {
                         location.reload();
                     } else {
@@ -2060,13 +1982,13 @@ foreach ($result as $row) {
         function delete_professional_experience(id) {
             if (confirm('Deseja excluir a experiência profissional da lista?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'UserCV.php/deleteProfessionalExperience'; ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'UserCV.php/deleteProfessionalExperience' ?>',
+                    data: {id: id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.reload();
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -2077,13 +1999,13 @@ foreach ($result as $row) {
         function delete_academic_training(id) {
             if (confirm('Deseja excluir o nível acadêmico da lista?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'UserCV.php/deleteAcademicTraining'; ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'UserCV.php/deleteAcademicTraining' ?>',
+                    data: {id: id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.reload();
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });
@@ -2094,13 +2016,13 @@ foreach ($result as $row) {
         function delete_language(id) {
             if (confirm('Deseja excluir o idioma da lista?')) {
                 $.ajax({
-                    'url': '<?= BASE_URL . 'UserCV.php/deleteLanguage'; ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
+                    url: '<?= BASE_URL . 'UserCV.php/deleteLanguage' ?>',
+                    data: {id: id},
+                    success: function ({status, erro}) {
+                        if (status) {
                             location.reload();
-                        } else if (json.erro) {
-                            alert(json.erro);
+                        } else if (erro) {
+                            alert(erro);
                         }
                     }
                 });

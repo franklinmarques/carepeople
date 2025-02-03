@@ -24,7 +24,6 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
         .headline {
             margin-top: -5px;
             margin-bottom: 20px;
-            /*padding-bottom: 8px;*/
             font-weight: 500;
             border-bottom: 1px solid #c5c5c5;
         }

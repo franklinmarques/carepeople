@@ -2,17 +2,18 @@
 
 require_once('header.php');
 
+/**
+ * @var PDO $pdo
+ */
 
 // Getting the detailed data of a page from page slug
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
-$statement->execute(array(7));
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $page_name = $row['page_name'];
-    $page_content = $row['page_content'];
-    $banner = $row['banner'];
-    $status = $row['status'];
-}
+$statement->execute([7]);
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$page_name = $row['page_name'] ?? '';
+$page_content = $row['page_content'] ?? '';
+$banner = $row['banner'] ?? '';
+$status = $row['status'] ?? '';
 
 // If a page is not active, redirect the user while direct URL press
 if ($status == 'Inactive') {
@@ -23,7 +24,7 @@ if ($status == 'Inactive') {
 
     <!--Banner Start-->
     <div class="banner-slider"
-         style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $banner ?>)">
+         style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $banner ?>);">
         <div class="bg"></div>
         <div class="bannder-table">
             <div class="banner-text">

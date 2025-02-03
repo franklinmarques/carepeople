@@ -176,7 +176,7 @@ if (isset($_POST['form_contact'])) {
 
 
     <!--Banner Start-->
-    <div class="banner-slider" style="background-image: url(<?= BASE_URL . 'assets/uploads/plano-de-vida-2.jpg' ?>)">
+    <div class="banner-slider" style="background-image: url(<?= BASE_URL . 'assets/uploads/plano-de-vida-2.jpg' ?>);">
         <div class="bg"></div>
         <div class="bannder-table">
             <div class="banner-text">

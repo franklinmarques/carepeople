@@ -33,13 +33,13 @@ $color_front_end = $result['color_front_end'];
 ?>
     <style>
         a.btn-primary {
-            background-color: <?= '#' . $color_front_end; ?> !important;
+            background-color: <?= '#' . $color_front_end ?> !important;
         }
     </style>
 
     <div class="banner-slider" style="background: #333;">
         <div class="bg"></div>
-        <div class="bannder-table">
+        <div class="banner-table">
             <div class="banner-text">
                 <h1>Confirmação de e-mail</h1>
             </div>

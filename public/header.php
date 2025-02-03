@@ -242,10 +242,6 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
             echo $scss->compile('@import "bootstrap.scss";');*/
         ?>
 
-        /*.menu-area .container {
-            height: 70px !important;
-        }*/
-
         .form-control:focus,
         .custom-file-input:focus ~ .custom-file-label {
             border-color: <?= '#' . $color_front_end ?>;
@@ -311,7 +307,6 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
             background-color: <?= '#' . $color_front_end ?>;
             border-color: <?= '#' . $color_front_end ?>
         }
-
 
         ul.main-menu li ul li {
             display: none;
@@ -445,15 +440,13 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
         @media only screen and (max-width: 767px) {
             .btn_home {
                 width: 22px;
+                height: 22px;
             }
 
             .slider-area .container .btn-group .service-item .desc p {
                 font-size: 11px;
             }
 
-            /*#modal_register h4 {
-                font-size: 100%;
-            }*/
             .slicknav_brand {
                 width: 122px;
                 height: auto;
@@ -539,7 +532,7 @@ foreach ($result as $row) {
 <!--Top-Header Start-->
 <div class="top-header">
     <div class="container">
-        <div class="row align-items-center">
+        <div class="row align-items-center pt-1">
             <div class="col-md d-none d-md-block">
                 <div class="top-header-left">
                     <div class="btn btn-link logo" style="box-shadow: none;">
@@ -1285,62 +1278,6 @@ foreach ($result as $row) {
                                         <span class="help-block text-danger"></span>
                                     </div>
                                 </div>
-
-                                <?php if ($user['role'] == 'Contractor'): ?>
-                                    <!--<div class="row">
-                                        <div class="col">
-                                            <label for="form_user_info_mother_name">Nome da mãe</label>
-                                            <input type="text" id="form_user_info_mother_name" name="mother_name"
-                                                   class="form-control"
-                                                   value="<?php /*= $user['mother_name'] */ ?>">
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                    </div>-->
-                                <?php endif; ?>
-
-                                <!--<div class="row">
-                                    <?php /*if ($user['role'] == 'Company'): */ ?>
-                                        <div class="col-12 col-sm">
-                                            <label for="form_user_info_cnpj">CNPJ</label>
-                                            <input type="text" class="form-control cnpj" name="cnpj" id="form_user_info_cnpj" placeholder="CNPJ"
-                                                   value="<?php /*echo $user['cnpj']; */ ?>">
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                    <?php /*else: */ ?>
-                                        <div class="col">
-                                            <label for="form_user_info_rg">RG (somente números)</label>
-                                            <input type="text" class="form-control rg" name="rg" id="form_user_info_rg" placeholder="RG"
-                                                   value="<?php /*echo $user['rg']; */ ?>">
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                        <div class="col-12 col-md">
-                                            <label for="form_user_info_expedition_date">Data de expedição</label>
-                                            <input type="text" id="expedition_date" name="expedition_date" id="form_user_info_expedition_date"
-                                                   class="form-control text-center date" placeholder="dd/mm/aaaa"
-                                                   value="<?php /*= !empty($user['expedition_date']) ? date('d/m/Y', strtotime($user['expedition_date'])) : '' */ ?>">
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                        <div class="col">
-                                            <label for="form_user_info_emitter_organ">Órgão emissor</label>
-                                            <input type="text" id="emitter_organ" name="emitter_organ" id="form_user_info_emitter_organ"
-                                                   class="form-control"
-                                                   value="<?php /*= $user['emitter_organ'] */ ?>">
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                        <div class="col-auto">
-                                            <label for="form_user_info_emitter_state_id">Estado emissor</label>
-                                            <select name="emitter_state_id" id="form_user_info_emitter_state_id" class="form-control">
-                                                <option value=""<?php /*= empty($user['emitter_state_id']) ? ' selected' : '' */ ?>>
-                                                    Estado
-                                                </option>
-                                                <?php /*foreach ($statesCode as $stateId => $stateCode): */ ?>
-                                                    <option value="<?php /*= $stateId */ ?>"<?php /*= $user['emitter_state_id'] == $stateId ? ' selected' : '' */ ?>><?php /*= $stateCode */ ?></option>
-                                                <?php /*endforeach; */ ?>
-                                            </select>
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                    <?php /*endif; */ ?>
-                                </div>-->
                             </form>
                             <hr>
                             <button id="btn_save_user_info" type="button" class="btn btn-primary"
@@ -1458,5 +1395,5 @@ foreach ($result as $row) {
 </div>
 
 <script>
-    var logo = '<a href="<?= BASE_URL ?>"><img src="<?= BASE_URL . 'assets/uploads/' . $logo ?>" alt=""></a>';
+    const logo = '<a href="<?= BASE_URL ?>"><img src="<?= BASE_URL . 'assets/uploads/' . $logo ?>" alt=""></a>';
 </script>

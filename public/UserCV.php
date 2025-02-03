@@ -69,7 +69,7 @@ switch ($function) {
 //==========================================================================
 
 
-function findZipCode()
+function findZipCode(): false|string
 {
     $formatedZipCode = preg_replace("/[^0-9\-]/", "", ($_GET['zip_code'] ?? ''));
 
@@ -107,7 +107,7 @@ function findZipCode()
 
 //==========================================================================
 
-function checkCurriculumVitae($pdo, $userId, int $indexToAdd)
+function checkCurriculumVitae($pdo, $userId, int $indexToAdd): void
 {
     $statement = $pdo->prepare("SELECT * FROM tbl_curriculum_vitae WHERE user_id=?");
     $statement->execute([$userId]);
@@ -148,7 +148,7 @@ function setCompletedIndexes($pdo, $userId, int $indexToAdd): string
 //==========================================================================
 
 
-function deletePhoto($pdo)
+function deletePhoto($pdo): false|string
 {
     $userID = $_POST['user_id'];
 
@@ -172,7 +172,7 @@ function deletePhoto($pdo)
 //==========================================================================
 
 
-function identification($pdo)
+function identification($pdo): false|string
 {
     $userId = $_POST['user_id'] ?? null;
     $rg = preg_replace('/[^0-9]/', '', ($_POST['rg'] ?? ''));
@@ -280,7 +280,7 @@ function identification($pdo)
 //==========================================================================
 
 
-function localization($pdo)
+function localization($pdo): false|string
 {
     $userId = $_POST['user_id'] ?? null;
     $zipCode = $_POST['zip_code'] ?? null;
@@ -358,7 +358,7 @@ function getProfessionalExperience($pdo)
 //==========================================================================
 
 
-function professionalExperience($pdo)
+function professionalExperience($pdo): false|string
 {
     $id = $_POST['id'] ?? null;
     $cvUserId = $_POST['cv_user_id'] ?? null;
@@ -555,7 +555,7 @@ function getAcademicTraining($pdo)
 //==========================================================================
 
 
-function academicTraining($pdo)
+function academicTraining($pdo): false|string
 {
     $id = $_POST['id'] ?? null;
     $cvUserId = $_POST['cv_user_id'] ?? null;
@@ -678,7 +678,7 @@ function getLanguage($pdo)
 //==========================================================================
 
 
-function language($pdo)
+function language($pdo): false|string
 {
     $id = $_POST['id'] ?? null;
     $cvUserId = $_POST['cv_user_id'] ?? null;
@@ -736,7 +736,7 @@ function deleteLanguage($pdo)
 //==========================================================================
 
 
-function professionalGoals($pdo)
+function professionalGoals($pdo): false|string
 {
     $userId = $_POST['user_id'] ?? null;
     $summary = $_POST['summary'] ?? null;
@@ -790,7 +790,7 @@ function professionalGoals($pdo)
 //==========================================================================
 
 
-function socialMedia($pdo)
+function socialMedia($pdo): false|string
 {
     $userId = $_POST['user_id'] ?? null;
     $linkedin = $_POST['linkedin'] ?? null;
@@ -829,7 +829,7 @@ function socialMedia($pdo)
 //==========================================================================
 
 
-function additionalInformation($pdo)
+function additionalInformation($pdo): false|string
 {
     $userId = $_POST['user_id'] ?? null;
     $fullAge = $_POST['full_age'] ?? null;

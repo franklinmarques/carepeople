@@ -461,7 +461,6 @@ if (strlen($result['investment_value_company']) > 0) {
         .headline {
             margin-top: -5px;
             margin-bottom: 20px;
-            /*padding-bottom: 8px;*/
             font-weight: 500;
             border-bottom: 1px solid #c5c5c5;
         }
@@ -481,7 +480,6 @@ if (strlen($result['investment_value_company']) > 0) {
             border: 1px solid #ddd;
             background: #fff;
             padding: 5px;
-            /*margin-top: 10px;*/
         }
 
         table.dataTable thead {
@@ -629,27 +627,27 @@ if (strlen($result['investment_value_company']) > 0) {
                         </div>
                         <div class="list-group collapse show list-group-flush" id="list-tab" role="tablist">
                             <a id="id_tab_1" role="tab" aria-controls="tab_1"
-                               class="list-group-item list-group-item-action  <?= $tab === '1' ? 'active' : '' ?>"
+                               class="list-group-item list-group-item-action<?= $tab === '1' ? ' active' : '' ?>"
                                href="#tab_1" data-toggle="list">
                                 1. Dados da empresa
                             </a>
                             <a id="id_tab_2" role="tab" aria-controls="tab_2"
-                               class="list-group-item list-group-item-action <?= $tab === '2' ? 'active' : '' ?>"
+                               class="list-group-item list-group-item-action<?= $tab === '2' ? ' active' : '' ?>"
                                href="#tab_2" data-toggle="list">
                                 2. Dados de acesso
                             </a>
                             <a id="id_tab_3" role="tab" aria-controls="tab_3"
-                               class="list-group-item list-group-item-action <?= $tab === '3' ? 'active' : '' ?>"
+                               class="list-group-item list-group-item-action<?= $tab === '3' ? ' active' : '' ?>"
                                href="#tab_3" data-toggle="list">
                                 3. Logo
                             </a>
                             <a id="id_tab_4" role="tab" aria-controls="tab_4"
-                               class="list-group-item list-group-item-action <?= $tab === '4' ? 'active' : '' ?>"
+                               class="list-group-item list-group-item-action<?= $tab === '4' ? ' active' : '' ?>"
                                href="#tab_4" data-toggle="list">
                                 4. Produtos
                             </a>
                             <a id="id_tab_5" role="tab" aria-controls="tab_5"
-                               class="list-group-item list-group-item-action <?= $tab === '5' ? 'active' : '' ?>"
+                               class="list-group-item list-group-item-action<?= $tab === '5' ? ' active' : '' ?>"
                                href="#tab_5" data-toggle="list">
                                 5. Serviços
                             </a>
@@ -673,7 +671,7 @@ if (strlen($result['investment_value_company']) > 0) {
 
                             <div class="tab-content">
 
-                                <div class="tab-pane <?= $tab === '1' ? 'active' : '' ?>" id="tab_1">
+                                <div class="tab-pane<?= $tab === '1' ? ' active' : '' ?>" id="tab_1">
                                     <div class="row justify-content-between">
                                     </div>
                                     <form action="#" id="form_personal_data" class="form-horizontal" autocomplete="off">
@@ -787,9 +785,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </form>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '2' ? 'active' : '' ?>" id="tab_2">
+                                <div class="tab-pane<?= $tab === '2' ? ' active' : '' ?>" id="tab_2">
                                     <div class="row justify-content-between">
-                                        <!--                                        <h5 class="col">Dados de acesso</h5>-->
                                     </div>
                                     <form action="#" id="form_access_data" class="form-horizontal" autocomplete="off">
                                         <div class="row">
@@ -842,7 +839,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </form>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '3' ? 'active' : '' ?>" id="tab_3">
+                                <div class="tab-pane<?= $tab === '3' ? ' active' : '' ?>" id="tab_3">
                                     <div class="row justify-content-between">
                                         <div class="col">
                                             <h6>Insira uma logomarca <i>(120x120 pixels)</i>
@@ -880,7 +877,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </form>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '4' ? 'active' : '' ?>" id="tab_4">
+                                <div class="tab-pane<?= $tab === '4' ? ' active' : '' ?>" id="tab_4">
                                     <div class="row justify-content-between">
                                         <div class="col">
                                             <h6>Clique no botão "+ Produto" e informe a seus clientes os
@@ -899,7 +896,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     <div class="table-responsive">
                                         <table id="table_company_products"
                                                class="table table-striped table-sm"
-                                               style="width: 100%">
+                                               style="width: 100%;">
                                             <thead>
                                             <tr>
                                                 <th scope="col">Produto</th>
@@ -1018,7 +1015,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '5' ? 'active' : '' ?>" id="tab_5">
+                                <div class="tab-pane<?= $tab === '5' ? ' active' : '' ?>" id="tab_5">
                                     <div class="row justify-content-between">
                                         <div class="col">
                                             <h6>Clique no botão "+ Serviço" e informe a seus clientes os
@@ -1037,7 +1034,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     <div class="table-responsive">
                                         <table id="table_company_services"
                                                class="table table-striped table-sm"
-                                               style="width: 100%">
+                                               style="width: 100%;">
                                             <thead>
                                             <tr>
                                                 <th scope="col">Serviço</th>
@@ -1143,7 +1140,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '6' ? 'active' : '' ?>" id="tab_6">
+                                <div class="tab-pane<?= $tab === '6' ? ' active' : '' ?>" id="tab_6">
                                     <div class="row">
                                         <div class="col">
                                             <h6>Clique no botão "+ Curso" e informe a seus clientes os cursos que sua
@@ -1160,7 +1157,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                     <div class="table-responsive">
                                         <table id="table_company_courses" class="table table-striped table-sm"
-                                               style="width: 100%">
+                                               style="width: 100%;">
                                             <thead>
                                             <tr>
                                                 <th scope="col">Nome</th>
@@ -1230,7 +1227,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '7' ? 'active' : '' ?>" id="tab_7">
+                                <div class="tab-pane<?= $tab === '7' ? ' active' : '' ?>" id="tab_7">
                                     <div class="row justify-content-between">
                                         <div class="col-auto">
                                             <button type="button" class="btn btn-outline-primary"
@@ -1539,7 +1536,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane <?= $tab === '8' ? 'active' : '' ?>" id="tab_8">
+                                <div class="tab-pane<?= $tab === '8' ? ' active' : '' ?>" id="tab_8">
                                     <div class="row justify-content-between">
                                         <div class="col-auto">
                                             <button type="button" class="btn btn-outline-primary"
@@ -1831,6 +1828,7 @@ if (strlen($result['investment_value_company']) > 0) {
             ]
         });
 
+
         const table_job_exchanges = $('#table_job_exchanges').DataTable({
             info: false,
             lengthChange: false,
@@ -1957,6 +1955,7 @@ if (strlen($result['investment_value_company']) > 0) {
             });
         }
 
+
         function save_personal_data() {
             $.ajax({
                 url: '<?= BASE_URL . 'User.php/savePersonalData' ?>',
@@ -1986,6 +1985,7 @@ if (strlen($result['investment_value_company']) > 0) {
                 }
             });
         }
+
 
         function save_access_data() {
             $.ajax({
@@ -2281,7 +2281,6 @@ if (strlen($result['investment_value_company']) > 0) {
                 },
                 success: function (json) {
                     if (json.status) {
-                        // $('#modal_professional_service').modal('hide');
                         location.href = 'area-da-empresa.php?tab=<?= $tabServices ?>';
                     } else {
                         $.each(json, function (key, value) {
@@ -2461,12 +2460,12 @@ if (strlen($result['investment_value_company']) > 0) {
             $('#job_exchange_keywords').tagsinput('removeAll');
             $('#form_job_exchange span.help-block').text('');
             $('#form_job_exchange input[name="id"]').val('');
-            $('#form_job_exchange input[name="publication_date"]').val('<?= date('d/m/Y'); ?>');
+            $('#form_job_exchange input[name="publication_date"]').val('<?= date('d/m/Y') ?>');
             $('#form_job_exchange input[name="state"]').val(35);
             $('#modal_job_exchange .modal-title').html('Adicionar plantão');
             $.ajax({
-                url: '<?= BASE_URL . 'Company.php/getUser'; ?>',
-                data: {'user_id': '<?= $_SESSION['user']['id']; ?>'},
+                url: '<?= BASE_URL . 'Company.php/getUser' ?>',
+                data: {'user_id': '<?= $_SESSION['user']['id'] ?>'},
                 success: function ({erro, name, state_id, cities, city_id}) {
                     if (erro) {
                         alert(erro);
@@ -2483,7 +2482,7 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function edit_job_exchange(exchange_id) {
             $.ajax({
-                url: '<?= BASE_URL . 'Company.php/getJobExchange'; ?>',
+                url: '<?= BASE_URL . 'Company.php/getJobExchange' ?>',
                 data: {'exchange_id': exchange_id},
                 success: function (json) {
                     if (json.erro) {
@@ -2529,7 +2528,7 @@ if (strlen($result['investment_value_company']) > 0) {
 
         function save_job_exchange() {
             $.ajax({
-                url: '<?= BASE_URL . 'Company.php/jobExchange'; ?>',
+                url: '<?= BASE_URL . 'Company.php/jobExchange' ?>',
                 data: $('#form_job_exchange').serialize(),
                 beforeSend: function () {
                     $('#form_job_exchange .form-group').removeClass('has-error');
@@ -2554,7 +2553,7 @@ if (strlen($result['investment_value_company']) > 0) {
         function delete_job_exchange(exchange_id) {
             if (confirm('Deseja excluir o plantão da lista?')) {
                 $.ajax({
-                    url: '<?= BASE_URL . 'Company.php/deleteJobExchange'; ?>',
+                    url: '<?= BASE_URL . 'Company.php/deleteJobExchange' ?>',
                     data: {'exchange_id': exchange_id},
                     success: function ({status, erro}) {
                         if (status) {
@@ -2621,7 +2620,6 @@ if (strlen($result['investment_value_company']) > 0) {
                     maximumFractionDigits: 2
                 }));
             }
-
             let investment = parseFloat($('#investment').val().replace('.', '').replace(',', '.'));
             let individual_return_on_investment = Math.max(0, monthly_revenue - investment);
             if (isNaN(individual_return_on_investment)) {
