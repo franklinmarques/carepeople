@@ -2,40 +2,42 @@
 
 require_once('header.php');
 
+/**
+ * @var PDO $pdo
+ */
+
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $total_recent_news_home_page = $row['total_recent_news_home_page'];
-    $search_title = $row['search_title'];
-    $search_transition = $row['search_transition'] == 'fade' ? 'slide carousel-fade' : $row['search_transition'];
-    $search_photo = $row['search_photo'];
-    $duration_photo = $row['duration_photo'];
-    $search_second_photo = $row['search_second_photo'];
-    $duration_second_photo = $row['duration_second_photo'];
-    $search_third_photo = $row['search_third_photo'];
-    $duration_third_photo = $row['duration_third_photo'];
-    $testimonial_title = $row['testimonial_title'];
-    $testimonial_photo = $row['testimonial_photo'];
-    $testimonial_status = $row['testimonial_status'];
-    $what_we_do_title = $row['what_we_do_title'];
-    $what_we_do_status = $row['what_we_do_status'];
-    $job_by_company_title = $row['job_by_company_title'];
-    $job_by_company_status = $row['job_by_company_status'];
-    $job_by_category_title = $row['job_by_category_title'];
-    $job_by_category_status = $row['job_by_category_status'];
-    $latest_news_title = $row['latest_news_title'];
-    $latest_news_status = $row['latest_news_status'];
-    $partner_title = $row['partner_title'];
-    $partner_status = $row['partner_status'];
-    $color_front_end = $row['color_front_end'];
-    $how_many_result_per_page = $row['how_many_result_per_page'];
-    $default_location = $row['default_location'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$total_recent_news_home_page = $row['total_recent_news_home_page'] ?? '';
+$search_title = $row['search_title'] ?? '';
+$search_transition = $row['search_transition'] == 'fade' ? 'slide carousel-fade' : $row['search_transition'] ?? '';
+$search_photo = $row['search_photo'] ?? '';
+$duration_photo = $row['duration_photo'] ?? '';
+$search_second_photo = $row['search_second_photo'] ?? '';
+$duration_second_photo = $row['duration_second_photo'] ?? '';
+$search_third_photo = $row['search_third_photo'] ?? '';
+$duration_third_photo = $row['duration_third_photo'] ?? '';
+$testimonial_title = $row['testimonial_title'] ?? '';
+$testimonial_photo = $row['testimonial_photo'] ?? '';
+$testimonial_status = $row['testimonial_status'] ?? '';
+$what_we_do_title = $row['what_we_do_title'] ?? '';
+$what_we_do_status = $row['what_we_do_status'] ?? '';
+$job_by_company_title = $row['job_by_company_title'] ?? '';
+$job_by_company_status = $row['job_by_company_status'] ?? '';
+$job_by_category_title = $row['job_by_category_title'] ?? '';
+$job_by_category_status = $row['job_by_category_status'] ?? '';
+$latest_news_title = $row['latest_news_title'] ?? '';
+$latest_news_status = $row['latest_news_status'] ?? '';
+$partner_title = $row['partner_title'] ?? '';
+$partner_status = $row['partner_status'] ?? '';
+$color_front_end = $row['color_front_end'] ?? '';
+$how_many_result_per_page = $row['how_many_result_per_page'] ?? '';
+$default_location = $row['default_location'] ?? '';
 
 $uf = '';
 $lc = '';
-if (!(isset($_REQUEST['uf']) and isset($_REQUEST['uf']))) {
+if (!(isset($_REQUEST['uf']) and isset($_REQUEST['lc']))) {
     $statement = $pdo->prepare("SELECT zip_code FROM tbl_user WHERE id=?");
     $statement->execute([$_SESSION['user']['id'] ?? null]);
     $result = $statement->fetch(PDO::FETCH_ASSOC);
@@ -104,12 +106,6 @@ foreach ($result as $k => $row) {
         'url' => $row['adv_url'],
         'adsense_code' => $row['adv_adsense_code'],
     ];
-
-//    $adv_id[$row['adv_location']][] = $k;
-//    $adv_type[$row['adv_location']][] = $row['adv_type'];
-//    $adv_photo[$row['adv_location']][] = $row['adv_photo'];
-//    $adv_url[$row['adv_location']][] = $row['adv_url'];
-//    $adv_adsense_code[$row['adv_location']][] = $row['adv_adsense_code'];
 }
 
 $adv_home = $advs['Home Page (Below What We Do)'] ?? [];
@@ -196,7 +192,6 @@ $cities = array_column($result, 'city_name', 'city_name');
         .service-item {
             margin: 0 !important;
             border: 0 !important;
-            /*background: transparent !important;*/
         }
 
         .job1 {
@@ -282,19 +277,6 @@ $cities = array_column($result, 'city_name', 'city_name');
             line-height: 1.3;
         }
 
-        /*.card .carousel-control-prev {
-            left: -23px;
-        }
-
-        .card .carousel-control-next {
-            left: calc(100% - 10px);
-        }
-
-        .card ol.carousel-indicators {
-            margin-top: 1rem;
-            margin-bottom: 0;
-        }*/
-
         .card .card-body .carousel img {
             padding: 5px 30px 25px 30px;
             /*padding: 5px 40px 35px 40px;*/
@@ -321,14 +303,12 @@ $cities = array_column($result, 'city_name', 'city_name');
 
         @media only screen and (max-width: 767px) {
             #menu-box {
-                /*padding: 15px 3px !important;*/
                 width: 100%;
                 margin: 0 auto;
                 border-radius: 12px;
                 position: relative;
                 top: 20px;
                 padding: 30px 0 0 0 !important;
-                /*background: rgba(255, 255, 255, 0.8);*/
                 z-index: 1;
             }
 
@@ -371,14 +351,12 @@ $cities = array_column($result, 'city_name', 'city_name');
 
         @media only screen and (min-width: 768px) {
             #menu-box {
-                /*padding: 15px 20px;*/
                 width: 700px;
                 margin: 0 auto;
                 border-radius: 12px;
                 position: relative;
                 top: 180px;
                 padding: 30px 0 0 0 !important;
-                /*background: rgba(255, 255, 255, 0.8);*/
                 z-index: 1;
             }
         }
@@ -386,7 +364,7 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
     <div class="banner-slider"
-         style="background-image: url(<?= BASE_URL . 'assets/uploads/page-banner-3.jpg' ?>)">
+         style="background-image: url(<?= BASE_URL . 'assets/uploads/page-banner-3.jpg' ?>);">
         <div class="bg"></div>
         <div class="bannder-table">
             <div class="banner-text">
@@ -473,7 +451,7 @@ $cities = array_column($result, 'city_name', 'city_name');
                         <div class="col px-1 px-sm-2 form-group">
                             <label>Categoria</label>
                             <select id="category_offer" name="cg" class="form-control">
-                                <option value="" <?= $cg_value === '' ? 'selected' : ''; ?>>Selecione a categoria
+                                <option value="" <?= $cg_value === '' ? 'selected' : '' ?>>Selecione a categoria
                                 </option>
                                 <?php
                                 foreach ($categoryOffers as $category) {
@@ -502,7 +480,7 @@ $cities = array_column($result, 'city_name', 'city_name');
                     <div class="row mx-auto">
                         <div class="col-12 col-md px-1 px-sm-2 form-group">
                             <select id="product_offer" class="form-control" onchange="$('#kw').val(this.value);">
-                                <option value="" <?= $kw_value === '' ? 'selected' : ''; ?>>Selecione o produto desejado
+                                <option value="" <?= $kw_value === '' ? 'selected' : '' ?>>Selecione o produto desejado
                                     ou palavra-chave
                                 </option>
                                 <?php
@@ -514,15 +492,15 @@ $cities = array_column($result, 'city_name', 'city_name');
                             </select>
                         </div>
                         <div class="col-12 col-md px-1 px-sm-2 form-group d-none d-sm-block">
-                            <input type="text" id="kw" name="kw" value="<?= $kw_value; ?>" class="form-control"
+                            <input type="text" id="kw" name="kw" value="<?= $kw_value ?>" class="form-control"
                                    placeholder="Ou digite aqui o nome do produto">
                         </div>
                     </div>
                     <div class="row mx-auto align-items-end">
                         <div class="col-auto px-1 px-sm-2 form-group">
                             <select id="state_offer" name="uf" class="form-control" onchange="search_cities();">
-                                <option value="" <?= $uf_value === '' ? 'selected' : ''; ?>><span class="text-danger">U.F.</span>
-                                <option value="1" <?= $uf_value === '1' ? 'selected' : ''; ?>><span class="text-danger">Todos</span>
+                                <option value="" <?= $uf_value === '' ? 'selected' : '' ?>><span class="text-danger">U.F.</span>
+                                <option value="1" <?= $uf_value === '1' ? 'selected' : '' ?>><span class="text-danger">Todos</span>
                                 </option>
                                 <?php
                                 foreach ($states as $code) {
@@ -535,7 +513,7 @@ $cities = array_column($result, 'city_name', 'city_name');
                         <div class="col px-1 px-sm-2 form-group">
                             <select id="city_offer" name="lc" class="form-control"
                                     onchange="$('#btn_search_offer').trigger('click');">
-                                <option value="" <?= $lc_value === '' ? 'selected' : ''; ?>>Todas as cidades</option>
+                                <option value="" <?= $lc_value === '' ? 'selected' : '' ?>>Todas as cidades</option>
                                 <?php
                                 foreach ($cities as $name) {
                                     $selected = $name === $lc_value ? ' selected' : '';
@@ -584,44 +562,44 @@ $cities = array_column($result, 'city_name', 'city_name');
                 <div class="col text-right col-md-12">
                     <div class="pagination" style="margin-top: 0 !important;">
                         <?php if ($page > 1): ?>
-                            <a href="index.php?kw=<?= $kw_value; ?>&lc=<?= $lc_value; ?>&p=<?= $page - 1; ?>"
-                               style="margin-right:10px;">Anterior</a>
+                            <a href="index.php?kw=<?= $kw_value ?>&lc=<?= $lc_value ?>&p=<?= $page - 1 ?>"
+                               style="margin-right: 10px;">Anterior</a>
                         <?php endif; ?>
 
                         <?php
                         if ($pageOffers <= 10) {
                             for ($i = 1; $i <= $pageOffers; $i++) {
                                 ?><a
-                                href="index.php?kw=<?= $kw_value; ?>&lc=<?= $lc_value; ?>&p=<?= $i; ?>"
-                                style="margin-right:10px;"><?= $i; ?></a><?php
+                                href="index.php?kw=<?= $kw_value ?>&lc=<?= $lc_value ?>&p=<?= $i ?>"
+                                style="margin-right: 10px;"><?= $i ?></a><?php
                             }
                         } else {
                             if ($page <= 5) {
 
                                 for ($i = 1; $i <= 5; $i++) {
                                     ?><a
-                                    href="index.php?kw=<?= $kw_value; ?>&lc=<?= $lc_value; ?>&p=<?= $i; ?>"
-                                    style="margin-right:10px;"><?= $i; ?></a><?php
+                                    href="index.php?kw=<?= $kw_value ?>&lc=<?= $lc_value ?>&p=<?= $i ?>"
+                                    style="margin-right: 10px;"><?= $i ?></a><?php
                                 }
                                 echo ' ... ';
                                 ?><a
-                                href="index.php?kw=<?= $kw_value; ?>&lc=<?= $lc_value; ?>&p=<?= $pageOffers; ?>"
-                                style="margin-right:10px;"><?= $pageOffers; ?></a><?php
+                                href="index.php?kw=<?= $kw_value ?>&lc=<?= $lc_value ?>&p=<?= $pageOffers ?>"
+                                style="margin-right: 10px;"><?= $pageOffers ?></a><?php
 
                             } elseif ($page > ($pageOffers - 5)) {
 
 
                                 ?><a
-                                href="index.php?kw=<?= $kw_value; ?>&lc=<?= $lc_value; ?>&p=1"
-                                style="margin-right:10px;">1</a><?php
+                                href="index.php?kw=<?= $kw_value ?>&lc=<?= $lc_value ?>&p=1"
+                                style="margin-right: 10px;">1</a><?php
                                 echo ' ... ';
 
                                 $start_point = $pageOffers - 5;
 
                                 for ($i = $start_point; $i <= $pageOffers; $i++) {
                                     ?><a
-                                    href="index.php?kw=<?= $kw_value; ?>&lc=<?= $lc_value; ?>&p=<?= $i; ?>"
-                                    style="margin-right:10px;"><?php
+                                    href="index.php?kw=<?= $kw_value ?>&lc=<?= $lc_value ?>&p=<?= $i ?>"
+                                    style="margin-right: 10px;"><?php
                                     echo $i;
                                     ?></a><?php
                                 }
@@ -629,8 +607,8 @@ $cities = array_column($result, 'city_name', 'city_name');
 
                             } else {
                                 ?><a
-                                href="index.php?kw=<?= $kw_value; ?>&lc=<?= $lc_value; ?>&p=1"
-                                style="margin-right:10px;">1</a><?php
+                                href="index.php?kw=<?= $kw_value ?>&lc=<?= $lc_value ?>&p=1"
+                                style="margin-right: 10px;">1</a><?php
                                 echo ' ... ';
 
                                 $start_point = $page - 3;
@@ -642,8 +620,8 @@ $cities = array_column($result, 'city_name', 'city_name');
                                         break;
                                     }
                                     ?><a
-                                    href="index.php?kw=<?= $kw_value; ?>&lc=<?= $lc_value; ?>&p=<?= $i; ?>"
-                                    style="margin-right:10px;"><?php
+                                    href="index.php?kw=<?= $kw_value ?>&lc=<?= $lc_value ?>&p=<?= $i ?>"
+                                    style="margin-right: 10px;"><?php
                                     echo $i;
                                     ?></a><?php
                                 }
@@ -651,14 +629,14 @@ $cities = array_column($result, 'city_name', 'city_name');
                                 echo ' ... ';
                                 ?><a
                                 href="index.php?kw=<?= $kw_value ?>&lc=<?= $lc_value ?>&p=<?= $pageOffers ?>"
-                                style="margin-right:10px;"><?= $pageOffers ?></a><?php
+                                style="margin-right: 10px;"><?= $pageOffers ?></a><?php
                             }
                         }
                         ?>
 
                         <?php if ($page != $pageOffers): ?>
-                            <a href="index.php?kw=<?= $kw_value; ?>&lc=<?= $lc_value; ?>&p=<?= $page + 1; ?>"
-                               style="margin-right:10px;">Próxima</a>
+                            <a href="index.php?kw=<?= $kw_value ?>&lc=<?= $lc_value ?>&p=<?= $page + 1 ?>"
+                               style="margin-right: 10px;">Próxima</a>
                         <?php endif; ?>
 
                     </div>
@@ -668,7 +646,7 @@ $cities = array_column($result, 'city_name', 'city_name');
             <div class="row" style="margin-top: 5px;">
                 <?php if (empty($res)) {
                     ?>
-                    <div class="col-12 text-center" style="color: red;font-size: 18px;">
+                    <div class="col-12 text-center" style="color: red; font-size: 18px;">
                         Não existem produtos cadastrados!
                         <br>
                         <br>
@@ -682,17 +660,17 @@ $cities = array_column($result, 'city_name', 'city_name');
                             <div class="card wow fadeInUp job-company-item text-center h-100">
                                 <div class="card-body">
                                     <div class="photo">
-                                        <div id="carousel_offer_<?= $key; ?>" class="carousel slide"
+                                        <div id="carousel_offer_<?= $key ?>" class="carousel slide"
                                              data-ride="carousel" data-interval="false">
                                             <ol class="carousel-indicators">
-                                                <li data-target="#carousel_offer_<?= $key; ?>" data-slide-to="0"
+                                                <li data-target="#carousel_offer_<?= $key ?>" data-slide-to="0"
                                                     class="active"></li>
                                                 <?php if ($row['second_photo']): ?>
-                                                    <li data-target="#carousel_offer_<?= $key; ?>"
+                                                    <li data-target="#carousel_offer_<?= $key ?>"
                                                         data-slide-to="1"></li>
                                                 <?php endif; ?>
                                                 <?php if ($row['third_photo']): ?>
-                                                    <li data-target="#carousel_offer_<?= $key; ?>"
+                                                    <li data-target="#carousel_offer_<?= $key ?>"
                                                         data-slide-to="2"></li>
                                                 <?php endif; ?>
                                             </ol>
@@ -711,12 +689,12 @@ $cities = array_column($result, 'city_name', 'city_name');
                                                     </div>
                                                 <?php endif; ?>
                                             </div>
-                                            <a class="carousel-control-prev" href="#carousel_offer_<?= $key; ?>"
+                                            <a class="carousel-control-prev" href="#carousel_offer_<?= $key ?>"
                                                role="button" data-slide="prev">
                                                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                                                 <span class="sr-only">Anterior</span>
                                             </a>
-                                            <a class="carousel-control-next" href="#carousel_offer_<?= $key; ?>"
+                                            <a class="carousel-control-next" href="#carousel_offer_<?= $key ?>"
                                                role="button" data-slide="next">
                                                 <span class="carousel-control-next-icon" aria-hidden="true"></span>
                                                 <span class="sr-only">Próximo</span>
@@ -736,7 +714,7 @@ $cities = array_column($result, 'city_name', 'city_name');
                                 </div>
                                 <div class="card-footer">
                                     <button type="button" class="btn btn-sm btn-secondary btn-block text-center"
-                                            onclick="check_offer('<?= $row['id']; ?>')">Detalhes do produto
+                                            onclick="check_offer('<?= $row['id'] ?>')">Detalhes do produto
                                     </button>
                                 </div>
                             </div>
@@ -767,13 +745,13 @@ $cities = array_column($result, 'city_name', 'city_name');
                                     </ol>
                                     <div class="carousel-inner">
                                         <div class="carousel-item carousel_modal_offer_0 active">
-                                            <img id="modal_offer_photo" style="height: 200px" src="">
+                                            <img id="modal_offer_photo" style="height: 200px;" src="">
                                         </div>
                                         <div class="carousel-item carousel_modal_offer_1">
-                                            <img id="modal_offer_second_photo" style="height: 200px" src="">
+                                            <img id="modal_offer_second_photo" style="height: 200px;" src="">
                                         </div>
                                         <div class="carousel-item carousel_modal_offer_2">
-                                            <img id="modal_offer_third_photo" style="height: 200px" src="">
+                                            <img id="modal_offer_third_photo" style="height: 200px;" src="">
                                         </div>
                                     </div>
                                     <a class="carousel-control-prev" href="#carousel_modal_offer"
@@ -789,7 +767,7 @@ $cities = array_column($result, 'city_name', 'city_name');
                                 </div>
 
                             </div>
-                            <p class="text-center" style="font-size:16px;">
+                            <p class="text-center" style="font-size: 16px;">
                                 <strong>De:
                                     <del>R$ <span id="modal_offer_usual_value"></span></del>
                                 </strong>
@@ -846,7 +824,7 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 <?php if ($testimonial_status == 'Show'): ?>
     <div class="testimonial-area"
-         style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $testimonial_photo ?>)">
+         style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $testimonial_photo ?>);">
         <div class="bg-2" style="background-color: #333;"></div>
         <div class="container">
             <div class="row">
@@ -867,7 +845,7 @@ $cities = array_column($result, 'city_name', 'city_name');
                         ?>
                         <div class="testimonial-item">
                             <div class="testimonial-photo"
-                                 style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>)"></div>
+                                 style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>);"></div>
                             <div class="testimonial-text">
                                 <h2><?= $row['name'] ?></h2>
                                 <h3><?= $row['designation'] . '(' . $row['company'] . ')' ?></h3>
@@ -934,7 +912,7 @@ $cities = array_column($result, 'city_name', 'city_name');
                             </div>
                         <?php elseif ($row['media_type'] === 'Image'): ?>
                             <div class="latest-photo"
-                                 style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>)"></div>
+                                 style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>);"></div>
                         <?php endif; ?>
                         <div class="latest-text">
                             <h2><?= $row['news_title'] ?></h2>
@@ -1011,9 +989,7 @@ $cities = array_column($result, 'city_name', 'city_name');
 <?php endif; ?>
 
 
-<?php
-require_once('scripts_js.php');
-?>
+<?php require_once('scripts_js.php'); ?>
 
     <script>
 
@@ -1023,13 +999,12 @@ require_once('scripts_js.php');
             }, 550)
         });
 
-        var letter_offer = null;
+        let letter_offer = null;
 
         $('#category_offer').on('change', function () {
             $('.letter_offer').prop('checked', false);
             $('#letter_offer').find('label.active').removeClass('active').focusout();
             letter_offer = null;
-
             search_products();
         });
 
@@ -1049,22 +1024,22 @@ require_once('scripts_js.php');
 
 
         function search_products() {
-            var lt = $('.letter_offer:checked').val();
+            const lt = $('.letter_offer:checked').val();
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/searchProducts' ?>',
-                'data': {
-                    'cg': $('#category_offer').val(),
-                    'lt': (lt === undefined ? null : lt)
+                url: '<?= BASE_URL . 'User.php/searchProducts' ?>',
+                data: {
+                    cg: $('#category_offer').val(),
+                    lt: (lt === undefined ? null : lt)
                 },
-                'type': 'GET',
-                'beforeSend': function () {
+                type: 'GET',
+                beforeSend: function () {
                     $('#letter_offer, #product_offer, #kw, .btn_offer').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     $('#product_offer').html(json.products).val(json.product);
                     $('#kw').val($('#product_offer').val());
                 },
-                'complete': function () {
+                complete: function () {
                     $('#letter_offer, #product_offer, #kw, .btn_offer').prop('disabled', false);
                 }
             });
@@ -1073,18 +1048,18 @@ require_once('scripts_js.php');
 
         function search_cities() {
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/searchCities' ?>',
-                'data': {
-                    'uf': $('#state_offer').val()
+                url: '<?= BASE_URL . 'User.php/searchCities' ?>',
+                data: {
+                    uf: $('#state_offer').val()
                 },
-                'type': 'GET',
-                'beforeSend': function () {
+                type: 'GET',
+                beforeSend: function () {
                     $('#state_offer, #city_offer, .btn_offer').prop('disabled', true);
                 },
-                'success': function (json) {
-                    $('#city_offer').html(json.cities);
+                success: function ({cities}) {
+                    $('#city_offer').html(cities);
                 },
-                'complete': function () {
+                complete: function () {
                     $('#state_offer, #city_offer, .btn_offer').prop('disabled', false);
                 }
             });
@@ -1092,24 +1067,24 @@ require_once('scripts_js.php');
 
 
         function search_offer() {
-            window.location.href = '<?= BASE_URL . 'search-result.php?kw='; ?>' + $('#offer_name').val() + '&lc=&ct=&cp=';
+            window.location.href = '<?= BASE_URL . 'search-result.php?kw=' ?>' + $('#offer_name').val() + '&lc=&ct=&cp=';
         }
 
 
         function check_offer(id) {
-            if (<?= isset($_SESSION['user']['id']) ? 'false' : 'true'; ?>) {
+            if (<?= isset($_SESSION['user']['id']) ? 'false' : 'true' ?>) {
                 $('#modal_unauthorized').modal('show');
                 return false;
             }
 
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/checkOffer' ?>',
-                'data': {'id': id},
-                'type': 'GET',
-                'beforeSend': function () {
+                url: '<?= BASE_URL . 'User.php/checkOffer' ?>',
+                data: {id: id},
+                type: 'GET',
+                beforeSend: function () {
                     $('#state_offer, #city_offer, .btn_offer').prop('disabled', true);
                 },
-                'success': function (json) {
+                success: function (json) {
                     if (json.photo) {
                         $('.carousel_modal_offer_0').addClass('carousel-item');
                         $('ol.carousel-indicators li:eq(0)').show();
@@ -1142,13 +1117,11 @@ require_once('scripts_js.php');
 
                     $('#modal_offer').modal('show');
                 },
-                'complete': function () {
+                complete: function () {
                     $('#state_offer, #city_offer, .btn_offer').prop('disabled', false);
                 }
             });
         }
     </script>
 
-<?php
-require_once('footer.php');
-?>
+<?php require_once('footer.php'); ?>

@@ -2,16 +2,19 @@
 
 require_once('header.php');
 
+/**
+ * @var PDO $pdo
+ * @var string $color_front_end
+ */
+
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
-$res = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($res as $row) {
-    $search_title = $row['search_title'];
-    $search_photo = $row['search_photo'];
-    $affiliate_id = $row['affiliate_id'];
-    $how_many_result_per_page = $row['how_many_result_per_page'];
-    $default_location = $row['default_location'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$search_title = $row['search_title'] ?? '';
+$search_photo = $row['search_photo'] ?? '';
+$affiliate_id = $row['affiliate_id'] ?? '';
+$how_many_result_per_page = $row['how_many_result_per_page'] ?? '';
+$default_location = $row['default_location'] ?? '';
 
 $kw = $_REQUEST['kw'] ?? '';
 $st = $_REQUEST['st'] ?? '';
@@ -19,13 +22,13 @@ $ct = $_REQUEST['ct'] ?? '';
 $lc = '';
 $uf = '';
 $stateName = $st;
-if (!(isset($_REQUEST['uf']) and isset($_REQUEST['uf']))) {
+if (!(isset($_REQUEST['uf']) and isset($_REQUEST['lc']))) {
     $statement = $pdo->prepare("SELECT zip_code FROM tbl_user WHERE id=?");
     $statement->execute([$_SESSION['user']['id'] ?? null]);
     $result = $statement->fetch(PDO::FETCH_ASSOC);
 
+    $ch = curl_init();
     if (!empty($result['zip_code'])) {
-        $ch = curl_init();
         curl_setopt($ch, CURLOPT_HEADER, false);
         curl_setopt($ch, CURLOPT_URL, "viacep.com.br/ws/{$result['zip_code']}/json/");
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -37,7 +40,6 @@ if (!(isset($_REQUEST['uf']) and isset($_REQUEST['uf']))) {
         $uf = $resultCh->uf ?? null;
         $lc = $resultCh->localidade ?? null;
     } else {
-        $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, 'http://ipinfo.io/' . ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0') . '/json');
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
@@ -61,7 +63,6 @@ $url = [
     'kw' => $kw,
     'st' => $st,
     'ct' => $ct,
-//    'lc' => $lc,
 ];
 $uri = http_build_query(array_filter($url));
 
@@ -92,23 +93,11 @@ foreach ($result as $k => $row) {
 }
 $adv_top = $advs['Search Page (Top of Page)'] ?? [];
 $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
-//$statement = $pdo->prepare("SELECT * FROM tbl_advertisement");
-//$statement->execute();
-//$res = $statement->fetchAll(PDO::FETCH_ASSOC);
-//foreach ($res as $row) {
-//    $adv_type[] = $row['adv_type'];
-//    $adv_photo[] = $row['adv_photo'];
-//    $adv_url[] = $row['adv_url'];
-//    $adv_adsense_code[] = $row['adv_adsense_code'];
-//}
-?>
 
-<?php require_once "Careerjet_API.php"; ?>
+require_once "Careerjet_API.php";
 
-<?php
 $api = new Careerjet_API('pt_BR');
 
-//if (!isset($_REQUEST['kw']) || !isset($_REQUEST['lc']) || !isset($_REQUEST['ct']) || !isset($_REQUEST['cp'])) {
 if (!isset($_REQUEST['kw']) || !isset($_REQUEST['st'])) {
     header('location: index.php');
     exit;
@@ -134,9 +123,7 @@ if ($_REQUEST['ct'] == '') {
     $lc_value = strip_tags($_REQUEST['ct']);
 }
 
-if (!empty($_REQUEST['ct']) == false) {
-    $ct_value = 'none';
-} else {
+if (!empty($_REQUEST['ct'])) {
     $ct_value = '';
     if ($_REQUEST['ct'] == 'Permanent') {
         $ct_value = 'p';
@@ -153,11 +140,11 @@ if (!empty($_REQUEST['ct']) == false) {
     if ($_REQUEST['ct'] == 'Voluntary') {
         $ct_value = 'v';
     }
+} else {
+    $ct_value = 'none';
 }
 
-if (!empty($_REQUEST['cp']) == false) {
-    $cp_value = 'none';
-} else {
+if (!empty($_REQUEST['cp'])) {
     $cp_value = '';
     if ($_REQUEST['cp'] == 'Full Time') {
         $cp_value = 'f';
@@ -165,6 +152,8 @@ if (!empty($_REQUEST['cp']) == false) {
     if ($_REQUEST['cp'] == 'Part Time') {
         $cp_value = 'p';
     }
+} else {
+    $cp_value = 'none';
 }
 
 $statement = $pdo->prepare("SELECT a.office AS title, 
@@ -184,23 +173,21 @@ $statement = $pdo->prepare("SELECT a.office AS title,
                                       ");
 $statement->execute([$_REQUEST['kw'], '%' . $_REQUEST['kw'] . '%', $_REQUEST['st'], $_REQUEST['ct']]);
 $result = $statement->fetchAll(PDO::FETCH_CLASS);
-//$buu = $statement->debugDumpParams();
-//var_dump((bool)$result);exit;
 
 $jobs = '';
 if ($result) {
     $jobs = $result;
 }
 
-$result = $api->search(array(
+$result = $api->search([
     'keywords' => $kw_value,
     'location' => $st ? $lc_value . ' - ' . $st : $stateName,
     'page' => $page,
     'pagesize' => $how_many_result_per_page,
     'affid' => $affiliate_id,
     'contracttype' => $ct_value,
-    'contractperiod' => $cp_value
-));
+    'contractperiod' => $cp_value,
+]);
 
 if (property_exists($result, 'jobs')) {
     if ($jobs) {
@@ -214,444 +201,352 @@ if (property_exists($result, 'jobs')) {
 
 ?>
 
-<style>
+    <style>
 
-    #btn_vacancies,
-    #btn_area {
-        color: #fff;
-        font-weight: bold;
-        background-color: <?= '#' . $color_front_end; ?>;
-        border-color: <?= '#' . $color_front_end; ?>;
-        border-radius: 8px;
-    }
-
-    #btn_vacancies:hover, #btn_vacancies:focus,
-    #btn_area:hover, #btn_area:focus {
-        color: #fff;
-        background-color: <?= '#' . $color_front_end; ?>;
-        border-color: <?= '#' . $color_front_end; ?>;
-    }
-
-    .banner-text {
-        vertical-align: bottom;
-        padding-bottom: 30px;
-    }
-
-    .slider-item {
-        padding: 200px 0;
-    }
-
-    @media only screen and (min-width: 768px) {
-        .slider-area .container {
-            max-width: 70%;
-        }
-    }
-
-    .slider-area form input,
-    .slider-area form select {
-        font-size: 0.9rem;
-    }
-
-    /*.slider-area form ::placeholder { !* Chrome, Firefox, Opera, Safari 10.1+ *!
-        color: red !important;
-        opacity: 1 !important; !* Firefox *!
-    }
-
-    .slider-area form :-ms-input-placeholder { !* Internet Explorer 10-11 *!
-        color: red;
-    }
-
-    .slider-area form ::-ms-input-placeholder { !* Microsoft Edge *!
-        color: red;
-    }*/
-
-    .slider-area .container {
-        padding-top: 10px;
-        padding-bottom: 10px;
-    }
-
-    .slider-area .container .slider-text h1 {
-        color: #ff0;
-        font-weight: bold;
-        text-shadow: 0 1px 2px<?= '#' . $color_front_end; ?>;
-    }
-
-    .slider-area .container .btn,
-    .slider-area .container select {
-        border-radius: 10px !important;
-        font-weight: bold;
-    }
-
-    .slider-area .container input {
-        border-top-right-radius: 10px !important;
-        border-bottom-right-radius: 10px !important;
-        font-weight: bold;
-    }
-
-    .slider-area .container span {
-        border-top-left-radius: 10px !important;
-        border-bottom-left-radius: 10px !important;
-        width: 32px;
-    }
-
-    .slider-area .container .slider-text h1 {
-        /*color: */
-    <?php //echo '#' . $color_front_end; ?> /*;*/
-        color: #ff0;
-        font-weight: bold;
-        /*text-shadow: 0 3px 5px #00000080;*/
-    }
-
-    .slider-area .container .btn-primary {
-        color: #fff;
-        background-color: <?= '#' . $color_front_end; ?>;
-        border-color: <?= '#' . $color_front_end; ?>;
-    }
-
-    .slider-area .container .btn-outline-primary {
-        color: <?= '#' . $color_front_end; ?>;
-        background-color: #fff;
-        border-color: <?= '#' . $color_front_end; ?>;
-    }
-
-    @media only screen and (max-width: 767px) {
-        #busca_oportunidades input::placeholder,
-        #busca_oportunidades input::-ms-input-placeholder,
-        #busca_oportunidades input::-ms-input-placeholder,
-        #busca_oportunidades select::placeholder,
-        #busca_oportunidades select::-ms-input-placeholder,
-        #busca_oportunidades select::-ms-input-placeholder, {
-            font-size: 0.6rem !important;
+        #btn_vacancies,
+        #btn_area {
+            color: #fff;
+            font-weight: bold;
+            background-color: <?= '#' . $color_front_end ?>;
+            border-color: <?= '#' . $color_front_end ?>;
+            border-radius: 8px;
         }
 
-        .slider-item .container .row {
-            padding: 5px 0 6px !important;
+        #btn_vacancies:hover, #btn_vacancies:focus,
+        #btn_area:hover, #btn_area:focus {
+            color: #fff;
+            background-color: <?= '#' . $color_front_end ?>;
+            border-color: <?= '#' . $color_front_end ?>;
+        }
+
+        .banner-text {
+            vertical-align: bottom;
+            padding-bottom: 30px;
+        }
+
+        .slider-item {
+            padding: 200px 0;
+        }
+
+        @media only screen and (min-width: 768px) {
+            .slider-area .container {
+                max-width: 70%;
+            }
+        }
+
+        .slider-area form input,
+        .slider-area form select {
+            font-size: 0.9rem;
         }
 
         .slider-area .container {
-            padding-top: 50px;
-            padding-bottom: 5px;
+            padding-top: 10px;
+            padding-bottom: 10px;
         }
 
-        #btn_url_exchange {
-            padding-top: 24px;
+        .slider-area .container .slider-text h1 {
+            color: #ff0;
+            font-weight: bold;
+            text-shadow: 0 1px 2px<?= '#' . $color_front_end ?>;
         }
-    }
 
-    .slider-area .card {
-        background-color: #ffffffee;
-        border-radius: 10px;
-        box-shadow: 1px 2px 5px 0 rgba(0, 0, 0, 0.07), 1px 4px 11px 0 rgba(0, 0, 0, 0.3);
-    }
+        .slider-area .container .btn,
+        .slider-area .container select {
+            border-radius: 10px !important;
+            font-weight: bold;
+        }
 
-    .search-result {
-        padding: 10px 0 30px 0;
-    }
+        .slider-area .container input {
+            border-top-right-radius: 10px !important;
+            border-bottom-right-radius: 10px !important;
+            font-weight: bold;
+        }
 
-    .search-result h1 {
-        font-size: 16px !important;
-    }
+        .slider-area .container span {
+            border-top-left-radius: 10px !important;
+            border-bottom-left-radius: 10px !important;
+            width: 32px;
+        }
 
-</style>
+        .slider-area .container .slider-text h1 {
+            color: #ff0;
+            font-weight: bold;
+        }
 
-<!--<div class="banner-slider"
-     style="background-image: url(<?php /*echo BASE_URL; */ ?>assets/uploads/<?php /*echo $search_photo; */ ?>)">
-    <div class="bg"></div>
-    <div class="bannder-table">
-        <div class="banner-text">
-            <div class="slider-area">
-                <div class="container">
-                    <button type="button" id="btn_vacancies" class="btn btn-outline-primary"
-                            data-toggle="modal"
-                            data-target="#modal_search_vacancies">
-                        Pesquisar vagas
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>-->
+        .slider-area .container .btn-primary {
+            color: #fff;
+            background-color: <?= '#' . $color_front_end ?>;
+            border-color: <?= '#' . $color_front_end ?>;
+        }
 
-<div class="search-result">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="search-title-pos">
-                    <div class="left">
+        .slider-area .container .btn-outline-primary {
+            color: <?= '#' . $color_front_end ?>;
+            background-color: #fff;
+            border-color: <?= '#' . $color_front_end ?>;
+        }
 
-                        <?php if ($_REQUEST['kw'] != '' && $_REQUEST['lc'] != '' && $_REQUEST['lc'] != 'undefined'): ?>
-                            <h1>
-                                Segmento: <?= strip_tags($_REQUEST['kw']); ?><br>
-                                Local: <?= strip_tags($_REQUEST['lc']); ?>
-                            </h1>
-                        <?php endif; ?>
+        @media only screen and (max-width: 767px) {
+            #busca_oportunidades input::placeholder,
+            #busca_oportunidades input::-ms-input-placeholder,
+            #busca_oportunidades input::-ms-input-placeholder,
+            #busca_oportunidades select::placeholder,
+            #busca_oportunidades select::-ms-input-placeholder,
+            #busca_oportunidades select::-ms-input-placeholder, {
+                font-size: 0.6rem !important;
+            }
 
-                        <?php if ($_REQUEST['kw'] == '' && $_REQUEST['lc'] != '' && $_REQUEST['lc'] != 'undefined'): ?>
-                            <h1>
-                                Local.: <?= strip_tags($_REQUEST['lc']); ?>
-                            </h1>
-                        <?php endif; ?>
+            .slider-item .container .row {
+                padding: 5px 0 6px !important;
+            }
 
-                        <?php if ($_REQUEST['kw'] != '' && $_REQUEST['lc'] == ''): ?>
-                            <h1>
-                                Segmento: <?= strip_tags($_REQUEST['kw']); ?>
-                            </h1>
-                        <?php endif; ?>
+            .slider-area .container {
+                padding-top: 50px;
+                padding-bottom: 5px;
+            }
 
-                        <?php if ($_REQUEST['kw'] == '' && $_REQUEST['lc'] == ''): ?>
-                            <h1>
-                                Todos os trabalhos
-                            </h1>
-                        <?php endif; ?>
+            #btn_url_exchange {
+                padding-top: 24px;
+            }
+        }
 
-                    </div>
-                    <div class="right">
-                        <br>
-                        <a href="<?= BASE_URL ?>central-vagas.php<?= $uri ? '?' . $uri : '' ?>" id="btn_vacancies"
-                           class="btn btn-primary"><<< Pesquisar nova vaga
-                        </a>
-                        <!--<h1>
-                                Página: <?php /*/*echo $_REQUEST['p']; */ ?>
-                            </h1>-->
-                    </div>
+        .slider-area .card {
+            background-color: #ffffffee;
+            border-radius: 10px;
+            box-shadow: 1px 2px 5px 0 rgba(0, 0, 0, 0.07), 1px 4px 11px 0 rgba(0, 0, 0, 0.3);
+        }
 
-                </div>
-            </div>
+        .search-result {
+            padding: 10px 0 30px 0;
+        }
 
-            <?php
-            if ($jobs == ''):
-                ?>
-                <div class="col-md-12" style="color: red;font-size: 18px;">
-                    Desculpe! Nenhum resultado foi encontrado.
-                </div>
-            <?php
-            else:
-                ?>
+        .search-result h1 {
+            font-size: 16px !important;
+        }
 
-                <div class="col-md-12" style="margin-bottom:25px;">
-                    <div class="banner-carousel owl-carousel">
-                        <?php foreach ($adv_top as $adv): ?>
-                            <div class="ad-full ">
-                                <?php
-                                if ($adv['type'] == 'Adsense Code') {
-                                    echo $adv['adsense_code'];
-                                } else {
-                                    if ($adv['url'] == '') {
-                                        echo '<img src="assets/uploads/' . $adv['photo'] . '" alt="Anúncio">';
-                                    } else {
-                                        echo '<a href="http://' . $adv['url'] . '" target="_blank"><img src="assets/uploads/' . $adv['photo'] . '" alt="Anúncio"></a>';
-                                    }
-                                }
-                                ?>
-                            </div>
-                        <?php endforeach; ?>
-                    </div>
-                </div>
+    </style>
+
+
+    <div class="search-result">
+        <div class="container">
+            <div class="row">
                 <div class="col-md-12">
+                    <div class="search-title-pos">
+                        <div class="left">
 
-                    <div class="grid-view">
-                        <div class="row">
-                            <div class="col-md-12">
+                            <?php if ($_REQUEST['kw'] != '' && $_REQUEST['lc'] != '' && $_REQUEST['lc'] != 'undefined'): ?>
+                                <h1>
+                                    Segmento: <?= strip_tags($_REQUEST['kw']) ?><br>
+                                    Local: <?= strip_tags($_REQUEST['lc']) ?>
+                                </h1>
+                            <?php endif; ?>
+
+                            <?php if ($_REQUEST['kw'] == '' && $_REQUEST['lc'] != '' && $_REQUEST['lc'] != 'undefined'): ?>
+                                <h1>
+                                    Local.: <?= strip_tags($_REQUEST['lc']) ?>
+                                </h1>
+                            <?php endif; ?>
+
+                            <?php if ($_REQUEST['kw'] != '' && $_REQUEST['lc'] == ''): ?>
+                                <h1>
+                                    Segmento: <?= strip_tags($_REQUEST['kw']) ?>
+                                </h1>
+                            <?php endif; ?>
+
+                            <?php if ($_REQUEST['kw'] == '' && $_REQUEST['lc'] == ''): ?>
+                                <h1>
+                                    Todos os trabalhos
+                                </h1>
+                            <?php endif; ?>
+
+                        </div>
+                        <div class="right">
+                            <br>
+                            <a href="<?= BASE_URL ?>central-vagas.php<?= $uri ? '?' . $uri : '' ?>" id="btn_vacancies"
+                               class="btn btn-primary"><<< Pesquisar nova vaga
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <?php if ($jobs == ''): ?>
+                    <div class="col-md-12" style="color: red; font-size: 18px;">
+                        Desculpe! Nenhum resultado foi encontrado.
+                    </div>
+                <?php else: ?>
+
+                    <div class="col-md-12" style="margin-bottom: 25px;">
+                        <div class="banner-carousel owl-carousel">
+                            <?php foreach ($adv_top as $adv): ?>
+                                <div class="ad-full ">
+                                    <?php if ($adv['type'] == 'Adsense Code'):
+                                        echo $adv['adsense_code'];
+                                    elseif ($adv['url'] == ''): ?>
+                                        <img src="assets/uploads/<?= $adv['photo'] ?>" alt="Anúncio">
+                                    <?php else: ?>
+                                        <a href="http://<?= $adv['url'] ?>" target="_blank">
+                                            <img src="assets/uploads/<?= $adv['photo'] ?>" alt="Anúncio">
+                                        </a>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+
+                        <div class="grid-view">
+                            <div class="row">
+                                <div class="col-md-12">
 
 
-                                <?php
-                                foreach ($jobs as $job) {
-                                    ?>
-                                    <div class="item">
-                                        <div class="box">
-                                            <div class="left">
-                                                <h2><?= $job->title; ?></h2>
-                                                <p>
-                                                    <?= str_replace(['  ', '   '], ['<p style="margin:0;"></p>', '<p style="margin-bottom: 5px;"></p>>'], $job->description); ?>
-                                                </p>
-                                                <div class="apply">
-                                                    <a href="<?= $job->url; ?>"
-                                                       target="_blank">Ver detalhes/candidatar-se</a>
+                                    <?php foreach ($jobs as $job): ?>
+                                        <div class="item">
+                                            <div class="box">
+                                                <div class="left">
+                                                    <h2><?= $job->title ?></h2>
+                                                    <p>
+                                                        <?= str_replace(['  ', '   '], ['<p style="margin: 0;"></p>', '<p style="margin-bottom: 5px;"></p>>'], $job->description) ?>
+                                                    </p>
+                                                    <div class="apply">
+                                                        <a href="<?= $job->url ?>"
+                                                           target="_blank">Ver detalhes/candidatar-se</a>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div class="right">
+                                                <div class="right">
 
-                                                <?php if ($job->company != ''): ?>
-                                                    <div class="part">
-                                                        <span>Empresa:</span>
-                                                        <?= $job->company; ?>
-                                                    </div>
-                                                <?php endif; ?>
+                                                    <?php if ($job->company != ''): ?>
+                                                        <div class="part">
+                                                            <span>Empresa:</span>
+                                                            <?= $job->company ?>
+                                                        </div>
+                                                    <?php endif; ?>
 
-                                                <?php if ($job->locations != ''): ?>
-                                                    <div class="part">
-                                                        <span>Localização:</span>
-                                                        <?= $job->locations; ?>
-                                                    </div>
-                                                <?php endif; ?>
+                                                    <?php if ($job->locations != ''): ?>
+                                                        <div class="part">
+                                                            <span>Localização:</span>
+                                                            <?= $job->locations ?>
+                                                        </div>
+                                                    <?php endif; ?>
 
-                                                <?php if ($job->salary != ''): ?>
-                                                    <div class="part">
-                                                        <span>Salário:</span>
-                                                        <?= str_replace('per month', 'por mês', $job->salary); ?>
-                                                    </div>
-                                                <?php endif; ?>
+                                                    <?php if ($job->salary != ''): ?>
+                                                        <div class="part">
+                                                            <span>Salário:</span>
+                                                            <?= str_replace('per month', 'por mês', $job->salary) ?>
+                                                        </div>
+                                                    <?php endif; ?>
 
-                                            </div>
-                                            <div class="right">
-
-
-                                                <div class="part">
-                                                    <span>Data de publicação:</span>
-                                                    <?= date('d/m/Y', strtotime($job->date)); ?>
-                                                    <!--												--><?php //echo substr($job->date,5,11); ?>
                                                 </div>
-
-                                                <!--<div class="part">
-                                                        <span>Site publicado:</span>
-                                                        <a href="https://<?php /*echo $job->site; */ ?>"
-                                                           target="_blank"><?php /*echo $job->site; */ ?></a>
-                                                    </div>-->
+                                                <div class="right">
 
 
+                                                    <div class="part">
+                                                        <span>Data de publicação:</span>
+                                                        <?= date('d/m/Y', strtotime($job->date)) ?>
+                                                    </div>
+
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <?php
-                                }
-                                ?>
-                            </div>
+                                    <?php endforeach; ?>
+                                </div>
 
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-md-12">
+                        <div class="banner-carousel owl-carousel">
+                            <?php foreach ($adv_bottom as $adv): ?>
+                                <div class="ad-full ">
+                                    <?php if ($adv['type'] == 'Adsense Code'):
+                                        echo $adv['adsense_code'];
+                                    elseif ($adv['url'] == ''): ?>
+                                        <img src="assets/uploads/<?= $adv['photo'] ?>" alt="Anúncio">
+                                    <?php else: ?>
+                                        <a href="http://<?= $adv['url'] ?>" target="_blank">
+                                            <img src="assets/uploads/<?= $adv['photo'] ?>" alt="Anúncio">
+                                        </a>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endforeach; ?>
                         </div>
                     </div>
 
-                </div>
-                <div class="col-md-12">
-                    <div class="banner-carousel owl-carousel">
-                        <?php foreach ($adv_bottom as $adv): ?>
-                            <div class="ad-full ">
-                                <?php
-                                if ($adv['type'] == 'Adsense Code') {
-                                    echo $adv['adsense_code'];
-                                } else {
-                                    if ($adv['url'] == '') {
-                                        echo '<img src="assets/uploads/' . $adv['photo'] . '" alt="Anúncio">';
-                                    } else {
-                                        echo '<a href="http://' . $adv['url'] . '" target="_blank"><img src="assets/uploads/' . $adv['photo'] . '" alt="Anúncio"></a>';
-                                    }
-                                }
-                                ?>
-                            </div>
-                        <?php endforeach; ?>
+
+                    <div class="col-md-12">
+                        <div class="pagination">
+
+                            <?php if ($_REQUEST['p'] > 1): ?>
+                                <a href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']) ?>&lc=<?= strip_tags($_REQUEST['lc']) ?>&ct=<?= $_REQUEST['ct'] ?>&cp=<?= $_REQUEST['cp'] ?? '' ?>&p=<?= $_REQUEST['p'] - 1 ?>"
+                                   style="margin-right: 10px;">Anterior</a>
+                            <?php endif; ?>
+
+
+                            <?php if ($result->pages <= 10): ?>
+                                <?php for ($i = 1; $i <= $result->pages; $i++): ?>
+                                    <a href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']) ?>&lc=<?= strip_tags($_REQUEST['lc']) ?>&ct=<?= $_REQUEST['ct'] ?>&cp=<?= $_REQUEST['cp'] ?? '' ?>&p=<?= $i ?>"
+                                       style="margin-right: 10px;"><?= $i ?></a>
+                                <?php endfor; ?>
+
+                            <?php elseif ($_REQUEST['p'] <= 5): ?>
+                                <?php for ($i = 1; $i <= 5; $i++): ?>
+                                    <a href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']) ?>&lc=<?= strip_tags($_REQUEST['lc']) ?>&ct=<?= $_REQUEST['ct'] ?>&cp=<?= $_REQUEST['cp'] ?? '' ?>&p=<?= $i ?>"
+                                       style="margin-right: 10px;"><?= $i ?></a>
+                                <?php endfor; ?>
+                                ...
+                                <a href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']) ?>&lc=<?= strip_tags($_REQUEST['lc']) ?>&ct=<?= $_REQUEST['ct'] ?>&cp=<?= $_REQUEST['cp'] ?? '' ?>&p=<?= $result->pages ?>"
+                                   style="margin-right: 10px;"><?= $result->pages ?></a>
+
+                            <?php elseif ($_REQUEST['p'] > ($result->pages - 5)): ?>
+                                <a href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']) ?>&lc=<?= strip_tags($_REQUEST['lc']) ?>&ct=<?= $_REQUEST['ct'] ?>&cp=<?= $_REQUEST['cp'] ?? '' ?>&p=1"
+                                   style="margin-right: 10px;">1</a>
+                                ...
+                                <?php $start_point = $result->pages - 5;
+                                for ($i = $start_point; $i <= $result->pages; $i++): ?>
+                                    <a href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']) ?>&lc=<?= strip_tags($_REQUEST['lc']) ?>&ct=<?= $_REQUEST['ct'] ?>&cp=<?= $_REQUEST['cp'] ?? '' ?>&p=<?= $i ?>"
+                                       style="margin-right: 10px;"><?= $i ?></a>
+                                <?php endfor; ?>
+
+                            <?php else: ?>
+                                <a href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']) ?>&lc=<?= strip_tags($_REQUEST['lc']) ?>&ct=<?= $_REQUEST['ct'] ?>&cp=<?= $_REQUEST['cp'] ?? '' ?>&p=1"
+                                   style="margin-right: 10px;">1</a>
+                                ...
+                                <?php $start_point = $_REQUEST['p'] - 3;
+                                for ($i = $start_point; $i < ($start_point + 7); $i++): ?>
+                                    <a href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']) ?>&lc=<?= strip_tags($_REQUEST['lc']) ?>&ct=<?= $_REQUEST['ct'] ?>&cp=<?= $_REQUEST['cp'] ?? '' ?>&p=<?= $i ?>"
+                                       style="margin-right: 10px;"><?= $i ?></a>
+                                <?php endfor; ?>
+                                ...
+                                <a href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']) ?>&lc=<?= strip_tags($_REQUEST['lc']) ?>&ct=<?= $_REQUEST['ct'] ?>&cp=<?= $_REQUEST['cp'] ?? '' ?>&p=<?= $result->pages ?>"
+                                   style="margin-right: 10px;"><?= $result->pages ?></a>
+
+                            <?php endif; ?>
+
+
+                            <?php if ($_REQUEST['p'] != $result->pages): ?>
+                                <a href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']) ?>&lc=<?= strip_tags($_REQUEST['lc']) ?>&ct=<?= $_REQUEST['ct'] ?>&cp=<?= $_REQUEST['cp'] ?? '' ?>&p=<?= $_REQUEST['p'] + 1 ?>"
+                                   style="margin-right: 10px;">Próxima</a>
+                            <?php endif; ?>
+
+                        </div>
                     </div>
-                </div>
+                <?php endif; ?>
 
 
-                <div class="col-md-12">
-                    <div class="pagination">
-
-                        <?php if ($_REQUEST['p'] > 1): ?>
-                            <a href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=<?= $_REQUEST['p'] - 1; ?>"
-                               style="margin-right:10px;">Anterior</a>
-                        <?php endif; ?>
-
-                        <?php
-                        if ($result->pages <= 10) {
-                            for ($i = 1; $i <= $result->pages; $i++) {
-                                ?><a
-                                href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=<?= $i; ?>"
-                                style="margin-right:10px;"><?php
-                                echo $i;
-                                ?></a><?php
-                            }
-                        } else {
-                            if ($_REQUEST['p'] <= 5) {
-
-                                for ($i = 1; $i <= 5; $i++) {
-                                    ?><a
-                                    href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=<?= $i; ?>"
-                                    style="margin-right:10px;"><?php
-                                    echo $i;
-                                    ?></a><?php
-                                }
-                                echo ' ... ';
-                                ?><a
-                                href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=<?= $result->pages; ?>"
-                                style="margin-right:10px;"><?php
-                                echo $result->pages;
-                                ?></a><?php
-
-                            } elseif ($_REQUEST['p'] > ($result->pages - 5)) {
-
-
-                                ?><a
-                                href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=1"
-                                style="margin-right:10px;">1</a><?php
-                                echo ' ... ';
-
-                                $start_point = $result->pages - 5;
-
-                                for ($i = $start_point; $i <= $result->pages; $i++) {
-                                    ?><a
-                                    href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=<?= $i; ?>"
-                                    style="margin-right:10px;"><?php
-                                    echo $i;
-                                    ?></a><?php
-                                }
-
-
-                            } else {
-                                ?><a
-                                href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=1"
-                                style="margin-right:10px;">1</a><?php
-                                echo ' ... ';
-
-                                $start_point = $_REQUEST['p'] - 3;
-
-                                $m = 0;
-                                for ($i = $start_point; ; $i++) {
-                                    $m++;
-                                    if ($m > 7) {
-                                        break;
-                                    }
-                                    ?><a
-                                    href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=<?= $i; ?>"
-                                    style="margin-right:10px;"><?php
-                                    echo $i;
-                                    ?></a><?php
-                                }
-
-                                echo ' ... ';
-                                ?><a
-                                href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=<?= $result->pages; ?>"
-                                style="margin-right:10px;"><?= $result->pages; ?></a><?php
-                            }
-                        }
-                        ?>
-
-                        <?php if ($_REQUEST['p'] != $result->pages): ?>
-                            <a href="search-result.php?kw=<?= strip_tags($_REQUEST['kw']); ?>&lc=<?= strip_tags($_REQUEST['lc']); ?>&ct=<?= $_REQUEST['ct']; ?>&cp=<?= $_REQUEST['cp'] ?? ''; ?>&p=<?= $_REQUEST['p'] + 1; ?>"
-                               style="margin-right:10px;">Próxima</a>
-                        <?php endif; ?>
-
-                    </div>
-                </div>
-            <?php endif; ?>
-
-
+            </div>
         </div>
     </div>
-</div>
 
-<?php
-require_once('scripts_js.php');
-?>
+<?php require_once('scripts_js.php'); ?>
 
-<script>
-    function procurar_oportunidades() {
-        if (<?= isset($_SESSION['user']['id']) ? 'true' : 'false'; ?>) {
-            $('#busca_oportunidades').submit();
-        } else {
-            $('#modal_unauthorized').modal('show');
+    <script>
+        function procurar_oportunidades() {
+            if (<?= isset($_SESSION['user']['id']) ? 'true' : 'false' ?>) {
+                $('#busca_oportunidades').submit();
+            } else {
+                $('#modal_unauthorized').modal('show');
+            }
         }
-    }
-</script>
+    </script>
 
-<?php
-require_once('footer.php');
-?>
+<?php require_once('footer.php'); ?>
