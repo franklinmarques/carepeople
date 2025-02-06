@@ -1247,33 +1247,41 @@ $references = $statement->fetch();
                                                 </table>
                                             </div>
                                         </div>
-                                        <div class="col-12 col-md">
+                                        <!--<div class="col-12 col-md">
                                             <hr class="d-block d-md-none">
                                             <div class="alert alert-primary"><strong>Selecione das opções abaixo as
                                                     habilidades específicas para cuidadores, auxiliares de enfermagem e
                                                     enfermeiros</strong></div>
                                             <br>
-                                            <button type="button" class="btn btn-success"
-                                                    id="btn_save_professional_specialties"
-                                                    onclick="save_professional_specialties();">Salvar
-                                            </button>
+                                            <div class="row">
+                                                <div class="col">
+                                                    <h4>Experiências:</h4>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <button type="button" class="btn btn-success"
+                                                            id="btn_save_professional_specialties"
+                                                            onclick="save_professional_specialties();">Salvar
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <hr>
                                             <form id="form_professional_specialties" class="form" action="#"
                                                   method="post"
                                                   autocomplete="off">
-                                                <?php foreach ($professionalSpecialties as $professionalSpecialty): ?>
+                                                <?php /*foreach ($professionalSpecialties as $professionalSpecialty): */?>
                                                     <div class="form-check">
                                                         <input class="form-check-input" type="checkbox"
-                                                               name="specialty_id[<?= $professionalSpecialty['id'] ?>]"
-                                                               id="specialty_id_<?= $professionalSpecialty['id'] ?>"
-                                                               value="<?= $professionalSpecialty['id'] ?>"<?= $professionalSpecialty['checked'] ? ' checked' : '' ?>>
+                                                               name="specialty_id[<?php /*= $professionalSpecialty['id'] */?>]"
+                                                               id="specialty_id_<?php /*= $professionalSpecialty['id'] */?>"
+                                                               value="<?php /*= $professionalSpecialty['id'] */?>"<?php /*= $professionalSpecialty['checked'] ? ' checked' : '' */?>>
                                                         <label class="form-check-label"
-                                                               for="specialty_id_<?= $professionalSpecialty['id'] ?>">
-                                                            <?= $professionalSpecialty['description'] ?>
+                                                               for="specialty_id_<?php /*= $professionalSpecialty['id'] */?>">
+                                                            <?php /*= $professionalSpecialty['description'] */?>
                                                         </label>
                                                     </div>
-                                                <?php endforeach; ?>
+                                                <?php /*endforeach; */?>
                                             </form>
-                                        </div>
+                                        </div>-->
                                     </div>
                                     <div id="modal_professional_experience" class="modal fade" tabindex="-1"
                                          role="dialog">
@@ -3301,13 +3309,13 @@ $references = $statement->fetch();
                 },
                 success: function (json) {
                     if (json.status) {
-                        location.href = 'about.php?tab=<?= $tab_experience ?>';
+                        //location.href = 'about.php?tab=<?php //= $tab_experience ?>//';
                     } else if (json.user_id !== undefined) {
                         alert(json.user_id);
                     }
                 },
                 complete: function () {
-                    $('#btn_save_professional_preference').prop('disabled', false);
+                    $('#btn_save_professional_specialties').prop('disabled', false);
                 }
             });
         }

@@ -564,7 +564,7 @@ function deleteProfessionalExperience($pdo)
 function saveProfessionalSpecialties($pdo): false|string
 {
     $userId = $_SESSION['user']['id'] ?? null;
-    $specialtyIds = $_POST['specialtyIds'] ?? null;
+    $specialtyIds = $_POST['specialty_id'] ?? [];
     $response = [];
     if (strlen($userId) == 0) {
         $response['user_id'] = 'Profissional não encontrado.';
@@ -729,12 +729,42 @@ function getAvailableProfessional($pdo)
         die('Profissional não encontrado.');
     }
 
+    $statement = $pdo->prepare("SELECT contact_name AS name, phone, email, 
+                                       working_period AS period, description_of_activities_carried_out AS description,
+                                       contact_name_2 AS name_2, phone_2, email_2, 
+                                       working_period_2 AS period_2, description_of_activities_carried_out_2 AS description_2
+                                FROM tbl_professional_references
+                                WHERE user_id = ?");
+    $statement->execute($arrUserId);
+    $data['references'] = $statement->fetch(PDO::FETCH_ASSOC);
+
+
+    $statement = $pdo->prepare("SELECT b.name 
+                                FROM tbl_professional_services a
+                                INNER JOIN tbl_service b ON b.id = a.service_id
+                                WHERE a.user_id = ?");
+    $statement->execute($arrUserId);
+    $professionalActing = $statement->fetchAll(PDO::FETCH_ASSOC);
+    $data['acting'] = implode('<br>', array_column($professionalActing, 'name'));
+
+
+    /*$statement = $pdo->prepare("SELECT c.name, a.created_at
+                                FROM tbl_professional_services a
+                                LEFT JOIN tbl_user b ON b.id = a.user_id
+                                LEFT JOIN tbl_service c ON c.id = a.service_id
+                                WHERE a.user_id = ?");*/
+    $statement = $pdo->prepare("SELECT description
+                                FROM tbl_professional_services_provided
+                                WHERE user_id = ?");
+    $statement->execute($arrUserId);
+    $professionalSpecialties = $statement->fetchAll(PDO::FETCH_ASSOC);
+    $data['specialties'] = implode('<br>', array_column($professionalSpecialties, 'description'));
+
     $statement = $pdo->prepare("SELECT course 
                                 FROM tbl_professional_courses
                                 WHERE user_id = ?");
     $statement->execute($arrUserId);
     $professionalCourses = $statement->fetchAll(PDO::FETCH_ASSOC);
-
     $data['courses'] = implode('<br>', array_column($professionalCourses, 'course'));
 
     $statement = $pdo->prepare("SELECT description 
@@ -742,23 +772,14 @@ function getAvailableProfessional($pdo)
                                 WHERE user_id = ?");
     $statement->execute($arrUserId);
     $professionalExperiences = $statement->fetchAll(PDO::FETCH_ASSOC);
-
     $data['experiences'] = implode('<br>', array_column($professionalExperiences, 'description'));
 
-    $statement = $pdo->prepare("SELECT c.name, a.created_at 
-                                FROM tbl_professional_services a
-                                LEFT JOIN tbl_user b ON b.id = a.user_id
-                                LEFT JOIN tbl_service c ON c.id = a.service_id
-                                WHERE a.user_id = ?");
-    $statement->execute($arrUserId);
-    $data['services'] = $statement->fetchAll(PDO::FETCH_ASSOC);
 
     $statement = $pdo->prepare("SELECT description 
                                 FROM tbl_professional_preferences
                                 WHERE user_id = ?");
     $statement->execute($arrUserId);
     $professionalPreferences = $statement->fetchAll(PDO::FETCH_ASSOC);
-
     $data['preferences'] = implode('<br>', array_column($professionalPreferences, 'description'));
 
     $statement = $pdo->prepare("SELECT description 
@@ -766,7 +787,6 @@ function getAvailableProfessional($pdo)
                                 WHERE user_id = ?");
     $statement->execute($arrUserId);
     $professionalRestrictions = $statement->fetchAll(PDO::FETCH_ASSOC);
-
     $data['restrictions'] = implode('<br>', array_column($professionalRestrictions, 'description'));
 
     return json_encode($data);
