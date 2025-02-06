@@ -727,7 +727,9 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                          ; */
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                            ; */
         font-size: 1.3rem;
     }
 
@@ -757,7 +759,9 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                          ; */
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                            ; */
         font-size: 1.2rem;
     }
 
@@ -2026,10 +2030,16 @@ foreach ($submenuPrivacy as $k => $submenu) {
             </div>
             <div class="modal-body">
                 <div class="text-center">
-                    <video width="100%" height="240" controls>
+                    <img src="assets/uploads/no-photo.jpg" alt="">
+                    <br>
+                    <button class="btn btn-primary rounded-circle mt-2" id="btnAudioBoasVindas2"
+                            onclick="executarAudioBoasVindas();">
+                        <i class="fa fa-volume-up text-white"></i>
+                    </button>
+                    <!--<video width="100%" height="240" controls>
                         <source src="./assets/uploads/home.mp4" type="video/mp4">
                         Your browser does not support the video tag.
-                    </video>
+                    </video>-->
                 </div>
                 <br>
                 <p style="font-size: 18px;">Aqui você encontra:</p>
@@ -2251,10 +2261,10 @@ require_once('scripts_js.php');
         if (background_music !== null) {
             if (!background_music.paused) {
                 background_music.pause();
-                $('#btnAudioBoasVindas i').removeClass('fa-volume-off').addClass('fa-volume-up');
+                $('#btnAudioBoasVindas i, #btnAudioBoasVindas2 i').removeClass('fa-volume-off').addClass('fa-volume-up');
             } else {
                 background_music.play();
-                $('#btnAudioBoasVindas i').removeClass('fa-volume-up').addClass('fa-volume-off');
+                $('#btnAudioBoasVindas i, #btnAudioBoasVindas2 i').removeClass('fa-volume-up').addClass('fa-volume-off');
             }
         }
     }

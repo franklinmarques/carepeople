@@ -1238,37 +1238,65 @@ $advertisers = $q->fetchAll();
                                         </div>
                                     </div>
                                     <div class="tab-pane fade" id="nav_references" role="tabpanel"
-                                         aria-labelledby="nav_references_tab">Referências
+                                         aria-labelledby="nav_references_tab">
+                                        <div class="card border-0 mb-3">
+                                            <div class="card-body">
+                                                <div class="card-text mb-1" style="word-break: break-all;">Nome para
+                                                    contato:
+                                                    <span id="references_name" class="profile_input"></span>
+                                                </div>
+                                                <div class="card-text mb-1" style="word-break: break-all;">
+                                                    Telefone/WhatsApp:
+                                                    <span id="references_phone" class="profile_input"></span>
+                                                </div>
+                                                <div class="card-text mb-1" style="word-break: break-all;">E-mail:
+                                                    <span id="references_email" class="profile_input"></span>
+                                                </div>
+                                                <div class="card-text mb-1" style="word-break: break-all;">Período de
+                                                    trabalho:
+                                                    <span id="references_period" class="profile_input"></span>
+                                                </div>
+                                                <div class="card-text mb-1" style="word-break: break-all;">Atividades
+                                                    realizadas:
+                                                    <span id="references_description" class="profile_input"></span>
+                                                </div>
+                                                <hr>
+                                                <div class="card-text mb-1" style="word-break: break-all;">Nome para
+                                                    contato:
+                                                    <span id="references_name_2" class="profile_input"></span>
+                                                </div>
+                                                <div class="card-text mb-1" style="word-break: break-all;">
+                                                    Telefone/WhatsApp:
+                                                    <span id="references_phone_2" class="profile_input"></span>
+                                                </div>
+                                                <div class="card-text mb-1" style="word-break: break-all;">E-mail:
+                                                    <span id="references_email_2" class="profile_input"></span>
+                                                </div>
+                                                <div class="card-text mb-1" style="word-break: break-all;">Período de
+                                                    trabalho:
+                                                    <span id="references_period_2
+" class="profile_input"></span>
+                                                </div>
+                                                <div class="card-text mb-1" style="word-break: break-all;">Atividades
+                                                    realizadas:
+                                                    <span id="references_description_2" class="profile_input"></span>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="tab-pane fade" id="nav_acting" role="tabpanel"
                                          aria-labelledby="nav_acting_tab">
-                                        Atuação
+                                        <div class="card border-0 mb-3">
+                                            <div class="card-body">
+                                                <p class="card-text profile_input" id="profile_acting"></p>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="tab-pane fade" id="nav_specialties" role="tabpanel"
                                          aria-labelledby="nav_specialties_tab">
                                         <div class="card border-0 mb-3">
                                             <div class="card-body">
-                                                <div class="list-group list-group-flush profile_input"
-                                                     id="profile_services">
-                                                    <div class="list-group-item">
-                                                        <div class="d-flex w-100 justify-content-between"
-                                                             style="word-break: break-all;">
-                                                            <h6>Serviço 1</h6>
-                                                        </div>
-                                                    </div>
-                                                    <div class="list-group-item">
-                                                        <div class="d-flex w-100 justify-content-between"
-                                                             style="word-break: break-all;">
-                                                            <h6>Serviço 2</h6>
-                                                        </div>
-                                                    </div>
-                                                    <div class="list-group-item">
-                                                        <div class="d-flex w-100 justify-content-between"
-                                                             style="word-break: break-all;">
-                                                            <h6>Serviço 3</h6>
-                                                        </div>
-                                                    </div>
-                                                </div>
+                                                <p class="card-text profile_input" id="profile_specialties"></p>
                                             </div>
                                         </div>
                                     </div>
@@ -1277,8 +1305,7 @@ $advertisers = $q->fetchAll();
                                         <div class="card border-0 mb-3">
                                             <div class="card-body">
                                                 <p class="card-text profile_input" id="profile_courses">Nossos entes
-                                                    idosos
-                                                    merecem toda nossa atenção, carinho, cuidado e atenção.</p>
+                                                    idosos merecem toda nossa atenção, carinho, cuidado e atenção.</p>
                                             </div>
                                         </div>
                                     </div>
@@ -1295,14 +1322,7 @@ $advertisers = $q->fetchAll();
                                          aria-labelledby="nav_preferences_tab">
                                         <div class="card border-0 mb-3">
                                             <div class="card-body">
-                                                <div class="row form-group">
-                                                    <div class="col-12"> Homem</div>
-                                                    <div class="col-12"><i class="fa fa-check text-success"></i> Mulher
-                                                    </div>
-                                                    <div class="col-12"><i class="fa fa-check text-success"></i> Adulto
-                                                    </div>
-                                                    <div class="col-12"> Criança</div>
-                                                </div>
+                                                <p class="card-text profile_input" id="profile_preferences"></p>
                                             </div>
                                         </div>
                                     </div>
@@ -1396,6 +1416,45 @@ $advertisers = $q->fetchAll();
                                         <div class="card h-100 rounded mb-3">
                                             <div class="card-body">
                                                 <h5 class="card-title">Referências</h5>
+                                                <div class="card-text mb-1" style="word-break: break-all;">Nome para
+                                                    contato:
+                                                    <span id="references_name_sm" class="profile_input"></span>
+                                                </div>
+                                                <div class="card-text mb-1" style="word-break: break-all;">
+                                                    Telefone/WhatsApp:
+                                                    <span id="references_phone_sm" class="profile_input"></span>
+                                                </div>
+                                                <div class="card-text mb-1" style="word-break: break-all;">E-mail:
+                                                    <span id="references_email_sm" class="profile_input"></span>
+                                                </div>
+                                                <div class="card-text mb-1" style="word-break: break-all;">Período de
+                                                    trabalho:
+                                                    <span id="references_period_sm" class="profile_input"></span>
+                                                </div>
+                                                <div class="card-text mb-1" style="word-break: break-all;">Atividades
+                                                    realizadas:
+                                                    <span id="references_description_sm" class="profile_input"></span>
+                                                </div>
+                                                <hr>
+                                                <div class="card-text mb-1" style="word-break: break-all;">Nome para
+                                                    contato:
+                                                    <span id="references_name_2_sm" class="profile_input"></span>
+                                                </div>
+                                                <div class="card-text mb-1" style="word-break: break-all;">
+                                                    Telefone/WhatsApp:
+                                                    <span id="references_phone_2_sm" class="profile_input"></span>
+                                                </div>
+                                                <div class="card-text mb-1" style="word-break: break-all;">E-mail:
+                                                    <span id="references_email_2_sm" class="profile_input"></span>
+                                                </div>
+                                                <div class="card-text mb-1" style="word-break: break-all;">Período de
+                                                    trabalho:
+                                                    <span id="references_period_2_sm" class="profile_input"></span>
+                                                </div>
+                                                <div class="card-text mb-1" style="word-break: break-all;">Atividades
+                                                    realizadas:
+                                                    <span id="references_description_2_sm" class="profile_input"></span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -1410,27 +1469,7 @@ $advertisers = $q->fetchAll();
                                         <div class="card h-100 rounded mb-3">
                                             <div class="card-body">
                                                 <h5 class="card-title">Especialidades</h5>
-                                                <div class="list-group list-group-flush profile_input"
-                                                     id="profile_services_2">
-                                                    <div class="list-group-item">
-                                                        <div class="d-flex w-100 justify-content-between"
-                                                             style="word-break: break-all;">
-                                                            <h6>Serviço 1</h6>
-                                                        </div>
-                                                    </div>
-                                                    <div class="list-group-item">
-                                                        <div class="d-flex w-100 justify-content-between"
-                                                             style="word-break: break-all;">
-                                                            <h6>Serviço 2</h6>
-                                                        </div>
-                                                    </div>
-                                                    <div class="list-group-item">
-                                                        <div class="d-flex w-100 justify-content-between"
-                                                             style="word-break: break-all;">
-                                                            <h6>Serviço 3</h6>
-                                                        </div>
-                                                    </div>
-                                                </div>
+                                                <p class="card-text profile_input" id="profile_specialties_2"></p>
                                             </div>
                                         </div>
                                     </div>
@@ -1457,14 +1496,7 @@ $advertisers = $q->fetchAll();
                                         <div class="card h-100 rounded mb-3">
                                             <div class="card-body">
                                                 <h5 class="card-title">Preferências</h5>
-                                                <div class="row form-group">
-                                                    <div class="col-12"> Homem</div>
-                                                    <div class="col-12"><i class="fa fa-check text-success"></i> Mulher
-                                                    </div>
-                                                    <div class="col-12"><i class="fa fa-check text-success"></i> Adulto
-                                                    </div>
-                                                    <div class="col-12"> Criança</div>
-                                                </div>
+                                                <p class="card-text profile_input" id="profile_preferences_2"></p>
                                             </div>
                                         </div>
                                     </div>
@@ -1655,6 +1687,39 @@ $advertisers = $q->fetchAll();
                             '</div>');
                     }
 
+                    if (json.references) {
+                        $('#references_name, #references_name_sm').html(json.references.name);
+                        $('#references_phone, #references_phone_sm').html(json.references.phone);
+                        $('#references_email, #references_email_sm').html(json.references.email);
+                        $('#reeferences_period, #reeferences_period_sm').html(json.references.period);
+                        $('#reeferences_description, #reeferences_description_sm').html(json.references.description);
+                        $('#references_name_2, #references_name_2_sm').html(json.references.name_2);
+                        $('#references_phone_2, #references_phone_2_sm').html(json.references.phone_2);
+                        $('#references_email_2, #references_email_2_sm').html(json.references.email_2);
+                        $('#reeferences_period_2, #reeferences_period_2_sm').html(json.references.period_2);
+                        $('#reeferences_description_2, #reeferences_description_2_sm').html(json.references.description_2);
+                    }
+
+                    if (json.acting) {
+                        $('#profile_acting, #profile_acting_2').html(json.acting);
+                    } else {
+                        $('#profile_acting, #profile_acting_2').html('<span class="text-muted">Não há atuações</span>');
+                    }
+
+                    if (json.specialties) {
+                        $('#profile_specialties, #profile_specialties_2').html(json.specialties);
+                    } else {
+                        $('#profile_specialties, #profile_specialties_2').html('<span class="text-muted">Não há especialidades</span>');
+                    }
+
+                    // $.each(json.specialties, function (i, v) {
+                    //     $('#profile_services, #profile_services_2').append('<div class="list-group-item py-0">' +
+                    //         '<div class="d-flex w-100 justify-content-between" style="word-break: break-all;">' +
+                    //         v.name +
+                    //         '</div>' +
+                    //         '</div>');
+                    // });
+
                     if (json.courses) {
                         $('#profile_courses, #profile_courses_2').html(json.courses);
                     } else {
@@ -1667,19 +1732,12 @@ $advertisers = $q->fetchAll();
                         $('#profile_experiences, #profile_experiences_2').html('<span class="text-muted">Não há experiências/vivências</span>');
                     }
 
-                    if (json.restrictions) {
-                        $('#profile_assessments').html(json.assessments);
+                    if (json.preferences) {
+                        $('#profile_preferences, #profile_preferences_2').html(json.preferences);
                     } else {
-                        $('#profile_assessments').html('<span class="text-muted">Não há avaliações</span>');
+                        $('#profile_preferences, #profile_preferences_2').html('<span class="text-muted">Não há preferências</span>');
                     }
 
-                    $.each(json.services, function (i, v) {
-                        $('#profile_services, #profile_services_2').append('<div class="list-group-item py-0">' +
-                            '<div class="d-flex w-100 justify-content-between" style="word-break: break-all;">' +
-                            v.name +
-                            '</div>' +
-                            '</div>');
-                    });
 
                     $('#profile_phone, #profile_phone_2').html(json.phone);
                     $('#profile_email, #profile_email_2').html(json.email);
