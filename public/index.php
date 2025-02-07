@@ -740,7 +740,11 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                       ; */
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                           ; */
         font-size: 1.3rem;
     }
 
@@ -783,7 +787,11 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                       ; */
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                           ; */
         font-size: 1.2rem;
     }
 
@@ -2074,20 +2082,16 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 <img src="assets/uploads/quemsomos.jpg" alt="">
             </div>
             <div class="modal-footer">
-                <div class="row">
-                    <div class="col">
-                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                                data-toggle="modal" data-target="#modal_register">Crie uma conta gratuita
-                        </button>
-                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                                data-toggle="modal" data-target="#modal_login">Faça login
-                        </button>
-                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                                data-toggle="modal" data-target="#modal_register">Selecione o que deseja (contratar,
-                            comprar, divulgar)
-                        </button>
-                    </div>
-                </div>
+                <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                        data-toggle="modal" data-target="#modal_register">Crie uma conta gratuita
+                </button>
+                <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                        data-toggle="modal" data-target="#modal_login">Faça login
+                </button>
+                <button type="button" class="btn btn-primary btn-block" data-dismiss="modal"
+                        data-toggle="modal" data-target="#modal_register">Selecione o que deseja (contratar,
+                    comprar, divulgar)
+                </button>
             </div>
         </div>
     </div>
@@ -2118,20 +2122,16 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 <img src="assets/uploads/quemsomos.jpg" alt="">
             </div>
             <div class="modal-footer">
-                <div class="row">
-                    <div class="col">
-                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                                data-toggle="modal" data-target="#modal_register">Crie uma conta gratuita
-                        </button>
-                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                                data-toggle="modal" data-target="#modal_login">Faça login
-                        </button>
-                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                                data-toggle="modal" data-target="#modal_register">Selecione o que deseja (contratar,
-                            comprar, divulgar)
-                        </button>
-                    </div>
-                </div>
+                <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                        data-toggle="modal" data-target="#modal_register">Crie uma conta gratuita
+                </button>
+                <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                        data-toggle="modal" data-target="#modal_login">Faça login
+                </button>
+                <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                        data-toggle="modal" data-target="#modal_register">Selecione o que deseja (contratar,
+                    comprar, divulgar)
+                </button>
             </div>
         </div>
     </div>
@@ -2162,20 +2162,16 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 <img src="assets/uploads/quemsomos.jpg" alt="">
             </div>
             <div class="modal-footer">
-                <div class="row">
-                    <div class="col">
-                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                                data-toggle="modal" data-target="#modal_register">Crie uma conta gratuita
-                        </button>
-                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                                data-toggle="modal" data-target="#modal_login">Faça login
-                        </button>
-                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                                data-toggle="modal" data-target="#modal_register">Selecione o que deseja (contratar,
-                            comprar, divulgar)
-                        </button>
-                    </div>
-                </div>
+                <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                        data-toggle="modal" data-target="#modal_register">Crie uma conta gratuita
+                </button>
+                <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                        data-toggle="modal" data-target="#modal_login">Faça login
+                </button>
+                <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                        data-toggle="modal" data-target="#modal_register">Selecione o que deseja (contratar,
+                    comprar, divulgar)
+                </button>
             </div>
         </div>
     </div>

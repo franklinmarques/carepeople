@@ -1093,7 +1093,7 @@ function savePersonalData($pdo): false|string
 
 function saveReferences($pdo): false|string
 {
-    $id = $POST['id'] ?? null;
+    $id = $_POST['id'] ?? null;
     $userId = $_SESSION['user']['id'] ?? null;
     $name = $_POST['contact_name'] ?? null;
     $name2 = $_POST['contact_name_2'] ?? null;
@@ -1130,7 +1130,6 @@ function saveReferences($pdo): false|string
                                         description_of_activities_carried_out_2=?, 
                                         updated_at=NOW() 
                                     WHERE id=?");
-        $statement1->execute($data);
     } else {
         $statement1 = $pdo->prepare("INSERT INTO tbl_professional_references 
                                         (user_id, contact_name, contact_name_2, 
@@ -1139,8 +1138,9 @@ function saveReferences($pdo): false|string
                                         description_of_activities_carried_out,
                                         description_of_activities_carried_out_2, 
                                         created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,NOW(),NOW())");
-        $statement1->execute($data);
     }
+    $statement1->execute($data);
+
     return json_encode(['status' => true]);
 }
 

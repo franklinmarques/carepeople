@@ -1347,8 +1347,8 @@ $advertisers = $q->fetchAll();
                     <div class="d-block d-md-none">
                         <div class="row">
                             <div class="col">
-                                <div class="row row-cols-1 row-cols-md-4 g-4 mb-3">
-                                    <div class="col-12 col-md-2">
+                                <div class="row row-cols-1">
+                                    <div class="col-12 mt-3">
                                         <div class="card h-100 mb-3 bg-transparent border-0 align-items-center">
                                             <img src="assets/uploads/no-photo.jpg"
                                                  class="card-img rounded-circle border img-fluid"
@@ -1356,7 +1356,7 @@ $advertisers = $q->fetchAll();
                                                  style="width: 10rem; height: 10rem; object-fit: cover; border-color: #17435E !important;">
                                         </div>
                                     </div>
-                                    <div class="col-12 col-md-3 mb-3 d-md-none">
+                                    <div class="col-12 mb-3">
                                         <div class="card h-100 rounded mb-3">
                                             <div class="card-body">
                                                 <h5 class="card-title">Dados pessoais</h5>
@@ -1397,7 +1397,7 @@ $advertisers = $q->fetchAll();
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-12 col-md-3 mb-3 d-md-none">
+                                    <div class="col-12 mb-3">
                                         <div class="card h-100 rounded mb-3">
                                             <div class="card-body">
                                                 <h5 class="card-title">Contato</h5>
@@ -1412,7 +1412,7 @@ $advertisers = $q->fetchAll();
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-12 col-md-3 mb-3">
+                                    <div class="col-12 mb-3">
                                         <div class="card h-100 rounded mb-3">
                                             <div class="card-body">
                                                 <h5 class="card-title">Referências</h5>
@@ -1458,14 +1458,15 @@ $advertisers = $q->fetchAll();
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-12 col-md-3 mb-3">
+                                    <div class="col-12 mb-3">
                                         <div class="card h-100 rounded mb-3">
                                             <div class="card-body">
                                                 <h5 class="card-title">Atuação</h5>
+                                                <p class="card-text profile_input" id="profile_acting_2"></p>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-12 col-md-4">
+                                    <div class="col-12 mb-3">
                                         <div class="card h-100 rounded mb-3">
                                             <div class="card-body">
                                                 <h5 class="card-title">Especialidades</h5>
@@ -1473,8 +1474,8 @@ $advertisers = $q->fetchAll();
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-12">
-                                        <div class="card rounded mb-3">
+                                    <div class="col-12 mb-3">
+                                        <div class="card h-100 rounded mb-3">
                                             <div class="card-body">
                                                 <h5 class="card-title">Formação</h5>
                                                 <p class="card-text profile_input" id="profile_courses_2">Nossos entes
@@ -1482,17 +1483,17 @@ $advertisers = $q->fetchAll();
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-12">
-                                        <div class="card rounded mb-3">
+                                    <div class="col-12 mb-3">
+                                        <div class="card h-100 rounded mb-3">
                                             <div class="card-body">
                                                 <h5 class="card-title">Experiências</h5>
                                                 <p class="card-text profile_input" id="profile_experiences_2">Nossos
-                                                    entes
-                                                    idosos merecem toda nossa atenção, carinho, cuidado e atenção.</p>
+                                                    entes idosos merecem toda nossa atenção, carinho, cuidado e
+                                                    atenção.</p>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-12 col-md-3 mb-3">
+                                    <div class="col-12 mb-3">
                                         <div class="card h-100 rounded mb-3">
                                             <div class="card-body">
                                                 <h5 class="card-title">Preferências</h5>
