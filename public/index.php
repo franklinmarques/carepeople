@@ -729,7 +729,18 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                            ; */
+
+
+
+
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                       ; */
         font-size: 1.3rem;
     }
 
@@ -761,7 +772,18 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                            ; */
+
+
+
+
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                       ; */
         font-size: 1.2rem;
     }
 
@@ -1168,7 +1190,7 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
                 <div class="top-header-right">
                     <a href="javascript:void(0);" role="button" class="px-2"
                        onclick="exibirModalAfiliados();">Afiliados</a>
-                    <a href="javascript:void(0);" role="button" class="px-2" id="btnAudioBoasVindas"
+                    <a href="javascript:void(0);" role="button" class="px-2 btnAudioBoasVindas"
                        onclick="executarAudioBoasVindas();">
                         <i class="fa fa-volume-up text-white"></i>
                     </a>
@@ -2022,70 +2044,47 @@ foreach ($submenuPrivacy as $k => $submenu) {
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title">
-                    <span class="text-primary uppercase">CarePeople - Bem vindos</span>
+                    <span class="text-primary uppercase">Bem vindos</span>
                 </h4>
+                <button class="btn btn-primary rounded-circle ml-3 btnAudioBoasVindas"
+                        onclick="executarAudioBoasVindas();">
+                    <i class="fa fa-volume-up text-white"></i>
+                </button>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
-                <div class="text-center">
-                    <img src="assets/uploads/no-photo.jpg" alt="">
-                    <br>
-                    <button class="btn btn-primary rounded-circle mt-2" id="btnAudioBoasVindas2"
-                            onclick="executarAudioBoasVindas();">
-                        <i class="fa fa-volume-up text-white"></i>
-                    </button>
-                    <!--<video width="100%" height="240" controls>
-                        <source src="./assets/uploads/home.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>-->
-                </div>
-                <br>
-                <p style="font-size: 18px;">Aqui você encontra:</p>
-                <ul>
-                    <li>
-                        Profissionais das áreas da saúde e cuidados pessoais;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Produtos de saúde;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Cadastra plantões e encontra vagas de plantões;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Cadastra vagas e encontra vagas de emprego;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Encontra dicas de especialistas em saúde;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Encontra cursos gratuitos;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        E muito mais.
-                    </li>
-                </ul>
-                <br>
-                <p style="font-size: 18px;">Para acessar os serviços, basta se cadastrar e entrar.</p>
+                <!--                <div class="text-center">-->
+                <!--                    <img src="assets/uploads/Imagem_Modais_Home.jpg" alt="">-->
+                <!--                    <br>-->
+
+                <!--<video width="100%" height="240" controls>
+                    <source src="./assets/uploads/home.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>-->
+                <!--                </div>-->
+                <!--                <br>-->
+                <h4 class="text-primary font-weight-bold text-center">O que é CarePeople?</h4>
+                <p>CarePeople é uma central de profissionais e empresas da área de cuidados pessoais e saúde!</p>
+                <h4 class="text-primary font-weight-bold text-center">O que fazemos?</h4>
+                <p>Agrupamos em um só local e aproximamos quem quer contratar de quem quer ser contratado, quem quer
+                    vender de quem quer comprar, de uma forma simples e rápida.</p>
+                <hr class="m-1" style="border: 1px solid <?= '#' . $color_front_end ?>;">
+                <img src="assets/uploads/quemsomos.jpg" alt="">
             </div>
             <div class="modal-footer">
                 <div class="row">
                     <div class="col">
                         <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                                data-toggle="modal" data-target="#modal_register">Cadastre-se gratuitamente
+                                data-toggle="modal" data-target="#modal_register">Crie uma conta gratuita
+                        </button>
+                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                                data-toggle="modal" data-target="#modal_login">Faça login
+                        </button>
+                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                                data-toggle="modal" data-target="#modal_register">Selecione o que deseja (contratar,
+                            comprar, divulgar)
                         </button>
                     </div>
                 </div>
@@ -2099,64 +2098,37 @@ foreach ($submenuPrivacy as $k => $submenu) {
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title">
-                    <span class="text-primary uppercase">Divulgar produtos e serviços</span>
+                    <span class="text-primary uppercase">Divulgue produtos e serviços</span>
                 </h4>
+                <button class="btn btn-primary rounded-circle ml-3 btnAudioBoasVindas"
+                        onclick="executarAudioBoasVindas();">
+                    <i class="fa fa-volume-up text-white"></i>
+                </button>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
-                <div class="text-center">
-                    <video width="100%" height="240" controls>
-                        <source src="./assets/uploads/home.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-                <br>
-                <p style="font-size: 18px;">Aqui você encontra:</p>
-                <ul>
-                    <li>
-                        Profissionais das áreas da saúde e cuidados pessoais;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Produtos de saúde;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Cadastra plantões e encontra vagas de plantões;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Cadastra vagas e encontra vagas de emprego;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Encontra dicas de especialistas em saúde;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Encontra cursos gratuitos;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        E muito mais.
-                    </li>
-                </ul>
-                <br>
-                <p style="font-size: 18px;">Para acessar os serviços, basta se cadastrar e entrar.</p>
+                <h4 class="text-primary font-weight-bold text-center">O que é CarePeople?</h4>
+                <p>CarePeople é uma central de profissionais e empresas da área de cuidados pessoais e saúde!</p>
+                <h4 class="text-primary font-weight-bold text-center">O que fazemos?</h4>
+                <p>Agrupamos em um só local e aproximamos quem quer contratar de quem quer ser contratado, quem quer
+                    vender de quem quer comprar, de uma forma simples e rápida.</p>
+                <hr class="m-1" style="border: 1px solid <?= '#' . $color_front_end ?>;">
+                <img src="assets/uploads/quemsomos.jpg" alt="">
             </div>
             <div class="modal-footer">
                 <div class="row">
                     <div class="col">
                         <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                                data-toggle="modal" data-target="#modal_register">Cadastre-se gratuitamente
+                                data-toggle="modal" data-target="#modal_register">Crie uma conta gratuita
+                        </button>
+                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                                data-toggle="modal" data-target="#modal_login">Faça login
+                        </button>
+                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                                data-toggle="modal" data-target="#modal_register">Selecione o que deseja (contratar,
+                            comprar, divulgar)
                         </button>
                     </div>
                 </div>
@@ -2172,62 +2144,35 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 <h4 class="modal-title">
                     <span class="text-primary uppercase">Torne-se um afiliado</span>
                 </h4>
+                <button class="btn btn-primary rounded-circle ml-3 btnAudioBoasVindas"
+                        onclick="executarAudioBoasVindas();">
+                    <i class="fa fa-volume-up text-white"></i>
+                </button>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
-                <div class="text-center">
-                    <video width="100%" height="240" controls>
-                        <source src="./assets/uploads/home.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-                <br>
-                <p style="font-size: 18px;">Aqui você encontra:</p>
-                <ul>
-                    <li>
-                        Profissionais das áreas da saúde e cuidados pessoais;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Produtos de saúde;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Cadastra plantões e encontra vagas de plantões;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Cadastra vagas e encontra vagas de emprego;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Encontra dicas de especialistas em saúde;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        Encontra cursos gratuitos;
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        E muito mais.
-                    </li>
-                </ul>
-                <br>
-                <p style="font-size: 18px;">Para acessar os serviços, basta se cadastrar e entrar.</p>
+                <h4 class="text-primary font-weight-bold text-center">O que é CarePeople?</h4>
+                <p>CarePeople é uma central de profissionais e empresas da área de cuidados pessoais e saúde!</p>
+                <h4 class="text-primary font-weight-bold text-center">O que fazemos?</h4>
+                <p>Agrupamos em um só local e aproximamos quem quer contratar de quem quer ser contratado, quem quer
+                    vender de quem quer comprar, de uma forma simples e rápida.</p>
+                <hr class="m-1" style="border: 1px solid <?= '#' . $color_front_end ?>;">
+                <img src="assets/uploads/quemsomos.jpg" alt="">
             </div>
             <div class="modal-footer">
                 <div class="row">
                     <div class="col">
                         <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                                data-toggle="modal" data-target="#modal_register">Cadastre-se gratuitamente
+                                data-toggle="modal" data-target="#modal_register">Crie uma conta gratuita
+                        </button>
+                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                                data-toggle="modal" data-target="#modal_login">Faça login
+                        </button>
+                        <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
+                                data-toggle="modal" data-target="#modal_register">Selecione o que deseja (contratar,
+                            comprar, divulgar)
                         </button>
                     </div>
                 </div>
@@ -2261,10 +2206,10 @@ require_once('scripts_js.php');
         if (background_music !== null) {
             if (!background_music.paused) {
                 background_music.pause();
-                $('#btnAudioBoasVindas i, #btnAudioBoasVindas2 i').removeClass('fa-volume-off').addClass('fa-volume-up');
+                $('.btnAudioBoasVindas i').removeClass('fa-volume-off').addClass('fa-volume-up');
             } else {
                 background_music.play();
-                $('#btnAudioBoasVindas i, #btnAudioBoasVindas2 i').removeClass('fa-volume-up').addClass('fa-volume-off');
+                $('.btnAudioBoasVindas i').removeClass('fa-volume-up').addClass('fa-volume-off');
             }
         }
     }
