@@ -1692,13 +1692,13 @@ $advertisers = $q->fetchAll();
                         $('#references_name, #references_name_sm').html(json.references.name);
                         $('#references_phone, #references_phone_sm').html(json.references.phone);
                         $('#references_email, #references_email_sm').html(json.references.email);
-                        $('#reeferences_period, #reeferences_period_sm').html(json.references.period);
-                        $('#reeferences_description, #reeferences_description_sm').html(json.references.description);
+                        $('#references_period, #references_period_sm').html(json.references.period);
+                        $('#references_description, #references_description_sm').html(json.references.description);
                         $('#references_name_2, #references_name_2_sm').html(json.references.name_2);
                         $('#references_phone_2, #references_phone_2_sm').html(json.references.phone_2);
                         $('#references_email_2, #references_email_2_sm').html(json.references.email_2);
-                        $('#reeferences_period_2, #reeferences_period_2_sm').html(json.references.period_2);
-                        $('#reeferences_description_2, #reeferences_description_2_sm').html(json.references.description_2);
+                        $('#references_period_2, #references_period_2_sm').html(json.references.period_2);
+                        $('#references_description_2, #references_description_2_sm').html(json.references.description_2);
                     }
 
                     if (json.acting) {
