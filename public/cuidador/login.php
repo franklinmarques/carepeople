@@ -1,2 +1,78 @@
 <?php
-echo 'login';
+
+include('header.php');
+
+/**
+ * @var CSRF_Protect $csrf
+ * @var string $color_front_end
+ */
+?>
+
+    <div class="flex justify-content-center align-items-center w-100 vh-100 pt-5">
+        <div class="card text-center rounded m-auto" style="width: 20rem;">
+            <div class="card-header p-2">
+                <h4 class="color-theme">Agenda do cuidador</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Entrar no portal</h5>
+                <form id="form_login">
+                    <?php $csrf->echoInputField(); ?>
+                    <input type="hidden" name="redirect"/>
+                    <div class="mb-1">
+                        <label for="email" class="form-label"></label>
+                        <input type="email" name="email" class="form-control" id="email" placeholder="E-mail">
+                        <span class="help-block text-danger"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label for="password" class="form-label"></label>
+                        <input type="password" name="password" class="form-control" id="password" placeholder="Senha"
+                               autocomplete="new-password">
+                        <span class="help-block text-danger"></span>
+                    </div>
+                    <div class="my-3">
+                        <div class="form-check">
+                            <input name="remember_me" class="form-check-input" type="checkbox" value=""
+                                   id="remember_me">
+                            <label class="form-check-label" for="remember_me">
+                                Manter-me conectado
+                            </label>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-primary" onclick="signIn();">Entrar</a>
+                </form>
+            </div>
+            <div class="card-footer text-body-secondary">
+                <a href="<?= APP_CUIDADOR_URL ?>esqueci-minha-senha.php" class="card-link"><u>Esqueci minha
+                        senha</u></a>
+            </div>
+        </div>
+    </div>
+
+<?php include('scripts_js.php'); ?>
+
+    <script>
+
+        function signIn() {
+            $.ajax({
+                url: '<?= BASE_URL . 'User.php/login' ?>',
+                data: $('#form_login').serialize(),
+                beforeSend: function () {
+                    $('#form_login .form-group').removeClass('has-error');
+                    $('#form_login span.help-block').text('');
+                },
+                success: function (json) {
+                    if (json.status) {
+                        window.location.href = '<?= APP_CUIDADOR_URL ?>index.php';
+                    } else {
+                        $.each(json, function (key, value) {
+                            $('#form_login [name="' + key + '"]').parent('.form-group').addClass('has-error');
+                            $('#form_login [name="' + key + '"] ~ span.help-block').text(value);
+                        });
+                    }
+                }
+            });
+        }
+
+    </script>
+
+<?php include('footer.php'); ?>
