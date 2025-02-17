@@ -15,10 +15,10 @@ $patients = [];
 foreach ($result as $row) {
     $patients[] = [
         $row['name'],
-        $row['phone'],
         $row['service_date'],
-        '<a href="' . APP_CUIDADOR_URL . 'cadastro-de-acompanhado?id=' . $row['id'] . '" class="btn btn-primary btn-sm" title="Editar cadastro">Cadastro</a>
-         <button class="btn btn-primary btn-sm" title="Atendimento">Atendimento</button>'
+        '<a href="' . APP_CUIDADOR_URL . 'cadastro-de-acompanhado?id=' . $row['id'] . '" class="btn btn-primary btn-sm" title="Editar cadastro"><i class="fa fa-pencil"></i></a>
+         <button class="btn btn-success btn-sm" title="Atendimento">Atender</button>
+         <button onclick="delete_patient(' . $row['id'] . ', \'' . $row['name'] . '\');" class="btn btn-danger btn-sm" title="Excluir cadastro"><i class="fa fa-trash"></i></button>'
     ];
 }
 ?>
@@ -40,7 +40,6 @@ foreach ($result as $row) {
                 <thead>
                 <tr class="bg-theme">
                     <th scope="col" nowrap>Nome do acompanhado</th>
-                    <th scope="col" class="d-none d-md-table-cell">Telefone</th>
                     <th scope="col" class="d-none d-md-table-cell" nowrap>Datas de atendimento</th>
                     <th scope="col">Ações</th>
                 </tr>
@@ -64,17 +63,13 @@ foreach ($result as $row) {
             data: <?= json_encode($patients) ?>,
             columnDefs: [
                 {
+                    width: '60%',
+                    targets: 0
+                },
+                {
                     width: '40%',
-                    targets: [0, 2]
-                },
-                {
-                    visible: false,
-                    width: '20%',
+                    className: 'text-center d-none d-md-table-cell',
                     targets: 1
-                },
-                {
-                    className: 'text-center',
-                    targets: 2
                 },
                 {
                     width: 'auto',
@@ -84,6 +79,24 @@ foreach ($result as $row) {
                 }
             ]
         });
+
+        function delete_patient(id, label) {
+            if (confirm('Deseja realmente excluir o paciente "' + label + '"?')) {
+                $.ajax({
+                    url: '<?= APP_CUIDADOR_URL . 'Patient.php/deletePatient' ?>',
+                    type: 'POST',
+                    data: {id: id},
+                    success: function (json) {
+                        if (json.status) {
+                            location.reload();
+                        }
+                    },
+                    error: () => {
+                        alert('Não foi possível excluir o paciente "' + label + '"');
+                    }
+                });
+            }
+        }
 
     </script>
 

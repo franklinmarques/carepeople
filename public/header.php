@@ -599,7 +599,7 @@ foreach ($result as $row) {
                     <?php else: ?>
                         <a href="javascript:void(0)" data-toggle="modal" data-target="#modal_login" style="color:#fff;"><u>Entrar</u></a>|
                         <a href="javascript:void(0)" data-toggle="modal" data-target="#modal_register"
-                           style="color:#fff;"><u>Cadastre-se grátis</u></a>
+                           style="color:#fff;"><u>Cadastre-se</u></a>
                     <?php endif; ?>
                 </div>
             </div>

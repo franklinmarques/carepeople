@@ -1191,7 +1191,7 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
                     <a href="javascript:void(0);" role="button" class="pr-2 text-white"
                        onclick="exibirModalBoasVindas();">Quem somos</a>
                     <a href="javascript:void(0);" role="button" class="pl-2 text-white"
-                       onclick="exibirModalDivulgacao();">Divulgar produtos/serviços</a>
+                       onclick="exibirModalDivulgacao();">Divulgar</a>
                 </div>
             </div>
             <div class="col-auto text-right">

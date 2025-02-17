@@ -55,6 +55,7 @@ include('header.php');
         function signIn() {
             $.ajax({
                 url: '<?= BASE_URL . 'User.php/login' ?>',
+                type: 'POST',
                 data: $('#form_login').serialize(),
                 beforeSend: function () {
                     $('#form_login .form-group').removeClass('has-error');

@@ -49,4 +49,29 @@
         }
     });
 
+    $(document).on('shown.bs.tab', () => {
+        $.fn.dataTable.tables({visible: true, api: true}).columns.adjust();
+    });
+
+    function fillForm(form, json) {
+        $.each(json, (key, value) => {
+            const input = $(form).find('[name="' + key + '"]');
+            if (input.length === 0) {
+                return;
+            }
+            if (input.is(':radio')) {
+                $(form).find('[name="' + key + '"][value="' + value + '"]').prop('checked', true);
+            } else if (input.is(':checkbox')) {
+                if (typeof value === 'boolean') {
+                    value = value ? 1 : 0;
+                } else if (value === null) {
+                    value = 0;
+                }
+                input.prop('checked', input.val() === value.toString());
+            } else {
+                input.val(value === null ? '' : value.toString());
+            }
+        });
+    }
+
 </script>

@@ -40,6 +40,7 @@ include('header.php');
         function recoverMyPassword() {
             $.ajax({
                 url: '<?= BASE_URL . 'User.php/forgetPassword' ?>',
+                type: 'POST',
                 data: $('#form_forget_password').serialize(),
                 beforeSend: function () {
                     $('#form_forget_password .form-group').removeClass('has-error');

@@ -18,15 +18,15 @@ $menuLabels = [
     '5' => 'Estado mental',
     '6' => 'Medicamentos',
     '7' => 'Alimentação',
-    '8' => 'Cuidados especiais',
-    '9' => 'Preferências',
+    '8' => 'Dieta médica',
+    '9' => 'Cuidados especiais',
     '10' => 'Plano de trabalho',
 ];
 
 $statement = $pdo->prepare('SELECT * FROM tbl_patients WHERE id = ?');
 $statement->execute([$_GET['id'] ?? null]);
 $pacient = $statement->fetch(PDO::FETCH_ASSOC);
-$id = $pacient['id'] ?? '';
+$patientId = $pacient['id'] ?? '';
 $name = $pacient['name'] ?? '';
 $age = $pacient['age'] ?? '';
 $genre = $pacient['genre'] ?? '';
@@ -57,6 +57,137 @@ $statement->execute([$stateId]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $cities = array_column($result, 'city_name', 'city_id');
 
+
+$result = [];
+$tables = [
+    'useful_phones',
+    'health_problems',
+    'physical_states',
+    'mental_states',
+    'medicines',
+    'foods',
+    'medical_diets',
+    'special_care',
+    'work_plans',
+];
+foreach ($tables as $table) {
+    $statement = $pdo->prepare("SELECT a.* FROM tbl_patient_$table a 
+                                   INNER JOIN tbl_patients b ON b.id = a.patient_id 
+                                   WHERE b.id = ? AND b.user_id = ?");
+    $statement->execute([$patientId, $_SESSION['user']['id']]);
+    $result[$table] = $statement->fetchAll(PDO::FETCH_ASSOC);
+}
+
+$usefulPhones = [];
+foreach ($result['useful_phones'] as $row) {
+    $usefulPhones[] = [
+        $row['contact_name'],
+        $row['type'],
+        $row['phone'],
+        $row['cellphone'],
+        '<button onclick="edit_useful_phones(' . $row['id'] . ', \'' . $row['contact_name'] . '\')" class="btn btn-primary btn-sm" title="Editar telefones úteis"><i class="fa fa-pencil"></i></button>
+         <button onclick="delete_useful_phones(' . $row['id'] . ', \'' . $row['contact_name'] . '\')" class="btn btn-danger btn-sm" title="Excluir telefones úteis"><i class="fa fa-trash"></i></button>'
+    ];
+}
+
+$healthProblems = [];
+foreach ($result['health_problems'] as $row) {
+    $healthProblems[] = [
+        $row['description'],
+        '<button onclick="edit_health_problem(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-primary btn-sm" title="Editar problema de saúde"><i class="fa fa-pencil"></i></button>
+         <button onclick="delete_health_problem(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-danger btn-sm" title="Excluir problema de saúde"><i class="fa fa-trash"></i></button>'
+    ];
+}
+
+
+$physycalStates = [];
+foreach ($result['physical_states'] as $row) {
+    $physycalStates[] = [
+        $row['description'],
+        '<button onclick="edit_physical_state(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-primary btn-sm" title="Editar estado físico"><i class="fa fa-pencil"></i></button>
+         <button onclick="delete_physical_state(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-danger btn-sm" title="Excluir estado físico"><i class="fa fa-trash"></i></button>'
+    ];
+}
+
+
+$mentalStates = [];
+foreach ($result['mental_states'] as $row) {
+    $mentalStates[] = [
+        $row['description'],
+        '<button onclick="edit_mental_state(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-primary btn-sm" title="Editar estado mental"><i class="fa fa-pencil"></i></button>
+         <button onclick="delete_mental_state(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-danger btn-sm" title="Excluir estado mental"><i class="fa fa-trash"></i></button>'
+    ];
+}
+
+
+$medicines = [];
+foreach ($result['medicines'] as $row) {
+    $medicines[] = [
+        $row['name'],
+        $row['dosage'],
+        $row['time'],
+        $row['days'],
+        '<button onclick="edit_medicine(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-primary btn-sm" title="Editar medicamento"><i class="fa fa-pencil"></i></button>
+         <button onclick="delete_medicine(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-danger btn-sm" title="Excluir medicamento"><i class="fa fa-trash"></i></button>'
+    ];
+}
+
+
+$foods = [];
+foreach ($result['foods'] as $row) {
+    $foods[] = [
+        $row['name'],
+        $row['permitted'],
+        $row['not_permitted'],
+        '<button onclick="edit_food(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-primary btn-sm" title="Editar alimentação"><i class="fa fa-pencil"></i></button>
+         <button onclick="delete_food(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-danger btn-sm" title="Excluir alimentação"><i class="fa fa-trash"></i></button>'
+    ];
+}
+
+
+$medicalDiets = [];
+foreach ($result['medical_diets'] as $row) {
+    $medicalDiets[] = [
+        $row['name'],
+        $row['specifications'],
+        '<button onclick="edit_medical_diet(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-primary btn-sm" title="Editar dieta médica"><i class="fa fa-pencil"></i></button>
+         <button onclick="delete_medical_diet(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-danger btn-sm" title="Excluir dieta médica"><i class="fa fa-trash"></i></button>'
+    ];
+}
+
+
+$specialCare = [];
+foreach ($result['special_care'] as $row) {
+    $specialCare[] = [
+        $row['description'],
+        $row['orientation'],
+        '<button onclick="edit_special_care(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-primary btn-sm" title="Editar cuidado especial"><i class="fa fa-pencil"></i></button>
+         <button onclick="delete_special_care(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-danger btn-sm" title="Excluir cuidado especial"><i class="fa fa-trash"></i></button>'
+    ];
+}
+
+
+$workPlans = [];
+$abbrWeekdays = [
+    'Domingo' => 'Dom',
+    'Segunda-feira' => 'Seg',
+    'Terça-feira' => 'Ter',
+    'Quarta-feira' => 'Qua',
+    'Quinta-feira' => 'Qui',
+    'Sexta-feira' => 'Sex',
+    'Sábado' => 'Sáb',
+];
+foreach ($result['work_plans'] as $row) {
+    $workPlans[] = [
+        $row['day'],
+        $abbrWeekdays[$row['day']] ?? null,
+        $row['time'],
+        $row['activities'],
+        '<button onclick="edit_work_plan(' . $row['id'] . ', \'' . $row['day'] . '-' . $row['time'] . '\')" class="btn btn-primary btn-sm" title="Editar plano de trabalho"><i class="fa fa-pencil"></i></button>
+         <button onclick="delete_work_plan(' . $row['id'] . ', \'' . $row['day'] . '-' . $row['time'] . '\')" class="btn btn-danger btn-sm" title="Excluir plano de trabalho"><i class="fa fa-trash"></i></button>'
+    ];
+}
+
 ?>
 
 <style>
@@ -77,8 +208,15 @@ $cities = array_column($result, 'city_name', 'city_id');
     <div class="container">
         <div class="row">
             <div class="col">
-                <h4 class="color-theme font-weight-bold">Cadastro<span class="d-none d-md-inline"> de acompanhado</span>
-                </h4>
+                <?php if ($patientId): ?>
+                    <h4 class="color-theme font-weight-bold">
+                        <span class="d-none d-md-inline">Cadastro de </span><?= $name ?>
+                    </h4>
+                <?php else: ?>
+                    <h4 class="color-theme font-weight-bold">
+                        Cadastro<span class="d-none d-md-inline"> de acompanhado</span>
+                    </h4>
+                <?php endif; ?>
             </div>
             <div class="col-auto align-self-end text-right mb-2">
                 <a href="<?= APP_CUIDADOR_URL ?>index.php" class="btn btn-sm btn-primary">
@@ -117,9 +255,15 @@ $cities = array_column($result, 'city_name', 'city_id');
                         <div class="tab-content">
 
                             <div class="tab-pane<?= $tab === '1' ? ' active' : '' ?>" id="tab_1">
+                                <div class="row justify-content-between">
+                                    <div class="col">
+                                        <h4 class="color-theme font-weight-bold"><?= $menuLabels['1'] ?></h4>
+                                        <hr>
+                                    </div>
+                                </div>
                                 <form action="#" id="form_patient" class="form-horizontal" autocomplete="off">
                                     <?php $csrf->echoInputField(); ?>
-                                    <input type="hidden" name="id" value="<?= $id ?>">
+                                    <input type="hidden" name="id" value="<?= $patientId ?>">
                                     <div class="row">
                                         <div class="col mb-3">
                                             <label for="form_patient_name">Nome</label>
@@ -223,251 +367,48 @@ $cities = array_column($result, 'city_name', 'city_id');
                             <div class="tab-pane<?= $tab === '2' ? ' active' : '' ?>" id="tab_2">
                                 <div class="row justify-content-between">
                                     <div class="col">
-                                        <h6>Contato - Informe os dados de referência profissional</h6>
+                                        <h4 class="color-theme font-weight-bold"><?= $menuLabels['2'] ?></h4>
+                                        <hr>
                                     </div>
                                 </div>
-                                <form action="#" id="form_references" class="form-horizontal" autocomplete="off">
-                                    <input type="hidden" name="id" value="<?= $references['id'] ?? '' ?>"/>
-                                    <div class="row">
-                                        <div class="col-12 col-md-6 mb-3">
-                                            <label for="form_references_contact_name">Nome para contato</label>
-                                            <input type="text" id="form_references_contact_name" name="contact_name"
-                                                   class="form-control"
-                                                   value="<?= $references['contact_name'] ?? '' ?>">
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                        <div class="col-12 col-md-6 mb-3">
-                                            <label for="form_references_phone">Telefone/WhatsApp</label>
-                                            <input type="text" id="form_references_phone" name="phone"
-                                                   class="form-control" value="<?= $references['phone'] ?? '' ?>"
-                                                   placeholder="(DDD) 9xxxx-xxxx">
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                        <div class="col-12 col-md-6 mb-3">
-                                            <label for="form_references_email">E-mail</label>
-                                            <input type="text" id="form_references_email" name="email"
-                                                   class="form-control" value="<?= $references['email'] ?? '' ?>">
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                        <div class="col-12 col-md-6 mb-3">
-                                            <label for="form_references_working_period">Período de trabalho</label>
-                                            <input type="text" id="form_references_working_period"
-                                                   name="working_period" class="form-control"
-                                                   value="<?= $references['working_period'] ?? '' ?>">
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                        <div class="col-12 mb-3">
-                                            <label for="form_references_description_of_activities_carried_out">Descrição
-                                                das atividades realizadas</label>
-                                            <textarea id="form_references_description_of_activities_carried_out"
-                                                      name="description_of_activities_carried_out"
-                                                      class="form-control"
-                                                      rows="3"><?= $references['description_of_activities_carried_out'] ?? '' ?></textarea>
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                    </div>
-                                    <hr style="border-width: .25rem;">
-                                    <div class="row">
-                                        <div class="col-12 col-md-6 mb-3">
-                                            <label for="form_reference_contact_name_2">Nome para contato</label>
-                                            <input type="text" id="form_reference_contact_name_2"
-                                                   name="contact_name_2" class="form-control"
-                                                   value="<?= $references['contact_name_2'] ?? '' ?>">
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                        <div class="col-12 col-md-6 mb-3">
-                                            <label for="form_references_phone_2">Telefone/WhatsApp</label>
-                                            <input type="text" id="form_references_phone_2" name="phone_2"
-                                                   class="form-control" value="<?= $references['phone_2'] ?? '' ?>"
-                                                   placeholder="(DDD) 9xxxx-xxxx">
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                        <div class="col-12 col-md-6 mb-3">
-                                            <label for="form_references_email_2">E-mail</label>
-                                            <input type="text" id="form_references_email_2" name="email_2"
-                                                   class="form-control" value="<?= $references['email_2'] ?? '' ?>">
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                        <div class="col-12 col-md-6 mb-3">
-                                            <label for="form_references_working_period_2">Período de
-                                                trabalho</label>
-                                            <input type="text" id="form_references_working_period_2"
-                                                   name="working_period_2" class="form-control"
-                                                   value="<?= $references['working_period_2'] ?? '' ?>">
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                        <div class="col-12 mb-3">
-                                            <label for="form_references_description_of_activities_carried_out_2">Descrição
-                                                das atividades realizadas</label>
-                                            <textarea id="form_references_description_of_activities_carried_out_2"
-                                                      name="description_of_activities_carried_out_2"
-                                                      class="form-control"
-                                                      rows="3"><?= $references['description_of_activities_carried_out_2'] ?? '' ?></textarea>
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                    </div>
-                                    <hr style="border-width: .25rem;">
-                                    <div class="row">
-                                        <div class="col-auto form-group text-center">
-                                            <button id="btn_save_references" class="btn btn-success"
-                                                    type="button" onclick="save_references();">
-                                                Salvar
-                                            </button>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-
-                            <div class="tab-pane<?= $tab === '3' ? ' active' : '' ?>" id="tab_3">
-                                <form action="#" id="form_access_data" class="form-horizontal" autocomplete="off">
-                                    <div class="row">
-                                        <div class="col">
-                                            <label for="form_patient_email">E-mail *</label>
-                                            <input type="email" id="form_patient_email" class="form-control"
-                                                   name="email" value="<?= $_SESSION['user']['email'] ?>">
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col">
-                                            <label for="form_patient_password">Senha</label>
-                                            <input type="password" id="form_patient_password" name="password"
-                                                   class="form-control password_access" autocomplete="new-password"
-                                                   disabled>
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col">
-                                            <label for="form_patient_confirm_password">Confirmar senha</label>
-                                            <input type="password" id="form_patient_confirm_password"
-                                                   name="confirm_password" class="form-control password_access"
-                                                   autocomplete="new-password" disabled>
-                                            <span class="help-block text-danger"></span>
-                                        </div>
-                                    </div>
-                                    <div class="row justify-content-between">
-                                        <div class="col">
-                                            <br>
-                                            <div class="checkbox">
-                                                <label>
-                                                    <input type="checkbox" id="edit_password_access"
-                                                           name="edit_password">
-                                                    Editar senha <span class="help-block text-danger"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-auto form-group text-center">
-                                            <button id="btn_save_access_data" class="btn btn-success"
-                                                    type="button" onclick="save_access_data();">
-                                                Salvar
-                                            </button>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-
-                            <div class="tab-pane<?= $tab === '4' ? ' active' : '' ?>" id="tab_4">
-                                <div class="row justify-content-between">
-                                    <div class="col">
-                                        <h6>Insira uma foto de apresentação</h6>
-                                    </div>
-                                </div>
-                                <form action="#" id="form_photo_video" class="form-horizontal"
-                                      enctype="multipart/form-data" autocomplete="off">
-                                    <div class="row">
-                                        <div class="col-12 col-md">
-                                            <div class="form-group">
-                                                <label for="" class="col-sm-4 control-label">Foto Existente</label>
-                                                <div class="col-sm-8">
-                                                    <img src="<?= BASE_URL ?>assets/uploads/no-photo1.jpg"
-                                                         class="existing-photo" style="height: 80px;" alt="">
-                                                </div>
-                                            </div>
-                                            <div class="form-group">
-                                                <label for="" class="col-sm-4 control-label">Alterar foto</label>
-                                                <div class="col-sm-8">
-                                                    <input type="file" name="photo" accept="image/*">
-                                                    <span class="help-block text-danger"></span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-auto form-group text-center">
-                                            <button id="btn_save_photo_video" class="btn btn-success"
-                                                    type="button" onclick="save_photo_video();">
-                                                Salvar
-                                            </button>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-
-                            <div class="tab-pane<?= $tab === '5' ? ' active' : '' ?>" id="tab_5">
                                 <div class="row">
                                     <div class="col-12 col-md">
-                                        <div class="row justify-content-between">
+                                        <div class="row mb-3 justify-content-between align-items-start">
                                             <div class="col">
-                                                <h6>Assinale as categorias as quais você deseja atuar (máximo
-                                                    3)</h6>
+                                                <h6>Clique no botão <span class="text-nowrap">"+ Telefone"</span> para
+                                                    cadastrar telefone útil</h6>
                                             </div>
                                             <div class="col-auto">
-                                                <button type="button" class="btn btn-success"
-                                                        id="btn_save_professional_services"
-                                                        onclick="save_area_of_activity();">Salvar
-                                                </button>
-                                            </div>
-                                        </div>
-                                        <form id="form_professional_service" class="form" action="#" method="post"
-                                              autocomplete="off">
-                                            <?php /*foreach ($professionalServices as $professionalService): */ ?><!--
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="checkbox"
-                                                           name="service[<?php /*= $professionalService['id'] */ ?>]"
-                                                           id="service_<?php /*= $professionalService['id'] */ ?>"
-                                                           value="<?php /*= $professionalService['id'] */ ?>"<?php /*= $professionalService['service_id'] ? ' checked' : '' */ ?>>
-                                                    <label class="form-check-label"
-                                                           for="service_<?php /*= $professionalService['id'] */ ?>">
-                                                        <?php /*= $professionalService['name'] */ ?>
-                                                    </label>
-                                                </div>
-                                            --><?php /*endforeach; */ ?>
-                                        </form>
-                                        <br>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="tab-pane<?= $tab === '6' ? ' active' : '' ?>" id="tab_6">
-                                <div class="row">
-                                    <div class="col-12 col-md">
-                                        <div class="row justify-content-between">
-                                            <div class="col">
-                                                <h6>Clique no botão <span
-                                                            class="text-nowrap">"+ Especialidade"</span> e
-                                                    informe a seus clientes suas especialidades ou atividades
-                                                    especiais que você está apto a executar</h6>
-                                            </div>
-                                            <div class="col-auto">
-                                                <button type="button" class="btn btn-outline-primary"
-                                                        onclick="add_professional_service_provided();">
-                                                        <span class="d-none d-sm-block">
-                                                            <i class="fa fa-plus"></i> Especialidade</span>
-                                                    <span class="d-block d-sm-none"><i
-                                                                class="fa fa-plus"></i></span>
+                                                <button type="button"
+                                                        <?php if ($patientId): ?>onclick="add_useful_phones();"
+                                                        <?php else: ?>disabled<?php endif; ?>
+                                                        class="btn btn-outline-primary d-flex align-items-center">
+                                                    <i class="fa fa-plus"></i>
+                                                    <span class="d-none d-sm-block">&nbsp;Telefone</span>
                                                 </button>
                                             </div>
                                         </div>
                                         <div class="table-responsive">
-                                            <table id="table_professional_services_provided"
-                                                   class="table table-striped table-sm"
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input toggle-vis" type="checkbox"
+                                                       id="toggle_vis_phone" value="2" checked>
+                                                <label class="form-check-label" for="toggle_vis_phone">Telefone
+                                                    fixo</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input toggle-vis" type="checkbox"
+                                                       id="toggle_vis_cellphone" value="3" checked>
+                                                <label class="form-check-label" for="toggle_vis_cellphone">Telefone
+                                                    celular</label>
+                                            </div>
+                                            <table id="table_useful_phones" class="table table-striped table-sm"
                                                    style="width: 100%;">
                                                 <thead>
-                                                <tr>
-                                                    <th scope="col">Especialidades</th>
+                                                <tr class="bg-theme">
+                                                    <th scope="col">Contato</th>
+                                                    <th scope="col">Tipo</th>
+                                                    <th scope="col" nowrap>Telefone fixo</th>
+                                                    <th scope="col" nowrap>Telefone celular</th>
                                                     <th scope="col">Ações</th>
                                                 </tr>
                                                 </thead>
@@ -476,28 +417,59 @@ $cities = array_column($result, 'city_name', 'city_id');
                                         </div>
                                     </div>
                                 </div>
-                                <div id="modal_professional_service_provided" class="modal fade" tabindex="-1"
-                                     role="dialog">
+                                <div id="modal_useful_phones" class="modal fade" tabindex="-1" role="dialog">
                                     <div class="modal-dialog" role="document">
                                         <div class="modal-content">
                                             <div class="modal-header">
+                                                <h4>Adicionar telefones úteis</h4>
                                                 <button type="button" class="close" data-dismiss="modal"
                                                         aria-label="Close">
                                                     <span aria-hidden="true">&times;</span>
                                                 </button>
                                             </div>
                                             <div class="modal-body">
-                                                <form id="form_professional_service_provided" class="form"
+                                                <form id="form_useful_phones" class="form"
                                                       action="#" method="post" autocomplete="off">
+                                                    <?php $csrf->echoInputField(); ?>
                                                     <input type="hidden" name="id" value="">
+                                                    <input type="hidden" name="patient_id" value="<?= $patientId ?>">
                                                     <div class="row">
                                                         <div class="col-12">
-                                                            <label for="form_professional_service_provided_description">Serviço
-                                                                prestado</label>
-                                                            <textarea
-                                                                    id="form_professional_service_provided_description"
-                                                                    name="description" class="form-control"
-                                                                    rows="3"></textarea>
+                                                            <label for="form1_contact_name">Nome do contato</label>
+                                                            <input name="contact_name" id="form1_contact_name"
+                                                                   type="text"
+                                                                   class="form-control">
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form1_type">Tipo</label>
+                                                            <select name="type" id="form1_type" class="form-control">
+                                                                <option value="">selecione...</option>
+                                                                <option value="Familiar">Familiar</option>
+                                                                <option value="Hospital">Hospital</option>
+                                                                <option value="Ambulance">Ambulância</option>
+                                                                <option value="Medical">Médico(a)</option>
+                                                                <option value="Health plan">Plano de saúde</option>
+                                                                <option value="Clinic">Clínica</option>
+                                                            </select>
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form1_phone">Telefone fixo</label>
+                                                            <input name="phone" id="form1_phone" type="text"
+                                                                   class="form-control">
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form1_cellphone">Telefone celular</label>
+                                                            <input name="cellphone" id="form1_cellphone" type="text"
+                                                                   class="form-control">
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
@@ -505,8 +477,380 @@ $cities = array_column($result, 'city_name', 'city_id');
                                             </div>
                                             <div class="modal-footer">
                                                 <button type="button" class="btn btn-success"
-                                                        id="btn_save_professional_service_provided"
-                                                        onclick="save_specialties();">Salvar
+                                                        id="btn_save_useful_phones" onclick="save_useful_phones();">
+                                                    Salvar
+                                                </button>
+                                                <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                    Cancelar
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane<?= $tab === '3' ? ' active' : '' ?>" id="tab_3">
+                                <div class="row justify-content-between">
+                                    <div class="col">
+                                        <h4 class="color-theme font-weight-bold"><?= $menuLabels['3'] ?></h4>
+                                        <hr>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12 col-md">
+                                        <div class="row mb-3 justify-content-between align-items-start">
+                                            <div class="col">
+                                                <h6>Clique no botão <span class="text-nowrap">"+ Saúde"</span> para
+                                                    cadastrar aspectos gerais da saúde do seu paciente</h6>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="button"
+                                                        <?php if ($patientId): ?>onclick="add_health_problem();"
+                                                        <?php else: ?>disabled<?php endif; ?>
+                                                        class="btn btn-outline-primary d-flex align-items-center">
+                                                    <i class="fa fa-plus"></i>
+                                                    <span class="d-none d-sm-block">&nbsp;Saúde</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <table id="table_health_problems" class="table table-striped table-sm"
+                                                   style="width: 100%;">
+                                                <thead>
+                                                <tr class="bg-theme">
+                                                    <th scope="col">Problemas de saúde relevantes (doenças, cirurgias,
+                                                        quedas, sequelas...)
+                                                    </th>
+                                                    <th scope="col">Ações</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="modal_health_problem" class="modal fade" tabindex="-1"
+                                     role="dialog">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h4>Adicionar problema de saúde</h4>
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                        aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <form id="form_health_problem" class="form"
+                                                      action="#" method="post" autocomplete="off">
+                                                    <?php $csrf->echoInputField(); ?>
+                                                    <input type="hidden" name="id" value="">
+                                                    <input type="hidden" name="patient_id" value="<?= $patientId ?>">
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form2_description">Problema de saúde (descreva
+                                                                abaixo o problema de saúde)</label>
+                                                            <textarea name="description" id="form2_description"
+                                                                      class="form-control" rows="3"></textarea>
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-success"
+                                                        id="btn_save_health_problem"
+                                                        onclick="save_health_problem();">Salvar
+                                                </button>
+                                                <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                    Cancelar
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane<?= $tab === '4' ? ' active' : '' ?>" id="tab_4">
+                                <div class="row justify-content-between">
+                                    <div class="col">
+                                        <h4 class="color-theme font-weight-bold"><?= $menuLabels['4'] ?></h4>
+                                        <hr>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12 col-md">
+                                        <div class="row mb-3 justify-content-between align-items-start">
+                                            <div class="col">
+                                                <h6>Clique no botão <span class="text-nowrap">"+ Estado físico"</span>
+                                                    para cadastrar aspectos relacionados ao estado físico do(a)
+                                                    acompanhado(a)</h6>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="button"
+                                                        <?php if ($patientId): ?>onclick="add_physical_state();"
+                                                        <?php else: ?>disabled<?php endif; ?>
+                                                        class="btn btn-outline-primary d-flex align-items-center">
+                                                    <i class="fa fa-plus"></i>
+                                                    <span class="d-none d-sm-block">&nbsp;Estado físico</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <table id="table_physical_states" class="table table-striped table-sm"
+                                                   style="width: 100%;">
+                                                <thead>
+                                                <tr class="bg-theme">
+                                                    <th scope="col">Aspectos físicos relevantes</th>
+                                                    <th scope="col">Ações</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="modal_physical_state" class="modal fade" tabindex="-1"
+                                     role="dialog">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h4>Adicionar estado físico</h4>
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                        aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <form id="form_physical_state" class="form"
+                                                      action="#" method="post" autocomplete="off">
+                                                    <?php $csrf->echoInputField(); ?>
+                                                    <input type="hidden" name="id" value="">
+                                                    <input type="hidden" name="patient_id" value="<?= $patientId ?>">
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form3_description">Aspectos físicos (descreva
+                                                                abaixo aspectos físicos do(a) acompanhado(a)).
+                                                                Dificuldade quanto à locomoção, fala, visão, audição,
+                                                                saúde bucal, problemas de pele, sobrepeso...</label>
+                                                            <textarea name="description" id="form3_description"
+                                                                      class="form-control" rows="3"></textarea>
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-success"
+                                                        id="btn_save_physical_state" onclick="save_physical_state();">
+                                                    Salvar
+                                                </button>
+                                                <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                    Cancelar
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane<?= $tab === '5' ? ' active' : '' ?>" id="tab_5">
+                                <div class="row justify-content-between">
+                                    <div class="col">
+                                        <h4 class="color-theme font-weight-bold"><?= $menuLabels['5'] ?></h4>
+                                        <hr>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12 col-md">
+                                        <div class="row mb-3 justify-content-between align-items-start">
+                                            <div class="col">
+                                                <h6>Clique no botão <span class="text-nowrap">"+ Estado mental"</span>
+                                                    para cadastrar aspectos relacionados ao estado mental do(a)
+                                                    acompanhado(a)</h6>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="button"
+                                                        <?php if ($patientId): ?>onclick="add_mental_state();"
+                                                        <?php else: ?>disabled<?php endif; ?>
+                                                        class="btn btn-outline-primary d-flex align-items-center">
+                                                    <i class="fa fa-plus"></i>
+                                                    <span class="d-none d-sm-block">&nbsp;Estado mental</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <table id="table_mental_states" class="table table-striped table-sm"
+                                                   style="width: 100%;">
+                                                <thead>
+                                                <tr class="bg-theme">
+                                                    <th scope="col">Aspectos do estado mental</th>
+                                                    <th scope="col">Ações</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="modal_mental_state" class="modal fade" tabindex="-1"
+                                     role="dialog">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h4>Adicionar estado mental</h4>
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                        aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <form id="form_mental_state" class="form"
+                                                      action="#" method="post" autocomplete="off">
+                                                    <?php $csrf->echoInputField(); ?>
+                                                    <input type="hidden" name="id" value="">
+                                                    <input type="hidden" name="patient_id" value="<?= $patientId ?>">
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form4_description">Estado mental (descreva
+                                                                abaixo aspectos relacionados ao estado mental do(a)
+                                                                acompanhado(a)).
+                                                                Acompanhado: depressivo, agitado, falta de memória,
+                                                                baixa cognição, hiper agitado...</label>
+                                                            <textarea name="description" id="form4_description"
+                                                                      class="form-control" rows="3"></textarea>
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-success" id="btn_save_mental_state"
+                                                        onclick="save_mental_state();">
+                                                    Salvar
+                                                </button>
+                                                <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                    Cancelar
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane<?= $tab === '6' ? ' active' : '' ?>" id="tab_6">
+                                <div class="row justify-content-between">
+                                    <div class="col">
+                                        <h4 class="color-theme font-weight-bold"><?= $menuLabels['6'] ?></h4>
+                                        <hr>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12 col-md">
+                                        <div class="row mb-3 justify-content-between align-items-start">
+                                            <div class="col">
+                                                <h6>Clique no botão <span class="text-nowrap">"+ Medicamento"</span>
+                                                    para cadastrar medicamentos os quais o(a) acompanhado(a) deve
+                                                    receber durante suas atividades</h6>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="button"
+                                                        <?php if ($patientId): ?>onclick="add_medicine();"
+                                                        <?php else: ?>disabled<?php endif; ?>
+                                                        class="btn btn-outline-primary d-flex align-items-center">
+                                                    <i class="fa fa-plus"></i>
+                                                    <span class="d-none d-sm-block">&nbsp;Medicamento</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input toggle-vis" type="checkbox"
+                                                       id="toggle_vis_dosage" value="1" checked>
+                                                <label class="form-check-label" for="toggle_vis_dosage">Dosagem</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input toggle-vis" type="checkbox"
+                                                       id="toggle_vis_time" value="2" checked>
+                                                <label class="form-check-label" for="toggle_vis_time">Horário</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input toggle-vis" type="checkbox"
+                                                       id="toggle_vis_days" value="3" checked>
+                                                <label class="form-check-label" for="toggle_vis_days">Dia</label>
+                                            </div>
+                                            <table id="table_medicines" class="table table-striped table-sm"
+                                                   style="width: 100%;">
+                                                <thead>
+                                                <tr class="bg-theme">
+                                                    <th scope="col">Medicamento</th>
+                                                    <th scope="col">Dosagem</th>
+                                                    <th scope="col">Horário</th>
+                                                    <th scope="col">Dia</th>
+                                                    <th scope="col">Ações</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="modal_medicine" class="modal fade" tabindex="-1"
+                                     role="dialog">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h4>Adicionar medicamento</h4>
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                        aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <form id="form_medicine" class="form"
+                                                      action="#" method="post" autocomplete="off">
+                                                    <?php $csrf->echoInputField(); ?>
+                                                    <input type="hidden" name="id" value="">
+                                                    <input type="hidden" name="patient_id" value="<?= $patientId ?>">
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form5_name">Medicamento</label>
+                                                            <input name="name" id="form5_name"
+                                                                   type="text"
+                                                                   class="form-control">
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form5_dosage">Dosagem</label>
+                                                            <input name="dosage" id="form5_dosage" type="text"
+                                                                   class="form-control">
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form5_time">Horário</label>
+                                                            <input name="time" id="form5_time" type="text"
+                                                                   class="form-control">
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form5_days">Dia</label>
+                                                            <input name="days" id="form5_days" type="text"
+                                                                   class="form-control">
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-success" id="btn_save_medicine"
+                                                        onclick="save_medicine();">
+                                                    Salvar
                                                 </button>
                                                 <button type="button" class="btn btn-light" data-dismiss="modal">
                                                     Cancelar
@@ -518,85 +862,100 @@ $cities = array_column($result, 'city_name', 'city_id');
                             </div>
 
                             <div class="tab-pane<?= $tab === '7' ? ' active' : '' ?>" id="tab_7">
-                                <div class="row">
+                                <div class="row justify-content-between">
                                     <div class="col">
-                                        <h6>Clique no botão "+ Curso/Formação" e informe a seus clientes sua
-                                            capacitação</h6>
-                                    </div>
-                                    <div class="col-auto">
-                                        <button type="button" class="btn btn-outline-primary"
-                                                onclick="add_professional_course();">
-                                                <span class="d-none d-sm-block">
-                                                    <i class="fa fa-plus"></i> Curso/Formação</span>
-                                            <span class="d-block d-sm-none"><i class="fa fa-plus"></i></span>
-                                        </button>
+                                        <h4 class="color-theme font-weight-bold"><?= $menuLabels['7'] ?></h4>
+                                        <hr>
                                     </div>
                                 </div>
-                                <div class="table-responsive">
-                                    <table id="table_professional_courses"
-                                           class="table table-striped table-sm"
-                                           style="width: 100%;">
-                                        <thead>
-                                        <tr>
-                                            <th scope="col">Nome</th>
-                                            <th scope="col">Ano</th>
-                                            <th scope="col">Status</th>
-                                            <th scope="col">Ações</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody></tbody>
-                                    </table>
+                                <div class="row">
+                                    <div class="col-12 col-md">
+                                        <div class="row mb-3 justify-content-between align-items-start">
+                                            <div class="col">
+                                                <h6>Clique no botão <span class="text-nowrap">"+ Alimentação"</span>
+                                                    para cadastrar os alimentos permitidos e não permitidos em cada
+                                                    refeição do(a) acompanhado(a)</h6>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="button"
+                                                        <?php if ($patientId): ?>onclick="add_food();"
+                                                        <?php else: ?>disabled<?php endif; ?>
+                                                        class="btn btn-outline-primary d-flex align-items-center">
+                                                    <i class="fa fa-plus"></i>
+                                                    <span class="d-none d-sm-block">&nbsp;Alimentação</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <table id="table_foods" class="table table-striped table-sm"
+                                                   style="width: 100%;">
+                                                <thead>
+                                                <tr class="bg-theme">
+                                                    <th scope="col">Refeição</th>
+                                                    <th scope="col">Permitidas</th>
+                                                    <th scope="col" nowrap>Não permitidas</th>
+                                                    <th scope="col">Ações</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div id="modal_professional_course" class="modal fade" tabindex="-1"
+                                <div id="modal_food" class="modal fade" tabindex="-1"
                                      role="dialog">
                                     <div class="modal-dialog" role="document">
                                         <div class="modal-content">
                                             <div class="modal-header">
-                                                <h4 class="modal-title">Curso/Formação</h4>
+                                                <h4>Adicionar alimentação</h4>
                                                 <button type="button" class="close" data-dismiss="modal"
                                                         aria-label="Close">
                                                     <span aria-hidden="true">&times;</span>
                                                 </button>
                                             </div>
                                             <div class="modal-body">
-                                                <form id="form_professional_course" class="form"
+                                                <form id="form_food" class="form"
                                                       action="#" method="post" autocomplete="off">
                                                     <?php $csrf->echoInputField(); ?>
                                                     <input type="hidden" name="id" value="">
+                                                    <input type="hidden" name="patient_id" value="<?= $patientId ?>">
                                                     <div class="row">
                                                         <div class="col-12">
-                                                            <label for="form_professional_course_course">Curso</label>
-                                                            <input type="text" class="form-control"
-                                                                   id="form_professional_course_course"
-                                                                   name="course">
+                                                            <label for="form6_name">Refeição</label>
+                                                            <select name="name" id="form6_name" class="form-control">
+                                                                <option value="">selecione...</option>
+                                                                <option value="Café da manhã">Café da manhã</option>
+                                                                <option value="Lanche">Lanche</option>
+                                                                <option value="Almoço">Almoço</option>
+                                                                <option value="Lanche da tarde">Lanche da tarde</option>
+                                                                <option value="Janta">Janta</option>
+                                                                <option value="Ceia">Ceia</option>
+                                                            </select>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
                                                     <div class="row">
-                                                        <div class="col-12 col-md-3">
-                                                            <label for="form_professional_course_year">Ano</label>
-                                                            <input type="text" class="form-control year"
-                                                                   name="year" id="form_professional_course_year">
+                                                        <div class="col-12">
+                                                            <label for="form6_permitted">Permitidos</label>
+                                                            <textarea id="form6_permitted" name="permitted"
+                                                                      class="form-control" rows="3"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
-                                                        <div class="col-12 col-md-4">
-                                                            <label for="form_professional_course_status">Status</label>
-                                                            <select id="form_professional_course_status"
-                                                                    name="status" class="form-control">
-                                                                <option value="">selecione...</option>
-                                                                <option value="Cursando">Cursando</option>
-                                                                <option value="Incompleto">Incompleto</option>
-                                                                <option value="Completo">Completo</option>
-                                                            </select>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form6_not_permitted">Não permitidos</label>
+                                                            <textarea id="form6_not_permitted" name="not_permitted"
+                                                                      class="form-control" rows="3"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
                                                 </form>
                                             </div>
                                             <div class="modal-footer">
-                                                <button type="button" class="btn btn-success"
-                                                        id="btn_save_professional_course"
-                                                        onclick="save_professional_course();">Salvar
+                                                <button type="button" class="btn btn-success" id="btn_save_food"
+                                                        onclick="save_food();">
+                                                    Salvar
                                                 </button>
                                                 <button type="button" class="btn btn-light" data-dismiss="modal">
                                                     Cancelar
@@ -609,26 +968,36 @@ $cities = array_column($result, 'city_name', 'city_id');
 
                             <div class="tab-pane<?= $tab === '8' ? ' active' : '' ?>" id="tab_8">
                                 <div class="row justify-content-between">
+                                    <div class="col">
+                                        <h4 class="color-theme font-weight-bold"><?= $menuLabels['8'] ?></h4>
+                                        <hr>
+                                    </div>
+                                </div>
+                                <div class="row">
                                     <div class="col-12 col-md">
-                                        <div class="col">
-                                            <h6>Clique no botão "+ Experiência/Vivência" e informe a seus clientes,
-                                                as suas experiências e vivências profissionais diferenciais</h6>
-                                        </div>
-                                        <div class="col-auto">
-                                            <button type="button" class="btn btn-outline-primary"
-                                                    onclick="add_professional_experience();">
-                                                <span class="d-none d-sm-block">
-                                                    <i class="fa fa-plus"></i> Experiência/Vivência</span>
-                                                <span class="d-block d-sm-none"><i class="fa fa-plus"></i></span>
-                                            </button>
+                                        <div class="row mb-3 justify-content-between align-items-start">
+                                            <div class="col">
+                                                <h6>Clique no botão <span class="text-nowrap">"+ Dieta"</span>
+                                                    para cadastrar os alimentos da dieta médica do(a) acompanhado(a)
+                                                </h6>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="button"
+                                                        <?php if ($patientId): ?>onclick="add_medical_diet();"
+                                                        <?php else: ?>disabled<?php endif; ?>
+                                                        class="btn btn-outline-primary d-flex align-items-center">
+                                                    <i class="fa fa-plus"></i>
+                                                    <span class="d-none d-sm-block">&nbsp;Dieta</span>
+                                                </button>
+                                            </div>
                                         </div>
                                         <div class="table-responsive">
-                                            <table id="table_professional_experiences"
-                                                   class="table table-striped table-sm"
+                                            <table id="table_medical_diets" class="table table-striped table-sm"
                                                    style="width: 100%;">
                                                 <thead>
-                                                <tr>
-                                                    <th scope="col">Experiência/vivência</th>
+                                                <tr class="bg-theme">
+                                                    <th scope="col">Refeição</th>
+                                                    <th scope="col">Dieta médica</th>
                                                     <th scope="col">Ações</th>
                                                 </tr>
                                                 </thead>
@@ -636,73 +1005,54 @@ $cities = array_column($result, 'city_name', 'city_id');
                                             </table>
                                         </div>
                                     </div>
-                                    <!--<div class="col-12 col-md">
-                                            <hr class="d-block d-md-none">
-                                            <div class="alert alert-primary"><strong>Selecione das opções abaixo as
-                                                    habilidades específicas para cuidadores, auxiliares de enfermagem e
-                                                    enfermeiros</strong></div>
-                                            <br>
-                                            <div class="row">
-                                                <div class="col">
-                                                    <h4>Experiências:</h4>
-                                                </div>
-                                                <div class="col-auto">
-                                                    <button type="button" class="btn btn-success"
-                                                            id="btn_save_professional_specialties"
-                                                            onclick="save_professional_specialties();">Salvar
-                                                    </button>
-                                                </div>
-                                            </div>
-                                            <hr>
-                                            <form id="form_professional_specialties" class="form" action="#"
-                                                  method="post"
-                                                  autocomplete="off">
-                                                <?php /*foreach ($professionalSpecialties as $professionalSpecialty): */ ?>
-                                                    <div class="form-check">
-                                                        <input class="form-check-input" type="checkbox"
-                                                               name="specialty_id[<?php /*= $professionalSpecialty['id'] */ ?>]"
-                                                               id="specialty_id_<?php /*= $professionalSpecialty['id'] */ ?>"
-                                                               value="<?php /*= $professionalSpecialty['id'] */ ?>"<?php /*= $professionalSpecialty['checked'] ? ' checked' : '' */ ?>>
-                                                        <label class="form-check-label"
-                                                               for="specialty_id_<?php /*= $professionalSpecialty['id'] */ ?>">
-                                                            <?php /*= $professionalSpecialty['description'] */ ?>
-                                                        </label>
-                                                    </div>
-                                                <?php /*endforeach; */ ?>
-                                            </form>
-                                        </div>-->
                                 </div>
-                                <div id="modal_professional_experience" class="modal fade" tabindex="-1"
+                                <div id="modal_medical_diet" class="modal fade" tabindex="-1"
                                      role="dialog">
-                                    <div class="modal-dialog modal-lg" role="document">
+                                    <div class="modal-dialog" role="document">
                                         <div class="modal-content">
                                             <div class="modal-header">
+                                                <h4>Adicionar dieta médica</h4>
                                                 <button type="button" class="close" data-dismiss="modal"
                                                         aria-label="Close">
                                                     <span aria-hidden="true">&times;</span>
                                                 </button>
                                             </div>
                                             <div class="modal-body">
-                                                <form id="form_professional_experience" class="form" action="#"
-                                                      method="post" autocomplete="off">
+                                                <form id="form_medical_diet" class="form"
+                                                      action="#" method="post" autocomplete="off">
                                                     <?php $csrf->echoInputField(); ?>
                                                     <input type="hidden" name="id" value="">
+                                                    <input type="hidden" name="patient_id" value="<?= $patientId ?>">
                                                     <div class="row">
                                                         <div class="col-12">
-                                                            <label for="form_professional_experience_description">Experiência
-                                                                (descreva aqui a sua experiência)</label>
-                                                            <textarea id="form_professional_experience_description"
-                                                                      name="description" rows="5"
-                                                                      class="form-control"></textarea>
+                                                            <label for="form7_name">Refeição</label>
+                                                            <select name="name" id="form7_name" class="form-control">
+                                                                <option value="">selecione...</option>
+                                                                <option value="Café da manhã">Café da manhã</option>
+                                                                <option value="Lanche">Lanche</option>
+                                                                <option value="Almoço">Almoço</option>
+                                                                <option value="Lanche da tarde">Lanche da tarde</option>
+                                                                <option value="Janta">Janta</option>
+                                                                <option value="Ceia">Ceia</option>
+                                                            </select>
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form7_specifications">Dieta médica
+                                                                especificada</label>
+                                                            <textarea id="form7_specifications" name="specifications"
+                                                                      class="form-control" rows="3"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
                                                 </form>
                                             </div>
                                             <div class="modal-footer">
-                                                <button type="button" class="btn btn-success"
-                                                        id="btn_save_professional_experience"
-                                                        onclick="save_professional_experience();">Salvar
+                                                <button type="button" class="btn btn-success" id="btn_save_medical_diet"
+                                                        onclick="save_medical_diet();">
+                                                    Salvar
                                                 </button>
                                                 <button type="button" class="btn btn-light" data-dismiss="modal">
                                                     Cancelar
@@ -716,64 +1066,99 @@ $cities = array_column($result, 'city_name', 'city_id');
                             <div class="tab-pane<?= $tab === '9' ? ' active' : '' ?>" id="tab_9">
                                 <div class="row justify-content-between">
                                     <div class="col">
-                                        <h6>Clique no botão "+ Preferência" e informe a seus clientes suas
-                                            preferências profissionais. Exemplo: cuidar de crianças, cuidar de
-                                            senhoras...</h6>
-                                    </div>
-                                    <div class="col-auto">
-                                        <button type="button" class="btn btn-outline-primary"
-                                                onclick="add_professional_preference();">
-                                                <span class="d-none d-sm-block">
-                                                    <i class="fa fa-plus"></i> Preferência</span>
-                                            <span class="d-block d-sm-none"><i class="fa fa-plus"></i></span>
-                                        </button>
+                                        <h4 class="color-theme font-weight-bold"><?= $menuLabels['9'] ?></h4>
+                                        <hr>
                                     </div>
                                 </div>
-                                <div class="table-responsive">
-                                    <table id="table_professional_preferences" class="table table-striped table-sm"
-                                           style="width: 100%;">
-                                        <thead>
-                                        <tr>
-                                            <th scope="col">Preferência</th>
-                                            <th scope="col">Ações</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody></tbody>
-                                    </table>
+                                <div class="row">
+                                    <div class="col-12 col-md">
+                                        <div class="row mb-3 justify-content-between align-items-start">
+                                            <div class="col">
+                                                <h6>Clique no botão <span class="text-nowrap">"+ Cuidado"</span>
+                                                    para cadastrar os cuidados especiais que o(a) acompanhado(a) requer
+                                                    em seu dia a dia
+                                                </h6>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="button"
+                                                        <?php if ($patientId): ?>onclick="add_special_care();"
+                                                        <?php else: ?>disabled<?php endif; ?>
+                                                        class="btn btn-outline-primary d-flex align-items-center">
+                                                    <i class="fa fa-plus"></i>
+                                                    <span class="d-none d-sm-block">&nbsp;Cuidado</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <table id="table_special_care" class="table table-striped table-sm"
+                                                   style="width: 100%;">
+                                                <thead>
+                                                <tr class="bg-theme">
+                                                    <th scope="col" nowrap>Cuidados especiais</th>
+                                                    <th scope="col">Orientações</th>
+                                                    <th scope="col">Ações</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div id="modal_professional_preference" class="modal fade" tabindex="-1"
-                                     role="dialog">
+                                <div id="modal_special_care" class="modal fade" tabindex="-1" role="dialog">
                                     <div class="modal-dialog modal-lg" role="document">
                                         <div class="modal-content">
                                             <div class="modal-header">
-                                                <h4 class="modal-title">Preferência</h4>
+                                                <h4>Adicionar cuidado especial</h4>
                                                 <button type="button" class="close" data-dismiss="modal"
                                                         aria-label="Close">
                                                     <span aria-hidden="true">&times;</span>
                                                 </button>
                                             </div>
                                             <div class="modal-body">
-                                                <form id="form_professional_preference" class="form" action="#"
-                                                      method="post" autocomplete="off">
+                                                <form id="form_special_care" class="form"
+                                                      action="#" method="post" autocomplete="off">
                                                     <?php $csrf->echoInputField(); ?>
                                                     <input type="hidden" name="id" value="">
+                                                    <input type="hidden" name="patient_id" value="<?= $patientId ?>">
+                                                    <h5>Exemplos</h5>
+                                                    <div class="row align-items-end mb-3">
+                                                        <div class="col-6">
+                                                            <ul class="ml-3" style="list-style-type: disc;">
+                                                                <li>Aplicar creme hidratante;</li>
+                                                                <li>Acionar parente;</li>
+                                                                <li>Verificar a necessidade e trocar fraldas;</li>
+                                                                <li>Aplicar creme hidratante.</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <ul class="ml-3" style="list-style-type: disc;">
+                                                                <li>Se a pele ficar vermelha/irritada;</li>
+                                                                <li>Se o paciente começar a ficar agitado;</li>
+                                                                <li>Verificar estado do paciente a cada hora.</li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                    <hr>
                                                     <div class="row">
-                                                        <div class="col-12">
-                                                            <label for="form_professional_preference_description">Preferência
-                                                                (descreva aqui a sua preferência
-                                                                profissional)</label>
-                                                            <textarea id="form_professional_preference_description"
-                                                                      name="description" rows="5"
-                                                                      class="form-control"></textarea>
+                                                        <div class="col-6">
+                                                            <label for="form8_description">Cuidado especial</label>
+                                                            <textarea id="form8_description" name="description"
+                                                                      class="form-control" rows="3"></textarea>
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <label for="form8_orientation">Orientações</label>
+                                                            <textarea id="form8_orientation" name="orientation"
+                                                                      class="form-control" rows="3"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
                                                 </form>
                                             </div>
                                             <div class="modal-footer">
-                                                <button type="button" class="btn btn-success"
-                                                        id="btn_save_professional_preference"
-                                                        onclick="save_professional_preference();">Salvar
+                                                <button type="button" class="btn btn-success" id="btn_save_special_care"
+                                                        onclick="save_special_care();">
+                                                    Salvar
                                                 </button>
                                                 <button type="button" class="btn btn-light" data-dismiss="modal">
                                                     Cancelar
@@ -787,452 +1172,123 @@ $cities = array_column($result, 'city_name', 'city_id');
                             <div class="tab-pane<?= $tab === '10' ? ' active' : '' ?>" id="tab_10">
                                 <div class="row justify-content-between">
                                     <div class="col">
-                                        <h6>Clique no botão "+ Restrição" e informe a seus clientes se você tem
-                                            alguma restrição em seus serviços como, por exemplo: "Não atendo a
-                                            homens com mais de 70 anos"...</h6>
-                                    </div>
-                                    <div class="col-auto">
-                                        <button type="button" class="btn btn-outline-primary"
-                                                onclick="add_professional_restriction();">
-                                                <span class="d-none d-sm-block">
-                                                    <i class="fa fa-plus"></i> Restrição</span>
-                                            <span class="d-block d-sm-none"><i class="fa fa-plus"></i></span>
-                                        </button>
+                                        <h4 class="color-theme font-weight-bold"><?= $menuLabels['10'] ?></h4>
+                                        <hr>
                                     </div>
                                 </div>
-                                <div class="table-responsive">
-                                    <table id="table_professional_restrictions" class="table table-striped table-sm"
-                                           style="width: 100%;">
-                                        <thead>
-                                        <tr>
-                                            <th scope="col">Restrição</th>
-                                            <th scope="col">Ações</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody></tbody>
-                                    </table>
+                                <div class="row">
+                                    <div class="col-12 col-md">
+                                        <div class="row mb-3 justify-content-between align-items-start">
+                                            <div class="col">
+                                                <h6>Clique no botão <span class="text-nowrap">"+ Atividade"</span>
+                                                    para cadastrar as atividades que o(a) acompanhado(a) requer em seu
+                                                    dia a dia
+                                                </h6>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="button"
+                                                        <?php if ($patientId): ?>onclick="add_work_plan();"
+                                                        <?php else: ?>disabled<?php endif; ?>
+                                                        class="btn btn-outline-primary d-flex align-items-center">
+                                                    <i class="fa fa-plus"></i>
+                                                    <span class="d-none d-sm-block">&nbsp;Atividade</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input toggle-vis" type="checkbox"
+                                                       id="toggle_vis_dia" value="0,1" checked>
+                                                <label class="form-check-label" for="toggle_vis_dia">Dia</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input toggle-vis" type="checkbox"
+                                                       id="toggle_vis_hora" value="2" checked>
+                                                <label class="form-check-label" for="toggle_vis_hora">Hora</label>
+                                            </div>
+                                            <table id="table_work_plans" class="table table-striped table-sm"
+                                                   style="width: 100%;">
+                                                <thead>
+                                                <tr class="bg-theme">
+                                                    <th scope="col" class="d-none d-md-table-cell">Dia</th>
+                                                    <th scope="col" class="d-table-cell d-md-none">Dia</th>
+                                                    <th scope="col">Hora</th>
+                                                    <th scope="col">Atividade</th>
+                                                    <th scope="col">Ações</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div id="modal_professional_restriction" class="modal fade" tabindex="-1"
+                                <div id="modal_work_plan" class="modal fade" tabindex="-1"
                                      role="dialog">
-                                    <div class="modal-dialog modal-lg" role="document">
+                                    <div class="modal-dialog" role="document">
                                         <div class="modal-content">
                                             <div class="modal-header">
+                                                <h4>Adicionar plano de trabalho</h4>
                                                 <button type="button" class="close" data-dismiss="modal"
                                                         aria-label="Close">
                                                     <span aria-hidden="true">&times;</span>
                                                 </button>
                                             </div>
                                             <div class="modal-body">
-                                                <form id="form_professional_restriction" class="form" action="#"
-                                                      method="post" autocomplete="off">
+                                                <form id="form_work_plan" class="form"
+                                                      action="#" method="post" autocomplete="off">
                                                     <?php $csrf->echoInputField(); ?>
                                                     <input type="hidden" name="id" value="">
+                                                    <input type="hidden" name="patient_id" value="<?= $patientId ?>">
                                                     <div class="row">
                                                         <div class="col-12">
-                                                            <label for="form_professional_restriction_description">Restrição
-                                                                (descreva aqui a sua
-                                                                restrição)</label>
-                                                            <textarea id="form_professional_restriction_description"
-                                                                      name="description" rows="5"
-                                                                      class="form-control"></textarea>
+                                                            <label for="form9_day">Dia</label>
+                                                            <select name="day" id="form9_day" class="form-control">
+                                                                <option value="">selecione...</option>
+                                                                <option value="Domingo">Domingo</option>
+                                                                <option value="Segunda-feira">Segunda-feira</option>
+                                                                <option value="Terça-feira">Terça-feira</option>
+                                                                <option value="Quarta-feira">Quarta-feira</option>
+                                                                <option value="Quinta-feira">Quinta-feira</option>
+                                                                <option value="Sexta-feira">Sexta-feira</option>
+                                                                <option value="Sábado">Sábado</option>
+                                                            </select>
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form9_time">Horário</label>
+                                                            <select name="time" id="form9_time" class="form-control">
+                                                                <option value="">selecione...</option>
+                                                                <?php for ($i = 0; $i < 24; $i++): $h = str_pad($i, 2, '0', STR_PAD_LEFT); ?>
+                                                                    <option value="<?= $h ?>:00"><?= $h ?>:00</option>
+                                                                <?php endfor; ?>
+                                                            </select>
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form9_activities">Atividade (exemplo:
+                                                                café da manhã, caminhada, banho de sol, banho, medição
+                                                                de pressão...)</label>
+                                                            <textarea id="form9_activities" name="activities"
+                                                                      class="form-control" rows="3"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
                                                 </form>
                                             </div>
                                             <div class="modal-footer">
-                                                <button type="button" class="btn btn-success"
-                                                        id="btn_save_professional_restriction"
-                                                        onclick="save_professional_restriction();">Salvar
+                                                <button type="button" class="btn btn-success" id="btn_save_work_plan"
+                                                        onclick="save_work_plan();">
+                                                    Salvar
                                                 </button>
                                                 <button type="button" class="btn btn-light" data-dismiss="modal">
                                                     Cancelar
                                                 </button>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="tab-pane<?= $tab === '11' ? ' active' : '' ?>" id="tab_11">
-                                <div class="row justify-content-between">
-                                    <div class="col-auto">
-                                        <button type="button" class="btn btn-outline-primary"
-                                                onclick="add_job_exchange();">
-                                                <span class="d-none d-sm-block"><i
-                                                            class="fa fa-plus"></i> Adicionar plantão</span>
-                                            <span class="d-block d-sm-none"><i class="fa fa-plus"></i></span>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="table-responsive">
-                                    <table id="table_job_exchanges" class="table table-striped table-sm"
-                                           style="width: 100%;">
-                                        <thead>
-                                        <tr>
-                                            <th scope="col">Data de publicação</th>
-                                            <th scope="col">Profissional requisitado</th>
-                                            <th scope="col">UF</th>
-                                            <th scope="col">Cidade</th>
-                                            <th scope="col">Ações</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody></tbody>
-                                    </table>
-                                </div>
-
-                                <div id="modal_job_exchange" class="modal fade" tabindex="-1" role="dialog">
-                                    <div class="modal-dialog modal-lg" role="document">
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h4 class="modal-title">Adicionar plantão</h4>
-                                                <button type="button" class="close" data-dismiss="modal"
-                                                        aria-label="Close">
-                                                    <span aria-hidden="true">&times;</span>
-                                                </button>
-                                            </div>
-                                            <div class="modal-body">
-                                                <form id="form_job_exchange" class="form" action="#"
-                                                      method="post" autocomplete="off">
-                                                    <?php $csrf->echoInputField(); ?>
-                                                    <input type="hidden" name="exchange_id" value="">
-                                                    <input type="hidden" name="company_id"
-                                                           value="<?= $_SESSION['user']['id'] ?? '' ?>">
-                                                    <div class="row">
-                                                        <div class="col-12 col-md-7">
-                                                            <label for="form_job_exchange_requested_professional">Profissional
-                                                                desejado *</label>
-                                                            <input type="text" class="form-control"
-                                                                   id="form_job_exchange_requested_professional"
-                                                                   name="requested_professional"
-                                                                   placeholder="Profissional desejado">
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                        <div class="col-12 col-md-3">
-                                                            <label for="form_job_exchange_publication_date">Data de
-                                                                publicação *</label>
-                                                            <input type="text" class="form-control text-center date"
-                                                                   id="form_job_exchange_publication_date"
-                                                                   name="publication_date" placeholder="dd/mm/aaaa">
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col">
-                                                            <label for="form_job_exchange_keywords">Palavras-chave
-                                                                (Cuidador, enfermeiro, dentista, médico...)</label>
-                                                            <textarea id="form_job_exchange_keywords" type="text"
-                                                                      class="form-control tagsinput"
-                                                                      data-role="tagsinput"
-                                                                      name="keywords"></textarea>
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-12 col-md-7">
-                                                            <label for="form_job_exchange_contractor_name">Contratante
-                                                                *</label>
-                                                            <input type="text" class="form-control"
-                                                                   id="form_job_exchange_contractor_name"
-                                                                   name="contractor_name"
-                                                                   placeholder="Nome do contratante">
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                        <div class="col-12 col-md-3">
-                                                            <label for="form_job_exchange_contractor_type">Tipo de
-                                                                contratante *</label>
-                                                            <select id="form_job_exchange_contractor_type"
-                                                                    name="contractor_type" class="form-control">
-                                                                <option value="">selecione...</option>
-                                                                <option value="1">Pessoa física</option>
-                                                                <option value="2">Pessoa jurídica</option>
-                                                            </select>
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                        <div class="col-12 col-md-2">
-                                                            <label for="form_job_exchange_status">Status *</label>
-                                                            <select id="form_job_exchange_status" name="status"
-                                                                    class="form-control">
-                                                                <option value="1">Aberta</option>
-                                                                <option value="2">Fechada</option>
-                                                                <option value="3">Proc. seletivo</option>
-                                                                <option value="4">Inativa</option>
-                                                            </select>
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-12 col-md-2">
-                                                            <label for="form_job_exchange_state_id">Estado</label>
-                                                            <select id="form_job_exchange_state_id" name="state_id"
-                                                                    class="form-control"
-                                                                    onchange="search_job_exchange_cities();">
-                                                                <option value="">selecione...</option>
-                                                                <?php foreach ($states as $stateId => $stateCode): ?>
-                                                                    <option value="<?= $stateId ?>"<?= $stateId == '35' ? ' selected' : '' ?>><?= $stateCode ?></option>
-                                                                <?php endforeach; ?>
-                                                            </select>
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                        <div class="col-12 col-md-4">
-                                                            <label for="form_job_exchange_city_id">Cidade</label>
-                                                            <select id="form_job_exchange_city_id" name="city_id"
-                                                                    class="form-control">
-                                                                <option value="">selecione...</option>
-                                                                <?php foreach ($cities as $cityId => $cityName): ?>
-                                                                    <option value="<?= $cityId ?>"><?= $cityName ?></option>
-                                                                <?php endforeach; ?>
-                                                            </select>
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                        <div class="col-12 col-md-3">
-                                                            <label for="form_job_exchange_workday">Jornada de
-                                                                trabalho</label>
-                                                            <select id="form_job_exchange_workday" name="workday"
-                                                                    class="form-control">
-                                                                <option value="">selecione...</option>
-                                                                <option value="1">Período integral</option>
-                                                                <option value="2">Meio período</option>
-                                                                <option value="3">Escala</option>
-                                                            </select>
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-
-                                                        <div class="col-12 col-md-3">
-                                                            <label for="form_job_exchange_type_of_contract">Tipo de
-                                                                contrato</label>
-                                                            <select id="form_job_exchange_type_of_contract"
-                                                                    name="type_of_contract" class="form-control">
-                                                                <option value="">selecione...</option>
-                                                                <option value="Autônomo">Autônomo</option>
-                                                                <option value="CLT">CLT</option>
-                                                                <option value="PJ">PJ</option>
-                                                                <option value="MEI">MEI</option>
-                                                                <option value="Temporário">Temporário</option>
-                                                                <option value="Estágio">Estágio</option>
-                                                                <option value="Jovem aprendiz">Jovem aprendiz
-                                                                </option>
-                                                            </select>
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-12 col-md-6">
-                                                            <label for="form_job_exchange_work_schedule">Horário de
-                                                                trabalho</label>
-                                                            <input type="text" class="form-control"
-                                                                   id="form_job_exchange_work_schedule"
-                                                                   name="work_schedule"
-                                                                   placeholder="Horário de trabalho">
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                        <div class="col-12 col-md-6">
-                                                            <label for="form_job_exchange_weekdays">Dias da
-                                                                semana</label>
-                                                            <input type="text" class="form-control"
-                                                                   id="form_job_exchange_weekdays"
-                                                                   name="weekdays"
-                                                                   placeholder="Dias da semana">
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-12 col-md-6">
-                                                            <label for="form_job_exchange_contact_email">E-mail para
-                                                                contato</label>
-                                                            <input type="text" class="form-control"
-                                                                   id="form_job_exchange_contact_email"
-                                                                   name="contact_email"
-                                                                   placeholder="E-mail para contato">
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                        <div class="col-12 col-md-6">
-                                                            <label for="form_job_exchange_contact_phone">Telefone
-                                                                para contato</label>
-                                                            <input type="text" class="form-control"
-                                                                   id="form_job_exchange_contact_phone"
-                                                                   name="contact_phone"
-                                                                   placeholder="Telefone para contato">
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col">
-                                                            <label for="form_job_exchange_contact_name">Pessoas de
-                                                                contato</label>
-                                                            <input type="text" class="form-control"
-                                                                   id="form_job_exchange_contact_name"
-                                                                   name="contact_name"
-                                                                   placeholder="Pessoas de contato">
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-12">
-                                                            <label for="form_job_exchange_description_of_activities">Descrição
-                                                                das atividades</label>
-                                                            <textarea type="text" class="form-control"
-                                                                      id="form_job_exchange_description_of_activities"
-                                                                      name="description_of_activities"></textarea>
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-12">
-                                                            <label for="form_job_exchange_required_training">Formação
-                                                                requerida</label>
-                                                            <textarea type="text" class="form-control"
-                                                                      id="form_job_exchange_required_training"
-                                                                      name="required_training"></textarea>
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-12 col-md-6">
-                                                            <label for="form_job_exchange_minimum_schooling_required">Escolaridade
-                                                                mínima requerida</label>
-                                                            <select id="form_job_exchange_minimum_schooling_required"
-                                                                    name="minimum_schooling_required"
-                                                                    class="form-control">
-                                                                <option value="">selecione...</option>
-                                                                <option value="0">Nenhuma</option>
-                                                                <option value="1">Ensino fundamental completo
-                                                                </option>
-                                                                <option value="2">Ensino médio completo</option>
-                                                                <option value="3">Ensino técnico (nível médio)
-                                                                </option>
-                                                                <option value="4">Ensino superior completo</option>
-                                                                <option value="5">Pós-graduação completa</option>
-                                                                <option value="6">Mestrado</option>
-                                                                <option value="7">Doutorado</option>
-                                                            </select>
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                        <div class="col-12 col-md-3">
-                                                            <label for="">Remuneração</label>
-                                                            <div class="input-group">
-                                                                <div class="input-group-prepend">
-                                                                        <span class="input-group-text"
-                                                                              id="addon_salary">$</span>
-                                                                </div>
-                                                                <input type="text" name="salary"
-                                                                       class="form-control text-right money"
-                                                                       maxlength="13"
-                                                                       aria-label="Pretensão salarial"
-                                                                       aria-describedby="addon_salary">
-                                                                <span class="help-block text-danger"></span>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-12 col-md-3">
-                                                            <label for="form_job_exchange_compensation_type">Tipo de
-                                                                remuneração</label>
-                                                            <select id="form_job_exchange_compensation_type"
-                                                                    name="compensation_type" class="form-control">
-                                                                <option value="">selecione...</option>
-                                                                <option value="1">Por mês</option>
-                                                                <option value="2">Por dia</option>
-                                                                <option value="3">Por hora</option>
-                                                                <option value="4">Por job</option>
-                                                            </select>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-12">
-                                                            <label for="form_job_exchange_benefits">Benefícios</label>
-                                                            <textarea type="text" class="form-control"
-                                                                      id="form_job_exchange_benefits"
-                                                                      name="benefits"></textarea>
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-12">
-                                                            <label for="form_job_exchange_practical_experience_required">Experiência
-                                                                prática requerida</label>
-                                                            <textarea type="text" class="form-control"
-                                                                      id="form_job_exchange_practical_experience_required"
-                                                                      name="practical_experience_required"></textarea>
-                                                            <span class="help-block text-danger"></span>
-                                                        </div>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                            <div class="modal-footer">
-                                                <button type="button" class="btn btn-primary"
-                                                        onclick="save_job_exchange();">
-                                                    Salvar plantão
-                                                </button>
-                                                <button type="button" class="btn btn-default" data-dismiss="modal">
-                                                    Cancelar
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="tab-pane<?= $tab === '12' ? ' active' : '' ?>" id="tab_12">
-                                <div class="row justify-content-between">
-                                    <div class="col-auto">
-                                        <button type="button" class="btn btn-outline-primary"
-                                                onclick="search_exchanges();">Procurar
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <h6 class="col">
-                                        <strong>Preencha os campos abaixo e acione o botão "Procurar"</strong>
-                                    </h6>
-                                </div>
-                                <br>
-                                <div class="row">
-                                    <div class="col-12 col-md">
-                                        <div class="row">
-                                            <div class="col">
-                                                <label for="office2">Sua profissão (Cuidador, enfermeiro, dentista,
-                                                    médico...)</label>
-                                                <input autocomplete="off" type="text" id="office2"
-                                                       class="form-control" placeholder="Todas"
-                                                       value="">
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-auto">
-                                                <label for="st2">Estado</label>
-                                                <select id="st2" class="form-control"
-                                                        onchange="search_cities_shifts();">
-                                                    <option value=""<?= empty($_SESSION['user']['state_code']) ? ' selected' : '' ?>>
-                                                        Todos
-                                                    </option>
-                                                    <?php foreach ($states as $stateCode): ?>
-                                                        <option value="<?= $stateCode ?>"<?= $_SESSION['user']['state_code'] == $stateCode ? ' selected' : '' ?>><?= $stateCode ?></option>
-                                                    <?php endforeach; ?>
-                                                </select>
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                            <div class="col">
-                                                <label for="ct2">Cidade</label>
-                                                <select id="ct2" class="form-control">
-                                                    <option value=""<?= empty($_SESSION['user']['city_name']) ? ' selected' : '' ?>>
-                                                        Todas
-                                                    </option>
-                                                    <?php foreach ($cities as $cityName): ?>
-                                                        <option value="<?= $cityName ?>"<?= $_SESSION['user']['city_name'] == $cityName ? ' selected' : '' ?>><?= $cityName ?></option>
-                                                    <?php endforeach; ?>
-                                                </select>
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col">
-                                                <label for="lc2">Bairro</label>
-                                                <input autocomplete="off" type="text" id="lc2" class="form-control"
-                                                       value="" placeholder="Todos">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md d-none d-md-block">
-                                        <img src="<?= BASE_URL ?>assets/uploads/Vagas1.jpg" alt="">
                                     </div>
                                 </div>
                             </div>
@@ -1248,6 +1304,23 @@ $cities = array_column($result, 'city_name', 'city_id');
 <?php include('scripts_js.php'); ?>
 
 <script>
+
+
+    $(document).ready(function () {
+        $('.table-responsive input.toggle-vis').on('change', function () {
+            const values = $(this).val().split(',');
+            const table_name = $(this).parents('.table-responsive').find('.table')[0].id;
+            if (table_name === undefined) {
+                return;
+            }
+            const table = eval(table_name);
+            values.forEach(value => {
+                let column = table.column(value);
+                column.visible(!column.visible());
+            });
+        });
+    });
+
 
     function search_cities_personal_data() {
         let id = $('#form_patient [name="state_id"]').val();
@@ -1294,6 +1367,894 @@ $cities = array_column($result, 'city_name', 'city_id');
                 $('#btn_save_patient').prop('disabled', false);
             }
         });
+    }
+
+
+    const table_useful_phones = $('#table_useful_phones').DataTable({
+        info: false,
+        lengthChange: false,
+        iDisplayLength: 50,
+        lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        searching: false,
+        data: <?= json_encode($usefulPhones) ?>,
+        columnDefs: [
+            {
+                width: '25%',
+                targets: [0, 1, 2, 3]
+            },
+            {
+                width: 'auto',
+                className: 'text-center text-nowrap',
+                orderable: false,
+                targets: -1
+            }
+        ]
+    });
+
+    function add_useful_phones() {
+        $('#form_useful_phones')[0].reset();
+        $('#modal_useful_phones .modal-header h4').text('Adicionar telefones úteis');
+        $('#modal_useful_phones').modal('show');
+    }
+
+    function edit_useful_phones(id, label) {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editUsefulPhones' ?>',
+            type: 'GET',
+            data: {id: id},
+            beforeSend: () => {
+                $('#form_useful_phones')[0].reset();
+            },
+            success: function (json) {
+                fillForm('#form_useful_phones', json);
+                $('#modal_useful_phones .modal-header h4').text('Editar telefones úteis');
+                $('#modal_useful_phones').modal('show');
+            },
+            error: () => {
+                alert('Telefones úteis de "' + label + '"não encontrados.');
+            }
+        });
+    }
+
+    function save_useful_phones() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/saveUsefulPhones' ?>',
+            type: 'POST',
+            data: $('#form_useful_phones').serialize(),
+            beforeSend: function () {
+                $('#btn_save_useful_phones').prop('disabled', true);
+            },
+            success: function (json) {
+                if (json.status) {
+                    alert(json.message);
+                    $('#modal_useful_phones').modal('hide');
+                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=2';
+                } else {
+                    $.each(json, function (key, value) {
+                        let elem = '#form_useful_phones [name="' + key + '"]';
+                        if (key === 'user_id') {
+                            alert(value);
+                        } else {
+                            $(elem).parent('.form-group').addClass('has-error');
+                            $(elem + ' ~ span.help-block').text(value);
+                        }
+                    });
+                }
+            },
+            complete: function () {
+                $('#btn_save_useful_phones').prop('disabled', false);
+            }
+        });
+    }
+
+    function delete_useful_phones(id, label) {
+        if (confirm('Deseja realmente excluir telefones úteis de "' + label + '"?')) {
+            $.ajax({
+                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteUsefulPhones' ?>',
+                type: 'POST',
+                data: {id: id},
+                success: json => {
+                    if (json.status) {
+                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=2';
+                    }
+                },
+                error: () => {
+                    alert('Não foi possível excluir telefones úteis de "' + label + '"');
+                }
+            });
+        }
+    }
+
+
+    $('#table_health_problems').DataTable({
+        info: false,
+        lengthChange: false,
+        iDisplayLength: 50,
+        lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        searching: false,
+        data: <?= json_encode($healthProblems) ?>,
+        columnDefs: [
+            {
+                width: '100%',
+                targets: 0
+            },
+            {
+                width: 'auto',
+                className: 'text-center text-nowrap',
+                orderable: false,
+                targets: -1
+            }
+        ]
+    });
+
+    function add_health_problem() {
+        $('#form_health_problem')[0].reset();
+        $('#modal_health_problem .modal-header h4').text('Adicionar problema de saúde');
+        $('#modal_health_problem').modal('show');
+    }
+
+    function edit_health_problem(id, label) {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editHealthProblem' ?>',
+            type: 'GET',
+            data: {id: id},
+            beforeSend: () => {
+                $('#form_health_problem')[0].reset();
+            },
+            success: function (json) {
+                fillForm('#form_health_problem', json);
+                $('#modal_health_problem .modal-header h4').text('Editar problema de saúde');
+                $('#modal_health_problem').modal('show');
+            },
+            error: () => {
+                alert('Problema de saúde "' + label + '"não encontrado.');
+            }
+        });
+    }
+
+    function save_health_problem() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/saveHealthProblem' ?>',
+            type: 'POST',
+            data: $('#form_health_problem').serialize(),
+            beforeSend: function () {
+                $('#btn_save_health_problem').prop('disabled', true);
+            },
+            success: function (json) {
+                if (json.status) {
+                    alert(json.message);
+                    $('#modal_health_problem').modal('hide');
+                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=3';
+                } else {
+                    $.each(json, function (key, value) {
+                        let elem = '#form_health_problem [name="' + key + '"]';
+                        if (key === 'user_id') {
+                            alert(value);
+                        } else {
+                            $(elem).parent('.form-group').addClass('has-error');
+                            $(elem + ' ~ span.help-block').text(value);
+                        }
+                    });
+                }
+            },
+            complete: function () {
+                $('#btn_save_health_problem').prop('disabled', false);
+            }
+        });
+    }
+
+    function delete_health_problems(id, label) {
+        if (confirm('Deseja realmente excluir o problema de saúde "' + label + '"?')) {
+            $.ajax({
+                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteHealthProblem' ?>',
+                type: 'POST',
+                data: {id: id},
+                success: json => {
+                    if (json.status) {
+                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=3';
+                    }
+                },
+                error: () => {
+                    alert('Não foi possível excluir o problema de saúde "' + label + '"');
+                }
+            });
+        }
+    }
+
+
+    $('#table_physical_states').DataTable({
+        info: false,
+        lengthChange: false,
+        iDisplayLength: 50,
+        lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        searching: false,
+        data: <?= json_encode($physycalStates) ?>,
+        columnDefs: [
+            {
+                width: '100%',
+                targets: 0
+            },
+            {
+                width: 'auto',
+                className: 'text-center text-nowrap',
+                orderable: false,
+                targets: -1
+            }
+        ]
+    });
+
+    function add_physical_state() {
+        $('#form_physical_state')[0].reset();
+        $('#modal_physical_state .modal-header h4').text('Adicionar estado físico');
+        $('#modal_physical_state').modal('show');
+    }
+
+    function edit_physical_state(id, label) {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editPhysicalState' ?>',
+            type: 'GET',
+            data: {id: id},
+            beforeSend: () => {
+                $('#form_physical_state')[0].reset();
+            },
+            success: function (json) {
+                fillForm('#form_physical_state', json);
+                $('#modal_physical_state .modal-header h4').text('Editar estado físico');
+                $('#modal_physical_state').modal('show');
+            },
+            error: () => {
+                alert('Estado físico "' + label + '"não encontrado.');
+            }
+        });
+    }
+
+    function save_physical_state() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/savePhysicalState' ?>',
+            type: 'POST',
+            data: $('#form_physical_state').serialize(),
+            beforeSend: function () {
+                $('#btn_save_physical_state').prop('disabled', true);
+            },
+            success: function (json) {
+                if (json.status) {
+                    alert(json.message);
+                    $('#modal_physical_state').modal('hide');
+                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=4';
+                } else {
+                    $.each(json, function (key, value) {
+                        let elem = '#form_physical_state [name="' + key + '"]';
+                        if (key === 'user_id') {
+                            alert(value);
+                        } else {
+                            $(elem).parent('.form-group').addClass('has-error');
+                            $(elem + ' ~ span.help-block').text(value);
+                        }
+                    });
+                }
+            },
+            complete: function () {
+                $('#btn_save_physical_state').prop('disabled', false);
+            }
+        });
+    }
+
+    function delete_physical_state(id, label) {
+        if (confirm('Deseja realmente excluir o estado físico "' + label + '"?')) {
+            $.ajax({
+                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deletePhysicalState' ?>',
+                type: 'POST',
+                data: {id: id},
+                success: json => {
+                    if (json.status) {
+                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=4';
+                    }
+                },
+                error: () => {
+                    alert('Não foi possível excluir o estado físico "' + label + '"');
+                }
+            });
+        }
+    }
+
+
+    $('#table_mental_states').DataTable({
+        info: false,
+        lengthChange: false,
+        iDisplayLength: 50,
+        lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        searching: false,
+        data: <?= json_encode($mentalStates) ?>,
+        columnDefs: [
+            {
+                width: '100%',
+                targets: 0
+            },
+            {
+                width: 'auto',
+                className: 'text-center text-nowrap',
+                orderable: false,
+                targets: -1
+            }
+        ]
+    });
+
+    function add_mental_state() {
+        $('#form_mental_state')[0].reset();
+        $('#modal_mental_state .modal-header h4').text('Adicionar estado mental');
+        $('#modal_mental_state').modal('show');
+    }
+
+    function edit_mental_state(id, label) {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editMentalState' ?>',
+            type: 'GET',
+            data: {id: id},
+            beforeSend: () => {
+                $('#form_mental_state')[0].reset();
+            },
+            success: function (json) {
+                fillForm('#form_mental_state', json);
+                $('#modal_mental_state .modal-header h4').text('Editar estado mental');
+                $('#modal_mental_state').modal('show');
+            },
+            error: () => {
+                alert('Estado mental "' + label + '"não encontrado.');
+            }
+        });
+    }
+
+    function save_mental_state() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/saveMentalState' ?>',
+            type: 'POST',
+            data: $('#form_mental_state').serialize(),
+            beforeSend: function () {
+                $('#btn_save_mental_state').prop('disabled', true);
+            },
+            success: function (json) {
+                if (json.status) {
+                    alert(json.message);
+                    $('#modal_mental_state').modal('hide');
+                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=5';
+                } else {
+                    $.each(json, function (key, value) {
+                        let elem = '#form_mental_state [name="' + key + '"]';
+                        if (key === 'user_id') {
+                            alert(value);
+                        } else {
+                            $(elem).parent('.form-group').addClass('has-error');
+                            $(elem + ' ~ span.help-block').text(value);
+                        }
+                    });
+                }
+            },
+            complete: function () {
+                $('#btn_save_mental_state').prop('disabled', false);
+            }
+        });
+    }
+
+    function delete_mental_state(id, label) {
+        if (confirm('Deseja realmente excluir o estado mental "' + label + '"?')) {
+            $.ajax({
+                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteMentalState' ?>',
+                type: 'POST',
+                data: {id: id},
+                success: json => {
+                    if (json.status) {
+                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=5';
+                    }
+                },
+                error: () => {
+                    alert('Não foi possível excluir o estado mental "' + label + '"');
+                }
+            });
+        }
+    }
+
+
+    const table_medicines = $('#table_medicines').DataTable({
+        info: false,
+        lengthChange: false,
+        iDisplayLength: 50,
+        lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        searching: false,
+        data: <?= json_encode($medicines) ?>,
+        columnDefs: [
+            {
+                width: '25%',
+                targets: [0, 1, 2, 3]
+            },
+            {
+                className: 'text-center',
+                targets: 2
+            },
+            {
+                className: 'text-right',
+                targets: 3
+            },
+            {
+                width: 'auto',
+                className: 'text-center text-nowrap',
+                orderable: false,
+                targets: -1
+            }
+        ]
+    });
+
+    function add_medicine() {
+        $('#form_medicine')[0].reset();
+        $('#modal_medicine .modal-header h4').text('Adicionar medicamento');
+        $('#modal_medicine').modal('show');
+    }
+
+    function edit_medicine(id, label) {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editMedicine' ?>',
+            type: 'GET',
+            data: {id: id},
+            beforeSend: () => {
+                $('#form_medicine')[0].reset();
+            },
+            success: function (json) {
+                fillForm('#form_medicine', json);
+                $('#modal_medicine .modal-header h4').text('Editar medicamento');
+                $('#modal_medicine').modal('show');
+            },
+            error: () => {
+                alert('Medicamento "' + label + '"não encontrado.');
+            }
+        });
+    }
+
+    function save_medicine() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/saveMedicine' ?>',
+            type: 'POST',
+            data: $('#form_medicine').serialize(),
+            beforeSend: function () {
+                $('#btn_save_medicine').prop('disabled', true);
+            },
+            success: function (json) {
+                if (json.status) {
+                    alert(json.message);
+                    $('#modal_medicine').modal('hide');
+                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=6';
+                } else {
+                    $.each(json, function (key, value) {
+                        let elem = '#form_medicine [name="' + key + '"]';
+                        if (key === 'user_id') {
+                            alert(value);
+                        } else {
+                            $(elem).parent('.form-group').addClass('has-error');
+                            $(elem + ' ~ span.help-block').text(value);
+                        }
+                    });
+                }
+            },
+            complete: function () {
+                $('#btn_save_medicine').prop('disabled', false);
+            }
+        });
+    }
+
+    function delete_medicine(id, label) {
+        if (confirm('Deseja realmente excluir o medicamento "' + label + '"?')) {
+            $.ajax({
+                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteMedicine' ?>',
+                type: 'POST',
+                data: {id: id},
+                success: json => {
+                    if (json.status) {
+                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=6';
+                    }
+                },
+                error: () => {
+                    alert('Não foi possível excluir o medicamento "' + label + '"');
+                }
+            });
+        }
+    }
+
+
+    $('#table_foods').DataTable({
+        info: false,
+        lengthChange: false,
+        iDisplayLength: 50,
+        lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        searching: false,
+        data: <?= json_encode($foods) ?>,
+        columnDefs: [
+            {
+                width: '34%',
+                targets: 0
+            },
+            {
+                width: '33%',
+                targets: [1, 2]
+            },
+            {
+                width: 'auto',
+                className: 'text-center text-nowrap',
+                orderable: false,
+                targets: -1
+            }
+        ]
+    });
+
+    function add_food() {
+        $('#form_food')[0].reset();
+        $('#modal_food .modal-header h4').text('Adicionar alimentação');
+        $('#modal_food').modal('show');
+    }
+
+    function edit_food(id, label) {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editFood' ?>',
+            type: 'GET',
+            data: {id: id},
+            beforeSend: () => {
+                $('#form_food')[0].reset();
+            },
+            success: function (json) {
+                fillForm('#form_food', json);
+                $('#modal_food .modal-header h4').text('Editar alimentação');
+                $('#modal_food').modal('show');
+            },
+            error: () => {
+                alert('Alimentação "' + label + '"não encontrada.');
+            }
+        });
+    }
+
+    function save_food() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/saveFood' ?>',
+            type: 'POST',
+            data: $('#form_food').serialize(),
+            beforeSend: function () {
+                $('#btn_save_food').prop('disabled', true);
+            },
+            success: function (json) {
+                if (json.status) {
+                    alert(json.message);
+                    $('#modal_food').modal('hide');
+                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=7';
+                } else {
+                    $.each(json, function (key, value) {
+                        let elem = '#form_food [name="' + key + '"]';
+                        if (key === 'user_id') {
+                            alert(value);
+                        } else {
+                            $(elem).parent('.form-group').addClass('has-error');
+                            $(elem + ' ~ span.help-block').text(value);
+                        }
+                    });
+                }
+            },
+            complete: function () {
+                $('#btn_save_food').prop('disabled', false);
+            }
+        });
+    }
+
+    function delete_food(id, label) {
+        if (confirm('Deseja realmente excluir a alimentação "' + label + '"?')) {
+            $.ajax({
+                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteFood' ?>',
+                type: 'POST',
+                data: {id: id},
+                success: json => {
+                    if (json.status) {
+                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=7';
+                    }
+                },
+                error: () => {
+                    alert('Não foi possível excluir a alimentação "' + label + '"');
+                }
+            });
+        }
+    }
+
+
+    $('#table_medical_diets').DataTable({
+        info: false,
+        lengthChange: false,
+        iDisplayLength: 50,
+        lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        searching: false,
+        data: <?= json_encode($medicalDiets) ?>,
+        columnDefs: [
+            {
+                width: '50%',
+                targets: [0, 1]
+            },
+            {
+                width: 'auto',
+                className: 'text-center text-nowrap',
+                orderable: false,
+                targets: -1
+            }
+        ]
+    });
+
+    function add_medical_diet() {
+        $('#form_medical_diet')[0].reset();
+        $('#modal_medical_diet .modal-header h4').text('Adicionar dieta médica');
+        $('#modal_medical_diet').modal('show');
+    }
+
+    function edit_medical_diet(id, label) {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editMedicalDiet' ?>',
+            type: 'GET',
+            data: {id: id},
+            beforeSend: () => {
+                $('#form_medical_diet')[0].reset();
+            },
+            success: function (json) {
+                fillForm('#form_medical_diet', json);
+                $('#modal_medical_diet .modal-header h4').text('Editar dieta médica');
+                $('#modal_medical_diet').modal('show');
+            },
+            error: () => {
+                alert('Dieta médica "' + label + '"não encontrada.');
+            }
+        });
+    }
+
+    function save_medical_diet() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/saveMedicalDiet' ?>',
+            type: 'POST',
+            data: $('#form_medical_diet').serialize(),
+            beforeSend: function () {
+                $('#btn_save_medical_diet').prop('disabled', true);
+            },
+            success: function (json) {
+                if (json.status) {
+                    alert(json.message);
+                    $('#modal_medical_diet').modal('hide');
+                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=8';
+                } else {
+                    $.each(json, function (key, value) {
+                        let elem = '#form_medical_diet [name="' + key + '"]';
+                        if (key === 'user_id') {
+                            alert(value);
+                        } else {
+                            $(elem).parent('.form-group').addClass('has-error');
+                            $(elem + ' ~ span.help-block').text(value);
+                        }
+                    });
+                }
+            },
+            complete: function () {
+                $('#btn_save_medical_diet').prop('disabled', false);
+            }
+        });
+    }
+
+    function delete_medical_diet(id, label) {
+        if (confirm('Deseja realmente excluir a dieta médica "' + label + '"?')) {
+            $.ajax({
+                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteMedicalDiet' ?>',
+                type: 'POST',
+                data: {id: id},
+                success: json => {
+                    if (json.status) {
+                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=8';
+                    }
+                },
+                error: () => {
+                    alert('Não foi possível excluir a dieta médica "' + label + '"');
+                }
+            });
+        }
+    }
+
+
+    $('#table_special_care').DataTable({
+        info: false,
+        lengthChange: false,
+        iDisplayLength: 50,
+        lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        searching: false,
+        data: <?= json_encode($specialCare) ?>,
+        columnDefs: [
+            {
+                width: '50%',
+                targets: [0, 1]
+            },
+            {
+                width: 'auto',
+                className: 'text-center text-nowrap',
+                orderable: false,
+                targets: -1
+            }
+        ]
+    });
+
+    function add_special_care() {
+        $('#form_special_care')[0].reset();
+        $('#modal_special_care .modal-header h4').text('Adicionar cuidado especial');
+        $('#modal_special_care').modal('show');
+    }
+
+    function edit_special_care(id, label) {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editSpecialCare' ?>',
+            type: 'GET',
+            data: {id: id},
+            beforeSend: () => {
+                $('#form_special_care')[0].reset();
+            },
+            success: function (json) {
+                fillForm('#form_special_care', json);
+                $('#modal_special_care .modal-header h4').text('Editar cuidado especial');
+                $('#modal_special_care').modal('show');
+            },
+            error: () => {
+                alert('Cuidado especial "' + label + '"não encontrado.');
+            }
+        });
+    }
+
+    function save_special_care() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/saveSpecialCare' ?>',
+            type: 'POST',
+            data: $('#form_special_care').serialize(),
+            beforeSend: function () {
+                $('#btn_save_special_care').prop('disabled', true);
+            },
+            success: function (json) {
+                if (json.status) {
+                    alert(json.message);
+                    $('#modal_special_care').modal('hide');
+                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=9';
+                } else {
+                    $.each(json, function (key, value) {
+                        let elem = '#form_special_care [name="' + key + '"]';
+                        if (key === 'user_id') {
+                            alert(value);
+                        } else {
+                            $(elem).parent('.form-group').addClass('has-error');
+                            $(elem + ' ~ span.help-block').text(value);
+                        }
+                    });
+                }
+            },
+            complete: function () {
+                $('#btn_save_special_care').prop('disabled', false);
+            }
+        });
+    }
+
+    function delete_special_care(id, label) {
+        if (confirm('Deseja realmente excluir o cuidado especial "' + label + '"?')) {
+            $.ajax({
+                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteSpecialCare' ?>',
+                type: 'POST',
+                data: {id: id},
+                success: json => {
+                    if (json.status) {
+                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=9';
+                    }
+                },
+                error: () => {
+                    alert('Não foi possível excluir o cuidado especial "' + label + '"');
+                }
+            });
+        }
+    }
+
+
+    const table_work_plans = $('#table_work_plans').DataTable({
+        info: false,
+        lengthChange: false,
+        iDisplayLength: 50,
+        lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        searching: false,
+        data: <?= json_encode($workPlans) ?>,
+        columnDefs: [
+            {
+                className: 'text-center d-none d-md-table-cell text-nowrap',
+                targets: 0
+            },
+            {
+                className: 'text-center d-table-cell d-md-none',
+                targets: 1
+            },
+            {
+                className: 'text-center',
+                targets: 2
+            },
+            {
+                width: '100%',
+                targets: 3
+            },
+            {
+                width: 'auto',
+                className: 'text-center text-nowrap',
+                orderable: false,
+                targets: -1
+            }
+        ]
+    });
+
+    function add_work_plan() {
+        $('#form_work_plan')[0].reset();
+        $('#modal_work_plan .modal-header h4').text('Adicionar plano de trabalho');
+        $('#modal_work_plan').modal('show');
+    }
+
+    function edit_work_plan(id, label) {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editWorkPlan' ?>',
+            type: 'GET',
+            data: {id: id},
+            beforeSend: () => {
+                $('#form_work_plan')[0].reset();
+            },
+            success: function (json) {
+                fillForm('#form_work_plan', json);
+                $('#modal_work_plan .modal-header h4').text('Editar plano de trabalho');
+                $('#modal_work_plan').modal('show');
+            },
+            error: () => {
+                alert('Plano de trabalho "' + label + '"não encontrado.');
+            }
+        });
+    }
+
+    function save_work_plan() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Patient.php/saveWorkPlan' ?>',
+            type: 'POST',
+            data: $('#form_work_plan').serialize(),
+            beforeSend: function () {
+                $('#btn_save_work_plan').prop('disabled', true);
+            },
+            success: function (json) {
+                if (json.status) {
+                    alert(json.message);
+                    $('#modal_work_plan').modal('hide');
+                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=10';
+                } else {
+                    $.each(json, function (key, value) {
+                        let elem = '#form_work_plan [name="' + key + '"]';
+                        if (key === 'user_id') {
+                            alert(value);
+                        } else {
+                            $(elem).parent('.form-group').addClass('has-error');
+                            $(elem + ' ~ span.help-block').text(value);
+                        }
+                    });
+                }
+            },
+            complete: function () {
+                $('#btn_save_work_plan').prop('disabled', false);
+            }
+        });
+    }
+
+    function delete_work_plan(id, label) {
+        if (confirm('Deseja realmente excluir o plano de trabalho "' + label + '"?')) {
+            $.ajax({
+                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteWorkPlan' ?>',
+                type: 'POST',
+                data: {id: id},
+                success: json => {
+                    if (json.status) {
+                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=10';
+                    }
+                },
+                error: () => {
+                    alert('Não foi possível excluir o plano de trabalho "' + label + '"');
+                }
+            });
+        }
     }
 
 </script>
