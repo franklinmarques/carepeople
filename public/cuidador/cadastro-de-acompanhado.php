@@ -126,7 +126,7 @@ foreach ($result['medicines'] as $row) {
         $row['name'],
         $row['dosage'],
         $row['time'],
-        $row['days'],
+        $row['weekday'],
         '<button onclick="edit_medicine(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-primary btn-sm" title="Editar medicamento"><i class="fa fa-pencil"></i></button>
          <button onclick="delete_medicine(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-danger btn-sm" title="Excluir medicamento"><i class="fa fa-trash"></i></button>'
     ];
@@ -149,6 +149,7 @@ $medicalDiets = [];
 foreach ($result['medical_diets'] as $row) {
     $medicalDiets[] = [
         $row['name'],
+        $row['weekday'],
         $row['specifications'],
         '<button onclick="edit_medical_diet(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-primary btn-sm" title="Editar dieta médica"><i class="fa fa-pencil"></i></button>
          <button onclick="delete_medical_diet(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-danger btn-sm" title="Excluir dieta médica"><i class="fa fa-trash"></i></button>'
@@ -179,12 +180,13 @@ $abbrWeekdays = [
 ];
 foreach ($result['work_plans'] as $row) {
     $workPlans[] = [
-        $row['day'],
-        $abbrWeekdays[$row['day']] ?? null,
+        $row['weekday'],
+        $abbrWeekdays[$row['weekday']] ?? null,
         $row['time'],
         $row['activities'],
-        '<button onclick="edit_work_plan(' . $row['id'] . ', \'' . $row['day'] . '-' . $row['time'] . '\')" class="btn btn-primary btn-sm" title="Editar plano de trabalho"><i class="fa fa-pencil"></i></button>
-         <button onclick="delete_work_plan(' . $row['id'] . ', \'' . $row['day'] . '-' . $row['time'] . '\')" class="btn btn-danger btn-sm" title="Excluir plano de trabalho"><i class="fa fa-trash"></i></button>'
+        $row['details'],
+        '<button onclick="edit_work_plan(' . $row['id'] . ', \'' . $row['weekday'] . '-' . $row['time'] . '\')" class="btn btn-primary btn-sm" title="Editar plano de trabalho"><i class="fa fa-pencil"></i></button>
+         <button onclick="delete_work_plan(' . $row['id'] . ', \'' . $row['weekday'] . '-' . $row['time'] . '\')" class="btn btn-danger btn-sm" title="Excluir plano de trabalho"><i class="fa fa-trash"></i></button>'
     ];
 }
 
@@ -265,13 +267,13 @@ foreach ($result['work_plans'] as $row) {
                                     <?php $csrf->echoInputField(); ?>
                                     <input type="hidden" name="id" value="<?= $patientId ?>">
                                     <div class="row">
-                                        <div class="col mb-3">
+                                        <div class="col-12 col-md mb-3">
                                             <label for="form_patient_name">Nome</label>
                                             <input type="text" id="form_patient_name" class="form-control"
                                                    name="name" value="<?= $name ?>">
                                             <span class="help-block text-danger"></span>
                                         </div>
-                                        <div class="col-2 mb-3">
+                                        <div class="col col-md-2 mb-3">
                                             <label for="form_patient_name">Idade</label>
                                             <input type="text" id="form_patient_name" class="form-control"
                                                    name="age" value="<?= $age ?>">
@@ -291,19 +293,19 @@ foreach ($result['work_plans'] as $row) {
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-6 mb-3">
+                                        <div class="col-12 col-md-6 mb-3">
                                             <label for="street">Rua/Av.</label>
                                             <input type="text" id="street" name="street" class="form-control"
                                                    value="<?= $street ?>">
                                             <span class="help-block text-danger"></span>
                                         </div>
-                                        <div class="col mb-3">
+                                        <div class="col-12 col-md mb-3">
                                             <label for="number">Número</label>
                                             <input type="text" id="number" name="number" class="form-control"
                                                    value="<?= $number ?>">
                                             <span class="help-block text-danger"></span>
                                         </div>
-                                        <div class="col mb-3">
+                                        <div class="col-12 col-md mb-3">
                                             <label for="phone">Telefone/WhatsApp</label>
                                             <input type="text" id="phone" class="form-control" name="phone"
                                                    value="<?= $phone ?>">
@@ -311,7 +313,7 @@ foreach ($result['work_plans'] as $row) {
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-auto mb-3">
+                                        <div class="col-12 col-md-auto mb-3">
                                             <label for="form_patient_state_id">Estado</label>
                                             <select id="form_patient_state_id" name="state_id"
                                                     class="form-control" onchange="search_cities_personal_data();">
@@ -324,7 +326,7 @@ foreach ($result['work_plans'] as $row) {
                                             </select>
                                             <span class="help-block text-danger"></span>
                                         </div>
-                                        <div class="col mb-3">
+                                        <div class="col-12 col-md mb-3">
                                             <label for="form_patient_city_id">Cidade</label>
                                             <select id="form_patient_city_id" name="city_id"
                                                     class="form-control">
@@ -391,15 +393,19 @@ foreach ($result['work_plans'] as $row) {
                                         <div class="table-responsive">
                                             <div class="form-check form-check-inline">
                                                 <input class="form-check-input toggle-vis" type="checkbox"
-                                                       id="toggle_vis_phone" value="2" checked>
-                                                <label class="form-check-label" for="toggle_vis_phone">Telefone
-                                                    fixo</label>
+                                                       id="toggle_vis_type" value="1" checked>
+                                                <label class="form-check-label" for="toggle_vis_type">Tipo</label>
                                             </div>
                                             <div class="form-check form-check-inline">
                                                 <input class="form-check-input toggle-vis" type="checkbox"
+                                                       id="toggle_vis_phone" value="2" checked>
+                                                <label class="form-check-label" for="toggle_vis_phone">Fixo</label>
+                                            </div>
+                                            <div class="form-check form-check-inline d-inline d-md-none">
+                                                <input class="form-check-input toggle-vis" type="checkbox"
                                                        id="toggle_vis_cellphone" value="3" checked>
-                                                <label class="form-check-label" for="toggle_vis_cellphone">Telefone
-                                                    celular</label>
+                                                <label class="form-check-label"
+                                                       for="toggle_vis_cellphone">Celular</label>
                                             </div>
                                             <table id="table_useful_phones" class="table table-striped table-sm"
                                                    style="width: 100%;">
@@ -764,20 +770,48 @@ foreach ($result['work_plans'] as $row) {
                                             </div>
                                         </div>
                                         <div class="table-responsive">
-                                            <div class="form-check form-check-inline">
-                                                <input class="form-check-input toggle-vis" type="checkbox"
-                                                       id="toggle_vis_dosage" value="1" checked>
-                                                <label class="form-check-label" for="toggle_vis_dosage">Dosagem</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                                <input class="form-check-input toggle-vis" type="checkbox"
-                                                       id="toggle_vis_time" value="2" checked>
-                                                <label class="form-check-label" for="toggle_vis_time">Horário</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                                <input class="form-check-input toggle-vis" type="checkbox"
-                                                       id="toggle_vis_days" value="3" checked>
-                                                <label class="form-check-label" for="toggle_vis_days">Dia</label>
+                                            <div class="row">
+                                                <div class="col">
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input toggle-vis" type="checkbox"
+                                                               id="toggle_vis_dosage" value="1" checked>
+                                                        <label class="form-check-label"
+                                                               for="toggle_vis_dosage">Dosagem</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input toggle-vis" type="checkbox"
+                                                               id="toggle_vis_time" value="2" checked>
+                                                        <label class="form-check-label"
+                                                               for="toggle_vis_time">Horário</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input toggle-vis" type="checkbox"
+                                                               id="toggle_vis_time_day" value="3" checked>
+                                                        <label class="form-check-label"
+                                                               for="toggle_vis_time_day">Dia</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <div class="form-check form-check-inline">
+                                                        <label class="form-check-label"
+                                                               for="toggle_vis_days">Dia</label>
+                                                        <select id="toggle_vis_days" class="form-control ml-2">
+                                                            <option value="">Todos</option>
+                                                            <option value="Domingo">Dom</option>
+                                                            <option value="Segunda-feira">Seg</option>
+                                                            <option value="Terça-feira">Ter</option>
+                                                            <option value="Quarta-feira">Qua</option>
+                                                            <option value="Quinta-feira">Qui</option>
+                                                            <option value="Sexta-feira">Sex</option>
+                                                            <option value="Sábado">Sáb</option>
+                                                        </select>
+                                                    </div>
+                                                    <!--<div class="form-check form-check-inline">
+                                                        <label for="toggle_vis_indication">Indicação</label>
+                                                        <input id="toggle_vis_indication" type="text" class="form-control ml-2">
+                                                        <span class="help-block text-danger"></span>
+                                                    </div>-->
+                                                </div>
                                             </div>
                                             <table id="table_medicines" class="table table-striped table-sm"
                                                    style="width: 100%;">
@@ -839,8 +873,34 @@ foreach ($result['work_plans'] as $row) {
                                                     </div>
                                                     <div class="row">
                                                         <div class="col-12">
-                                                            <label for="form5_days">Dia</label>
-                                                            <input name="days" id="form5_days" type="text"
+                                                            <label for="form5_weekday">Dia</label>
+                                                            <select name="weekday" id="form5_weekday"
+                                                                    class="form-control">
+                                                                <option value="">Todos</option>
+                                                                <option value="Domingo">Domingo</option>
+                                                                <option value="Segunda-feira">Segunda-feira</option>
+                                                                <option value="Terça-feira">Terça-feira</option>
+                                                                <option value="Quarta-feira">Quarta-feira</option>
+                                                                <option value="Quinta-feira">Quinta-feira</option>
+                                                                <option value="Sexta-feira">Sexta-feira</option>
+                                                                <option value="Sábado">Sábado</option>
+                                                            </select>
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form5_indication">Indicação (hipertensão,
+                                                                calmante, etc.)</label>
+                                                            <textarea id="form5_indication" name="indication"
+                                                                      class="form-control" rows="3"></textarea>
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form5_doctor">Médico(a)</label>
+                                                            <input name="doctor" id="form5_doctor" type="text"
                                                                    class="form-control">
                                                             <span class="help-block text-danger"></span>
                                                         </div>
@@ -887,6 +947,18 @@ foreach ($result['work_plans'] as $row) {
                                             </div>
                                         </div>
                                         <div class="table-responsive">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input toggle-vis" type="checkbox"
+                                                       id="toggle_vis_permitted" value="1" checked>
+                                                <label class="form-check-label"
+                                                       for="toggle_vis_permitted">Permitidos</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input toggle-vis" type="checkbox"
+                                                       id="toggle_vis_not_permitted" value="2" checked>
+                                                <label class="form-check-label" for="toggle_vis_not_permitted">Não
+                                                    permitidos</label>
+                                            </div>
                                             <table id="table_foods" class="table table-striped table-sm"
                                                    style="width: 100%;">
                                                 <thead>
@@ -992,11 +1064,52 @@ foreach ($result['work_plans'] as $row) {
                                             </div>
                                         </div>
                                         <div class="table-responsive">
+
+
+                                            <div class="row">
+                                                <div class="col-12 col-md">
+                                                    <label class="form-check-label" for="toggle_vis_weekday">Dia</label>
+                                                    <div class="input-group">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">
+                                                                <input class="form-check-input toggle-vis"
+                                                                       type="checkbox" value="1" checked>
+                                                            </div>
+                                                        </div>
+                                                        <select id="toggle_vis_weekday" class="form-control filter"
+                                                                data-column="1">
+                                                            <option value="">Todos</option>
+                                                            <option value="Domingo">Dom</option>
+                                                            <option value="Segunda-feira">Seg</option>
+                                                            <option value="Terça-feira">Ter</option>
+                                                            <option value="Quarta-feira">Qua</option>
+                                                            <option value="Quinta-feira">Qui</option>
+                                                            <option value="Sexta-feira">Sex</option>
+                                                            <option value="Sábado">Sáb</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-md">
+                                                    <label class="form-check-label"
+                                                           for="toggle_vis_name">Refeição</label>
+                                                    <select id="toggle_vis_name" class="form-control filter ml-2"
+                                                            data-column="0">
+                                                        <option value="">selecione...</option>
+                                                        <option value="Café da manhã">Café da manhã</option>
+                                                        <option value="Lanche">Lanche</option>
+                                                        <option value="Almoço">Almoço</option>
+                                                        <option value="Lanche da tarde">Lanche da tarde</option>
+                                                        <option value="Janta">Janta</option>
+                                                        <option value="Ceia">Ceia</option>
+                                                    </select>
+                                                </div>
+                                            </div>
                                             <table id="table_medical_diets" class="table table-striped table-sm"
                                                    style="width: 100%;">
                                                 <thead>
                                                 <tr class="bg-theme">
                                                     <th scope="col">Refeição</th>
+                                                    <th scope="col">Dia</th>
                                                     <th scope="col">Dieta médica</th>
                                                     <th scope="col">Ações</th>
                                                 </tr>
@@ -1023,6 +1136,23 @@ foreach ($result['work_plans'] as $row) {
                                                     <?php $csrf->echoInputField(); ?>
                                                     <input type="hidden" name="id" value="">
                                                     <input type="hidden" name="patient_id" value="<?= $patientId ?>">
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form7_weekday">Dia</label>
+                                                            <select name="weekday" id="form7_weekday"
+                                                                    class="form-control">
+                                                                <option value="">Todos</option>
+                                                                <option value="Domingo">Domingo</option>
+                                                                <option value="Segunda-feira">Segunda-feira</option>
+                                                                <option value="Terça-feira">Terça-feira</option>
+                                                                <option value="Quarta-feira">Quarta-feira</option>
+                                                                <option value="Quinta-feira">Quinta-feira</option>
+                                                                <option value="Sexta-feira">Sexta-feira</option>
+                                                                <option value="Sábado">Sábado</option>
+                                                            </select>
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
                                                     <div class="row">
                                                         <div class="col-12">
                                                             <label for="form7_name">Refeição</label>
@@ -1206,6 +1336,12 @@ foreach ($result['work_plans'] as $row) {
                                                        id="toggle_vis_hora" value="2" checked>
                                                 <label class="form-check-label" for="toggle_vis_hora">Hora</label>
                                             </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input toggle-vis" type="checkbox"
+                                                       id="toggle_vis_details" value="4" checked>
+                                                <label class="form-check-label"
+                                                       for="toggle_vis_details">Detalhes</label>
+                                            </div>
                                             <table id="table_work_plans" class="table table-striped table-sm"
                                                    style="width: 100%;">
                                                 <thead>
@@ -1214,6 +1350,7 @@ foreach ($result['work_plans'] as $row) {
                                                     <th scope="col" class="d-table-cell d-md-none">Dia</th>
                                                     <th scope="col">Hora</th>
                                                     <th scope="col">Atividade</th>
+                                                    <th scope="col">Detalhes</th>
                                                     <th scope="col">Ações</th>
                                                 </tr>
                                                 </thead>
@@ -1241,8 +1378,9 @@ foreach ($result['work_plans'] as $row) {
                                                     <input type="hidden" name="patient_id" value="<?= $patientId ?>">
                                                     <div class="row">
                                                         <div class="col-12">
-                                                            <label for="form9_day">Dia</label>
-                                                            <select name="day" id="form9_day" class="form-control">
+                                                            <label for="form9_weekday">Dia</label>
+                                                            <select name="weekday" id="form9_weekday"
+                                                                    class="form-control">
                                                                 <option value="">selecione...</option>
                                                                 <option value="Domingo">Domingo</option>
                                                                 <option value="Segunda-feira">Segunda-feira</option>
@@ -1273,6 +1411,14 @@ foreach ($result['work_plans'] as $row) {
                                                                 café da manhã, caminhada, banho de sol, banho, medição
                                                                 de pressão...)</label>
                                                             <textarea id="form9_activities" name="activities"
+                                                                      class="form-control" rows="3"></textarea>
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form9_details">Detalhes da atividade</label>
+                                                            <textarea id="form9_details" name="details"
                                                                       class="form-control" rows="3"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
@@ -1318,6 +1464,16 @@ foreach ($result['work_plans'] as $row) {
                 let column = table.column(value);
                 column.visible(!column.visible());
             });
+        });
+        $('.table-responsive select').on('change', function () {
+            const column = $(this).data('column');
+            const value = $(this).val();
+            const table_name = $(this).parents('.table-responsive').find('.table')[0].id;
+            if (table_name === undefined) {
+                return;
+            }
+            const table = eval(table_name);
+            table.columns(column).search(d => ['', d].includes(value)).draw();
         });
     });
 
@@ -1466,7 +1622,7 @@ foreach ($result['work_plans'] as $row) {
     }
 
 
-    $('#table_health_problems').DataTable({
+    const table_health_problems = $('#table_health_problems').DataTable({
         info: false,
         lengthChange: false,
         iDisplayLength: 50,
@@ -1562,7 +1718,7 @@ foreach ($result['work_plans'] as $row) {
     }
 
 
-    $('#table_physical_states').DataTable({
+    const table_physical_states = $('#table_physical_states').DataTable({
         info: false,
         lengthChange: false,
         iDisplayLength: 50,
@@ -1658,7 +1814,7 @@ foreach ($result['work_plans'] as $row) {
     }
 
 
-    $('#table_mental_states').DataTable({
+    const table_mental_states = $('#table_mental_states').DataTable({
         info: false,
         lengthChange: false,
         iDisplayLength: 50,
@@ -1768,11 +1924,7 @@ foreach ($result['work_plans'] as $row) {
             },
             {
                 className: 'text-center',
-                targets: 2
-            },
-            {
-                className: 'text-right',
-                targets: 3
+                targets: [2, 3]
             },
             {
                 width: 'auto',
@@ -1858,7 +2010,7 @@ foreach ($result['work_plans'] as $row) {
     }
 
 
-    $('#table_foods').DataTable({
+    const table_foods = $('#table_foods').DataTable({
         info: false,
         lengthChange: false,
         iDisplayLength: 50,
@@ -1958,7 +2110,7 @@ foreach ($result['work_plans'] as $row) {
     }
 
 
-    $('#table_medical_diets').DataTable({
+    const table_medical_diets = $('#table_medical_diets').DataTable({
         info: false,
         lengthChange: false,
         iDisplayLength: 50,
@@ -1968,7 +2120,11 @@ foreach ($result['work_plans'] as $row) {
         columnDefs: [
             {
                 width: '50%',
-                targets: [0, 1]
+                targets: [0, 2]
+            },
+            {
+                className: 'text-center text-nowrap',
+                targets: 1
             },
             {
                 width: 'auto',
@@ -2054,7 +2210,7 @@ foreach ($result['work_plans'] as $row) {
     }
 
 
-    $('#table_special_care').DataTable({
+    const table_special_care = $('#table_special_care').DataTable({
         info: false,
         lengthChange: false,
         iDisplayLength: 50,
@@ -2171,8 +2327,8 @@ foreach ($result['work_plans'] as $row) {
                 targets: 2
             },
             {
-                width: '100%',
-                targets: 3
+                width: '50%',
+                targets: [3, 4]
             },
             {
                 width: 'auto',

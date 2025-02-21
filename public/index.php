@@ -41,6 +41,7 @@ foreach ($result as $row) {
     $default_location = $row['default_location'];
     $portal_mission = $row['portal_mission'];
     $background_music = $row['background_music'];
+    $background_music_2 = $row['background_music_2'];
 }
 
 if (isset($_SESSION['user']['state_id']) and isset($_SESSION['user']['city_id'])) {
@@ -744,7 +745,22 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                           ; */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                          ; */
         font-size: 1.3rem;
     }
 
@@ -791,7 +807,22 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                           ; */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                          ; */
         font-size: 1.2rem;
     }
 
@@ -1182,6 +1213,17 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
     Seu navegador não suporta o elemento de áudio.
 </audio>
 
+<audio id="background_music_2">
+    <source src="<?= $background_music_2 ? BASE_URL . 'assets/uploads/' . $background_music_2 : '' ?>"
+            type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+</audio>
+
+<audio id="background_music_3">
+    <source src="<?= BASE_URL . 'assets/uploads/Afiliados.mp3' ?>" type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+</audio>
+
 <div class="top-header">
     <hr class="border-white my-0">
     <div class="container">
@@ -1198,10 +1240,10 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
                 <div class="top-header-right">
                     <a href="javascript:void(0);" role="button" class="px-2"
                        onclick="exibirModalAfiliados();">Afiliados</a>
-                    <a href="javascript:void(0);" role="button" class="px-2 btnAudioBoasVindas"
+                    <!--<a href="javascript:void(0);" role="button" class="px-2 btnAudioBoasVindas"
                        onclick="executarAudioBoasVindas();">
                         <i class="fa fa-volume-up text-white"></i>
-                    </a>
+                    </a>-->
                 </div>
             </div>
         </div>
@@ -2055,7 +2097,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                     <span class="text-primary uppercase">Bem vindos</span>
                 </h4>
                 <button class="btn btn-primary rounded-circle ml-3 btnAudioBoasVindas"
-                        onclick="executarAudioBoasVindas();">
+                        onclick="executarAudioBoasVindas();" style="width: 38px;">
                     <i class="fa fa-volume-up text-white"></i>
                 </button>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -2073,23 +2115,25 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 </video>-->
                 <!--                </div>-->
                 <!--                <br>-->
+
                 <h4 class="text-primary font-weight-bold text-center">O que é CarePeople?</h4>
-                <p>CarePeople é uma central de profissionais e empresas da área de cuidados pessoais e saúde!</p>
-                <h4 class="text-primary font-weight-bold text-center">O que fazemos?</h4>
-                <p>Agrupamos em um só local e aproximamos quem quer contratar de quem quer ser contratado, quem quer
-                    vender de quem quer comprar, de uma forma simples e rápida.</p>
+                <p>Somos a sua central de profissionais e empresas da área de cuidados pessoais e saúde!</p>
+                <h4 class="text-primary font-weight-bold text-center">Nossa missão?</h4>
+                <p>Conectar você aos melhores fornecedores de forma simples, rápida e eficiente.</p>
+                <p>Cadastre-se agora e aproveite serviços exclusivos e gratuitos!</p>
+                <h4 class="text-primary font-weight-bold text-center">CarePeople – Cuidando de quem cuida!</h4>
                 <hr class="m-1" style="border: 1px solid <?= '#' . $color_front_end ?>;">
                 <img src="assets/uploads/quemsomos.jpg" alt="">
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                        data-toggle="modal" data-target="#modal_register">Crie uma conta gratuita
+                        data-toggle="modal" data-target="#modal_register">1. Crie uma conta gratuita
                 </button>
                 <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                        data-toggle="modal" data-target="#modal_login">Faça login
+                        data-toggle="modal" data-target="#modal_login">2. Faça login
                 </button>
                 <button type="button" class="btn btn-primary btn-block" data-dismiss="modal"
-                        data-toggle="modal" data-target="#modal_register">Selecione o que deseja (contratar,
+                        data-toggle="modal" data-target="#modal_register">3. Selecione o que deseja (contratar,
                     comprar, divulgar)
                 </button>
             </div>
@@ -2104,8 +2148,9 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 <h4 class="modal-title">
                     <span class="text-primary uppercase">Divulgue produtos e serviços</span>
                 </h4>
-                <button class="btn btn-primary rounded-circle ml-3 btnAudioBoasVindas"
-                        onclick="executarAudioBoasVindas();">
+                <button class="btn btn-primary rounded-circle ml-3 btnAudioDivulgacao"
+                        onclick="executarAudioDivulgacao();"
+                        style="width: 38px;">
                     <i class="fa fa-volume-up text-white"></i>
                 </button>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -2113,25 +2158,16 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 </button>
             </div>
             <div class="modal-body">
-                <h4 class="text-primary font-weight-bold text-center">O que é CarePeople?</h4>
-                <p>CarePeople é uma central de profissionais e empresas da área de cuidados pessoais e saúde!</p>
-                <h4 class="text-primary font-weight-bold text-center">O que fazemos?</h4>
-                <p>Agrupamos em um só local e aproximamos quem quer contratar de quem quer ser contratado, quem quer
-                    vender de quem quer comprar, de uma forma simples e rápida.</p>
+                <h4 class="text-primary font-weight-bold">Olá, visitante!</h4>
+                <p>Você quer fechar mais negócios e alcançar os clientes certos?</p>
+                <p>No portal CarePeople, você divulga seus serviços e produtos para um público segmentado, pronto para
+                    contratar o que você oferece!</p>
+                <p>Cadastre-se agora e aproveite serviços exclusivos e gratuitos!</p>
+                <h4 class="text-primary font-weight-bold">CarePeople – Conectando oportunidades a você!</h4>
                 <hr class="m-1" style="border: 1px solid <?= '#' . $color_front_end ?>;">
-                <img src="assets/uploads/quemsomos.jpg" alt="">
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                        data-toggle="modal" data-target="#modal_register">Crie uma conta gratuita
-                </button>
-                <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                        data-toggle="modal" data-target="#modal_login">Faça login
-                </button>
-                <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                        data-toggle="modal" data-target="#modal_register">Selecione o que deseja (contratar,
-                    comprar, divulgar)
-                </button>
+                <div class="text-center">
+                    <img src="assets/uploads/ImagemAtrair.jpg" alt="" style="height: 240px;">
+                </div>
             </div>
         </div>
     </div>
@@ -2144,8 +2180,8 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 <h4 class="modal-title">
                     <span class="text-primary uppercase">Torne-se um afiliado</span>
                 </h4>
-                <button class="btn btn-primary rounded-circle ml-3 btnAudioBoasVindas"
-                        onclick="executarAudioBoasVindas();">
+                <button class="btn btn-primary rounded-circle ml-3 btnAudioAfiliados"
+                        onclick="executarAudioAfiliados();" style="width: 38px;">
                     <i class="fa fa-volume-up text-white"></i>
                 </button>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -2153,25 +2189,20 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 </button>
             </div>
             <div class="modal-body">
-                <h4 class="text-primary font-weight-bold text-center">O que é CarePeople?</h4>
-                <p>CarePeople é uma central de profissionais e empresas da área de cuidados pessoais e saúde!</p>
-                <h4 class="text-primary font-weight-bold text-center">O que fazemos?</h4>
-                <p>Agrupamos em um só local e aproximamos quem quer contratar de quem quer ser contratado, quem quer
-                    vender de quem quer comprar, de uma forma simples e rápida.</p>
+                <h4 class="text-primary font-weight-bold">Olá, visitante!</h4>
+                <p>Você sabia que pode ganhar uma grana extra de forma simples e rápida com a CarePeople?</p>
+                <p>Ao se associar à plataforma CarePeople, você pode indicar profissionais e fornecedores de produtos e,
+                    em troca, dividir os lucros que geramos com eles! Imagine, você fazendo dinheiro de maneira fácil e
+                    com uma plataforma que valoriza sua rede de contatos.</p>
+                <p>Não perca tempo! Cadastre-se agora e descubra como conquistar uma fonte de renda extra com todos os
+                    benefícios que a CarePeople tem para você.</p>
+                <p></p>
+                <h4 class="text-primary font-weight-bold">CarePeople – Sua chance de ganhar dinheiro de forma
+                    inteligente e prática!</h4>
                 <hr class="m-1" style="border: 1px solid <?= '#' . $color_front_end ?>;">
-                <img src="assets/uploads/quemsomos.jpg" alt="">
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                        data-toggle="modal" data-target="#modal_register">Crie uma conta gratuita
-                </button>
-                <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                        data-toggle="modal" data-target="#modal_login">Faça login
-                </button>
-                <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                        data-toggle="modal" data-target="#modal_register">Selecione o que deseja (contratar,
-                    comprar, divulgar)
-                </button>
+                <div class="text-center">
+                    <img src="assets/uploads/Dinheiro.jpg" alt="" style="height: 240px;">
+                </div>
             </div>
         </div>
     </div>
@@ -2206,6 +2237,34 @@ require_once('scripts_js.php');
             } else {
                 background_music.play();
                 $('.btnAudioBoasVindas i').removeClass('fa-volume-up').addClass('fa-volume-off');
+            }
+        }
+    }
+
+
+    function executarAudioDivulgacao() {
+        const background_music = document.getElementById('background_music_2');
+        if (background_music !== null) {
+            if (!background_music.paused) {
+                background_music.pause();
+                $('.btnAudioDivulgacao i').removeClass('fa-volume-off').addClass('fa-volume-up');
+            } else {
+                background_music.play();
+                $('.btnAudioDivulgacao i').removeClass('fa-volume-up').addClass('fa-volume-off');
+            }
+        }
+    }
+
+
+    function executarAudioAfiliados() {
+        const background_music = document.getElementById('background_music_3');
+        if (background_music !== null) {
+            if (!background_music.paused) {
+                background_music.pause();
+                $('.btnAudioAfiliados i').removeClass('fa-volume-off').addClass('fa-volume-up');
+            } else {
+                background_music.play();
+                $('.btnAudioAfiliados i').removeClass('fa-volume-up').addClass('fa-volume-off');
             }
         }
     }

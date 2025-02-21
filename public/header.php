@@ -656,7 +656,8 @@ foreach ($result as $row) {
                                 <a href="javascript:void(0)" onclick="set_profile();"
                                    style="color:#fff; font-size: 11px;"><u>Meu perfil</u></a>&emsp;
                             <?php elseif ($_SESSION['user']['role'] == 'Professional'): ?>
-                                <a href="about.php" style="color:#fff; font-size: 11px;"><u>Área profissional</u></a>
+                                <a href="about.php" style="color:#fff; font-size: 11px;"><u>Área
+                                        profissional</u></a>&emsp;
                             <?php else: ?>
                                 <a href="javascript:void(0)" onclick="set_profile();"
                                    style="color:#fff; font-size: 11px;"><u><?= mb_strimwidth($_SESSION['user']['name'], 0, 7, '...') ?></u></a>&emsp;
@@ -666,7 +667,7 @@ foreach ($result as $row) {
                         </div>
                     <?php else: ?>
                         <a href="javascript:void(0)" data-toggle="modal" data-target="#modal_login"
-                           style="color:#fff; font-size: 10px;"><u>Entrar</u></a>
+                           style="color:#fff; font-size: 10px;"><u>Entrar</u></a>&emsp;
                         <a href="javascript:void(0)" data-toggle="modal" data-target="#modal_register"
                            style="color:#fff; font-size: 10px;"><u>Cadastre-se</u></a>
                     <?php endif; ?>
@@ -896,7 +897,7 @@ foreach ($result as $row) {
                                 <li><a href="javascript:void(0)" onclick="set_profile();">Editar perfil</a></li>
                                 <li><a href="<?= BASE_URL . 'User.php/logout' ?>">Sair</a></li>
                             <?php else: ?>
-                                <li><a href="#" data-toggle="modal" data-target="#modal_login">Entrar</a></li>
+                                <li><a href="#" data-toggle="modal" data-target="#modal_login">Entrar</a></li>&emsp;
                                 <li><a href="#" data-toggle="modal" data-target="#modal_register">Cadastre-se</a>
                                 </li>
                             <?php endif; ?>

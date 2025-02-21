@@ -426,7 +426,7 @@ function saveMedicine(PDO $pdo): false|string
     $patientId = $_POST['patient_id'] ?? null;
     $name = $_POST['name'] ?? null;
     $dosage = $_POST['dosage'] ?? null;
-    $days = $_POST['days'] ?? null;
+    $weekday = $_POST['weekday'] ?? null;
     $time = $_POST['time'] ?? null;
 
     $response = [];
@@ -438,9 +438,6 @@ function saveMedicine(PDO $pdo): false|string
     }
     if (strlen($dosage) > 100) {
         $response['dosage'] = 'A dosagem deve conter até 100 caracteres.';
-    }
-    if (strlen($days) > 100) {
-        $response['days'] = 'Os dias devem conter até 100 caracteres.';
     }
     if (strlen($time) > 100) {
         $response['time'] = 'O horário deve conter até 100 caracteres.';
@@ -454,20 +451,20 @@ function saveMedicine(PDO $pdo): false|string
         $patientId,
         $name,
         $dosage,
-        $days,
+        $weekday,
         $time,
     ];
     $data = array_map(function ($value) {
-        return strlen($value) == 0 ? null : $value;
+        return is_string($value) && strlen($value) == 0 ? null : $value;
     }, $data);
 
     if (empty($id)) {
         $statement = $pdo->prepare("INSERT INTO tbl_patient_medicines 
-                                    (patient_id,name,dosage,days,time,created_at,updated_at) 
+                                    (patient_id,name,dosage,weekday,time,created_at,updated_at) 
                                     VALUES (?,?,?,?,?,NOW(),NOW())");
     } else {
         $data[] = $id;
-        $statement = $pdo->prepare("UPDATE tbl_patient_medicines SET patient_id=?,name=?,dosage=?,days=?,time=?,updated_at=NOW() WHERE id=?");
+        $statement = $pdo->prepare("UPDATE tbl_patient_medicines SET patient_id=?,name=?,dosage=?,weekday=?,time=?,updated_at=NOW() WHERE id=?");
     }
     $statement->execute($data);
 
@@ -560,6 +557,7 @@ function saveMedicalDiet(PDO $pdo): false|string
     $id = $_POST['id'] ?? null;
     $patientId = $_POST['patient_id'] ?? null;
     $name = $_POST['name'] ?? null;
+    $weekday = $_POST['weekday'] ?? null;
     $specifications = $_POST['specifications'] ?? null;
 
     $response = [];
@@ -580,6 +578,7 @@ function saveMedicalDiet(PDO $pdo): false|string
     $data = [
         $patientId,
         $name,
+        $weekday,
         $specifications,
     ];
     $data = array_map(function ($value) {
@@ -588,11 +587,11 @@ function saveMedicalDiet(PDO $pdo): false|string
 
     if (empty($id)) {
         $statement = $pdo->prepare("INSERT INTO tbl_patient_medical_diets 
-                                    (patient_id,name,specifications,created_at,updated_at) 
-                                    VALUES (?,?,?,NOW(),NOW())");
+                                    (patient_id,name,weekday,specifications,created_at,updated_at) 
+                                    VALUES (?,?,?,?,NOW(),NOW())");
     } else {
         $data[] = $id;
-        $statement = $pdo->prepare("UPDATE tbl_patient_medical_diets SET patient_id=?,name=?,specifications=?,updated_at=NOW() WHERE id=?");
+        $statement = $pdo->prepare("UPDATE tbl_patient_medical_diets SET patient_id=?,name=?,weekday=?,specifications=?,updated_at=NOW() WHERE id=?");
     }
     $statement->execute($data);
 
@@ -679,15 +678,12 @@ function saveWorkPlan(PDO $pdo): false|string
 {
     $id = $_POST['id'] ?? null;
     $patientId = $_POST['patient_id'] ?? null;
-    $day = $_POST['day'] ?? null;
+    $weekday = $_POST['weekday'] ?? null;
     $time = $_POST['time'] ?? null;
     $activities = $_POST['activities'] ?? null;
 
     $response = [];
 
-    if (strlen($day) > 100) {
-        $response['day'] = 'O dia deve conter até 100 caracteres.';
-    }
     if (strlen($time) > 100) {
         $response['time'] = 'A hora deve conter até 100 caracteres.';
     }
@@ -703,7 +699,7 @@ function saveWorkPlan(PDO $pdo): false|string
 
     $data = [
         $patientId,
-        $day,
+        $weekday,
         $time,
         $activities,
     ];
@@ -713,11 +709,11 @@ function saveWorkPlan(PDO $pdo): false|string
 
     if (empty($id)) {
         $statement = $pdo->prepare("INSERT INTO tbl_patient_work_plans 
-                                    (patient_id,day,time,activities,created_at,updated_at) 
+                                    (patient_id,weekday,time,activities,created_at,updated_at) 
                                     VALUES (?,?,?,?,NOW(),NOW())");
     } else {
         $data[] = $id;
-        $statement = $pdo->prepare("UPDATE tbl_patient_work_plans SET patient_id=?,day=?,time=?,activities=?,updated_at=NOW() WHERE id=?");
+        $statement = $pdo->prepare("UPDATE tbl_patient_work_plans SET patient_id=?,weekday=?,time=?,activities=?,updated_at=NOW() WHERE id=?");
     }
     $statement->execute($data);
 

@@ -641,6 +641,11 @@ $references = $statement->fetch();
 
     </style>
 
+    <audio id="background_music">
+        <source src="<?= BASE_URL . 'assets/uploads/Areadoprofissional.mp3' ?>" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
 
     <div class="single-blog bg-area">
         <div class="container">
@@ -649,6 +654,10 @@ $references = $statement->fetch();
                     <h4>Área do profissional</h4>
                 </div>
                 <div class="col-auto align-self-end text-right mb-2">
+                    <button type="button" class="btn btn-sm btn-primary rounded-circle btnAudio" style="width: 31px;"
+                            onclick="executarAudio();">
+                        <i class="fa fa-volume-up text-white"></i>
+                    </button>
                     <button type="button" class="btn btn-sm btn-primary" data-toggle="modal"
                             data-target="#modal_planos">Planos
                     </button>
@@ -1268,18 +1277,18 @@ $references = $statement->fetch();
                                             <form id="form_professional_specialties" class="form" action="#"
                                                   method="post"
                                                   autocomplete="off">
-                                                <?php /*foreach ($professionalSpecialties as $professionalSpecialty): */?>
+                                                <?php /*foreach ($professionalSpecialties as $professionalSpecialty): */ ?>
                                                     <div class="form-check">
                                                         <input class="form-check-input" type="checkbox"
-                                                               name="specialty_id[<?php /*= $professionalSpecialty['id'] */?>]"
-                                                               id="specialty_id_<?php /*= $professionalSpecialty['id'] */?>"
-                                                               value="<?php /*= $professionalSpecialty['id'] */?>"<?php /*= $professionalSpecialty['checked'] ? ' checked' : '' */?>>
+                                                               name="specialty_id[<?php /*= $professionalSpecialty['id'] */ ?>]"
+                                                               id="specialty_id_<?php /*= $professionalSpecialty['id'] */ ?>"
+                                                               value="<?php /*= $professionalSpecialty['id'] */ ?>"<?php /*= $professionalSpecialty['checked'] ? ' checked' : '' */ ?>>
                                                         <label class="form-check-label"
-                                                               for="specialty_id_<?php /*= $professionalSpecialty['id'] */?>">
-                                                            <?php /*= $professionalSpecialty['description'] */?>
+                                                               for="specialty_id_<?php /*= $professionalSpecialty['id'] */ ?>">
+                                                            <?php /*= $professionalSpecialty['description'] */ ?>
                                                         </label>
                                                     </div>
-                                                <?php /*endforeach; */?>
+                                                <?php /*endforeach; */ ?>
                                             </form>
                                         </div>-->
                                     </div>
@@ -2031,6 +2040,20 @@ $references = $statement->fetch();
             decimal: ',',
             thousands: '.'
         });
+
+
+        function executarAudio() {
+            const background_music = document.getElementById('background_music');
+            if (background_music !== null) {
+                if (!background_music.paused) {
+                    background_music.pause();
+                    $('.btnAudio i').removeClass('fa-volume-off').addClass('fa-volume-up');
+                } else {
+                    background_music.play();
+                    $('.btnAudio i').removeClass('fa-volume-up').addClass('fa-volume-off');
+                }
+            }
+        }
 
 
         function clear_search_course() {

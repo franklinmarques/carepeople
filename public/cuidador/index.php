@@ -23,81 +23,112 @@ foreach ($result as $row) {
 }
 ?>
 
-    <div class="container">
-        <div class="row my-4">
-            <div class="col">
-                <h4 class="color-theme font-weight-bold">Acompanhados</h4>
-            </div>
-            <div class="col-auto">
-                <a href="<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php" class="btn btn-sm btn-outline-primary">
-                    <i class="fa fa-plus"></i> Novo acompanhado
-                </a>
-            </div>
+<style>
+
+    @media only screen and (max-width: 575px) {
+        .container h4 {
+            font-size: 1.12rem;
+        }
+    }
+
+</style>
+
+<audio id="background_music">
+    <source src="<?= BASE_URL . 'assets/uploads/OrientacoesCuidadorV1.mp3' ?>" type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+</audio>
+
+<div class="container">
+    <div class="row my-4">
+        <div class="col">
+            <h4 class="color-theme font-weight-bold">Acompanhados</h4>
         </div>
-        <hr class="mb-4" style="border: 1px solid <?= '#' . $color_front_end ?>;">
-        <div class="table-responsive">
-            <table id="table_pacientes" class="table table-sm w-100">
-                <thead>
-                <tr class="bg-theme">
-                    <th scope="col" nowrap>Nome do acompanhado</th>
-                    <th scope="col" class="d-none d-md-table-cell" nowrap>Datas de atendimento</th>
-                    <th scope="col">Ações</th>
-                </tr>
-                </thead>
-                <tbody>
-                </tbody>
-            </table>
+        <div class="col-auto">
+            <button type="button" class="btn btn-sm btn-primary rounded-circle btnAudio" style="width: 31px;"
+                    onclick="executarAudio();">
+                <i class="fa fa-volume-up text-white"></i></button>
+            <a href="<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php" class="btn btn-sm btn-outline-primary">
+                <i class="fa fa-plus"></i> Novo acompanhado
+            </a>
         </div>
     </div>
+    <hr class="mb-4" style="border: 1px solid <?= '#' . $color_front_end ?>;">
+    <div class="table-responsive">
+        <table id="table_pacientes" class="table table-sm w-100">
+            <thead>
+            <tr class="bg-theme">
+                <th scope="col" nowrap>Nome do acompanhado</th>
+                <th scope="col" class="d-none d-md-table-cell" nowrap>Datas de atendimento</th>
+                <th scope="col">Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+</div>
 
 <?php include('scripts_js.php'); ?>
 
-    <script>
+<script>
 
-        $('#table_pacientes').DataTable({
-            info: false,
-            lengthChange: false,
-            iDisplayLength: 50,
-            lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
-            searching: false,
-            data: <?= json_encode($patients) ?>,
-            columnDefs: [
-                {
-                    width: '60%',
-                    targets: 0
-                },
-                {
-                    width: '40%',
-                    className: 'text-center d-none d-md-table-cell',
-                    targets: 1
-                },
-                {
-                    width: 'auto',
-                    className: 'text-center text-nowrap',
-                    orderable: false,
-                    targets: -1
-                }
-            ]
-        });
-
-        function delete_patient(id, label) {
-            if (confirm('Deseja realmente excluir o paciente "' + label + '"?')) {
-                $.ajax({
-                    url: '<?= APP_CUIDADOR_URL . 'Patient.php/deletePatient' ?>',
-                    type: 'POST',
-                    data: {id: id},
-                    success: function (json) {
-                        if (json.status) {
-                            location.reload();
-                        }
-                    },
-                    error: () => {
-                        alert('Não foi possível excluir o paciente "' + label + '"');
-                    }
-                });
+    function executarAudio() {
+        const background_music = document.getElementById('background_music');
+        if (background_music !== null) {
+            if (!background_music.paused) {
+                background_music.pause();
+                $('.btnAudio i').removeClass('fa-volume-off').addClass('fa-volume-up');
+            } else {
+                background_music.play();
+                $('.btnAudio i').removeClass('fa-volume-up').addClass('fa-volume-off');
             }
         }
+    }
 
-    </script>
+    $('#table_pacientes').DataTable({
+        info: false,
+        lengthChange: false,
+        iDisplayLength: 50,
+        lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        searching: false,
+        data: <?= json_encode($patients) ?>,
+        columnDefs: [
+            {
+                width: '60%',
+                targets: 0
+            },
+            {
+                width: '40%',
+                className: 'text-center d-none d-md-table-cell',
+                targets: 1
+            },
+            {
+                width: 'auto',
+                className: 'text-center text-nowrap',
+                orderable: false,
+                targets: -1
+            }
+        ]
+    });
+
+    function delete_patient(id, label) {
+        if (confirm('Deseja realmente excluir o paciente "' + label + '"?')) {
+            $.ajax({
+                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deletePatient' ?>',
+                type: 'POST',
+                data: {id: id},
+                success: function (json) {
+                    if (json.status) {
+                        location.reload();
+                    }
+                },
+                error: () => {
+                    alert('Não foi possível excluir o paciente "' + label + '"');
+                }
+            });
+        }
+    }
+
+</script>
 
 <?php include('footer.php'); ?>

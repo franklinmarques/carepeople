@@ -222,6 +222,18 @@ if (isset($_POST['form6'])) {
         }
     }
 
+    $path_2 = $_FILES['background_music_2']['name'] ?? null;
+    $path_tmp_2 = $_FILES['background_music_2']['tmp_name'] ?? null;
+
+    if (strlen($path_2 ?? '') > 0) {
+        $ext_2 = pathinfo($path_2, PATHINFO_EXTENSION);
+        $file_name_2 = basename($path_2, '.' . $ext_2);
+        if ($ext_2 != 'mp3' && $ext_2 != 'wma' && $ext_2 != 'wav' && $ext_2 != 'ogg') {
+            $valid = 0;
+            $error_message .= 'You must have to upload mp3, wma, wav or ogg file<br>';
+        }
+    }
+
     if ($valid == 1) {
         // removing the existing photo
         $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
@@ -240,8 +252,25 @@ if (isset($_POST['form6'])) {
             $final_name = null;
         }
 
-        $statement = $pdo->prepare("UPDATE tbl_settings SET meta_title_home=?, meta_keyword_home=?, meta_description_home=?,portal_mission=?, investment_value=?, investment_value_company=?,background_music=?  WHERE id=1");
-        $statement->execute([$_POST['meta_title_home'], $_POST['meta_keyword_home'], $_POST['meta_description_home'], $_POST['portal_mission'], $_POST['investment_value'], $_POST['investment_value_company'], $final_name]);
+        // removing the existing photo
+        $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+        $statement->execute();
+        $row = $statement->fetch(PDO::FETCH_ASSOC);
+        $backgroundMusic2 = $row['background_music_2'];
+        if (is_file('../assets/uploads/' . $backgroundMusic2)) {
+            unlink('../assets/uploads/' . $backgroundMusic2);
+        }
+
+        // updating the data
+        if (strlen($path ?? '') > 0) {
+            $final_name_2 = $path_2;
+            move_uploaded_file($path_tmp_2, '../assets/uploads/' . $final_name_2);
+        } else {
+            $final_name_2 = null;
+        }
+
+        $statement = $pdo->prepare("UPDATE tbl_settings SET meta_title_home=?, meta_keyword_home=?, meta_description_home=?,portal_mission=?, investment_value=?, investment_value_company=?,background_music=?,background_music_2=?  WHERE id=1");
+        $statement->execute([$_POST['meta_title_home'], $_POST['meta_keyword_home'], $_POST['meta_description_home'], $_POST['portal_mission'], $_POST['investment_value'], $_POST['investment_value_company'], $final_name, $final_name_2]);
 
         $success_message = 'Home Meta settings is updated successfully.';
     }
@@ -656,6 +685,7 @@ $portal_mission = $row['portal_mission'] ?? '';
 $investment_value = str_replace('.', ',', $row['investment_value']) ?? '';
 $investment_value_company = str_replace('.', ',', $row['investment_value_company']) ?? '';
 $background_music = $row['background_music'] ?? '';
+$background_music_2 = $row['background_music_2'] ?? '';
 $banner_service = $row['banner_service'] ?? '';
 $search_title = $row['search_title'] ?? '';
 $search_transition = $row['search_transition'] ?? '';
@@ -1230,6 +1260,21 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             <div class="col offset-2">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
                                                         name="form_delete_background_music" <?= strlen($background_music) > 0 ? '' : 'disabled' ?>>
+                                                    Delete existing audio
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                                    Audio 2</strong></label>
+                                            <div class="col-sm-6" style="padding-top: 6px;">
+                                                <input type="file" name="background_music_2" accept="audio/*">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col offset-2">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_background_music_2" <?= strlen($background_music_2) > 0 ? '' : 'disabled' ?>>
                                                     Delete existing audio
                                                 </button>
                                             </div>
