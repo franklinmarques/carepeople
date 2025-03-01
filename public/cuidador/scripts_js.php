@@ -7,6 +7,9 @@
 <script src="<?= BASE_URL ?>js/owl.carousel.min.js"></script>
 <script src="<?= BASE_URL ?>js/inputmask.js"></script>
 <script src="<?= BASE_URL ?>js/tagsinput.js"></script>
+<script src="<?= BASE_URL ?>js/flatpickr.js"></script>
+<script src="<?= BASE_URL ?>js/flatpickr_l10n_pt.js"></script>
+
 
 <script>
 
@@ -23,6 +26,7 @@
     $('.tagsinput').tagsinput({
         trimValue: true
     });
+
 
     $.ajaxSetup({
         type: 'POST',

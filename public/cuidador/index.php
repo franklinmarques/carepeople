@@ -17,10 +17,11 @@ foreach ($result as $row) {
         $row['name'],
         $row['service_date'],
         '<a href="' . APP_CUIDADOR_URL . 'cadastro-de-acompanhado?id=' . $row['id'] . '" class="btn btn-primary btn-sm" title="Editar cadastro"><i class="fa fa-pencil"></i></a>
-         <button class="btn btn-success btn-sm" title="Atendimento">Atender</button>
+         <a href="' . APP_CUIDADOR_URL . 'atividades-do-acompanhado?id=' . $row['id'] . '" class="btn btn-success btn-sm" title="Atendimento">Atender</a>
          <button onclick="delete_patient(' . $row['id'] . ', \'' . $row['name'] . '\');" class="btn btn-danger btn-sm" title="Excluir cadastro"><i class="fa fa-trash"></i></button>'
     ];
 }
+
 ?>
 
 <style>

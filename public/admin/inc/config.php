@@ -16,6 +16,7 @@ include ROOT_PATH . '/vendor/autoload.php';
 Dotenv\Dotenv::createImmutable(ROOT_PATH)->safeLoad();
 
 // Setting up the time zone
+setlocale(LC_TIME, 'pt_BR.UTF-8');
 date_default_timezone_set('America/Sao_Paulo');
 
 // Host Name

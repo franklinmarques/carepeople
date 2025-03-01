@@ -57,6 +57,7 @@ $meta_title = 'APP Cuidador - CarePeople';
     <link rel="stylesheet" href="<?= BASE_URL ?>css/responsive.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>css/datatables.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>css/tagsinput.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/flatpickr.css">
     <style>
 
         .top-header {

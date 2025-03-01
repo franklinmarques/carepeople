@@ -9,6 +9,7 @@ include('header.php');
  */
 
 $tab = $_GET['tab'] ?? '1';
+$weekdaySearch = $_GET['semana'] ?? '';
 
 $menuLabels = [
     '1' => 'Dados do paciente',
@@ -179,6 +180,9 @@ $abbrWeekdays = [
     'Sábado' => 'Sáb',
 ];
 foreach ($result['work_plans'] as $row) {
+    if ($weekdaySearch && $weekdaySearch !== $row['weekday']) {
+        continue;
+    }
     $workPlans[] = [
         $row['weekday'],
         $abbrWeekdays[$row['weekday']] ?? null,
@@ -784,12 +788,12 @@ foreach ($result['work_plans'] as $row) {
                                                         <label class="form-check-label"
                                                                for="toggle_vis_time">Horário</label>
                                                     </div>
-                                                    <div class="form-check form-check-inline">
+                                                    <!--<div class="form-check form-check-inline">
                                                         <input class="form-check-input toggle-vis" type="checkbox"
                                                                id="toggle_vis_time_day" value="3" checked>
                                                         <label class="form-check-label"
                                                                for="toggle_vis_time_day">Dia</label>
-                                                    </div>
+                                                    </div>-->
                                                 </div>
                                                 <div class="col-auto">
                                                     <div class="form-check form-check-inline">
@@ -1327,9 +1331,15 @@ foreach ($result['work_plans'] as $row) {
                                         </div>
                                         <div class="table-responsive">
                                             <div class="form-check form-check-inline">
-                                                <input class="form-check-input toggle-vis" type="checkbox"
-                                                       id="toggle_vis_dia" value="0,1" checked>
-                                                <label class="form-check-label" for="toggle_vis_dia">Dia</label>
+                                                <label class="form-check-label" for="search_day">Dia&emsp;</label>
+                                                <select id="search_day" class="form-control">
+                                                    <option value=""<?= $weekdaySearch === '' ? ' selected' : '' ?>>
+                                                        Todos
+                                                    </option>
+                                                    <?php foreach (array_keys($abbrWeekdays) as $week): ?>
+                                                        <option value="<?= $week ?>"<?= $weekdaySearch === $week ? ' selected' : '' ?>><?= $week ?></option>
+                                                    <?php endforeach; ?>
+                                                </select>
                                             </div>
                                             <div class="form-check form-check-inline">
                                                 <input class="form-check-input toggle-vis" type="checkbox"
@@ -2305,6 +2315,16 @@ foreach ($result['work_plans'] as $row) {
         }
     }
 
+    $('#search_day').on('change', function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (this.value) {
+            urlParams.set('semana', this.value);
+        } else {
+            urlParams.delete('semana');
+        }
+        urlParams.set('tab', '10');
+        window.location.search = urlParams;
+    });
 
     const table_work_plans = $('#table_work_plans').DataTable({
         info: false,
@@ -2315,7 +2335,7 @@ foreach ($result['work_plans'] as $row) {
         data: <?= json_encode($workPlans) ?>,
         columnDefs: [
             {
-                className: 'text-center d-none d-md-table-cell text-nowrap',
+                className: 'd-none d-md-table-cell text-nowrap',
                 targets: 0
             },
             {

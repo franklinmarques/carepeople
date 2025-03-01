@@ -1,0 +1,997 @@
+<?php
+
+include('header.php');
+
+/**
+ * @var PDO $pdo
+ * @var CSRF_Protect $csrf
+ * @var string $color_front_end
+ */
+
+if (is_null($patientId = $_GET['id'] ?? null)) {
+    header('location: index.php');
+    exit;
+}
+
+$statement = $pdo->prepare('SELECT * FROM tbl_patients WHERE id = ?');
+$statement->execute([$patientId]);
+$patient = $statement->fetch(PDO::FETCH_ASSOC);
+
+if (empty($patient)) {
+    header('location: index.php');
+    exit;
+}
+
+$serviceTimestamp = strtotime($patient['service_date'] ?? 'now');
+
+$statement = $pdo->prepare('SELECT id FROM tbl_patient_service_dates WHERE patient_id=? AND service_date=?');
+$statement->execute([$patientId, date('Y-m-d', $serviceTimestamp)]);
+$result = $statement->fetch(PDO::FETCH_ASSOC);
+$serviceDateId = $result['id'] ?? null;
+
+
+$statement = $pdo->prepare("SELECT * FROM tbl_patient_useful_phones WHERE patient_id=?");
+$statement->execute([$patientId]);
+$usefulPhones = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+
+$statement = $pdo->prepare("SELECT * FROM tbl_patient_medicines WHERE patient_id=?");
+$statement->execute([$patientId]);
+$medicines = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+
+$statement = $pdo->prepare("SELECT * FROM tbl_patient_foods WHERE patient_id=?");
+$statement->execute([$patientId]);
+$foods = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+$fmt3 = new IntlDateFormatter(
+    'pt_BR',
+    IntlDateFormatter::FULL,
+    IntlDateFormatter::NONE,
+    'America/Sao_Paulo',
+    IntlDateFormatter::GREGORIAN,
+    'EEEE'
+);
+$statement = $pdo->prepare("SELECT * FROM tbl_patient_medical_diets WHERE patient_id=? AND weekday=?");
+$statement->execute([$patientId, ucfirst($fmt3->format($serviceTimestamp))]);
+$medicalDiets = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+
+$statement = $pdo->prepare("SELECT * FROM tbl_patient_special_care WHERE patient_id=?");
+$statement->execute([$patientId]);
+$specialCares = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+
+$statement = $pdo->prepare('SELECT a.*, b.service_date FROM tbl_patient_activities a 
+                                   INNER JOIN tbl_patient_service_dates b ON b.id = a.service_date_id
+                                   WHERE b.patient_id = ? AND DAYOFWEEK(b.service_date)=?');
+$statement->execute([$patientId, date('w', $serviceTimestamp) + 1]);
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$activities = [];
+foreach ($result as $row) {
+    $btnOccurrenceColor = match ($row['occurrence']) {
+        'Nenhuma' => 'success',
+        'Média' => 'warning',
+        'Grave' => 'danger',
+        default => 'default',
+    };
+    $activities[] = [
+        $row['time'] ? date('H:i', strtotime($row['time'])) . 'h' : '',
+        $row['description'],
+        '<button onclick="check_occurrence(' . $row['id'] . ', \'' . $row['description'] . '\');" class="btn btn-' . $btnOccurrenceColor . ' rounded-circle btn-sm" title="Checar ocorrência ' . lcfirst($row['occurrence'] ?? '') . '"><i class="fa fa-check"></i></button>',
+        '<button onclick="edit_activity(' . $row['id'] . ', \'' . $row['description'] . '\');" class="btn btn-primary btn-sm" title="Editar cadastro"><i class="fa fa-pencil"></i></button>
+         <button onclick="delete_activity(' . $row['id'] . ', \'' . $row['description'] . '\');" class="btn btn-danger btn-sm" title="Excluir cadastro"><i class="fa fa-trash"></i></button>'
+    ];
+}
+
+$fmt = new IntlDateFormatter(
+    'pt_BR',
+    IntlDateFormatter::FULL,
+    IntlDateFormatter::NONE,
+    'America/Sao_Paulo',
+    IntlDateFormatter::GREGORIAN
+);
+$fmt2 = new IntlDateFormatter(
+    'pt_BR',
+    IntlDateFormatter::FULL,
+    IntlDateFormatter::NONE,
+    'America/Sao_Paulo',
+    IntlDateFormatter::GREGORIAN,
+    "EE, dd/MM/y"
+);
+?>
+
+<style>
+
+    @media only screen and (max-width: 575px) {
+        .container h4 {
+            font-size: 1.12rem;
+        }
+    }
+
+</style>
+
+<audio id="background_music">
+    <source src="<?= BASE_URL . 'assets/uploads/OrientacoesCuidador.mp3' ?>" type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+</audio>
+
+<div class="container">
+    <div class="row mt-4 mb-1">
+        <div class="col">
+            <h4 class="color-theme font-weight-bold"><?= $patient['name'] ?></h4>
+        </div>
+        <div class="col-auto">
+            <button type="button" class="btn btn-sm btn-primary rounded-circle btnAudio" style="width: 31px;"
+                    onclick="executarAudio();">
+                <i class="fa fa-volume-up text-white"></i></button>
+            <a href="<?= APP_CUIDADOR_URL ?>index.php" class="btn btn-sm btn-primary">
+                <i class="fa fa-arrow-left"></i> Lista de acompanhados
+            </a>
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col form-inline">
+            <label for="date" class="d-none d-md-inline-block">Data:&emsp;</label>
+            <span class="d-none d-md-inline-block"><?= $fmt->format($serviceTimestamp) ?></span>
+            <span class="d-inline-block d-md-none"><?= $fmt2->format($serviceTimestamp) ?></span>
+        </div>
+        <div class="col-auto d-inline-flex">
+            <button type="button" class="btn btn-sm ml-1 btn-outline-primary d-flex align-items-center"
+                    onclick="edit_agenda()">
+                <i class="fa fa-plus"></i>&nbsp;Dia
+            </button>
+            <button type="button" class="btn btn-sm ml-1 btn-outline-primary d-flex align-items-center"
+                    onclick="add_activity()">
+                <i class="fa fa-plus"></i>&nbsp;Nova atividade
+            </button>
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col justify-content-between d-inline-flex">
+            <button type="button" class="btn btn-sm ml-1 btn-outline-primary d-flex align-items-center"
+                    onclick="load_agenda()">
+                Carregar Agenda
+            </button>
+            <button type="button" class="btn btn-sm ml-1 btn-outline-primary d-flex align-items-center"
+                    onclick="load_activities()">
+                Carregar plano de atividades
+            </button>
+        </div>
+    </div>
+    <hr style="border: 1px solid <?= '#' . $color_front_end ?>;">
+    <div class="row">
+        <div class="col">
+            <button type="button" class="btn btn-sm btn-link shadow-none" style="width: 45px;" data-toggle="modal"
+                    data-target="#modal_useful_phones"<?= empty($usefulPhones) ? ' disabled' : '' ?>>
+                <img src="<?= BASE_URL ?>images/IconeTelefone.png" alt="">
+            </button>
+            <button type="button" class="btn btn-sm btn-link shadow-none" style="width: 45px;" data-toggle="modal"
+                    data-target="#modal_medicines"<?= empty($medicines) ? ' disabled' : '' ?>>
+                <img src="<?= BASE_URL ?>images/IconeMedicamentos.png" alt="">
+            </button>
+            <button type="button" class="btn btn-sm btn-link shadow-none" style="width: 45px;" data-toggle="modal"
+                    data-target="#modal_foods"<?= empty($foods) ? ' disabled' : '' ?>>
+                <img src="<?= BASE_URL ?>images/IconeAlimentacao.png" alt="">
+            </button>
+            <button type="button" class="btn btn-sm btn-link shadow-none" style="width: 45px;" data-toggle="modal"
+                    data-target="#modal_medical_diets"<?= empty($medicalDiets) ? ' disabled' : '' ?>>
+                <img src="<?= BASE_URL ?>images/IconeDieta.png" alt="">
+            </button>
+            <button type="button" class="btn btn-sm btn-link shadow-none" style="width: 45px;" data-toggle="modal"
+                    data-target="#modal_special_care"<?= empty($specialCares) ? ' disabled' : '' ?>>
+                <img src="<?= BASE_URL ?>images/IconeCuidadosEspeciais.png" alt="">
+            </button>
+        </div>
+        <div class="col-auto">
+            <div class="form-check form-check-inline">
+                <input class="form-check-input toggle-vis" type="checkbox" id="toggle_vis_actions" value="3" checked>
+                <label class="form-check-label" for="toggle_vis_actions">
+                    <span class="badge rounded badge-primary"><i class="fa fa-pencil"></i></span>
+                    <span class="badge rounded badge-danger"><i class="fa fa-trash"></i></span>
+                </label>
+            </div>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table id="table_atividades" class="table table-sm w-100">
+            <thead>
+            <tr class="bg-theme">
+                <th scope="col">Hora</th>
+                <th scope="col">Atividade</th>
+                <th scope="col"></th>
+                <th scope="col">Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="modal_agenda2" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Carregar dia da semana</h4>
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form_agenda2" class="form" action="#" method="post" autocomplete="off">
+                    <?php $csrf->echoInputField(); ?>
+                    <input type="hidden" name="patient_id" value="<?= $patientId ?>">
+                    <div class="row">
+                        <div class="col-12">
+                            <label for="service_date2">Data de atendimento</label>
+                            <input name="service_date" id="service_date2" type="text"
+                                   class="form-control flatpickr text-center">
+                            <span class="help-block text-danger"></span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" id="btn_save_agenda2" onclick="save_agenda2();">
+                    Carregar
+                </button>
+                <button type="button" class="btn btn-light" data-dismiss="modal">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal_agenda" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Editar agenda</h4>
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form_agenda" class="form" action="#" method="post" autocomplete="off">
+                    <?php $csrf->echoInputField(); ?>
+                    <input type="hidden" name="patient_id" value="<?= $patientId ?>">
+                    <div class="row">
+                        <div class="col-12">
+                            <label for="service_date">Data de atendimento</label>
+                            <input name="service_date" id="service_date" type="text"
+                                   class="form-control flatpickr text-center">
+                            <span class="help-block text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="import_work_plans"
+                                       id="import_work_plans" value="1" checked>
+                                <label class="form-check-label" for="import_work_plans">
+                                    Carregar plano de trabalho e salvar
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="import_work_plans"
+                                       id="not_import_work_plans" value="0">
+                                <label class="form-check-label" for="not_import_work_plans">
+                                    Carregar plano de trabalho vazio
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" id="btn_save_agenda" onclick="save_agenda();">
+                    Salvar
+                </button>
+                <button type="button" class="btn btn-light" data-dismiss="modal">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal_occurrence" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Atividade com alguma ocorrência ou observação?</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form_occurrence" class="form" action="#" method="post" autocomplete="off">
+                    <?php $csrf->echoInputField(); ?>
+                    <input type="hidden" name="id" value="">
+                    <div class="row mb-4">
+                        <div class="col text-center">
+                            <div class="btn-group-toggle" data-toggle="buttons">
+                                <label class="btn btn-danger active">
+                                    <input type="radio" name="has_occurrence" class="btn_save_occurrence" value="0"
+                                           onchange="save_occurrence();"> Não
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col text-center">
+                            <div class="btn-group-toggle" data-toggle="buttons">
+                                <label class="btn btn-success active">
+                                    <input type="radio" name="has_occurrence" class="btn_save_occurrence" value="1"
+                                           onchange="save_occurrence();"> Sim
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col text-center">
+                            <label for="occurrence2">Tipo de ocorrência</label>
+                            <select name="occurrence" id="occurrence2" class="form-control">
+                                <option value="">selecione...</option>
+                                <option value="Nenhuma">Sem ocorrência</option>
+                                <option value="Média">Ocorrência média</option>
+                                <option value="Grave">Ocorrência grave</option>
+                            </select>
+                            <span class="help-block text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col text-center">
+                            <label for="occurrence_details2">Detalhes da ocorrência</label>
+                            <textarea id="occurrence_details2" name="occurrence_details" class="form-control"
+                                      rows="3"></textarea>
+                            <span class="help-block text-danger"></span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal_useful_phones" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Telefones úteis</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form_useful_phones" class="form" action="#" method="post" autocomplete="off">
+                    <?php foreach ($usefulPhones as $k => $usefulPhone): ?>
+                        <?php if ($k > 0): ?>
+                            <hr class="bg-theme">
+                        <?php endif; ?>
+                        <div class="row">
+                            <div class="col-12">
+                                <label for="useful_phone_contact_name_<?= $k ?>">Contato</label>
+                                <input name="contact_name" id="useful_phone_contact_name_<?= $k ?>" type="text"
+                                       class="form-control" value="<?= $usefulPhone['contact_name'] ?>" readonly>
+                                <span class="help-block text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <label for="useful_phone_type_<?= $k ?>">Tipo</label>
+                                <input name="type" id="useful_phone_type_<?= $k ?>" type="text" class="form-control"
+                                       value="<?= $usefulPhone['type'] ?>" readonly>
+                                <span class="help-block text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <label for="useful_phone_cellphone_<?= $k ?>">Celular</label>
+                                <input name="cellphone" id="useful_phone_cellphone_<?= $k ?>" type="text"
+                                       class="form-control" value="<?= $usefulPhone['cellphone'] ?>" readonly>
+                                <span class="help-block text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <label for="useful_phone_phone_<?= $k ?>">Fixo</label>
+                                <input name="phone" id="useful_phone_phone_<?= $k ?>" type="text" class="form-control"
+                                       value="<?= $usefulPhone['phone'] ?>" readonly>
+                                <span class="help-block text-danger"></span>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal_medicines" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Medicamentos</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form_medicines" class="form" action="#" method="post" autocomplete="off">
+                    <?php foreach ($medicines as $k => $medicine): ?>
+                        <?php if ($k > 0): ?>
+                            <hr class="bg-theme">
+                        <?php endif; ?>
+                        <div class="row">
+                            <div class="col-12">
+                                <label for="medicine_name_<?= $k ?>">Medicamento</label>
+                                <input name="name" id="medicine_name_<?= $k ?>" type="text" class="form-control"
+                                       value="<?= $medicine['name'] ?>" readonly>
+                                <span class="help-block text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <label for="medicine_dosage_<?= $k ?>">Dosagem</label>
+                                <input name="dosage" id="medicine_dosage_<?= $k ?>" type="text" class="form-control"
+                                       value="<?= $medicine['dosage'] ?>" readonly>
+                                <span class="help-block text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <label for="medicine_time_<?= $k ?>">Horário</label>
+                                <input name="time" id="medicine_time_<?= $k ?>" type="text" class="form-control"
+                                       value="<?= $medicine['time'] ?>" readonly>
+                                <span class="help-block text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <label for="medicine_weekday_<?= $k ?>">Dia</label>
+                                <input name="weekday" id="medicine_weekday_<?= $k ?>" type="text" class="form-control"
+                                       value="<?= $medicine['weekday'] ?>" readonly>
+                                <span class="help-block text-danger"></span>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal_foods" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Alimentação</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form_foods" class="form" action="#" method="post" autocomplete="off">
+                    <?php foreach ($foods as $k => $food): ?>
+                        <?php if ($k > 0): ?>
+                            <hr class="bg-theme">
+                        <?php endif; ?>
+                        <div class="row">
+                            <div class="col-12">
+                                <label for="food_permitted_<?= $k ?>">Alimentos permitidos</label>
+                                <textarea name="permitted" id="food_permitted_<?= $k ?>" rows="3" class="form-control"
+                                          readonly><?= $food['permitted'] ?></textarea>
+                                <span class="help-block text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <label for="food_not_permitted_<?= $k ?>">Alimentos não permitidos</label>
+                                <textarea name="not_permitted" id="food_not_permitted_<?= $k ?>" rows="3"
+                                          class="form-control" readonly><?= $food['not_permitted'] ?></textarea>
+                                <span class="help-block text-danger"></span>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal_medical_diets" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Dieta do dia</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form_medical_diets" class="form" action="#" method="post" autocomplete="off">
+                    <?php foreach ($medicalDiets as $k => $medicalDiet): ?>
+                        <?php if ($k > 0): ?>
+                            <hr class="bg-theme">
+                        <?php endif; ?>
+                        <div class="row">
+                            <div class="col-12">
+                                <label for="medical_diet_name_<?= $k ?>">Refeição</label>
+                                <input name="name" id="medical_diet_name_<?= $k ?>" type="text" class="form-control"
+                                       value="<?= $medicalDiet['name'] ?>" readonly>
+                                <span class="help-block text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <label for="medical_diet_specifications_<?= $k ?>">Dieta</label>
+                                <textarea name="specifications" id="medical_diet_specifications_<?= $k ?>" rows="3"
+                                          class="form-control" readonly><?= $medicalDiet['specifications'] ?></textarea>
+                                <span class="help-block text-danger"></span>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal_special_care" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Cuidados especiais</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form_special_care" class="form" action="#" method="post" autocomplete="off">
+                    <?php foreach ($specialCares as $k => $specialCare): ?>
+                        <?php if ($k > 0): ?>
+                            <hr class="bg-theme">
+                        <?php endif; ?>
+                        <div class="row">
+                            <div class="col-12">
+                                <label for="special_care_description_<?= $k ?>">Cuidado especial</label>
+                                <input name="description" id="special_care_description_<?= $k ?>" type="text"
+                                       class="form-control" value="<?= $specialCare['description'] ?>" readonly>
+                                <span class="help-block text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <label for="special_care_orientation_<?= $k ?>">Orientação</label>
+                                <input name="orientation" id="special_care_orientation_<?= $k ?>" type="text"
+                                       class="form-control" value="<?= $specialCare['orientation'] ?>" readonly>
+                                <span class="help-block text-danger"></span>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal_activity" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Adicionar atividade</h4>
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form_activity" class="form" action="#" method="post" autocomplete="off">
+                    <?php $csrf->echoInputField(); ?>
+                    <input type="hidden" name="id" value="">
+                    <input type="hidden" name="service_date_id" id="service_date_id" value="<?= $serviceDateId ?>">
+                    <input type="hidden" name="patient_id" value="<?= $patientId ?>">
+                    <input type="hidden" name="service_date" value="<?= date('Y-m-d', $serviceTimestamp) ?>">
+                    <div class="row">
+                        <div class="col-auto">
+                            <label for="time">Hora de início</label>
+                            <input name="time" id="time" type="text" class="form-control time">
+                            <span class="help-block text-danger"></span>
+                        </div>
+                        <div class="col-auto">
+                            <label for="occurrence">Ocorrência</label>
+                            <select name="occurrence" id="occurrence" class="form-control">
+                                <option value="">selecione...</option>
+                                <option value="Nenhuma">Sem ocorrência</option>
+                                <option value="Média">Ocorrência média</option>
+                                <option value="Grave">Ocorrência grave</option>
+                            </select>
+                            <span class="help-block text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <label for="description">Atividade</label>
+                            <textarea id="description" name="description" class="form-control" rows="3"></textarea>
+                            <span class="help-block text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <label for="occurrence_details">Detalhes da ocorrência</label>
+                            <textarea id="occurrence_details" name="occurrence_details" class="form-control"
+                                      rows="3"></textarea>
+                            <span class="help-block text-danger"></span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" id="btn_save_activity" onclick="save_activity();">
+                    Salvar
+                </button>
+                <button type="button" class="btn btn-light" data-dismiss="modal">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include('scripts_js.php'); ?>
+
+<script>
+
+    $(".flatpickr").flatpickr({
+        altFormat: 'd/m/Y',
+        dateFormat: 'Y-m-d',
+        altInput: true,
+        static: true,
+        locale: 'pt'
+    });
+
+    $('.time').inputmask({
+        regex: '([0-1][0-9]|[2][0-3]):[0-5][0-9]',
+        inputFormat: 'HH:mm',
+        outputFormat: 'HH:mm:ss',
+        placeholder: 'hh:mm'
+    });
+
+    $(document).ready(function () {
+        $('input.toggle-vis').on('change', function () {
+            const values = $(this).val().split(',');
+            values.forEach(value => {
+                let column = table_atividades.column(value);
+                column.visible(!column.visible());
+            });
+        });
+    });
+
+    function executarAudio() {
+        const background_music = document.getElementById('background_music');
+        if (background_music !== null) {
+            if (!background_music.paused) {
+                background_music.pause();
+                $('.btnAudio i').removeClass('fa-volume-off').addClass('fa-volume-up');
+            } else {
+                background_music.play();
+                $('.btnAudio i').removeClass('fa-volume-up').addClass('fa-volume-off');
+            }
+        }
+    }
+
+    const table_atividades = $('#table_atividades').DataTable({
+        info: false,
+        lengthChange: false,
+        iDisplayLength: -1,
+        lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        searching: false,
+        paging: false,
+        data: <?= json_encode($activities) ?>,
+        columnDefs: [
+            {
+                className: 'text-center',
+                targets: 0
+            },
+            {
+                width: '100%',
+                targets: 1
+            },
+            {
+                type: 'html',
+                className: 'text-center',
+                orderable: false,
+                targets: 2
+            },
+            {
+                type: 'html',
+                width: 'auto',
+                className: 'text-center text-nowrap',
+                orderable: false,
+                targets: -1
+            }
+        ]
+    });
+
+
+    function check_occurrence(id, label) {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Activity.php/checkOccurrence' ?>',
+            type: 'GET',
+            data: {id: id},
+            beforeSend: () => {
+                $('#form_occurrence')[0].reset();
+            },
+            success: function (json) {
+                fillForm('#form_occurrence', json);
+                $('#modal_occurrence').modal('show');
+            }
+        });
+    }
+
+
+    function save_occurrence() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Activity.php/saveOccurrence' ?>',
+            type: 'POST',
+            data: $('#form_occurrence').serialize(),
+            beforeSend: function () {
+                $('.btn_save_occurrence').prop('disabled', true);
+            },
+            success: function (json) {
+                if (json.status) {
+                    alert(json.message);
+                    $('#modal_occurrence').modal('hide');
+                    location.reload();
+                } else {
+                    $.each(json, function (key, value) {
+                        let elem = '#form_occurrence [name="' + key + '"]';
+                        if (key === 'patient_id') {
+                            alert(value);
+                        } else {
+                            $(elem).parent('.form-group').addClass('has-error');
+                            $(elem + ' ~ span.help-block').text(value);
+                        }
+                    });
+                }
+            },
+            complete: function () {
+                $('.btn_save_occurrence').prop('disabled', false);
+            }
+        });
+    }
+
+
+    function load_agenda() {
+        $('#form_agenda2')[0].reset();
+        $('#modal_agenda2').modal('show');
+    }
+
+
+    function load_activities() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Activity.php/loadActivities' ?>',
+            type: 'POST',
+            data: {service_date_id: '<?= $serviceDateId ?>'},
+            beforeSend: function () {
+                $('#btn_load_activities').prop('disabled', true);
+            },
+            success: function ({status, message}) {
+                if (status) {
+                    location.reload();
+                } else {
+                    alert(message);
+                }
+            },
+            complete: function () {
+                $('#btn_load_activities').prop('disabled', false);
+            }
+        });
+    }
+
+
+    function edit_agenda() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Activity.php/editAgenda' ?>',
+            type: 'GET',
+            data: {patient_id: <?= $patientId ?>},
+            beforeSend: () => {
+                $('#form_agenda')[0].reset();
+            },
+            success: function (json) {
+                fillForm('#form_agenda', json);
+                $('#modal_agenda').modal('show');
+            }
+        });
+    }
+
+    function save_agenda() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Activity.php/saveAgenda' ?>',
+            type: 'POST',
+            data: $('#form_agenda').serialize(),
+            beforeSend: function () {
+                $('#btn_save_agenda').prop('disabled', true);
+            },
+            success: function (json) {
+                if (json.status) {
+                    alert(json.message);
+                    $('#modal_agenda').modal('hide');
+                    location.reload();
+                } else {
+                    $.each(json, function (key, value) {
+                        let elem = '#form_agenda [name="' + key + '"]';
+                        if (key === 'patient_id') {
+                            alert(value);
+                        } else {
+                            $(elem).parent('.form-group').addClass('has-error');
+                            $(elem + ' ~ span.help-block').text(value);
+                        }
+                    });
+                }
+            },
+            complete: function () {
+                $('#btn_save_agenda').prop('disabled', false);
+            }
+        });
+    }
+
+    function save_agenda2() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Activity.php/saveAgenda2' ?>',
+            type: 'POST',
+            data: $('#form_agenda2').serialize(),
+            beforeSend: function () {
+                $('#btn_save_agenda2').prop('disabled', true);
+            },
+            success: function (json) {
+                if (json.status) {
+                    $('#modal_agenda2').modal('hide');
+                    location.reload();
+                } else {
+                    $.each(json, function (key, value) {
+                        let elem = '#form_agenda2 [name="' + key + '"]';
+                        if (key === 'patient_id') {
+                            alert(value);
+                        } else {
+                            $(elem).parent('.form-group').addClass('has-error');
+                            $(elem + ' ~ span.help-block').text(value);
+                        }
+                    });
+                }
+            },
+            complete: function () {
+                $('#btn_save_agenda2').prop('disabled', false);
+            }
+        });
+    }
+
+
+    function show_useful_phones() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Activity.php/showUsefulPhones' ?>',
+            type: 'GET',
+            data: {patient_id: '<?= $patientId ?>'},
+            success: function (json) {
+                fillForm('#form_useful_phones', json);
+                $('#modal_useful_phones').modal('show');
+            }
+        });
+    }
+
+
+    function show_medicine() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Activity.php/showMedicine' ?>',
+            type: 'GET',
+            data: {patient_id: '<?= $patientId ?>'},
+            success: function (json) {
+                fillForm('#form_medicine', json);
+                $('#modal_medicine').modal('show');
+            }
+        });
+    }
+
+
+    function show_food() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Activity.php/showFood' ?>',
+            type: 'GET',
+            data: {patient_id: '<?= $patientId ?>'},
+            success: function (json) {
+                fillForm('#form_food', json);
+                $('#modal_food').modal('show');
+            }
+        });
+    }
+
+
+    function show_medical_diet() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Activity.php/showMedicalDiet' ?>',
+            type: 'GET',
+            data: {patient_id: '<?= $patientId ?>'},
+            success: function (json) {
+                fillForm('#form_medical_diet', json);
+                $('#modal_medical_diet').modal('show');
+            }
+        });
+    }
+
+
+    function show_special_care() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Activity.php/showSpecialCare' ?>',
+            type: 'GET',
+            data: {patient_id: '<?= $patientId ?>'},
+            success: function (json) {
+                fillForm('#form_special_care', json);
+                $('#modal_special_care').modal('show');
+            }
+        });
+    }
+
+
+    function add_activity() {
+        $('#form_activity')[0].reset();
+        $('#id').val('');
+        $('#modal_activity .modal-header h4').text('Adicionar atividade');
+        $('#modal_activity').modal('show');
+    }
+
+    function edit_activity(id, label) {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Activity.php/editActivity' ?>',
+            type: 'GET',
+            data: {id: id},
+            beforeSend: () => {
+                $('#form_activity')[0].reset();
+            },
+            success: function (json) {
+                fillForm('#form_activity', json);
+                $('#modal_activity .modal-header h4').text('Editar atividade');
+                $('#modal_activity').modal('show');
+            },
+            error: () => {
+                alert('Atividade de "' + label + '"não encontrada.');
+            }
+        });
+    }
+
+    function save_activity() {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Activity.php/saveActivity' ?>',
+            type: 'POST',
+            data: $('#form_activity').serialize(),
+            beforeSend: function () {
+                $('#btn_save_activity').prop('disabled', true);
+            },
+            success: function (json) {
+                if (json.status) {
+                    alert(json.message);
+                    $('#modal_activity').modal('hide');
+                    location.reload();
+                } else {
+                    $.each(json, function (key, value) {
+                        let elem = '#form_activity [name="' + key + '"]';
+                        if (key === 'patient_id') {
+                            alert(value);
+                        } else {
+                            $(elem).parent('.form-group').addClass('has-error');
+                            $(elem + ' ~ span.help-block').text(value);
+                        }
+                    });
+                }
+            },
+            complete: function () {
+                $('#btn_save_activity').prop('disabled', false);
+            }
+        });
+    }
+
+    function delete_activity(id, label) {
+        if (confirm('Deseja realmente excluir a atividade "' + label + '"?')) {
+            $.ajax({
+                url: '<?= APP_CUIDADOR_URL . 'Activity.php/deleteActivity' ?>',
+                type: 'POST',
+                data: {id: id},
+                success: function (json) {
+                    if (json.status) {
+                        location.reload();
+                    }
+                },
+                error: () => {
+                    alert('Não foi possível excluir a atividade "' + label + '"');
+                }
+            });
+        }
+    }
+
+</script>
+
+<?php include('footer.php'); ?>
