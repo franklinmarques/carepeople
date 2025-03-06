@@ -138,9 +138,7 @@ if ($newsletter_status == 'Show'): ?>
                             <script>alert('<?= $success_message1 ?>')</script>
                         <?php endif; ?>
                         <form action="" method="post">
-                            <label>
-                                <input type="text" placeholder="Digite seu e-mail" name="email_subscribe">
-                            </label>
+                            <input type="text" placeholder="Digite seu e-mail" name="email_subscribe" aria-label="...">
                             <input type="submit" value="Enviar" name="form_subscribe">
                         </form>
                     </div>
@@ -194,7 +192,7 @@ if ($newsletter_status == 'Show'): ?>
                 <div class="right">
                     <ul>
                         <li>
-                            <a data-toggle="modal" data-target="#modal_terms"><?= $page_name_term ?></a>
+                            <a data-bs-toggle="modal" data-bs-target="#modal_terms"><?= $page_name_term ?></a>
                         </li>
                         <li><a href="<?= BASE_URL ?>como-funciona.php"><?= $page_name_about ?></a>
                         </li>
@@ -212,15 +210,13 @@ if ($newsletter_status == 'Show'): ?>
             <div class="modal-header">
                 <h4 class="modal-title d-none d-md-block"><?= $page_name ?></h4>
                 <h3 class="modal-title d-block d-md-none"><?= $page_name ?></h3>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <p><?= $page_content ?></p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
+                <button type="button" class="btn btn-default" data-bs-dismiss="modal">Fechar</button>
             </div>
         </div>
     </div>

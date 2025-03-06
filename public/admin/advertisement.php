@@ -70,8 +70,8 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
         </div>
         <div class="content-header-right">
             <a href="advertisement-add.php" class="btn btn-primary btn-sm">Add New</a>
-            <a href="#" class="btn btn-danger btn-sm" data-href="advertisement-delete-all.php" data-toggle="modal"
-               data-target="#confirm-delete-all">Delete All Unused</a>
+            <a href="#" class="btn btn-danger btn-sm" data-href="advertisement-delete-all.php" data-bs-toggle="modal"
+               data-bs-target="#confirm-delete-all">Delete All Unused</a>
         </div>
     </section>
 
@@ -82,52 +82,56 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
             <div class="col">
 
                 <div class="box box-info">
+                    <div class="box-body">
 
-                    <div class="form-group row">
-                        <label for="location" class="col-sm-3 control-label text-right"><strong>Search Location</strong></label>
-                        <div class="col-sm-6">
-                            <select id="location" class="form-control" onchange="filter_advertiser();">
-                                <option value=""<?= strlen($locationName) == 0 ? ' selected' : '' ?>>All</option>
-                                <?php foreach ($locations as $location => $name): ?>
-                                    <option value="<?= $location ?>"<?= $locationName == $location ? ' selected' : '' ?>><?= $name ?></option>
-                                <?php endforeach; ?>
-                            </select>
+                        <div class="form-group row">
+                            <label for="location" class="col-sm-3 control-label text-end"><strong>Search
+                                    Location</strong></label>
+                            <div class="col-sm-6">
+                                <select id="location" class="form-select" onchange="filter_advertiser();">
+                                    <option value=""<?= strlen($locationName) == 0 ? ' selected' : '' ?>>All</option>
+                                    <?php foreach ($locations as $location => $name): ?>
+                                        <option value="<?= $location ?>"<?= $locationName == $location ? ' selected' : '' ?>><?= $name ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="state_id" class="col-sm-3 control-label text-end"><strong>Search
+                                    State/City</strong></label>
+                            <div class="col-sm-2">
+                                <select id="state_id" class="form-select" onchange="filter_advertiser();">
+                                    <option value=""<?= strlen($stateCode) == 0 ? ' selected' : '' ?>>All</option>
+                                    <?php foreach ($states as $state): ?>
+                                        <option value="<?= $state['state_code'] ?>"<?= $stateCode == $state['state_code'] ? ' selected' : '' ?>
+                                                translate="no"><?= $state['state_code'] ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <div class="col-sm-5">
+                                <label for="city_id" class="d-none"></label>
+                                <select id="city_id" class="form-select" onchange="filter_advertiser();">
+                                    <option value=""<?= strlen($cityName) == 0 ? ' selected' : '' ?>>All</option>
+                                    <?php foreach ($cities as $city): ?>
+                                        <option value="<?= $city['city_name'] ?>"<?= $cityName == $city['city_name'] ? ' selected' : '' ?>><?= $city['city_name'] ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="company_id" class="col-sm-3 control-label text-end"><strong>Search Advertiser
+                                    Company</strong></label>
+                            <div class="col-sm-6">
+                                <select id="company_id" class="form-select" onchange="filter_advertiser();">
+                                    <option value=""<?= strlen($companyName) == 0 ? ' selected' : '' ?>>All</option>
+                                    <?php foreach ($companies as $company): ?>
+                                        <option value="<?= $company['name'] ?>"<?= $companyName == $company['name'] ? ' selected' : '' ?>><?= $company['name'] ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
                         </div>
                     </div>
-                    <div class="form-group row">
-                        <label for="state_id" class="col-sm-3 control-label text-right"><strong>Search
-                                State/City</strong></label>
-                        <div class="col-sm-2">
-                            <select id="state_id" class="form-control" onchange="filter_advertiser();">
-                                <option value=""<?= strlen($stateCode) == 0 ? ' selected' : '' ?>>All</option>
-                                <?php foreach ($states as $state): ?>
-                                    <option value="<?= $state['state_code'] ?>"<?= $stateCode == $state['state_code'] ? ' selected' : '' ?>
-                                            translate="no"><?= $state['state_code'] ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-                        <div class="col-sm-5">
-                            <label for="city_id" class="d-none"></label>
-                            <select id="city_id" class="form-control" onchange="filter_advertiser();">
-                                <option value=""<?= strlen($cityName) == 0 ? ' selected' : '' ?>>All</option>
-                                <?php foreach ($cities as $city): ?>
-                                    <option value="<?= $city['city_name'] ?>"<?= $cityName == $city['city_name'] ? ' selected' : '' ?>><?= $city['city_name'] ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label for="company_id" class="col-sm-3 control-label text-right"><strong>Search Advertiser
-                                Company</strong></label>
-                        <div class="col-sm-6">
-                            <select id="company_id" class="form-control" onchange="filter_advertiser();">
-                                <option value=""<?= strlen($companyName) == 0 ? ' selected' : '' ?>>All</option>
-                                <?php foreach ($companies as $company): ?>
-                                    <option value="<?= $company['name'] ?>"<?= $companyName == $company['name'] ? ' selected' : '' ?>><?= $company['name'] ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-                    </div>
+                    <hr>
                     <div class="box-body table-responsive">
                         <table id="example1" class="table table-bordered table-striped table-sm">
                             <thead class="thead-dark">
@@ -147,7 +151,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             <tbody>
                             <?php foreach ($result as $i => $row): ?>
                                 <tr>
-                                    <th scope="row" class="text-right"><?= $i + 1 ?></th>
+                                    <th scope="row" class="text-end"><?= $i + 1 ?></th>
                                     <td><?= $row['adv_location'] ?></td>
                                     <td><?= $row['adv_type'] ?></td>
                                     <td><?= $row['company_name'] ?></td>
@@ -167,7 +171,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                            class="btn btn-primary btn-sm">Edit</a>
                                         <a href="#" class="btn btn-danger btn-sm"
                                            data-href="advertisement-delete.php?id=<?= $row['adv_id'] ?>"
-                                           data-toggle="modal" data-target="#confirm-delete">Delete</a>
+                                           data-bs-toggle="modal" data-bs-target="#confirm-delete">Delete</a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -186,16 +190,14 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     Are you sure want to delete this item?<br>
                     Be Careful! All the news under this advertisement will be deleted too.
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
                     <a class="btn btn-danger btn-ok">Delete</a>
                 </div>
             </div>
@@ -209,16 +211,14 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="myModalLabel2">Delete Confirmation</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     Are you sure want to delete all unused items?<br>
                     Be Careful! All the news under these advertisements will be deleted too.
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
                     <a class="btn btn-danger btn-ok">Delete</a>
                 </div>
             </div>

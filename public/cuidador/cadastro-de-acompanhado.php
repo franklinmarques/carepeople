@@ -9,6 +9,7 @@ include('header.php');
  */
 
 $tab = $_GET['tab'] ?? '1';
+
 $weekdaySearch = $_GET['semana'] ?? '';
 
 $menuLabels = [
@@ -185,7 +186,6 @@ foreach ($result['work_plans'] as $row) {
     }
     $workPlans[] = [
         $row['weekday'],
-        $abbrWeekdays[$row['weekday']] ?? null,
         $row['time'],
         $row['activities'],
         $row['details'],
@@ -193,6 +193,35 @@ foreach ($result['work_plans'] as $row) {
          <button onclick="delete_work_plan(' . $row['id'] . ', \'' . $row['weekday'] . '-' . $row['time'] . '\')" class="btn btn-danger btn-sm" title="Excluir plano de trabalho"><i class="fa fa-trash"></i></button>'
     ];
 }
+
+$workPlanDefaultActivities = [
+    'Acordar',
+    'Almoço',
+    'Assistir TV',
+    'Banho de sol',
+    'Banho de sol',
+    'Café da manhã',
+    'Caminhada',
+    'Ceia da noite',
+    'Colocar para dormir',
+    'Dar banho',
+    'Dar remédios',
+    'Fazer exercício',
+    'Fisioterapia',
+    'Jantar',
+    'Lanche da manhã',
+    'Lanche da tarde',
+    'Levar ao médico',
+    'Levar fazer exames',
+    'Medir batimentos cardíaco',
+    'Medir glicemia',
+    'Medir pressão',
+    'Medir taxa oxigenação',
+    'Medir temperatura',
+    'Mudar decúbito',
+    'Trocar curativos',
+    'Trocar fraldas',
+];
 
 ?>
 
@@ -210,6 +239,11 @@ foreach ($result['work_plans'] as $row) {
 
 </style>
 
+<audio id="background_music">
+    <source src="<?= BASE_URL . 'assets/uploads/OrientacoesCuidador.mp3' ?>" type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+</audio>
+
 <div class="single-blog bg-area">
     <div class="container">
         <div class="row">
@@ -224,9 +258,12 @@ foreach ($result['work_plans'] as $row) {
                     </h4>
                 <?php endif; ?>
             </div>
-            <div class="col-auto align-self-end text-right mb-2">
+            <div class="col-auto align-self-end text-end mb-2">
+                <button type="button" class="btn btn-sm btn-primary rounded-circle btnAudio" style="width: 31px;"
+                        onclick="executarAudio();">
+                    <i class="fa fa-volume-up text-white"></i></button>
                 <a href="<?= APP_CUIDADOR_URL ?>index.php" class="btn btn-sm btn-primary">
-                    <i class="fa fa-arrow-left"></i> Lista de acompanhados
+                    <i class="fa fa-arrow-left"></i> Acompanhados
                 </a>
             </div>
         </div>
@@ -236,10 +273,10 @@ foreach ($result['work_plans'] as $row) {
                 <div class="single-cv">
                     <div class="d-block d-md-none">
                         <div class="row justify-content-around" style="font-size: 1.5rem;">
-                            <a id="btn_collapse_1" href="#list-tab" data-toggle="collapse" role="button"
+                            <a id="btn_collapse_1" href="#list-tab" data-bs-toggle="collapse" role="button"
                                aria-expanded="false"
                                aria-controls="list-tab"><i class="fa fa-caret-down"></i></a>
-                            <a id="btn_collapse_2" href="#list-tab" data-toggle="collapse" role="button"
+                            <a id="btn_collapse_2" href="#list-tab" data-bs-toggle="collapse" role="button"
                                aria-expanded="false"
                                aria-controls="list-tab"><i class="fa fa-caret-up"></i></a>
                         </div>
@@ -247,8 +284,10 @@ foreach ($result['work_plans'] as $row) {
                     <div class="list-group collapse show list-group-flush" id="list-tab" role="tablist">
                         <?php foreach ($menuLabels as $i => $label): ?>
                             <a id="id_tab_<?= $i ?>" role="tab" aria-controls="tab_<?= $i ?>"
-                               class="list-group-item list-group-item-action<?= $tab === $i ? ' active' : '' ?>"
-                               href="#tab_<?= $i ?>" data-toggle="list"><?= $i ?>. <?= $label ?></a>
+                               class="list-group-item list-group-item-action<?= $tab == $i ? ' active' : '' ?>"
+                               href="#tab_<?= $i ?>" data-bs-toggle="list">
+                                <?= $i ?>. <?= $label ?>
+                            </a>
                         <?php endforeach; ?>
                     </div>
                 </div>
@@ -260,7 +299,8 @@ foreach ($result['work_plans'] as $row) {
 
                         <div class="tab-content">
 
-                            <div class="tab-pane<?= $tab === '1' ? ' active' : '' ?>" id="tab_1">
+                            <div class="tab-pane<?= $tab === '1' ? ' active show' : '' ?>" id="tab_1" role="tabpanel"
+                                 aria-labelledby="id_tab_1" tabindex="0">
                                 <div class="row justify-content-between">
                                     <div class="col">
                                         <h4 class="color-theme font-weight-bold"><?= $menuLabels['1'] ?></h4>
@@ -285,7 +325,7 @@ foreach ($result['work_plans'] as $row) {
                                         </div>
                                         <div class="col-auto mb-3">
                                             <label for="genre">Sexo</label>
-                                            <select name="genre" id="genre" class="form-control">
+                                            <select name="genre" id="genre" class="form-select">
                                                 <option value=""<?= $genre === '' ? ' selected' : '' ?>>selecione...
                                                 </option>
                                                 <option value="M"<?= $genre === 'M' ? ' selected' : '' ?>>Masculino
@@ -320,7 +360,7 @@ foreach ($result['work_plans'] as $row) {
                                         <div class="col-12 col-md-auto mb-3">
                                             <label for="form_patient_state_id">Estado</label>
                                             <select id="form_patient_state_id" name="state_id"
-                                                    class="form-control" onchange="search_cities_personal_data();">
+                                                    class="form-select" onchange="search_cities_personal_data();">
                                                 <option value=""<?= empty($_SESSION['user']['state_id']) ? ' selected' : '' ?>>
                                                     Estado
                                                 </option>
@@ -332,8 +372,7 @@ foreach ($result['work_plans'] as $row) {
                                         </div>
                                         <div class="col-12 col-md mb-3">
                                             <label for="form_patient_city_id">Cidade</label>
-                                            <select id="form_patient_city_id" name="city_id"
-                                                    class="form-control">
+                                            <select id="form_patient_city_id" name="city_id" class="form-select">
                                                 <option value=""<?= empty($_SESSION['user']['city_id']) ? ' selected' : '' ?>>
                                                     Cidade
                                                 </option>
@@ -370,7 +409,8 @@ foreach ($result['work_plans'] as $row) {
                                 </form>
                             </div>
 
-                            <div class="tab-pane<?= $tab === '2' ? ' active' : '' ?>" id="tab_2">
+                            <div class="tab-pane<?= $tab === '2' ? ' active show' : '' ?>" id="tab_2" role="tabpanel"
+                                 aria-labelledby="id_tab_2" tabindex="0">
                                 <div class="row justify-content-between">
                                     <div class="col">
                                         <h4 class="color-theme font-weight-bold"><?= $menuLabels['2'] ?></h4>
@@ -432,10 +472,8 @@ foreach ($result['work_plans'] as $row) {
                                         <div class="modal-content">
                                             <div class="modal-header">
                                                 <h4>Adicionar telefones úteis</h4>
-                                                <button type="button" class="close" data-dismiss="modal"
-                                                        aria-label="Close">
-                                                    <span aria-hidden="true">&times;</span>
-                                                </button>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body">
                                                 <form id="form_useful_phones" class="form"
@@ -455,7 +493,7 @@ foreach ($result['work_plans'] as $row) {
                                                     <div class="row">
                                                         <div class="col-12">
                                                             <label for="form1_type">Tipo</label>
-                                                            <select name="type" id="form1_type" class="form-control">
+                                                            <select name="type" id="form1_type" class="form-select">
                                                                 <option value="">selecione...</option>
                                                                 <option value="Familiar">Familiar</option>
                                                                 <option value="Hospital">Hospital</option>
@@ -490,7 +528,7 @@ foreach ($result['work_plans'] as $row) {
                                                         id="btn_save_useful_phones" onclick="save_useful_phones();">
                                                     Salvar
                                                 </button>
-                                                <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                     Cancelar
                                                 </button>
                                             </div>
@@ -499,7 +537,8 @@ foreach ($result['work_plans'] as $row) {
                                 </div>
                             </div>
 
-                            <div class="tab-pane<?= $tab === '3' ? ' active' : '' ?>" id="tab_3">
+                            <div class="tab-pane<?= $tab === '3' ? ' active show' : '' ?>" id="tab_3" role="tabpanel"
+                                 aria-labelledby="id_tab_3" tabindex="0">
                                 <div class="row justify-content-between">
                                     <div class="col">
                                         <h4 class="color-theme font-weight-bold"><?= $menuLabels['3'] ?></h4>
@@ -545,10 +584,8 @@ foreach ($result['work_plans'] as $row) {
                                         <div class="modal-content">
                                             <div class="modal-header">
                                                 <h4>Adicionar problema de saúde</h4>
-                                                <button type="button" class="close" data-dismiss="modal"
-                                                        aria-label="Close">
-                                                    <span aria-hidden="true">&times;</span>
-                                                </button>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body">
                                                 <form id="form_health_problem" class="form"
@@ -572,7 +609,7 @@ foreach ($result['work_plans'] as $row) {
                                                         id="btn_save_health_problem"
                                                         onclick="save_health_problem();">Salvar
                                                 </button>
-                                                <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                     Cancelar
                                                 </button>
                                             </div>
@@ -581,7 +618,8 @@ foreach ($result['work_plans'] as $row) {
                                 </div>
                             </div>
 
-                            <div class="tab-pane<?= $tab === '4' ? ' active' : '' ?>" id="tab_4">
+                            <div class="tab-pane<?= $tab === '4' ? ' active show' : '' ?>" id="tab_4" role="tabpanel"
+                                 aria-labelledby="id_tab_4" tabindex="0">
                                 <div class="row justify-content-between">
                                     <div class="col">
                                         <h4 class="color-theme font-weight-bold"><?= $menuLabels['4'] ?></h4>
@@ -626,10 +664,8 @@ foreach ($result['work_plans'] as $row) {
                                         <div class="modal-content">
                                             <div class="modal-header">
                                                 <h4>Adicionar estado físico</h4>
-                                                <button type="button" class="close" data-dismiss="modal"
-                                                        aria-label="Close">
-                                                    <span aria-hidden="true">&times;</span>
-                                                </button>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body">
                                                 <form id="form_physical_state" class="form"
@@ -655,7 +691,7 @@ foreach ($result['work_plans'] as $row) {
                                                         id="btn_save_physical_state" onclick="save_physical_state();">
                                                     Salvar
                                                 </button>
-                                                <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                     Cancelar
                                                 </button>
                                             </div>
@@ -664,7 +700,8 @@ foreach ($result['work_plans'] as $row) {
                                 </div>
                             </div>
 
-                            <div class="tab-pane<?= $tab === '5' ? ' active' : '' ?>" id="tab_5">
+                            <div class="tab-pane<?= $tab === '5' ? ' active show' : '' ?>" id="tab_5" role="tabpanel"
+                                 aria-labelledby="id_tab_5" tabindex="0">
                                 <div class="row justify-content-between">
                                     <div class="col">
                                         <h4 class="color-theme font-weight-bold"><?= $menuLabels['5'] ?></h4>
@@ -709,10 +746,8 @@ foreach ($result['work_plans'] as $row) {
                                         <div class="modal-content">
                                             <div class="modal-header">
                                                 <h4>Adicionar estado mental</h4>
-                                                <button type="button" class="close" data-dismiss="modal"
-                                                        aria-label="Close">
-                                                    <span aria-hidden="true">&times;</span>
-                                                </button>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body">
                                                 <form id="form_mental_state" class="form"
@@ -739,7 +774,7 @@ foreach ($result['work_plans'] as $row) {
                                                         onclick="save_mental_state();">
                                                     Salvar
                                                 </button>
-                                                <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                     Cancelar
                                                 </button>
                                             </div>
@@ -748,7 +783,8 @@ foreach ($result['work_plans'] as $row) {
                                 </div>
                             </div>
 
-                            <div class="tab-pane<?= $tab === '6' ? ' active' : '' ?>" id="tab_6">
+                            <div class="tab-pane<?= $tab === '6' ? ' active show' : '' ?>" id="tab_6" role="tabpanel"
+                                 aria-labelledby="id_tab_6" tabindex="0">
                                 <div class="row justify-content-between">
                                     <div class="col">
                                         <h4 class="color-theme font-weight-bold"><?= $menuLabels['6'] ?></h4>
@@ -799,7 +835,7 @@ foreach ($result['work_plans'] as $row) {
                                                     <div class="form-check form-check-inline">
                                                         <label class="form-check-label"
                                                                for="toggle_vis_days">Dia</label>
-                                                        <select id="toggle_vis_days" class="form-control ml-2">
+                                                        <select id="toggle_vis_days" class="form-select ml-2">
                                                             <option value="">Todos</option>
                                                             <option value="Domingo">Dom</option>
                                                             <option value="Segunda-feira">Seg</option>
@@ -839,10 +875,8 @@ foreach ($result['work_plans'] as $row) {
                                         <div class="modal-content">
                                             <div class="modal-header">
                                                 <h4>Adicionar medicamento</h4>
-                                                <button type="button" class="close" data-dismiss="modal"
-                                                        aria-label="Close">
-                                                    <span aria-hidden="true">&times;</span>
-                                                </button>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body">
                                                 <form id="form_medicine" class="form"
@@ -879,7 +913,7 @@ foreach ($result['work_plans'] as $row) {
                                                         <div class="col-12">
                                                             <label for="form5_weekday">Dia</label>
                                                             <select name="weekday" id="form5_weekday"
-                                                                    class="form-control">
+                                                                    class="form-select">
                                                                 <option value="">Todos</option>
                                                                 <option value="Domingo">Domingo</option>
                                                                 <option value="Segunda-feira">Segunda-feira</option>
@@ -916,7 +950,7 @@ foreach ($result['work_plans'] as $row) {
                                                         onclick="save_medicine();">
                                                     Salvar
                                                 </button>
-                                                <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                     Cancelar
                                                 </button>
                                             </div>
@@ -925,7 +959,8 @@ foreach ($result['work_plans'] as $row) {
                                 </div>
                             </div>
 
-                            <div class="tab-pane<?= $tab === '7' ? ' active' : '' ?>" id="tab_7">
+                            <div class="tab-pane<?= $tab === '7' ? ' active show' : '' ?>" id="tab_7" role="tabpanel"
+                                 aria-labelledby="id_tab_7" tabindex="0">
                                 <div class="row justify-content-between">
                                     <div class="col">
                                         <h4 class="color-theme font-weight-bold"><?= $menuLabels['7'] ?></h4>
@@ -984,10 +1019,8 @@ foreach ($result['work_plans'] as $row) {
                                         <div class="modal-content">
                                             <div class="modal-header">
                                                 <h4>Adicionar alimentação</h4>
-                                                <button type="button" class="close" data-dismiss="modal"
-                                                        aria-label="Close">
-                                                    <span aria-hidden="true">&times;</span>
-                                                </button>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body">
                                                 <form id="form_food" class="form"
@@ -998,7 +1031,7 @@ foreach ($result['work_plans'] as $row) {
                                                     <div class="row">
                                                         <div class="col-12">
                                                             <label for="form6_name">Refeição</label>
-                                                            <select name="name" id="form6_name" class="form-control">
+                                                            <select name="name" id="form6_name" class="form-select">
                                                                 <option value="">selecione...</option>
                                                                 <option value="Café da manhã">Café da manhã</option>
                                                                 <option value="Lanche">Lanche</option>
@@ -1033,7 +1066,7 @@ foreach ($result['work_plans'] as $row) {
                                                         onclick="save_food();">
                                                     Salvar
                                                 </button>
-                                                <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                     Cancelar
                                                 </button>
                                             </div>
@@ -1042,7 +1075,8 @@ foreach ($result['work_plans'] as $row) {
                                 </div>
                             </div>
 
-                            <div class="tab-pane<?= $tab === '8' ? ' active' : '' ?>" id="tab_8">
+                            <div class="tab-pane<?= $tab === '8' ? ' active show' : '' ?>" id="tab_8" role="tabpanel"
+                                 aria-labelledby="id_tab_8" tabindex="0">
                                 <div class="row justify-content-between">
                                     <div class="col">
                                         <h4 class="color-theme font-weight-bold"><?= $menuLabels['8'] ?></h4>
@@ -1076,11 +1110,13 @@ foreach ($result['work_plans'] as $row) {
                                                     <div class="input-group">
                                                         <div class="input-group-prepend">
                                                             <div class="input-group-text">
-                                                                <input class="form-check-input toggle-vis"
-                                                                       type="checkbox" value="1" checked>
+                                                                <label>
+                                                                    <input class="form-check-input toggle-vis"
+                                                                           type="checkbox" value="1" checked>
+                                                                </label>
                                                             </div>
                                                         </div>
-                                                        <select id="toggle_vis_weekday" class="form-control filter"
+                                                        <select id="toggle_vis_weekday" class="form-select filter"
                                                                 data-column="1">
                                                             <option value="">Todos</option>
                                                             <option value="Domingo">Dom</option>
@@ -1096,7 +1132,7 @@ foreach ($result['work_plans'] as $row) {
                                                 <div class="col-12 col-md">
                                                     <label class="form-check-label"
                                                            for="toggle_vis_name">Refeição</label>
-                                                    <select id="toggle_vis_name" class="form-control filter ml-2"
+                                                    <select id="toggle_vis_name" class="form-select filter ml-2"
                                                             data-column="0">
                                                         <option value="">selecione...</option>
                                                         <option value="Café da manhã">Café da manhã</option>
@@ -1123,16 +1159,13 @@ foreach ($result['work_plans'] as $row) {
                                         </div>
                                     </div>
                                 </div>
-                                <div id="modal_medical_diet" class="modal fade" tabindex="-1"
-                                     role="dialog">
+                                <div id="modal_medical_diet" class="modal fade" tabindex="-1" role="dialog">
                                     <div class="modal-dialog" role="document">
                                         <div class="modal-content">
                                             <div class="modal-header">
                                                 <h4>Adicionar dieta médica</h4>
-                                                <button type="button" class="close" data-dismiss="modal"
-                                                        aria-label="Close">
-                                                    <span aria-hidden="true">&times;</span>
-                                                </button>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body">
                                                 <form id="form_medical_diet" class="form"
@@ -1144,7 +1177,7 @@ foreach ($result['work_plans'] as $row) {
                                                         <div class="col-12">
                                                             <label for="form7_weekday">Dia</label>
                                                             <select name="weekday" id="form7_weekday"
-                                                                    class="form-control">
+                                                                    class="form-select">
                                                                 <option value="">Todos</option>
                                                                 <option value="Domingo">Domingo</option>
                                                                 <option value="Segunda-feira">Segunda-feira</option>
@@ -1160,13 +1193,13 @@ foreach ($result['work_plans'] as $row) {
                                                     <div class="row">
                                                         <div class="col-12">
                                                             <label for="form7_name">Refeição</label>
-                                                            <select name="name" id="form7_name" class="form-control">
+                                                            <select name="name" id="form7_name" class="form-select">
                                                                 <option value="">selecione...</option>
                                                                 <option value="Café da manhã">Café da manhã</option>
                                                                 <option value="Lanche">Lanche</option>
                                                                 <option value="Almoço">Almoço</option>
                                                                 <option value="Lanche da tarde">Lanche da tarde</option>
-                                                                <option value="Janta">Janta</option>
+                                                                <option value="Jantar">Jantar</option>
                                                                 <option value="Ceia">Ceia</option>
                                                             </select>
                                                             <span class="help-block text-danger"></span>
@@ -1188,7 +1221,7 @@ foreach ($result['work_plans'] as $row) {
                                                         onclick="save_medical_diet();">
                                                     Salvar
                                                 </button>
-                                                <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                     Cancelar
                                                 </button>
                                             </div>
@@ -1197,7 +1230,8 @@ foreach ($result['work_plans'] as $row) {
                                 </div>
                             </div>
 
-                            <div class="tab-pane<?= $tab === '9' ? ' active' : '' ?>" id="tab_9">
+                            <div class="tab-pane<?= $tab === '9' ? ' active show' : '' ?>" id="tab_9" role="tabpanel"
+                                 aria-labelledby="id_tab_9" tabindex="0">
                                 <div class="row justify-content-between">
                                     <div class="col">
                                         <h4 class="color-theme font-weight-bold"><?= $menuLabels['9'] ?></h4>
@@ -1243,10 +1277,8 @@ foreach ($result['work_plans'] as $row) {
                                         <div class="modal-content">
                                             <div class="modal-header">
                                                 <h4>Adicionar cuidado especial</h4>
-                                                <button type="button" class="close" data-dismiss="modal"
-                                                        aria-label="Close">
-                                                    <span aria-hidden="true">&times;</span>
-                                                </button>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body">
                                                 <form id="form_special_care" class="form"
@@ -1255,7 +1287,7 @@ foreach ($result['work_plans'] as $row) {
                                                     <input type="hidden" name="id" value="">
                                                     <input type="hidden" name="patient_id" value="<?= $patientId ?>">
                                                     <h5>Exemplos</h5>
-                                                    <div class="row align-items-end mb-3">
+                                                    <div class="row align-items-end m-3">
                                                         <div class="col-6">
                                                             <ul class="ml-3" style="list-style-type: disc;">
                                                                 <li>Aplicar creme hidratante;</li>
@@ -1294,7 +1326,7 @@ foreach ($result['work_plans'] as $row) {
                                                         onclick="save_special_care();">
                                                     Salvar
                                                 </button>
-                                                <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                     Cancelar
                                                 </button>
                                             </div>
@@ -1303,7 +1335,8 @@ foreach ($result['work_plans'] as $row) {
                                 </div>
                             </div>
 
-                            <div class="tab-pane<?= $tab === '10' ? ' active' : '' ?>" id="tab_10">
+                            <div class="tab-pane<?= $tab === '10' ? ' active show' : '' ?>" id="tab_10" role="tabpanel"
+                                 aria-labelledby="id_tab_10" tabindex="0">
                                 <div class="row justify-content-between">
                                     <div class="col">
                                         <h4 class="color-theme font-weight-bold"><?= $menuLabels['10'] ?></h4>
@@ -1330,34 +1363,51 @@ foreach ($result['work_plans'] as $row) {
                                             </div>
                                         </div>
                                         <div class="table-responsive">
-                                            <div class="form-check form-check-inline">
-                                                <label class="form-check-label" for="search_day">Dia&emsp;</label>
-                                                <select id="search_day" class="form-control">
-                                                    <option value=""<?= $weekdaySearch === '' ? ' selected' : '' ?>>
-                                                        Todos
-                                                    </option>
-                                                    <?php foreach (array_keys($abbrWeekdays) as $week): ?>
-                                                        <option value="<?= $week ?>"<?= $weekdaySearch === $week ? ' selected' : '' ?>><?= $week ?></option>
-                                                    <?php endforeach; ?>
-                                                </select>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                                <input class="form-check-input toggle-vis" type="checkbox"
-                                                       id="toggle_vis_hora" value="2" checked>
-                                                <label class="form-check-label" for="toggle_vis_hora">Hora</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                                <input class="form-check-input toggle-vis" type="checkbox"
-                                                       id="toggle_vis_details" value="4" checked>
-                                                <label class="form-check-label"
-                                                       for="toggle_vis_details">Detalhes</label>
+                                            <div class="row align-items-end">
+                                                <div class="col">
+                                                    <div class="form-check form-check-inline">
+                                                        <label class="form-check-label"
+                                                               for="search_day">Dia&emsp;</label>
+                                                        <select id="search_day" class="form-select">
+                                                            <option value=""<?= $weekdaySearch === '' ? ' selected' : '' ?>>
+                                                                Todos
+                                                            </option>
+                                                            <?php foreach (array_keys($abbrWeekdays) as $week): ?>
+                                                                <option value="<?= $week ?>"<?= $weekdaySearch === $week ? ' selected' : '' ?>><?= $week ?></option>
+                                                            <?php endforeach; ?>
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input toggle-vis" type="checkbox"
+                                                               id="toggle_vis_hora" value="2" checked>
+                                                        <label class="form-check-label"
+                                                               for="toggle_vis_hora">Hora</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input toggle-vis" type="checkbox"
+                                                               id="toggle_vis_details" value="4" checked>
+                                                        <label class="form-check-label"
+                                                               for="toggle_vis_details">Detalhes</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input toggle-vis" type="checkbox"
+                                                               id="toggle_vis_actions" value="4" checked>
+                                                        <label class="form-check-label" for="toggle_vis_actions">
+                                                            <span class="badge rounded text-bg-primary"><i
+                                                                        class="fa fa-pencil"></i></span>
+                                                            <span class="badge rounded text-bg-danger"><i
+                                                                        class="fa fa-trash"></i></span>
+                                                        </label>
+                                                    </div>
+                                                </div>
                                             </div>
                                             <table id="table_work_plans" class="table table-striped table-sm"
                                                    style="width: 100%;">
                                                 <thead>
                                                 <tr class="bg-theme">
                                                     <th scope="col" class="d-none d-md-table-cell">Dia</th>
-                                                    <th scope="col" class="d-table-cell d-md-none">Dia</th>
                                                     <th scope="col">Hora</th>
                                                     <th scope="col">Atividade</th>
                                                     <th scope="col">Detalhes</th>
@@ -1374,11 +1424,14 @@ foreach ($result['work_plans'] as $row) {
                                     <div class="modal-dialog" role="document">
                                         <div class="modal-content">
                                             <div class="modal-header">
-                                                <h4>Adicionar plano de trabalho</h4>
-                                                <button type="button" class="close" data-dismiss="modal"
-                                                        aria-label="Close">
-                                                    <span aria-hidden="true">&times;</span>
-                                                </button>
+                                                <h4 class="w-100">Adicionar plano de trabalho</h4>
+                                                <button type="button"
+                                                        class="btn btn-sm btn-primary rounded-circle btnAudio"
+                                                        style="width: 31px;"
+                                                        onclick="executarAudio();">
+                                                    <i class="fa fa-volume-up text-white"></i></button>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body">
                                                 <form id="form_work_plan" class="form"
@@ -1390,7 +1443,7 @@ foreach ($result['work_plans'] as $row) {
                                                         <div class="col-12">
                                                             <label for="form9_weekday">Dia</label>
                                                             <select name="weekday" id="form9_weekday"
-                                                                    class="form-control">
+                                                                    class="form-select">
                                                                 <option value="">selecione...</option>
                                                                 <option value="Domingo">Domingo</option>
                                                                 <option value="Segunda-feira">Segunda-feira</option>
@@ -1406,11 +1459,24 @@ foreach ($result['work_plans'] as $row) {
                                                     <div class="row">
                                                         <div class="col-12">
                                                             <label for="form9_time">Horário</label>
-                                                            <select name="time" id="form9_time" class="form-control">
+                                                            <select name="time" id="form9_time" class="form-select">
                                                                 <option value="">selecione...</option>
                                                                 <?php for ($i = 0; $i < 24; $i++): $h = str_pad($i, 2, '0', STR_PAD_LEFT); ?>
                                                                     <option value="<?= $h ?>:00"><?= $h ?>:00</option>
                                                                 <?php endfor; ?>
+                                                            </select>
+                                                            <span class="help-block text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <label for="form9_default_activity">Atividade padrão</label>
+                                                            <select name="default_activity" id="form9_default_activity"
+                                                                    class="form-select">
+                                                                <option value="">selecione...</option>
+                                                                <?php foreach ($workPlanDefaultActivities as $defaultActivity): ?>
+                                                                    <option value="<?= $defaultActivity ?>"><?= $defaultActivity ?></option>
+                                                                <?php endforeach; ?>
                                                             </select>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
@@ -1440,7 +1506,7 @@ foreach ($result['work_plans'] as $row) {
                                                         onclick="save_work_plan();">
                                                     Salvar
                                                 </button>
-                                                <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                     Cancelar
                                                 </button>
                                             </div>
@@ -2339,16 +2405,12 @@ foreach ($result['work_plans'] as $row) {
                 targets: 0
             },
             {
-                className: 'text-center d-table-cell d-md-none',
+                className: 'text-center',
                 targets: 1
             },
             {
-                className: 'text-center',
-                targets: 2
-            },
-            {
                 width: '50%',
-                targets: [3, 4]
+                targets: [2, 3]
             },
             {
                 width: 'auto',
@@ -2361,7 +2423,7 @@ foreach ($result['work_plans'] as $row) {
 
     function add_work_plan() {
         $('#form_work_plan')[0].reset();
-        $('#modal_work_plan .modal-header h4').text('Adicionar plano de trabalho');
+        $('#modal_work_plan .modal-header h4').text('Adicionar atividade');
         $('#modal_work_plan').modal('show');
     }
 
@@ -2375,7 +2437,7 @@ foreach ($result['work_plans'] as $row) {
             },
             success: function (json) {
                 fillForm('#form_work_plan', json);
-                $('#modal_work_plan .modal-header h4').text('Editar plano de trabalho');
+                $('#modal_work_plan .modal-header h4').text('Editar atividade');
                 $('#modal_work_plan').modal('show');
             },
             error: () => {

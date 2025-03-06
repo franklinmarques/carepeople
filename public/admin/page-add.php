@@ -95,7 +95,7 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="page_name" class="col-sm-2 control-label text-right"><strong>Page Name
+                                <label for="page_name" class="col-sm-2 control-label text-end"><strong>Page Name
                                         <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="page_name" name="page_name"
@@ -103,10 +103,10 @@ if (isset($_POST['form1'])) {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="page_layout" class="col-sm-2 control-label text-right"><strong>Page
+                                <label for="page_layout" class="col-sm-2 control-label text-end"><strong>Page
                                         Layout</strong></label>
                                 <div class="col-sm-2">
-                                    <select class="form-control select2" id="page_layout" name="page_layout"
+                                    <select class="form-select select2" id="page_layout" name="page_layout"
                                             style="width: 300px;" onchange="showContentInputArea(this)">
                                         <option value="Full Width Page Layout">Full Width Page Layout</option>
                                         <option value="FAQ Page Layout">FAQ Page Layout</option>
@@ -118,21 +118,21 @@ if (isset($_POST['form1'])) {
                             </div>
 
                             <div class="form-group row" id="showPageContent">
-                                <label for="editor1" class="col-sm-2 control-label text-right"><strong>Page
+                                <label for="editor1" class="col-sm-2 control-label text-end"><strong>Page
                                         Content</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" name="page_content" id="editor1"></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Banner
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Banner
                                         <span>*</span></strong></label>
                                 <div class="col-sm-9" style="padding-top: 5px">
                                     <input type="file" name="banner">(Only jpg, jpeg, gif and png are allowed)
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Active?</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Active?</strong></label>
                                 <div class="col-sm-6">
                                     <label class="radio-inline">
                                         <input type="radio" name="status" value="Active" checked>Yes
@@ -144,14 +144,14 @@ if (isset($_POST['form1'])) {
                             </div>
                             <h3 class="seo-info">SEO Information</h3>
                             <div class="form-group row">
-                                <label for="meta_title" class="col-sm-2 control-label text-right"><strong>Meta
+                                <label for="meta_title" class="col-sm-2 control-label text-end"><strong>Meta
                                         Title</strong></label>
                                 <div class="col-sm-9">
                                     <input type="text" class="form-control" id="meta_title" name="meta_title">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="meta_keyword" class="col-sm-2 control-label text-right"><strong>Meta
+                                <label for="meta_keyword" class="col-sm-2 control-label text-end"><strong>Meta
                                         Keywords</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="meta_keyword" name="meta_keyword"
@@ -159,7 +159,7 @@ if (isset($_POST['form1'])) {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="meta_description" class="col-sm-2 control-label text-right"><strong>Meta
+                                <label for="meta_description" class="col-sm-2 control-label text-end"><strong>Meta
                                         Description</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="meta_description" name="meta_description"

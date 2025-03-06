@@ -130,10 +130,10 @@ $titles = [
                                 <br>
                                 <div class="form-group row">
                                     <input type="hidden" name="id[<?= $id ?>]" value="<?= $plan_id[$id] ?>">
-                                    <label for="category_<?= $id ?>" class="col-sm-2 control-label text-right"><strong>Categoria</strong></label>
+                                    <label for="category_<?= $id ?>" class="col-sm-2 control-label text-end"><strong>Categoria</strong></label>
                                     <div class="col-sm-3">
                                         <select id="category_<?= $id ?>" name="category[<?= $id ?>]"
-                                                class="form-control">
+                                                class="form-select">
                                             <option value="" <?= empty($plan_category[$id]) ? 'selected' : '' ?>>
                                                 selecione...
                                             </option>
@@ -165,7 +165,7 @@ $titles = [
                                 </div>
                                 <div class="form-group row">
                                     <label for="description_<?= $id ?>"
-                                           class="col-sm-2 control-label text-right"><strong>Descrição</strong></label>
+                                           class="col-sm-2 control-label text-end"><strong>Descrição</strong></label>
                                     <div class="col-sm-9">
                                         <input id="description_<?= $id ?>" name="description[<?= $id ?>]" type="text"
                                                class="form-control"

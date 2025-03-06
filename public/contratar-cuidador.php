@@ -334,6 +334,11 @@ $advertisers = $q->fetchAll();
             width: 32px;
         }
 
+        #busca_profissional label.input-group-text {
+            border-top-left-radius: 10px !important;
+            border-bottom-left-radius: 10px !important;
+        }
+
         .contact-area .container input,
         .contact-area .container select {
             border-top-right-radius: 10px !important;
@@ -498,13 +503,9 @@ $advertisers = $q->fetchAll();
         <div class="row">
             <div class="col-12 text-center">
                 <h6 class="d-block d-md-none py-2" style="font-weight: bold; color: <?= '#' . $color_front_end ?>;">
-                    Contratar
-                    ou
-                    comprar é simples e rápido!</h6>
+                    Contratar ou comprar é simples e rápido!</h6>
                 <h3 class="d-none d-md-block py-3" style="font-weight: bold; color: <?= '#' . $color_front_end ?>;">
-                    Contratar
-                    ou
-                    comprar é simples e rápido!</h3>
+                    Contratar ou comprar é simples e rápido!</h3>
             </div>
         </div>
     </div>
@@ -542,36 +543,33 @@ $advertisers = $q->fetchAll();
             <form id="busca_profissional" class="form-horizontal" autocomplete="off">
                 <div class="row justify-content-md-center mt-0 mb-2 searchbox">
                     <div class="col-12 text-center" style="font-size: 1.1rem;">
-                        <div class="custom-control custom-radio custom-control-inline">
-                            <input type="radio" id="search_professional" name="cat" value="professional"
-                                   class="custom-control-input"<?= $cat == 'professional' ? ' checked' : '' ?>>
-                            <label class="custom-control-label" for="search_professional">Contratar
-                                profissionais</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="cat" id="search_professional"
+                                   value="professional"<?= $cat == 'professional' ? ' checked' : '' ?>>
+                            <label class="form-check-label" for="search_professional">Contratar profissionais</label>
                         </div>
-                        <div class="custom-control custom-radio custom-control-inline">
-                            <input type="radio" id="search_product" name="cat" value="product"
-                                   class="custom-control-input"<?= $cat == 'product' ? ' checked' : '' ?>>
-                            <label class="custom-control-label" for="search_product">Comprar produtos</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="cat" id="search_product"
+                                   value="product"<?= $cat == 'product' ? ' checked' : '' ?>>
+                            <label class="form-check-label" for="search_product">Comprar produtos</label>
                         </div>
-                        <div class="custom-control custom-radio custom-control-inline">
-                            <input type="radio" id="search_service" name="cat" value="service"
-                                   class="custom-control-input"<?= $cat == 'service' ? ' checked' : '' ?>>
-                            <label class="custom-control-label" for="search_service">Contratar serviços</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="cat" id="search_service"
+                                   value="service"<?= $cat == 'service' ? ' checked' : '' ?>>
+                            <label class="form-check-label" for="search_service">Contratar serviços</label>
                         </div>
                     </div>
                 </div>
-                <div class="form-row">
+                <div class="row">
                     <div class="col-12 col-md">
                         <div id="select_profissional"
                              style="display: <?= $cat == 'professional' ? 'block' : 'none' ?>;">
                             <label for="tipo_profissional">Tipo de profissional desejado</label>
                             <div class="input-group input-group-sm">
-                                <div class="input-group-prepend">
-                                <span class="input-group-text bg-white">
+                                <label class="input-group-text" for="inputGroupSelect01">
                                     <i class="fa fa-user"></i>
-                                </span>
-                                </div>
-                                <select name="prof" id="tipo_profissional" class="form-control">
+                                </label>
+                                <select name="prof" id="tipo_profissional" class="form-select">
                                     <option value=""<?= strlen($prof ?? '') == 0 ? ' selected' : '' ?>>Todos</option>
                                     <?php foreach ($buscaTipos as $buscaTipo): ?>
                                         <option value="<?= $buscaTipo ?>"<?= $prof === $buscaTipo ? ' selected' : '' ?>><?= $buscaTipo ?></option>
@@ -582,14 +580,11 @@ $advertisers = $q->fetchAll();
                         <div id="select_produto" style="display: <?= $cat == 'product' ? 'block' : 'none' ?>;">
                             <label for="prod">Tipo de produto desejado</label>
                             <div class="input-group input-group-sm">
-                                <div class="input-group-prepend">
-                                <span class="input-group-text bg-white">
-                                    <i class="fa fa-briefcase"></i>
-                                </span>
-                                </div>
-                                <select name="prod" id="prod" class="form-control">
-                                    <option value=""<?= strlen($prod ?? '') == 0 ? ' selected' : '' ?>>Todos
-                                    </option>
+                                <label class="input-group-text" for="inputGroupSelect01">
+                                    <i class="fa fa-shopping-cart"></i>
+                                </label>
+                                <select name="prod" id="prod" class="form-select">
+                                    <option value=""<?= strlen($prod ?? '') == 0 ? ' selected' : '' ?>>Todos</option>
                                     <?php foreach ($buscaProdutos as $buscaProduto): ?>
                                         <option value="<?= $buscaProduto ?>"<?= $buscaProduto === $prod ? ' selected' : '' ?>><?= $buscaProduto ?></option>
                                     <?php endforeach; ?>
@@ -599,14 +594,11 @@ $advertisers = $q->fetchAll();
                         <div id="select_servico" style="display: <?= $cat == 'service' ? 'block' : 'none' ?>;">
                             <label for="serv">Tipo de serviço desejado</label>
                             <div class="input-group input-group-sm">
-                                <div class="input-group-prepend">
-                                <span class="input-group-text bg-white">
+                                <label class="input-group-text" for="inputGroupSelect01">
                                     <i class="fa fa-briefcase"></i>
-                                </span>
-                                </div>
-                                <select name="serv" id="serv" class="form-control">
-                                    <option value=""<?= strlen($serv ?? '') == 0 ? ' selected' : '' ?>>Todos
-                                    </option>
+                                </label>
+                                <select name="serv" id="serv" class="form-select">
+                                    <option value=""<?= strlen($serv ?? '') == 0 ? ' selected' : '' ?>>Todos</option>
                                     <?php foreach ($buscaServicos as $buscaServico): ?>
                                         <option value="<?= $buscaServico ?>"<?= $buscaServico === $serv ? ' selected' : '' ?>><?= $buscaServico ?></option>
                                     <?php endforeach; ?>
@@ -617,12 +609,10 @@ $advertisers = $q->fetchAll();
                     <div class="col-auto">
                         <label for="state_code">Estado</label>
                         <div class="input-group input-group-sm">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text bg-white d-none d-md-block">
-                                    <i class="fa fa-map-marker"></i>
-                                </span>
-                            </div>
-                            <select name="est" id="state_code" class="form-control"
+                            <label class="input-group-text" for="inputGroupSelect01">
+                                <i class="fa fa-map-marker"></i>
+                            </label>
+                            <select name="est" id="state_code" class="form-select"
                                     onchange="search_cities_professionals();">
                                 <option value=""<?= strlen($est ?? '') == 0 ? ' selected' : '' ?>>Todos</option>
                                 <?php foreach ($buscaEstados as $buscaEstado): ?>
@@ -636,12 +626,10 @@ $advertisers = $q->fetchAll();
                             <div class="col">
                                 <label for="city_name">Cidade</label>
                                 <div class="input-group input-group-sm">
-                                    <div class="input-group-prepend">
-                                <span class="input-group-text bg-white d-none d-md-block">
-                                    <i class="fa fa-map-marker"></i>
-                                </span>
-                                    </div>
-                                    <select name="cid" id="city_name" class="form-control">
+                                    <label class="input-group-text" for="inputGroupSelect01">
+                                        <i class="fa fa-map-marker"></i>
+                                    </label>
+                                    <select name="cid" id="city_name" class="form-select">
                                         <option value=""<?= strlen($cid ?? '') == 0 ? ' selected' : '' ?>>Todas</option>
                                         <?php foreach ($buscaCidades as $buscaCidade): ?>
                                             <option value="<?= $buscaCidade ?>"<?= $cid === $buscaCidade ? ' selected' : '' ?>><?= $buscaCidade ?></option>
@@ -712,7 +700,7 @@ $advertisers = $q->fetchAll();
                                             <div class="col-auto">
                                                 <button class="btn btn-outline-primary btn-sm"
                                                         title="Se deseja que o fornecedor te contate, acione este botão."
-                                                        data-toggle="tooltip" data-placement="bottom"
+                                                        data-bs-toggle="tooltip" data-placement="bottom"
                                                         onclick="send_email_to_professional(<?= $userId ?>)">
                                                     Solicitar contato
                                                 </button>
@@ -807,7 +795,7 @@ $advertisers = $q->fetchAll();
                     <br>
 
                     <div class="row">
-                        <div class="col text-right col-md-12">
+                        <div class="col text-end col-md-12">
                             <div class="pagination" style="margin-top: 0 !important;">
 
                                 <?php if ($page > 1): ?>
@@ -867,7 +855,7 @@ $advertisers = $q->fetchAll();
                                             </div>
                                             <div class="col-auto">
                                                 <button class="btn btn-outline-primary btn-sm"
-                                                        data-toggle="tooltip" data-placement="bottom"
+                                                        data-bs-toggle="tooltip" data-placement="bottom"
                                                         title="Se deseja que o fornecedor te contate, acione este botão."
                                                         onclick="send_email_to_supplier(<?= $productId ?>)">
                                                     Orçamento
@@ -935,7 +923,7 @@ $advertisers = $q->fetchAll();
                     <br>
 
                     <div class="row">
-                        <div class="col text-right col-md-12">
+                        <div class="col text-end col-md-12">
                             <div class="pagination" style="margin-top: 0 !important;">
 
                                 <?php if ($page2 > 1): ?>
@@ -995,7 +983,7 @@ $advertisers = $q->fetchAll();
                                             </div>
                                             <div class="col-auto">
                                                 <button class="btn btn-outline-primary btn-sm"
-                                                        data-toggle="tooltip" data-placement="bottom"
+                                                        data-bs-toggle="tooltip" data-placement="bottom"
                                                         title="Se deseja que o fornecedor te contate, acione este botão."
                                                         onclick="send_email_to_supplier(<?= $productId ?>)">
                                                     Orçamento
@@ -1063,7 +1051,7 @@ $advertisers = $q->fetchAll();
                     <br>
 
                     <div class="row">
-                        <div class="col text-right col-md-12">
+                        <div class="col text-end col-md-12">
                             <div class="pagination" style="margin-top: 0 !important;">
 
                                 <?php if ($page3 > 1): ?>
@@ -1106,9 +1094,7 @@ $advertisers = $q->fetchAll();
                 <div class="modal-header pb-0">
                     <h4 class="modal-title w-100" style="font-weight: bold; color: <?= '#' . $color_front_end ?>;"><span
                                 id="profile_name" class="profile_input"></span></h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <div class="d-none d-md-block">
@@ -1116,64 +1102,56 @@ $advertisers = $q->fetchAll();
                             <div class="col-auto">
                                 <div class="nav flex-column nav-pills" id="myTab" role="tablist"
                                      aria-orientation="vertical">
-                                    <button class="nav-link btn-primary rounded-0 active" id="nav_photo_tab"
-                                            data-toggle="pill"
-                                            data-target="#nav_photo" type="button" role="tab" aria-controls="nav_photo"
-                                            aria-selected="true">Foto
+                                    <button class="nav-link btn-primary text-white rounded-0 active" id="nav_photo_tab"
+                                            data-bs-toggle="pill" data-bs-target="#nav_photo" type="button" role="tab"
+                                            aria-controls="nav_photo" aria-selected="true">Foto
                                     </button>
-                                    <button class="nav-link btn-primary rounded-0" id="nav_personal_data_tab"
-                                            data-toggle="pill"
-                                            data-target="#nav_personal_data" type="button" role="tab"
-                                            aria-controls="nav_personal_data" aria-selected="false">Dados pessoais
+                                    <button class="nav-link btn-primary text-white rounded-0" id="nav_personal_data_tab"
+                                            data-bs-toggle="pill" data-bs-target="#nav_personal_data" type="button"
+                                            role="tab" aria-controls="nav_personal_data" aria-selected="false">Dados
+                                        pessoais
                                     </button>
-                                    <button class="nav-link btn-primary rounded-0" id="nav_contact_tab"
-                                            data-toggle="pill"
-                                            data-target="#nav_contact" type="button" role="tab"
-                                            aria-controls="nav_contact"
-                                            aria-selected="false">Contato
+                                    <button class="nav-link btn-primary text-white rounded-0" id="nav_contact_tab"
+                                            data-bs-toggle="pill" data-bs-target="#nav_contact" type="button" role="tab"
+                                            aria-controls="nav_contact" aria-selected="false">Contato
                                     </button>
-                                    <button class="nav-link btn-primary rounded-0" id="nav_references_tab"
-                                            data-toggle="pill"
-                                            data-target="#nav_references" type="button" role="tab"
-                                            aria-controls="nav_references" aria-selected="false">Referências
+                                    <button class="nav-link btn-primary text-white rounded-0" id="nav_references_tab"
+                                            data-bs-toggle="pill" data-bs-target="#nav_references" type="button"
+                                            role="tab" aria-controls="nav_references" aria-selected="false">Referências
                                     </button>
-                                    <button class="nav-link btn-primary rounded-0" id="nav_acting_tab"
-                                            data-toggle="pill"
-                                            data-target="#nav_acting" type="button" role="tab"
-                                            aria-controls="nav_acting"
-                                            aria-selected="false">Atuação
+                                    <button class="nav-link btn-primary text-white rounded-0" id="nav_acting_tab"
+                                            data-bs-toggle="pill" data-bs-target="#nav_acting" type="button" role="tab"
+                                            aria-controls="nav_acting" aria-selected="false">Atuação
                                     </button>
-                                    <button class="nav-link btn-primary rounded-0" id="nav_specialties_tab"
-                                            data-toggle="pill"
-                                            data-target="#nav_specialties" type="button" role="tab"
-                                            aria-controls="nav_specialties" aria-selected="false">Especialidades
+                                    <button class="nav-link btn-primary text-white rounded-0" id="nav_specialties_tab"
+                                            data-bs-toggle="pill" data-bs-target="#nav_specialties" type="button"
+                                            role="tab" aria-controls="nav_specialties" aria-selected="false">
+                                        Especialidades
                                     </button>
-                                    <button class="nav-link btn-primary rounded-0" id="nav_training_tab"
-                                            data-toggle="pill"
-                                            data-target="#nav_training" type="button" role="tab"
-                                            aria-controls="nav_training" aria-selected="false">Formação
+                                    <button class="nav-link btn-primary text-white rounded-0" id="nav_training_tab"
+                                            data-bs-toggle="pill" data-bs-target="#nav_training" type="button"
+                                            role="tab" aria-controls="nav_training" aria-selected="false">Formação
                                     </button>
-                                    <button class="nav-link btn-primary rounded-0" id="nav_experiences_tab"
-                                            data-toggle="pill"
-                                            data-target="#nav_experiences" type="button" role="tab"
-                                            aria-controls="nav_experiences" aria-selected="false">Experiências
+                                    <button class="nav-link btn-primary text-white rounded-0" id="nav_experiences_tab"
+                                            data-bs-toggle="pill" data-bs-target="#nav_experiences" type="button"
+                                            role="tab" aria-controls="nav_experiences" aria-selected="false">
+                                        Experiências
                                     </button>
-                                    <button class="nav-link btn-primary rounded-0" id="nav_preferences_tab"
-                                            data-toggle="pill"
-                                            data-target="#nav_preferences" type="button" role="tab"
-                                            aria-controls="nav_preferences" aria-selected="false">Preferências
+                                    <button class="nav-link btn-primary text-white rounded-0" id="nav_preferences_tab"
+                                            data-bs-toggle="pill" data-bs-target="#nav_preferences" type="button"
+                                            role="tab" aria-controls="nav_preferences" aria-selected="false">
+                                        Preferências
                                     </button>
-                                    <button class="nav-link btn-primary rounded-0" id="nav_restrictions_tab"
-                                            data-toggle="pill"
-                                            data-target="#nav_restrictions" type="button" role="tab"
-                                            aria-controls="nav_restrictions" aria-selected="false">Restrições
+                                    <button class="nav-link btn-primary text-white rounded-0" id="nav_restrictions_tab"
+                                            data-bs-toggle="pill" data-bs-target="#nav_restrictions" type="button"
+                                            role="tab" aria-controls="nav_restrictions" aria-selected="false">Restrições
                                     </button>
                                 </div>
                             </div>
                             <div class="col">
                                 <div class="tab-content border" id="myTabContent" style="height: 400px;">
                                     <div class="tab-pane fade show active" id="nav_photo" role="tabpanel"
-                                         aria-labelledby="nav_photo_tab">
+                                         aria-labelledby="nav_photo_tab" tabindex="0">
                                         <div class="row">
                                             <div class="col">
                                                 <div class="card border-0 text-center h-100 m-3 bg-transparent border-0">
@@ -1186,7 +1164,7 @@ $advertisers = $q->fetchAll();
                                         </div>
                                     </div>
                                     <div class="tab-pane fade" id="nav_personal_data" role="tabpanel"
-                                         aria-labelledby="nav_personal_data_tab">
+                                         aria-labelledby="nav_personal_data_tab" tabindex="0">
                                         <div class="card border-0 mb-3">
                                             <div class="card-body">
                                                 <div class="card-text"
@@ -1223,7 +1201,7 @@ $advertisers = $q->fetchAll();
                                         </div>
                                     </div>
                                     <div class="tab-pane fade" id="nav_contact" role="tabpanel"
-                                         aria-labelledby="nav_contact_tab">
+                                         aria-labelledby="nav_contact_tab" tabindex="0">
                                         <div class="card border-0 mb-3">
                                             <div class="card-body">
                                                 <div class="card-text" style="word-break: break-all;">Telefone
@@ -1238,7 +1216,7 @@ $advertisers = $q->fetchAll();
                                         </div>
                                     </div>
                                     <div class="tab-pane fade" id="nav_references" role="tabpanel"
-                                         aria-labelledby="nav_references_tab">
+                                         aria-labelledby="nav_references_tab" tabindex="0">
                                         <div class="card border-0 mb-3">
                                             <div class="card-body">
                                                 <div class="card-text mb-1" style="word-break: break-all;">Nome para
@@ -1285,7 +1263,7 @@ $advertisers = $q->fetchAll();
                                         </div>
                                     </div>
                                     <div class="tab-pane fade" id="nav_acting" role="tabpanel"
-                                         aria-labelledby="nav_acting_tab">
+                                         aria-labelledby="nav_acting_tab" tabindex="0">
                                         <div class="card border-0 mb-3">
                                             <div class="card-body">
                                                 <p class="card-text profile_input" id="profile_acting"></p>
@@ -1293,7 +1271,7 @@ $advertisers = $q->fetchAll();
                                         </div>
                                     </div>
                                     <div class="tab-pane fade" id="nav_specialties" role="tabpanel"
-                                         aria-labelledby="nav_specialties_tab">
+                                         aria-labelledby="nav_specialties_tab" tabindex="0">
                                         <div class="card border-0 mb-3">
                                             <div class="card-body">
                                                 <p class="card-text profile_input" id="profile_specialties"></p>
@@ -1301,7 +1279,7 @@ $advertisers = $q->fetchAll();
                                         </div>
                                     </div>
                                     <div class="tab-pane fade" id="nav_training" role="tabpanel"
-                                         aria-labelledby="nav_training_tab">
+                                         aria-labelledby="nav_training_tab" tabindex="0">
                                         <div class="card border-0 mb-3">
                                             <div class="card-body">
                                                 <p class="card-text profile_input" id="profile_courses">Nossos entes
@@ -1310,7 +1288,7 @@ $advertisers = $q->fetchAll();
                                         </div>
                                     </div>
                                     <div class="tab-pane fade" id="nav_experiences" role="tabpanel"
-                                         aria-labelledby="nav_experiences_tab">
+                                         aria-labelledby="nav_experiences_tab" tabindex="0">
                                         <div class="card border-0 mb-3">
                                             <div class="card-body">
                                                 <p class="card-text profile_input" id="profile_experiences">Nossos entes
@@ -1319,7 +1297,7 @@ $advertisers = $q->fetchAll();
                                         </div>
                                     </div>
                                     <div class="tab-pane fade" id="nav_preferences" role="tabpanel"
-                                         aria-labelledby="nav_preferences_tab">
+                                         aria-labelledby="nav_preferences_tab" tabindex="0">
                                         <div class="card border-0 mb-3">
                                             <div class="card-body">
                                                 <p class="card-text profile_input" id="profile_preferences"></p>
@@ -1327,7 +1305,7 @@ $advertisers = $q->fetchAll();
                                         </div>
                                     </div>
                                     <div class="tab-pane fade" id="nav_restrictions" role="tabpanel"
-                                         aria-labelledby="nav_restrictions_tab">
+                                         aria-labelledby="nav_restrictions_tab" tabindex="0">
                                         <div class="card border-0 mb-3">
                                             <div class="card-body">
                                                 <p class="card-text profile_input" id="profile_restrictions">Lorem ipsum
@@ -1581,7 +1559,7 @@ $advertisers = $q->fetchAll();
                     <button type="button" class="btn btn-primary" onclick="send_email_to_professional(52)">Solicitar
                         contato
                     </button>
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
                 </div>
             </div>
         </div>
@@ -1593,16 +1571,14 @@ $advertisers = $q->fetchAll();
                 <div class="modal-header pb-1">
                     <h4 class="modal-title" style="font-weight: bold; color: <?= '#' . $color_front_end ?>;"><span
                                 id="product_company" class="profile_input"></span></h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body pt-0">
                     <div class="row">
                         <div class="col align-self-end">Produtos</div>
-                        <div class="col text-right">
+                        <div class="col text-end">
                             <button class="btn btn-outline-primary btn-sm" id="product_company_id"
-                                    data-toggle="tooltip" data-placement="bottom"
+                                    data-bs-toggle="tooltip" data-placement="bottom"
                                     title="Se deseja que o fornecedor te contate, acione este botão."
                                     onclick="javascript:void(0);">
                                 Solicitar orçamento
@@ -1819,7 +1795,7 @@ $advertisers = $q->fetchAll();
                         disabled: json.company_id === null
                     });
                     $.each(json.products, function (i, product) {
-                        let nav = '<a href="#" class="nav-link' + (i === 0 ? ' active' : '') + '" id="v-pills-' + i + '-tab" data-toggle="pill" data-target="#v-pills-' + i + '" role="tab" aria-controls="v-pills-' + i + '" aria-selected="true">' + product.name + '</a>';
+                        let nav = '<a href="#" class="nav-link' + (i === 0 ? ' active' : '') + '" id="v-pills-' + i + '-tab" data-bs-toggle="pill" data-bs-target="#v-pills-' + i + '" role="tab" aria-controls="v-pills-' + i + '" aria-selected="true">' + product.name + '</a>';
                         let content = '<div class="tab-pane' + (i === 0 ? ' show active' : '') + '" id="v-pills-' + i + '" role="tabpanel" aria-labelledby="v-pills-' + i + '-tab">' +
                             '<div class="card rounded-lg"><div class="card-header text-center">' +
                             '<img src="<?= BASE_URL ?>assets/uploads/' + product.photo + '" class="card-img-top w-auto" alt="Sem imagem">' +

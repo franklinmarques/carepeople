@@ -346,6 +346,10 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
             border-radius: 8px;
         }
 
+        #letter_offer label.btn-success {
+            border-radius: 0;
+        }
+
         .single-cv {
             border: 1px solid #ddd;
             background: #fff;
@@ -490,7 +494,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                 <div class="col-12 col-sm">
                     <h3>Área do comprador</h3>
                 </div>
-                <div class="col-12 col-sm text-right">
+                <div class="col-12 col-sm text-end">
                     <?php if ($userPage): ?>
                         <a href="<?= BASE_URL . $userPage ?>" class="btn btn-sm btn-primary">
                             <i class="fa fa-long-arrow-left"></i> Área <?= $userLabel ?>
@@ -503,17 +507,17 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                     <div class="single-cv">
                         <div class="d-block d-md-none">
                             <div class="row justify-content-around" style="font-size: 1.5rem;">
-                                <a id="btn_collapse_1" href="#list-tab" data-toggle="collapse" role="button"
+                                <a id="btn_collapse_1" href="#list-tab" data-bs-toggle="collapse" role="button"
                                    aria-expanded="false" aria-controls="list-tab"><i class="fa fa-caret-down"></i></a>
                                 <small class="form-text">Serviço: G - Gratuito; $ - Pago</small>
-                                <a id="btn_collapse_2" href="#list-tab" data-toggle="collapse" role="button"
+                                <a id="btn_collapse_2" href="#list-tab" data-bs-toggle="collapse" role="button"
                                    aria-expanded="false" aria-controls="list-tab"><i class="fa fa-caret-up"></i></a>
                             </div>
                         </div>
                         <div class="list-group collapse show list-group-flush" id="list-tab" role="tablist">
                             <a id="id_tab_1" role="tab" aria-controls="tab_1"
                                class="list-group-item list-group-item-action free active" href="#tab_1"
-                               data-toggle="list">Solicitar cotação/orçamento</a>
+                               data-bs-toggle="list">Solicitar cotação/orçamento</a>
                         </div>
                         <div class="text-center d-none d-md-block">
                             <small class="form-text">Serviço: G - Gratuito; $ - Pago</small>
@@ -554,14 +558,12 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                     </div>
 
                                     <div id="modal_budgeting" class="modal fade" tabindex="-1" role="dialog">
-                                        <div class="modal-dialog" style="max-width: 860px;" role="document">
+                                        <div class="modal-dialog modal-xl" role="document">
                                             <div class="modal-content">
                                                 <div class="modal-header">
                                                     <h4 class="modal-title">Cotação de produto</h4>
-                                                    <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        <span aria-hidden="true">&times;</span>
-                                                    </button>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
                                                     <form id="form_budgeting" class="form" action="#"
@@ -576,7 +578,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                                 <label for="category_offer">Selecione a categoria do
                                                                     produto desejado</label>
                                                                 <select id="category_offer" name="product_category"
-                                                                        class="form-control"
+                                                                        class="form-select"
                                                                         onchange="search_products();">
                                                                     <option value="">Selecione a categoria</option>
                                                                     <?php foreach ($categoryOffers as $category): ?>
@@ -608,12 +610,11 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                                     <label class="form-check-label"
                                                                            for="form_of_receipt_contact">Receber contato
                                                                         dos fornecedores</label>
-                                                                    <label>
-                                                                        <input type="text"
-                                                                               class="form-control form-control-sm"
-                                                                               name="phone_receipt"
-                                                                               placeholder="Telefone para receber proposta">
-                                                                    </label>
+                                                                    <label for="phone_receipt"></label>
+                                                                    <input type="text"
+                                                                           class="form-control form-control-sm"
+                                                                           name="phone_receipt" id="phone_receipt"
+                                                                           placeholder="Telefone para receber proposta">
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -622,15 +623,16 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                                 <label>Primeira letra do nome do produto</label>
                                                                 <div id="letter_offer"
                                                                      class="btn-toolbar btn-group-toggle"
-                                                                     data-toggle="buttons">
+                                                                     data-bs-toggle="buttons">
                                                                     <?php
                                                                     $letters = array_merge(['#'], range('A', 'Z'));
-                                                                    foreach ($letters as $letter): ?>
-                                                                        <label class="btn btn-primary btn-sm">
-                                                                            <input type="radio" name="id"
-                                                                                   class="letter_offer"
-                                                                                   value="<?= $letter ?>"><?= $letter ?>
-                                                                        </label>&nbsp;<br>
+                                                                    foreach ($letters as $k => $letter): ?>
+                                                                        <input type="radio"
+                                                                               class="btn-check letter_offer" name="id"
+                                                                               id="id_<?= $k ?>" autocomplete="off"
+                                                                               value="<?= $letter ?>">
+                                                                        <label class="btn btn-primary me-1"
+                                                                               for="id_<?= $k ?>"><?= $letter ?></label>
                                                                     <?php endforeach; ?>
                                                                 </div>
                                                             </div>
@@ -638,7 +640,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                         <div class="row">
                                                             <div class="col-12 col-md form-group">
                                                                 <label for="product_offer"></label>
-                                                                <select id="product_offer" class="form-control"
+                                                                <select id="product_offer" class="form-select"
                                                                         name="product_name"
                                                                         onchange="$('#kw').val(this.value);">
                                                                     <option value="">Selecione o produto/palavra-chave
@@ -649,8 +651,10 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                                 </select>
                                                             </div>
                                                             <div class="col-12 col-md form-group">
+                                                                <label for="product_name_2"></label>
                                                                 <input type="text" class="form-control"
                                                                        name="product_name_2"
+                                                                       id="product_name_2"
                                                                        placeholder="Ou digite aqui o nome do produto">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
@@ -659,8 +663,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                             <div class="col-12 col-md-2">
                                                                 <label for="state_id">Estado</label>
                                                                 <select name="state_id" id="state_id"
-                                                                        class="form-control"
-                                                                        onchange="search_cities();">
+                                                                        class="form-select" onchange="search_cities();">
                                                                     <?php foreach ($states as $stateId => $stateCode): ?>
                                                                         <option value="<?= $stateId ?>"<?= $_SESSION['user']['state_id'] === $stateId ? ' selected' : '' ?>><?= $stateCode ?></option>
                                                                     <?php endforeach; ?>
@@ -669,8 +672,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                             </div>
                                                             <div class="col-12 col-md-10">
                                                                 <label for="city_id">Cidade</label>
-                                                                <select name="city_id" id="city_id"
-                                                                        class="form-control">
+                                                                <select name="city_id" id="city_id" class="form-select">
                                                                     <?php foreach ($cities as $cityId => $cityName): ?>
                                                                         <option value="<?= $cityId ?>"<?= $_SESSION['user']['city_id'] === $cityId ? ' selected' : '' ?>><?= $cityName ?></option>
                                                                     <?php endforeach; ?>
@@ -680,7 +682,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                         </div>
                                                         <hr>
                                                         <div class="row">
-                                                            <div class="col-12 col-md-3">
+                                                            <div class="col-12 col-md">
                                                                 <label for="product_quantity">Quantidade de
                                                                     produtos</label>
                                                                 <input type="text" class="form-control number"
@@ -688,18 +690,18 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                                        placeholder="Somente números">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
-                                                            <div class="col-12 col-md-3">
+                                                            <div class="col-12 col-md">
                                                                 <label for="delivery_time">Prazo de entrega</label>
                                                                 <input type="text" class="form-control text-center date"
                                                                        name="delivery_time" id="delivery_time"
                                                                        placeholder="dd/mm/aaaa">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
-                                                            <div class="col-12 col-md-3">
+                                                            <div class="col-12 col-md">
                                                                 <label for="payment_conditions">Forma de
                                                                     pagamento</label>
                                                                 <select name="payment_conditions"
-                                                                        id="payment_conditions" class="form-control">
+                                                                        id="payment_conditions" class="form-select">
                                                                     <option value="Dinheiro">Dinheiro</option>
                                                                     <option value="Débito">Débito</option>
                                                                     <option value="Crédito">Crédito</option>
@@ -711,7 +713,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
-                                                            <div class="col-12 col-md-3">
+                                                            <div class="col-12 col-md-auto">
                                                                 <label for="funds_available_for_purchase">Verba
                                                                     disponível para aquisição (opcional)</label>
                                                                 <div class="input-group">
@@ -742,7 +744,8 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                             onclick="save_budgeting();">
                                                         Adicionar à lista
                                                     </button>
-                                                    <button type="button" class="btn btn-default" data-dismiss="modal">
+                                                    <button type="button" class="btn btn-default"
+                                                            data-bs-dismiss="modal">
                                                         Cancelar
                                                     </button>
                                                 </div>
@@ -871,8 +874,9 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                     <div class="row justify-content-between">
                                         <h4 class="col">Encontre serviços</h4>
                                         <div class="col-auto">
-                                            <button type="button" class="btn btn-outline-primary" data-toggle="modal"
-                                                    data-target="#modal_job_offer"><i class="fa fa-plus"></i> Adicionar
+                                            <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal"
+                                                    data-bs-target="#modal_job_offer"><i class="fa fa-plus"></i>
+                                                Adicionar
                                             </button>
                                         </div>
                                     </div>
@@ -898,10 +902,8 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                             <div class="modal-content">
                                                 <div class="modal-header">
                                                     <h4 class="modal-title">Adicionar oferta</h4>
-                                                    <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        <span aria-hidden="true">&times;</span>
-                                                    </button>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
                                                     <form id="form_job_offer" class="form" action="#"
@@ -956,7 +958,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                         <div class="row">
                                                             <div class="col">
                                                                 <label for="start_month">Mês de início</label>
-                                                                <select class="form-control" name="start_month"
+                                                                <select class="form-select" name="start_month"
                                                                         id="start_month">
                                                                     <?= $optionMonths ?>
                                                                 </select>
@@ -971,7 +973,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                             </div>
                                                             <div class="col">
                                                                 <label for="end_month">Mês de término</label>
-                                                                <select class="form-control" name="end_month"
+                                                                <select class="form-select" name="end_month"
                                                                         id="end_month">
                                                                     <?= $optionMonths ?>
                                                                 </select>
@@ -985,7 +987,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                             </div>
                                                             <div class="col">
                                                                 <label for="status">Status</label>
-                                                                <select name="status" id="status" class="form-control">
+                                                                <select name="status" id="status" class="form-select">
                                                                     <option value="0">Cursando</option>
                                                                     <option value="1">Concluído</option>
                                                                     <option value="-1">Trancado</option>
@@ -1000,7 +1002,8 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                             onclick="save_job_offer();">
                                                         Adicionar à lista
                                                     </button>
-                                                    <button type="button" class="btn btn-default" data-dismiss="modal">
+                                                    <button type="button" class="btn btn-default"
+                                                            data-bs-dismiss="modal">
                                                         Cancelar
                                                     </button>
                                                 </div>
@@ -1021,7 +1024,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                 <div class="row">
                                                     <div class="col-12 col-md form-group">
                                                         <label>
-                                                            <select name="ka" class="form-control form-control-sm"
+                                                            <select name="ka" class="form-select form-select-sm"
                                                                     onchange="filter_course_specialization(this);">
                                                                 <option value="" <?= strlen($ka) == 0 ? 'selected' : ''; ?>>
                                                                     Selecione a área de conhecimento
@@ -1034,7 +1037,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                     </div>
                                                     <div class="col-12 col-md form-group">
                                                         <label>
-                                                            <select name="sp" class="form-control form-control-sm">
+                                                            <select name="sp" class="form-select form-select-sm">
                                                                 <option value="" <?= strlen($sp) == 0 ? 'selected' : ''; ?>>
                                                                     Selecione o curso/especialização
                                                                 </option>
@@ -1048,7 +1051,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                 <div class="row">
                                                     <div class="col-12 col-md-4 form-group">
                                                         <label>
-                                                            <select name="tp" class="form-control form-control-sm">
+                                                            <select name="tp" class="form-select form-select-sm">
                                                                 <option value="">Todas as modalidades</option>
                                                                 <option value="Presencial">Presencial</option>
                                                                 <option value="À distancia (EAD)">À distancia (EAD)
@@ -1228,10 +1231,8 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                             <div class="modal-content">
                                                 <div class="modal-header">
                                                     <h4 class="modal-title">Quero informações e me matricular</h4>
-                                                    <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        <span aria-hidden="true">&times;</span>
-                                                    </button>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
                                                     <form id="form_course_information_request" class="form" action="#"
@@ -1279,7 +1280,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                             <div class="col-12 col-md-5">
                                                                 <label for="contact_type">Desejo ser contatado
                                                                     por</label>
-                                                                <select class="form-control" name="contact_type"
+                                                                <select class="form-select" name="contact_type"
                                                                         id="contact_type">
                                                                     <option value="">Indiferente</option>
                                                                     <option value="Phone">Telefone</option>
@@ -1294,7 +1295,8 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                     <button type="button" class="btn btn-primary"
                                                             onclick="save_course_information_request();">Enviar
                                                     </button>
-                                                    <button type="button" class="btn btn-default" data-dismiss="modal">
+                                                    <button type="button" class="btn btn-default"
+                                                            data-bs-dismiss="modal">
                                                         Cancelar
                                                     </button>
                                                 </div>
@@ -1313,9 +1315,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 <?php require_once('scripts_js.php'); ?>
 
-    <script src="<?= BASE_URL ?>js/jquery.inputmask.js"></script>
-    <script src="<?= BASE_URL ?>js/inputmask.extensions.js"></script>
-    <script src="<?= BASE_URL ?>js/inputmask.date.extensions.js"></script>
+    <script src="<?= BASE_URL ?>js/inputmask.js"></script>
     <script src="<?= BASE_URL ?>js/jquery.maskMoney.min.js"></script>
 
     <script>
@@ -1505,7 +1505,8 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
         $('#category_offer').on('change', function () {
             $('.letter_offer').prop('checked', false);
-            $('#letter_offer').find('label.active').removeClass('active').focusout();
+            $('.letter_offer + label').removeClass('btn-success').addClass('btn-primary');
+            // $('#letter_offer').find('label.active').removeClass('active').focusout();
             letter_offer = null;
 
             search_products();
@@ -1513,15 +1514,18 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 
         $('.letter_offer').on('click', function () {
-            $('#letter_offer label').removeClass('btn-success').addClass('btn-primary');
-            if (this === letter_offer) {
-                $(this).prop('checked', false);
-                $('#letter_offer').find('label.active').removeClass('active').focusout();
-                letter_offer = null;
-            } else {
-                $('#letter_offer').find('label.active').addClass('btn-success').removeClass('btn-primary');
-                letter_offer = this;
-            }
+            $('.letter_offer + label').removeClass('btn-success').addClass('btn-primary');
+            $('.letter_offer:checked + label').removeClass('btn-primary').addClass('btn-success');
+            // $('#letter_offer label').removeClass('btn-success').addClass('btn-primary');
+            // if (this === letter_offer) {
+            //     $(this).prop('checked', false);
+            //
+            //     $('#letter_offer').find('label.active').removeClass('active').focusout();
+            //     letter_offer = null;
+            // } else {
+            //     $('#letter_offer').find('label.active').addClass('btn-success').removeClass('btn-primary');
+            //     letter_offer = this;
+            // }
             search_products();
         });
 

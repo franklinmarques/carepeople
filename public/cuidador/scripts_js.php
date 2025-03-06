@@ -14,7 +14,7 @@
 <script>
 
     $(function () {
-        $('[data-toggle="tooltip"]').tooltip({
+        $('[data-bs-toggle="tooltip"]').tooltip({
             template: '<div class="tooltip" role="tooltip"><div class="arrow"></div><div class="tooltip-inner bg-primary"></div></div>'
         });
     });

@@ -1,4 +1,5 @@
-.card, .form-control {
+.card, .form-control,
+.card, .form-select {
     border-radius: 0;
 }
 

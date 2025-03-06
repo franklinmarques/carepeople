@@ -67,7 +67,7 @@ if (isset($_POST['form1'])) {
                 <div class="box box-info">
                     <div class="box-body">
                         <div class="form-group row">
-                            <label for="name" class="col-sm-3 control-label text-right"><strong>Course Knowledge Area
+                            <label for="name" class="col-sm-3 control-label text-end"><strong>Course Knowledge Area
                                     Name
                                     <span>*</span></strong></label>
                             <div class="col-sm-4">

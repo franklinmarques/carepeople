@@ -85,14 +85,14 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="company_name" class="col-sm-2 control-label text-right"><strong>Company Name
+                                <label for="company_name" class="col-sm-2 control-label text-end"><strong>Company Name
                                         *</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="company_name" name="company_name">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Company Logo *</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Company Logo *</strong></label>
                                 <div class="col-sm-6" style="padding-top: 6px;">
                                     <input type="file" name="photo">
                                 </div>

@@ -450,7 +450,7 @@ $cities = array_column($result, 'city_name', 'city_name');
                     <div class="row mx-auto">
                         <div class="col px-1 px-sm-2 form-group">
                             <label>Categoria</label>
-                            <select id="category_offer" name="cg" class="form-control">
+                            <select id="category_offer" name="cg" class="form-select">
                                 <option value="" <?= $cg_value === '' ? 'selected' : '' ?>>Selecione a categoria
                                 </option>
                                 <?php
@@ -463,7 +463,7 @@ $cities = array_column($result, 'city_name', 'city_name');
                         </div>
                         <div class="col-auto px-1 px-sm-2 form-group">
                             <label>Primeira letra do tipo de produto</label>
-                            <div id="letter_offer" class="btn-toolbar btn-group-toggle" data-toggle="buttons">
+                            <div id="letter_offer" class="btn-toolbar btn-group-toggle" data-bs-toggle="buttons">
                                 <?php
                                 $letters = array_merge(['#'], range('A', 'Z'));
                                 foreach ($letters as $letter) {
@@ -479,7 +479,7 @@ $cities = array_column($result, 'city_name', 'city_name');
                     </div>
                     <div class="row mx-auto">
                         <div class="col-12 col-md px-1 px-sm-2 form-group">
-                            <select id="product_offer" class="form-control" onchange="$('#kw').val(this.value);">
+                            <select id="product_offer" class="form-select" onchange="$('#kw').val(this.value);">
                                 <option value="" <?= $kw_value === '' ? 'selected' : '' ?>>Selecione o produto desejado
                                     ou palavra-chave
                                 </option>
@@ -498,7 +498,7 @@ $cities = array_column($result, 'city_name', 'city_name');
                     </div>
                     <div class="row mx-auto align-items-end">
                         <div class="col-auto px-1 px-sm-2 form-group">
-                            <select id="state_offer" name="uf" class="form-control" onchange="search_cities();">
+                            <select id="state_offer" name="uf" class="form-select" onchange="search_cities();">
                                 <option value="" <?= $uf_value === '' ? 'selected' : '' ?>><span class="text-danger">U.F.</span>
                                 <option value="1" <?= $uf_value === '1' ? 'selected' : '' ?>><span class="text-danger">Todos</span>
                                 </option>
@@ -511,7 +511,7 @@ $cities = array_column($result, 'city_name', 'city_name');
                             </select>
                         </div>
                         <div class="col px-1 px-sm-2 form-group">
-                            <select id="city_offer" name="lc" class="form-control"
+                            <select id="city_offer" name="lc" class="form-select"
                                     onchange="$('#btn_search_offer').trigger('click');">
                                 <option value="" <?= $lc_value === '' ? 'selected' : '' ?>>Todas as cidades</option>
                                 <?php
@@ -559,7 +559,7 @@ $cities = array_column($result, 'city_name', 'city_name');
                         <i class="fa fa-search"></i> Procurar produtos
                     </button>
                 </div>
-                <div class="col text-right col-md-12">
+                <div class="col text-end col-md-12">
                     <div class="pagination" style="margin-top: 0 !important;">
                         <?php if ($page > 1): ?>
                             <a href="index.php?kw=<?= $kw_value ?>&lc=<?= $lc_value ?>&p=<?= $page - 1 ?>"
@@ -663,14 +663,14 @@ $cities = array_column($result, 'city_name', 'city_name');
                                         <div id="carousel_offer_<?= $key ?>" class="carousel slide"
                                              data-ride="carousel" data-interval="false">
                                             <ol class="carousel-indicators">
-                                                <li data-target="#carousel_offer_<?= $key ?>" data-slide-to="0"
+                                                <li data-bs-target="#carousel_offer_<?= $key ?>" data-slide-to="0"
                                                     class="active"></li>
                                                 <?php if ($row['second_photo']): ?>
-                                                    <li data-target="#carousel_offer_<?= $key ?>"
+                                                    <li data-bs-target="#carousel_offer_<?= $key ?>"
                                                         data-slide-to="1"></li>
                                                 <?php endif; ?>
                                                 <?php if ($row['third_photo']): ?>
-                                                    <li data-target="#carousel_offer_<?= $key ?>"
+                                                    <li data-bs-target="#carousel_offer_<?= $key ?>"
                                                         data-slide-to="2"></li>
                                                 <?php endif; ?>
                                             </ol>
@@ -739,9 +739,9 @@ $cities = array_column($result, 'city_name', 'city_name');
                                 <div id="carousel_modal_offer" class="carousel slide"
                                      data-ride="carousel" data-interval="false">
                                     <ol class="carousel-indicators">
-                                        <li data-target="#carousel_modal_offer" data-slide-to="0" class="active"></li>
-                                        <li data-target="#carousel_modal_offer" data-slide-to="1"></li>
-                                        <li data-target="#carousel_modal_offer" data-slide-to="2"></li>
+                                        <li data-bs-target="#carousel_modal_offer" data-slide-to="0" class="active"></li>
+                                        <li data-bs-target="#carousel_modal_offer" data-slide-to="1"></li>
+                                        <li data-bs-target="#carousel_modal_offer" data-slide-to="2"></li>
                                     </ol>
                                     <div class="carousel-inner">
                                         <div class="carousel-item carousel_modal_offer_0 active">
@@ -780,7 +780,7 @@ $cities = array_column($result, 'city_name', 'city_name');
                                     <h4 id="modal_offer_product_name"></h4>
                                 </div>
                                 <div class="col-auto">
-                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                                         Fechar
                                     </button>
                                 </div>

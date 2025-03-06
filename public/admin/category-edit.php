@@ -97,7 +97,7 @@ $meta_description = $row['meta_description'] ?? '';
 
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="category_name" class="col-sm-2 control-label text-right"><strong>Category
+                                <label for="category_name" class="col-sm-2 control-label text-end"><strong>Category
                                         Name <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="category_name" name="category_name"
@@ -106,7 +106,7 @@ $meta_description = $row['meta_description'] ?? '';
                             </div>
                             <h3 class="seo-info">SEO Information</h3>
                             <div class="form-group row">
-                                <label for="meta_title" class="col-sm-2 control-label text-right"><strong>Meta
+                                <label for="meta_title" class="col-sm-2 control-label text-end"><strong>Meta
                                         Title</strong></label>
                                 <div class="col-sm-9">
                                     <input type="text" class="form-control" id="meta_title" name="meta_title"
@@ -114,7 +114,7 @@ $meta_description = $row['meta_description'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="meta_keyword" class="col-sm-2 control-label text-right"><strong>Meta
+                                <label for="meta_keyword" class="col-sm-2 control-label text-end"><strong>Meta
                                         Keywords</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="meta_keyword" name="meta_keyword"
@@ -122,7 +122,7 @@ $meta_description = $row['meta_description'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="meta_description" class="col-sm-2 control-label text-right"><strong>Meta
+                                <label for="meta_description" class="col-sm-2 control-label text-end"><strong>Meta
                                         Description</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="meta_description" name="meta_description"
@@ -153,15 +153,13 @@ $meta_description = $row['meta_description'] ?? '';
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     Are you sure want to delete this item?
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
                     <a class="btn btn-danger btn-ok">Delete</a>
                 </div>
             </div>

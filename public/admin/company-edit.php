@@ -118,7 +118,7 @@ $company_logo = $row['company_logo'] ?? '';
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="company_name" class="col-sm-2 control-label text-right"><strong>Company Name
+                                <label for="company_name" class="col-sm-2 control-label text-end"><strong>Company Name
                                         <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="company_name" name="company_name"
@@ -126,7 +126,7 @@ $company_logo = $row['company_logo'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row mb-2">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Existing
                                         Logo</strong></label>
                                 <div class="col-sm-6" style="padding-top: 6px;">
                                     <?php if ($company_logo == ''): ?>
@@ -147,7 +147,7 @@ $company_logo = $row['company_logo'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Change Featured
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Change Featured
                                         Photo</strong></label>
                                 <div class="col-sm-6" style="padding-top: 6px;">
                                     <input type="file" name="photo">

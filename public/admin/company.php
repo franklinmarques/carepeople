@@ -42,7 +42,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             <tbody>
                             <?php foreach ($result as $i => $row): ?>
                                 <tr>
-                                    <th scope="row" class="text-right"><?= $i; ?></th>
+                                    <th scope="row" class="text-end"><?= $i; ?></th>
                                     <td>
                                         <?php if ($row['company_logo'] == ''): ?>
                                             <img src="../assets/uploads/no-photo1.jpg" alt="" style="width: 180px;">
@@ -57,7 +57,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                            class="btn btn-primary btn-sm">Edit</a>
                                         <a href="#" class="btn btn-danger btn-sm"
                                            data-href="company-delete.php?id=<?= $row['company_id'] ?>"
-                                           data-toggle="modal" data-target="#confirm-delete">Delete</a>
+                                           data-bs-toggle="modal" data-bs-target="#confirm-delete">Delete</a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -76,15 +76,13 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <p>Are you sure want to delete this item?</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
                     <a class="btn btn-danger btn-ok">Delete</a>
                 </div>
             </div>

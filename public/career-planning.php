@@ -21,12 +21,6 @@ foreach ($result as $row) {
     $status = $row['status'];
 }
 
-// If a page is not active, redirect the user while direct URL press
-//if ($status == 'Inactive') {
-//    header('location: ' . BASE_URL);
-//    exit;
-//}
-
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
 $result = $statement->fetch(PDO::FETCH_ASSOC);
@@ -145,164 +139,164 @@ if (isset($_POST['form_contact'])) {
 
 ?>
 
-    <style>
+<style>
 
-        #title, #title_mobile {
-            color: <?= '#' . $color_front_end ?> !important;
+    #title, #title_mobile {
+        color: <?= '#' . $color_front_end ?> !important;
+    }
+
+    #btn_back, #btn_back_mobile {
+        background-color: <?= '#' . $color_front_end ?> !important;
+        border-color: <?= '#' . $color_front_end ?> !important;
+        color: #fff;
+        border-radius: 8px;
+    }
+
+    .categories ul li {
+        margin: 15px 20px;
+    }
+
+    .categories ul li a {
+        font-weight: bold;
+    }
+
+    @media only screen and (max-width: 767px) {
+        #title {
+            font-size: 12px;
         }
+    }
 
-        #btn_back, #btn_back_mobile {
-            background-color: <?= '#' . $color_front_end ?> !important;
-            border-color: <?= '#' . $color_front_end ?> !important;
-            color: #fff;
-            border-radius: 8px;
-        }
-
-        .categories ul li {
-            margin: 15px 20px;
-        }
-
-        .categories ul li a {
-            font-weight: bold;
-        }
-
-        @media only screen and (max-width: 767px) {
-            #title {
-                font-size: 12px;
-            }
-        }
-
-    </style>
+</style>
 
 
-    <!--Banner Start-->
-    <div class="banner-slider" style="background-image: url(<?= BASE_URL . 'assets/uploads/plano-de-vida-2.jpg' ?>);">
-        <div class="bg"></div>
-        <div class="bannder-table">
-            <div class="banner-text">
-                <h1></h1>
-            </div>
+<!--Banner Start-->
+<div class="banner-slider" style="background-image: url(<?= BASE_URL . 'assets/uploads/plano-de-vida-2.jpg' ?>);">
+    <div class="bg"></div>
+    <div class="bannder-table">
+        <div class="banner-text">
+            <h1></h1>
         </div>
     </div>
-    <!--Banner End-->
+</div>
+<!--Banner End-->
 
-    <div class="contact-area bg-area">
-        <div class="container">
-            <div class="row">
-                <div class="col">
-                    <div class="row">
-                        <div class="col d-none d-md-block">
-                            <h4 id="title"><strong>Para falar sobre os serviços desejados, preencha o formulário e
-                                    acione "Enviar".<br>Um de nossos especialistas entrará em contato
-                                    brevemente.</strong></h4>
-                        </div>
-                        <div class="col d-block d-md-none">
-                            <h6 id="title_mobile"><strong>Para falar sobre os serviços desejados, preencha o formulário
-                                    e acione "Enviar".<br>Um de nossos especialistas entrará em contato
-                                    brevemente.</strong></h6>
-                        </div>
+<div class="contact-area bg-area">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="row">
+                    <div class="col d-none d-md-block">
+                        <h4 id="title"><strong>Para falar sobre os serviços desejados, preencha o formulário e
+                                acione "Enviar".<br>Um de nossos especialistas entrará em contato
+                                brevemente.</strong></h4>
                     </div>
-                    <div class="row headline">
-                        <div class="col">
-                            <?php if (!empty($error_message)): ?>
-                                <div class="alert alert-danger" role="alert">
-                                    Erro ao enviar mensagem.
-                                </div>
-                            <?php elseif (!empty($success_message)): ?>
-                                <div class="alert alert-success" role="alert">
-                                    <?= nl2br($success_message) ?>
-                                </div>
-                            <?php endif; ?>
-                        </div>
-                        <div class="col-auto text-right align-self-center">
-                            <a id="btn_back_mobile" class="btn btn-sm btn-primary" href="about.php"><i
-                                        class="fa fa-long-arrow-left"></i> Área do profissional</a>
-                        </div>
+                    <div class="col d-block d-md-none">
+                        <h6 id="title_mobile"><strong>Para falar sobre os serviços desejados, preencha o formulário
+                                e acione "Enviar".<br>Um de nossos especialistas entrará em contato
+                                brevemente.</strong></h6>
                     </div>
-                    <hr>
-                    <div class="contact-form">
+                </div>
+                <div class="row headline">
+                    <div class="col">
+                        <?php if (!empty($error_message)): ?>
+                            <div class="alert alert-danger" role="alert">
+                                Erro ao enviar mensagem.
+                            </div>
+                        <?php elseif (!empty($success_message)): ?>
+                            <div class="alert alert-success" role="alert">
+                                <?= nl2br($success_message) ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    <div class="col-auto text-end align-self-center">
+                        <a id="btn_back_mobile" class="btn btn-sm btn-primary" href="about.php"><i
+                                    class="fa fa-long-arrow-left"></i> Área do profissional</a>
+                    </div>
+                </div>
+                <hr>
+                <div class="contact-form">
 
-                        <form action="<?= BASE_URL . $_REQUEST['id']; ?>" method="post">
-                            <?php $csrf->echoInputField(); ?>
-                            <div class="row">
-                                <div class="col-12 col-md">
-                                    <div class="form-group">
-                                        <label for="visitor_name">Nome completo*</label>
-                                        <input type="text" class="form-control" name="visitor_name" id="visitor_name"
-                                               placeholder="Nome completo">
-                                        <span class="help-block text-danger"><?= $error_visitor_name ?></span>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="visitor_phone">Número de telefone*</label>
-                                        <input type="text" class="form-control" name="visitor_phone" id="visitor_phone"
-                                               placeholder="Número de telefone">
-                                        <span class="help-block text-danger"><?= $error_visitor_phone ?></span>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="visitor_email">E-mail*</label>
-                                        <input type="text" class="form-control" name="visitor_email" id="visitor_email"
-                                               placeholder="E-mail">
-                                        <span class="help-block text-danger"><?= $error_visitor_email ?></span>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="visitor_comment">Mensagem*</label>
-                                        <textarea class="form-control" name="visitor_comment"
-                                                  id="visitor_comment"></textarea>
-                                        <span class="help-block text-danger"><?= $error_visitor_comment ?></span>
-                                    </div>
+                    <form action="<?= BASE_URL . ($_REQUEST['id'] ?? 0); ?>" method="post">
+                        <?php $csrf->echoInputField(); ?>
+                        <div class="row">
+                            <div class="col-12 col-md">
+                                <div class="form-group">
+                                    <label for="visitor_name">Nome completo*</label>
+                                    <input type="text" class="form-control" name="visitor_name" id="visitor_name"
+                                           placeholder="Nome completo">
+                                    <span class="help-block text-danger"><?= $error_visitor_name ?></span>
                                 </div>
-                                <div class="col-12 col-md">
-                                    <h4>Tipo de serviço desejado</h4>
-                                    <br>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox"
-                                               value="Análise e melhoria de currículo"
-                                               name="visitor_service[]" id="visitor_service_1">
-                                        <label class="form-check-label" for="visitor_service_1">
-                                            Análise e melhoria de currículo
-                                        </label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox"
-                                               value="Orientações para entrevistas"
-                                               name="visitor_service[]" id="visitor_service_2">
-                                        <label class="form-check-label" for="visitor_service_2">
-                                            Orientações para entrevistas
-                                        </label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" value="Orientações de carreira"
-                                               name="visitor_service[]" id="visitor_service_3">
-                                        <label class="form-check-label" for="visitor_service_3">
-                                            Orientações de carreira
-                                        </label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" value="Outros"
-                                               name="visitor_service[]" id="visitor_service_4">
-                                        <label class="form-check-label" for="visitor_service_4">
-                                            Outros (incluir na mensagem)
-                                        </label>
-                                    </div>
+
+                                <div class="form-group">
+                                    <label for="visitor_phone">Número de telefone*</label>
+                                    <input type="text" class="form-control" name="visitor_phone" id="visitor_phone"
+                                           placeholder="Número de telefone">
+                                    <span class="help-block text-danger"><?= $error_visitor_phone ?></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="visitor_email">E-mail*</label>
+                                    <input type="text" class="form-control" name="visitor_email" id="visitor_email"
+                                           placeholder="E-mail">
+                                    <span class="help-block text-danger"><?= $error_visitor_email ?></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="visitor_comment">Mensagem*</label>
+                                    <textarea class="form-control" name="visitor_comment"
+                                              id="visitor_comment"></textarea>
+                                    <span class="help-block text-danger"><?= $error_visitor_comment ?></span>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col">
-                                    <br>
-                                    <button type="submit" class="btn btn-primary" name="form_contact">Enviar solicitação
-                                        de contato
-                                    </button>
+                            <div class="col-12 col-md">
+                                <h4>Tipo de serviço desejado</h4>
+                                <br>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox"
+                                           value="Análise e melhoria de currículo"
+                                           name="visitor_service[]" id="visitor_service_1">
+                                    <label class="form-check-label" for="visitor_service_1">
+                                        Análise e melhoria de currículo
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox"
+                                           value="Orientações para entrevistas"
+                                           name="visitor_service[]" id="visitor_service_2">
+                                    <label class="form-check-label" for="visitor_service_2">
+                                        Orientações para entrevistas
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="Orientações de carreira"
+                                           name="visitor_service[]" id="visitor_service_3">
+                                    <label class="form-check-label" for="visitor_service_3">
+                                        Orientações de carreira
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="Outros"
+                                           name="visitor_service[]" id="visitor_service_4">
+                                    <label class="form-check-label" for="visitor_service_4">
+                                        Outros (incluir na mensagem)
+                                    </label>
                                 </div>
                             </div>
-                        </form>
-                    </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <br>
+                                <button type="submit" class="btn btn-primary" name="form_contact">Enviar solicitação
+                                    de contato
+                                </button>
+                            </div>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
 <?php
 require_once('scripts_js.php');

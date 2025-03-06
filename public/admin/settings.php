@@ -758,31 +758,81 @@ $top_bar_email = $row['top_bar_email'] ?? '';
             <div class="col">
 
                 <div class="nav-tabs-custom arr-nav">
-                    <ul class="nav nav-tabs">
-                        <li class="nav-item"><a class="nav-link active" href="#tab_1" data-toggle="tab">Logo</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_2" data-toggle="tab">Favicon</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_11" data-toggle="tab">Login</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_3" data-toggle="tab">Footer & Contact</a>
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="tab_1" data-bs-toggle="tab" data-bs-target="#tab_pane_1"
+                                    type="button" role="tab" aria-controls="tab_pane_1" aria-selected="true">Logo
+                            </button>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_4" data-toggle="tab">Email</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_12" data-toggle="tab">Top Bar</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_5" data-toggle="tab">News</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_6" data-toggle="tab">Home Page</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_7" data-toggle="tab">Search Result Page</a>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab_2" data-bs-toggle="tab" data-bs-target="#tab_pane_2"
+                                    type="button" role="tab" aria-controls="tab_pane_2" aria-selected="false">Favicon
+                            </button>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_8" data-toggle="tab">Banner</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_9" data-toggle="tab">Site Options</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_10" data-toggle="tab">Color</a></li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab_3" data-bs-toggle="tab" data-bs-target="#tab_pane_3"
+                                    type="button" role="tab" aria-controls="tab_pane_3" aria-selected="false">Login
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab_4" data-bs-toggle="tab" data-bs-target="#tab_pane_4"
+                                    type="button" role="tab" aria-controls="tab_pane_4" aria-selected="false">Footer &
+                                Contact
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab_5" data-bs-toggle="tab" data-bs-target="#tab_pane_5"
+                                    type="button" role="tab" aria-controls="tab_pane_5" aria-selected="false">Email
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab_6" data-bs-toggle="tab" data-bs-target="#tab_pane_6"
+                                    type="button" role="tab" aria-controls="tab_pane_6" aria-selected="false">Top Bar
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab_7" data-bs-toggle="tab" data-bs-target="#tab_pane_7"
+                                    type="button" role="tab" aria-controls="tab_pane_7" aria-selected="false">News
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab_8" data-bs-toggle="tab" data-bs-target="#tab_pane_8"
+                                    type="button" role="tab" aria-controls="tab_pane_8" aria-selected="false">Home Page
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab_9" data-bs-toggle="tab" data-bs-target="#tab_pane_9"
+                                    type="button" role="tab" aria-controls="tab_pane_9" aria-selected="false">Search
+                                Result Page
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab_10" data-bs-toggle="tab" data-bs-target="#tab_pane_10"
+                                    type="button" role="tab" aria-controls="tab_pane_10" aria-selected="false">Banner
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab_11" data-bs-toggle="tab" data-bs-target="#tab_pane_11"
+                                    type="button" role="tab" aria-controls="tab_pane_11" aria-selected="false">Site
+                                Options
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab_12" data-bs-toggle="tab" data-bs-target="#tab_pane_12"
+                                    type="button" role="tab" aria-controls="tab_pane_12" aria-selected="false">Color
+                            </button>
+                        </li>
                     </ul>
                     <div class="tab-content">
-                        <div class="tab-pane active" id="tab_1">
+
+                        <div class="tab-pane show active" id="tab_pane_1" role="tabpanel" aria-labelledby="tab_1" tabindex="0">
 
                             <h3 style="font-size: 18px;">Website Logo</h3>
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Existing
                                                     Photo</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $logo)) : ?>
@@ -803,14 +853,14 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>New
                                                     Photo</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="photo_logo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"></label>
+                                            <label for="" class="col-sm-2 control-label text-end"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left"
                                                         name="form_logo">Update Logo
@@ -828,7 +878,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Existing
                                                     Photo</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px; background: #f2f2f2;">
                                                 <?php if (is_file('../assets/uploads/' . $logo_admin)) : ?>
@@ -849,7 +899,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>New
                                                     Photo</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="photo_logo_admin">
@@ -868,12 +918,12 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                             </form>
                         </div>
 
-                        <div class="tab-pane" id="tab_2">
+                        <div class="tab-pane" id="tab_pane_2" role="tabpanel" aria-labelledby="tab_2" tabindex="0">
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Existing
                                                     Photo</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $favicon)) : ?>
@@ -894,7 +944,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>New
                                                     Photo</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="photo_favicon">
@@ -913,12 +963,12 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                             </form>
                         </div>
 
-                        <div class="tab-pane" id="tab_11">
+                        <div class="tab-pane" id="tab_pane_3" role="tabpanel" aria-labelledby="tab_3" tabindex="0">
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Existing
                                                     Photo</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $login_bg)) : ?>
@@ -939,7 +989,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>New
                                                     Photo</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="login_bg">
@@ -958,15 +1008,14 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                             </form>
                         </div>
 
-
-                        <div class="tab-pane" id="tab_3">
+                        <div class="tab-pane" id="tab_pane_4" role="tabpanel" aria-labelledby="tab_4" tabindex="0">
 
                             <form class="form-horizontal" action="" method="post">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="footer_copyright"
-                                                   class="col-sm-3 control-label text-right"><strong>Footer -
+                                                   class="col-sm-3 control-label text-end"><strong>Footer -
                                                     Copyright </strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" id="footer_copyright"
@@ -975,7 +1024,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="contact_address"
-                                                   class="col-sm-3 control-label text-right"><strong>Contact Page
+                                                   class="col-sm-3 control-label text-end"><strong>Contact Page
                                                     Address </strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" id="contact_address"
@@ -985,7 +1034,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="contact_email"
-                                                   class="col-sm-3 control-label text-right"><strong>Contact Page
+                                                   class="col-sm-3 control-label text-end"><strong>Contact Page
                                                     Email </strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" id="contact_email" name="contact_email"
@@ -994,7 +1043,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="contact_phone"
-                                                   class="col-sm-3 control-label text-right"><strong>Contact Page
+                                                   class="col-sm-3 control-label text-end"><strong>Contact Page
                                                     Phone Number </strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" id="contact_phone" name="contact_phone"
@@ -1003,7 +1052,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="contact_map_iframe"
-                                                   class="col-sm-3 control-label text-right"><strong>Contact Page
+                                                   class="col-sm-3 control-label text-end"><strong>Contact Page
                                                     Map iFrame </strong></label>
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" id="contact_map_iframe"
@@ -1026,14 +1075,14 @@ $top_bar_email = $row['top_bar_email'] ?? '';
 
                         </div>
 
-                        <div class="tab-pane" id="tab_4">
+                        <div class="tab-pane" id="tab_pane_5" role="tabpanel" aria-labelledby="tab_5" tabindex="0">
 
                             <form class="form-horizontal" action="" method="post">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="receive_email"
-                                                   class="col-sm-3 control-label text-right"><strong>Contact Email
+                                                   class="col-sm-3 control-label text-end"><strong>Contact Email
                                                     Address</strong></label>
                                             <div class="col-sm-4">
                                                 <input type="text" class="form-control" id="receive_email"
@@ -1043,7 +1092,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="receive_email_subject"
-                                                   class="col-sm-3 control-label text-right"><strong>Contact
+                                                   class="col-sm-3 control-label text-end"><strong>Contact
                                                     Email Subject</strong></label>
                                             <div class="col-sm-8">
                                                 <input type="text" class="form-control" id="receive_email_subject"
@@ -1053,7 +1102,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="receive_email_thank_you_message"
-                                                   class="col-sm-3 control-label text-right"><strong>Contact
+                                                   class="col-sm-3 control-label text-end"><strong>Contact
                                                     Email Thank you message</strong></label>
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" id="receive_email_thank_you_message"
@@ -1075,15 +1124,14 @@ $top_bar_email = $row['top_bar_email'] ?? '';
 
                         </div>
 
-
-                        <div class="tab-pane" id="tab_12">
+                        <div class="tab-pane" id="tab_pane_6" role="tabpanel" aria-labelledby="tab_6" tabindex="0">
 
                             <form class="form-horizontal" action="" method="post">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="top_bar_phone"
-                                                   class="col-sm-3 control-label text-right"><strong>Top Bar
+                                                   class="col-sm-3 control-label text-end"><strong>Top Bar
                                                     Phone</strong></label>
                                             <div class="col-sm-4">
                                                 <input type="text" class="form-control" id="top_bar_phone"
@@ -1092,7 +1140,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="top_bar_email"
-                                                   class="col-sm-3 control-label text-right"><strong>Top Bar
+                                                   class="col-sm-3 control-label text-end"><strong>Top Bar
                                                     Email</strong></label>
                                             <div class="col-sm-4">
                                                 <input type="text" class="form-control" id="top_bar_email"
@@ -1114,15 +1162,14 @@ $top_bar_email = $row['top_bar_email'] ?? '';
 
                         </div>
 
-
-                        <div class="tab-pane" id="tab_5">
+                        <div class="tab-pane" id="tab_pane_7" role="tabpanel" aria-labelledby="tab_7" tabindex="0">
 
                             <form class="form-horizontal" action="" method="post">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="total_recent_news_footer"
-                                                   class="col-sm-4 control-label text-right"><strong>Footer (How many
+                                                   class="col-sm-4 control-label text-end"><strong>Footer (How many
                                                     recent news?)<span>*</span></strong></label>
                                             <div class="col-sm-2">
                                                 <input type="text" class="form-control" id="total_recent_news_footer"
@@ -1132,7 +1179,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="total_popular_news_footer"
-                                                   class="col-sm-4 control-label text-right"><strong>Footer (How many
+                                                   class="col-sm-4 control-label text-end"><strong>Footer (How many
                                                     popular news?)<span>*</span></strong></label>
                                             <div class="col-sm-2">
                                                 <input type="text" class="form-control" id="total_popular_news_footer"
@@ -1142,7 +1189,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="total_recent_news_sidebar"
-                                                   class="col-sm-4 control-label text-right"><strong>Sidebar (How many
+                                                   class="col-sm-4 control-label text-end"><strong>Sidebar (How many
                                                     recent news?)<span>*</span></strong></label>
                                             <div class="col-sm-2">
                                                 <input type="text" class="form-control" id="total_recent_news_sidebar"
@@ -1152,7 +1199,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="total_popular_news_sidebar"
-                                                   class="col-sm-4 control-label text-right"><strong>Sidebar (How many
+                                                   class="col-sm-4 control-label text-end"><strong>Sidebar (How many
                                                     popular news?)<span>*</span></strong></label>
                                             <div class="col-sm-2">
                                                 <input type="text" class="form-control" id="total_popular_news_sidebar"
@@ -1162,7 +1209,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="total_recent_news_home_page"
-                                                   class="col-sm-4 control-label text-right"><strong>Home Page (How many
+                                                   class="col-sm-4 control-label text-end"><strong>Home Page (How many
                                                     recent news?)<span>*</span></strong></label>
                                             <div class="col-sm-2">
                                                 <input type="text" class="form-control" id="total_recent_news_home_page"
@@ -1185,8 +1232,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
 
                         </div>
 
-
-                        <div class="tab-pane" id="tab_6">
+                        <div class="tab-pane" id="tab_pane_8" role="tabpanel" aria-labelledby="tab_8" tabindex="0">
 
                             <h3>Meta Section</h3>
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
@@ -1194,7 +1240,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="meta_title_home"
-                                                   class="col-sm-2 control-label text-right"><strong>Meta
+                                                   class="col-sm-2 control-label text-end"><strong>Meta
                                                     Title</strong></label>
                                             <div class="col-sm-9">
                                                 <input type="text" id="meta_title_home" name="meta_title_home"
@@ -1203,7 +1249,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_keyword_home"
-                                                   class="col-sm-2 control-label text-right"><strong>Meta
+                                                   class="col-sm-2 control-label text-end"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-9">
                                                 <textarea class="form-control" id="meta_keyword_home"
@@ -1213,7 +1259,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_description_home"
-                                                   class="col-sm-2 control-label text-right"><strong>Meta
+                                                   class="col-sm-2 control-label text-end"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-9">
                                                 <textarea class="form-control" id="meta_description_home"
@@ -1223,7 +1269,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="portal_mission"
-                                                   class="col-sm-2 control-label text-right"><strong>Portal
+                                                   class="col-sm-2 control-label text-end"><strong>Portal
                                                     Mission</strong></label>
                                             <div class="col-sm-9">
                                                 <input type="text" class="form-control" id="portal_mission"
@@ -1232,7 +1278,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="investment_value"
-                                                   class="col-sm-2 control-label text-right"><strong>Investment
+                                                   class="col-sm-2 control-label text-end"><strong>Investment
                                                     value</strong></label>
                                             <div class="col-sm-3">
                                                 <input type="text" class="form-control money" id="investment_value"
@@ -1241,7 +1287,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="investment_value_company"
-                                                   class="col-sm-2 control-label text-right"><strong>Investment
+                                                   class="col-sm-2 control-label text-end"><strong>Investment
                                                     value (company)</strong></label>
                                             <div class="col-sm-3">
                                                 <input type="text" class="form-control money"
@@ -1250,7 +1296,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>New
                                                     Audio</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="background_music" accept="audio/*">
@@ -1265,7 +1311,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>New
                                                     Audio 2</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="background_music_2" accept="audio/*">
@@ -1297,16 +1343,16 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                     <div class="box-body">
 
                                         <div class="form-group row">
-                                            <label for="search_title" class="col-sm-2 control-label text-right"><strong>Search
+                                            <label for="search_title" class="col-sm-2 control-label text-end"><strong>Search
                                                     Section Title<span>*</span></strong></label>
                                             <div class="col-sm-6">
                                                 <input type="text" class="form-control" id="search_title"
                                                        name="search_title" value="<?= $search_title ?>">
                                             </div>
                                             <label for="search_transition"
-                                                   class="col-sm-1 control-label text-right"><strong>Transition</strong></label>
+                                                   class="col-sm-1 control-label text-end"><strong>Transition</strong></label>
                                             <div class="col-sm-2" style="padding-top: 6px;">
-                                                <select class="form-control" id="search_transition"
+                                                <select class="form-select" id="search_transition"
                                                         name="search_transition">
                                                     <option value=""<?= $search_transition === '' ? ' selected' : ''; ?>>
                                                         None
@@ -1321,7 +1367,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Existing
                                                     Search Photo</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $search_photo . '?' . date('YmdHis'))): ?>
@@ -1342,7 +1388,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>New Search
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>New Search
                                                     Photo</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="search_photo">
@@ -1350,7 +1396,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="duration_photo"
-                                                   class="col-sm-2 control-label text-right"><strong>Duration
+                                                   class="col-sm-2 control-label text-end"><strong>Duration
                                                     (milliseconds)</strong></label>
                                             <div class="col-sm-2" style="padding-top: 6px;">
                                                 <input type="text" class="form-control number" id="duration_photo"
@@ -1360,7 +1406,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <hr>
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Existing
                                                     Search Photo 2</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $search_second_photo . '?' . date('YmdHis'))): ?>
@@ -1381,7 +1427,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>New Search
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>New Search
                                                     Photo 2</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="search_second_photo">
@@ -1389,7 +1435,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="duration_second_photo"
-                                                   class="col-sm-2 control-label text-right"><strong>Duration
+                                                   class="col-sm-2 control-label text-end"><strong>Duration
                                                     (milliseconds)</strong></label>
                                             <div class="col-sm-2" style="padding-top: 6px;">
                                                 <input type="text" class="form-control number"
@@ -1399,7 +1445,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <hr>
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Existing
                                                     Search Photo 3</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $search_third_photo . '?' . date('YmdHis'))): ?>
@@ -1420,14 +1466,14 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>New Search
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>New Search
                                                     Photo 3</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="search_third_photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="duration_third_photo" class="col-sm-2 control-label text-right"><strong>Duration
+                                            <label for="duration_third_photo" class="col-sm-2 control-label text-end"><strong>Duration
                                                     (milliseconds)</strong></label>
                                             <div class="col-sm-2" style="padding-top: 6px;">
                                                 <input type="text" class="form-control number" id="duration_third_photo"
@@ -1437,7 +1483,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <hr>
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Existing
                                                     Background image</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $search_background_image)): ?>
@@ -1458,7 +1504,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>New
                                                     Background image</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="search_background_image">
@@ -1493,7 +1539,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="what_we_do_title"
-                                                   class="col-sm-2 control-label text-right"><strong>Professional
+                                                   class="col-sm-2 control-label text-end"><strong>Professional
                                                     Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input type="text" id="what_we_do_title" name="what_we_do_title"
@@ -1502,7 +1548,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="what_we_do_title_2"
-                                                   class="col-sm-2 control-label text-right"><strong>Product
+                                                   class="col-sm-2 control-label text-end"><strong>Product
                                                     Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input type="text" id="what_we_do_title_2" name="what_we_do_title_2"
@@ -1511,7 +1557,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="what_we_do_title_3"
-                                                   class="col-sm-2 control-label text-right"><strong>Service
+                                                   class="col-sm-2 control-label text-end"><strong>Service
                                                     Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input type="text" id="what_we_do_title_3" name="what_we_do_title_3"
@@ -1520,10 +1566,10 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="what_we_do_status"
-                                                   class="col-sm-2 control-label text-right"><strong>Status</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Status</strong></label>
                                             <div class="col-sm-2">
                                                 <select id="what_we_do_status" name="what_we_do_status"
-                                                        class="form-control" style="width: auto;">
+                                                        class="form-select" style="width: auto;">
                                                     <option value="Show"<?= $what_we_do_status == 'Show' ? ' selected' : '' ?>>
                                                         Show
                                                     </option>
@@ -1551,7 +1597,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="job_by_company_title" class="col-sm-2 control-label text-right"><strong>Title</strong></label>
+                                            <label for="job_by_company_title" class="col-sm-2 control-label text-end"><strong>Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input type="text" id="job_by_company_title" name="job_by_company_title"
                                                        class="form-control" value="<?= $job_by_company_title ?>">
@@ -1559,10 +1605,10 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="job_by_company_status"
-                                                   class="col-sm-2 control-label text-right"><strong>Status</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Status</strong></label>
                                             <div class="col-sm-2">
                                                 <select id="job_by_company_status" name="job_by_company_status"
-                                                        class="form-control" style="width: auto;">
+                                                        class="form-select" style="width: auto;">
                                                     <option value="Show"<?= $job_by_company_status == 'Show' ? ' selected' : '' ?>>
                                                         Show
                                                     </option>
@@ -1591,7 +1637,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="job_by_category_title"
-                                                   class="col-sm-2 control-label text-right"><strong>Title</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input type="text" id="job_by_category_title"
                                                        name="job_by_category_title" class="form-control"
@@ -1600,10 +1646,10 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="job_by_category_status"
-                                                   class="col-sm-2 control-label text-right"><strong>Status</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Status</strong></label>
                                             <div class="col-sm-2">
                                                 <select id="job_by_category_status" name="job_by_category_status"
-                                                        class="form-control" style="width: auto;">
+                                                        class="form-select" style="width: auto;">
                                                     <option value="Show"<?= $job_by_category_status == 'Show' ? ' selected' : '' ?>>
                                                         Show
                                                     </option>
@@ -1632,7 +1678,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="latest_news_title"
-                                                   class="col-sm-2 control-label text-right"><strong>Title</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input type="text" id="latest_news_title" name="latest_news_title"
                                                        class="form-control" value="<?= $latest_news_title ?>">
@@ -1640,10 +1686,10 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="latest_news_status"
-                                                   class="col-sm-2 control-label text-right"><strong>Status</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Status</strong></label>
                                             <div class="col-sm-2">
                                                 <select id="latest_news_status" name="latest_news_status"
-                                                        class="form-control" style="width: auto;">
+                                                        class="form-select" style="width: auto;">
                                                     <option value="Show"<?= $latest_news_status == 'Show' ? ' selected' : '' ?>>
                                                         Show
                                                     </option>
@@ -1671,7 +1717,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="partner_title"
-                                                   class="col-sm-2 control-label text-right"><strong>Title</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input type="text" id="partner_title" name="partner_title"
                                                        class="form-control" value="<?= $partner_title ?>">
@@ -1679,9 +1725,9 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="partner_status"
-                                                   class="col-sm-2 control-label text-right"><strong>Status</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select id="partner_status" name="partner_status" class="form-control"
+                                                <select id="partner_status" name="partner_status" class="form-select"
                                                         style="width: auto;">
                                                     <option value="Show"<?= $partner_status == 'Show' ? ' selected' : '' ?>>
                                                         Show
@@ -1711,14 +1757,14 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="testimonial_title"
-                                                   class="col-sm-2 control-label text-right"><strong>Title</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input type="text" id="testimonial_title" name="testimonial_title"
                                                        class="form-control" value="<?= $testimonial_title ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Existing
                                                     Testimonial Background</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $testimonial_photo)): ?>
@@ -1739,7 +1785,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>New
                                                     Testimonial Background</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="testimonial_photo">
@@ -1747,10 +1793,10 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="testimonial_status"
-                                                   class="col-sm-2 control-label text-right"><strong>Status</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Status</strong></label>
                                             <div class="col-sm-2">
                                                 <select id="testimonial_status" name="testimonial_status"
-                                                        class="form-control" style="width: auto;">
+                                                        class="form-select" style="width: auto;">
                                                     <option value="Show"<?= $testimonial_status == 'Show' ? ' selected' : '' ?>>
                                                         Show
                                                     </option>
@@ -1779,7 +1825,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="newsletter_title"
-                                                   class="col-sm-2 control-label text-right"><strong>Title </strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Title </strong></label>
                                             <div class="col-sm-6">
                                                 <input type="text" id="newsletter_title" name="newsletter_title"
                                                        class="form-control" value="<?= $newsletter_title ?>">
@@ -1787,7 +1833,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="newsletter_text"
-                                                   class="col-sm-2 control-label text-right"><strong>Newsletter
+                                                   class="col-sm-2 control-label text-end"><strong>Newsletter
                                                     Text</strong></label>
                                             <div class="col-sm-8">
                                                 <textarea id="newsletter_text" name="newsletter_text"
@@ -1796,7 +1842,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Existing
                                                     Newsletter Background</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $newsletter_photo)): ?>
@@ -1817,7 +1863,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>New
                                                     Newsletter Background</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="newsletter_photo">
@@ -1825,10 +1871,10 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="newsletter_status"
-                                                   class="col-sm-2 control-label text-right"><strong>Status</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Status</strong></label>
                                             <div class="col-sm-2">
                                                 <select id="newsletter_status" name="newsletter_status"
-                                                        class="form-control"
+                                                        class="form-select"
                                                         style="width: auto;">
                                                     <option value="Show"<?= $newsletter_status == 'Show' ? ' selected' : '' ?>>
                                                         Show
@@ -1854,15 +1900,14 @@ $top_bar_email = $row['top_bar_email'] ?? '';
 
                         </div>
 
-
-                        <div class="tab-pane" id="tab_7">
+                        <div class="tab-pane" id="tab_pane_9" role="tabpanel" aria-labelledby="tab_9" tabindex="0">
 
                             <form class="form-horizontal" action="" method="post">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="meta_title_search_result_page"
-                                                   class="col-sm-2 control-label text-right"><strong>Meta Title</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Meta Title</strong></label>
                                             <div class="col-sm-9">
                                                 <input type="text" id="meta_title_search_result_page"
                                                        name="meta_title_search_result_page" class="form-control"
@@ -1871,7 +1916,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_keyword_search_result_page"
-                                                   class="col-sm-2 control-label text-right"><strong>Meta
+                                                   class="col-sm-2 control-label text-end"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-9">
                                                 <textarea class="form-control" id="meta_keyword_search_result_page"
@@ -1881,7 +1926,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_description_search_result_page"
-                                                   class="col-sm-2 control-label text-right"><strong>Meta
+                                                   class="col-sm-2 control-label text-end"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-9">
                                                 <textarea class="form-control" id="meta_description_search_result_page"
@@ -1904,8 +1949,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
 
                         </div>
 
-
-                        <div class="tab-pane" id="tab_8">
+                        <div class="tab-pane" id="tab_pane_10" role="tabpanel" aria-labelledby="tab_10" tabindex="0">
 
                             <form action="" method="post" enctype="multipart/form-data">
                                 <table class="table table-bordered">
@@ -1937,14 +1981,13 @@ $top_bar_email = $row['top_bar_email'] ?? '';
 
                         </div>
 
-
-                        <div class="tab-pane" id="tab_9">
+                        <div class="tab-pane" id="tab_pane_11" role="tabpanel" aria-labelledby="tab_11" tabindex="0">
 
                             <form class="form-horizontal" action="" method="post">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="affiliate_id" class="col-sm-4 control-label text-right"><strong>Affiliate
+                                            <label for="affiliate_id" class="col-sm-4 control-label text-end"><strong>Affiliate
                                                     Id</strong></label>
                                             <div class="col-sm-2">
                                                 <input type="text" class="form-control" id="affiliate_id"
@@ -1953,7 +1996,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="how_many_result_per_page"
-                                                   class="col-sm-4 control-label text-right"><strong>How many results
+                                                   class="col-sm-4 control-label text-end"><strong>How many results
                                                     per page?<span>*</span></strong></label>
                                             <div class="col-sm-2">
                                                 <input type="text" class="form-control" id="how_many_result_per_page"
@@ -1963,7 +2006,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="default_location"
-                                                   class="col-sm-4 control-label text-right"><strong>Default
+                                                   class="col-sm-4 control-label text-end"><strong>Default
                                                     Location<span>*</span></strong></label>
                                             <div class="col-sm-2">
                                                 <input type="text" class="form-control" id="default_location"
@@ -1992,14 +2035,13 @@ $top_bar_email = $row['top_bar_email'] ?? '';
 
                         </div>
 
-
-                        <div class="tab-pane" id="tab_10">
+                        <div class="tab-pane" id="tab_pane_12" role="tabpanel" aria-labelledby="tab_12" tabindex="0">
                             <form class="form-horizontal" action="" method="post">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="color_front_end"
-                                                   class="col-sm-2 control-label text-right"><strong>Front End
+                                                   class="col-sm-2 control-label text-end"><strong>Front End
                                                     Color</strong></label>
                                             <div class="col-sm-2">
                                                 <input type="text" id="color_front_end" name="color_front_end"
@@ -2011,7 +2053,7 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="color_back_end"
-                                                   class="col-sm-2 control-label text-right"><strong>Back End
+                                                   class="col-sm-2 control-label text-end"><strong>Back End
                                                     Color</strong></label>
                                             <div class="col-sm-2">
                                                 <input type="text" id="color_back_end" name="color_back_end"

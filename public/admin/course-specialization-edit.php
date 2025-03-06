@@ -104,10 +104,10 @@ $coursesKnowledgeAreasList = ['' => 'None'] + array_column($result, 'name', 'id'
                 <div class="box box-info">
                     <div class="box-body">
                         <div class="form-group row">
-                            <label for="knowledge_area_id" class="col-sm-3 control-label text-right"><strong>Course
+                            <label for="knowledge_area_id" class="col-sm-3 control-label text-end"><strong>Course
                                     Knowledge Area <span>*</span></strong></label>
                             <div class="col-sm-4">
-                                <select id="knowledge_area_id" name="knowledge_area_id" class="form-control">
+                                <select id="knowledge_area_id" name="knowledge_area_id" class="form-select">
                                     <?php foreach ($coursesKnowledgeAreasList as $knowledgeAreaId => $knowledgeAreaName) : ?>
                                         <option value="<?= $knowledgeAreaId ?>"<?= $knowledge_area_id == $knowledgeAreaId ? ' selected' : '' ?>><?= $knowledgeAreaName ?></option>
                                     <?php endforeach; ?>
@@ -115,7 +115,7 @@ $coursesKnowledgeAreasList = ['' => 'None'] + array_column($result, 'name', 'id'
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="name" class="col-sm-3 control-label text-right"><strong>Course Specialization
+                            <label for="name" class="col-sm-3 control-label text-end"><strong>Course Specialization
                                     Name
                                     <span>*</span></strong></label>
                             <div class="col-sm-4">

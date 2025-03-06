@@ -63,7 +63,7 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-2 control-label text-right"><strong>Deficiency Name
+                                <label for="name" class="col-sm-2 control-label text-end"><strong>Deficiency Name
                                         *</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="name" name="name">

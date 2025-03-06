@@ -138,7 +138,7 @@ $color_front_end = $result['color_front_end'];
         <div class="container">
             <br>
             <div class="row headline">
-                <div class="col text-right">
+                <div class="col text-end">
                     <?php if ($userPage): ?>
                         <a href="<?= BASE_URL . $userPage ?>" class="btn btn-sm btn-primary">
                             <i class="fa fa-long-arrow-left"></i> Área <?= $userLabel ?>
@@ -152,9 +152,9 @@ $color_front_end = $result['color_front_end'];
             <hr>
             <div class="d-block d-md-none">
                 <div class="row justify-content-around">
-                    <a id="btn_collapse_1" href="#list-tab" data-toggle="collapse" role="button" aria-expanded="false"
+                    <a id="btn_collapse_1" href="#list-tab" data-bs-toggle="collapse" role="button" aria-expanded="false"
                        aria-controls="list-tab" style="font-size: 1.5rem;"><i class="fa fa-caret-down"></i></a>
-                    <a id="btn_collapse_2" href="#list-tab" data-toggle="collapse" role="button" aria-expanded="false"
+                    <a id="btn_collapse_2" href="#list-tab" data-bs-toggle="collapse" role="button" aria-expanded="false"
                        aria-controls="list-tab" style="font-size: 1.5rem;"><i class="fa fa-caret-up"></i></a>
                 </div>
             </div>
@@ -212,7 +212,7 @@ $color_front_end = $result['color_front_end'];
                 <div class="col-12 col-md">
                     <h6><strong>CONSTRUA A ESTRADA DE SUA VIDA!</strong></h6>
                     <div class="row">
-                        <div class="col text-right">
+                        <div class="col text-end">
                             <img src="assets/uploads/caminho.jpg" alt="">
                         </div>
                     </div>

@@ -76,7 +76,7 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="category_name" class="col-sm-2 control-label text-right"><strong>Category
+                                <label for="category_name" class="col-sm-2 control-label text-end"><strong>Category
                                         Name
                                         <span>*</span></strong></label>
                                 <div class="col-sm-4">
@@ -86,14 +86,14 @@ if (isset($_POST['form1'])) {
                             </div>
                             <h3 class="seo-info">SEO Information</h3>
                             <div class="form-group row">
-                                <label for="meta_title" class="col-sm-2 control-label text-right"><strong>Meta
+                                <label for="meta_title" class="col-sm-2 control-label text-end"><strong>Meta
                                         Title</strong></label>
                                 <div class="col-sm-9">
                                     <input type="text" class="form-control" id="meta_title" name="meta_title">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="meta_keyword" class="col-sm-2 control-label text-right"><strong>Meta
+                                <label for="meta_keyword" class="col-sm-2 control-label text-end"><strong>Meta
                                         Keywords</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="meta_keyword" name="meta_keyword"
@@ -101,7 +101,7 @@ if (isset($_POST['form1'])) {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="meta_description" class="col-sm-2 control-label text-right"><strong>Meta
+                                <label for="meta_description" class="col-sm-2 control-label text-end"><strong>Meta
                                         Description</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="meta_description" name="meta_description"

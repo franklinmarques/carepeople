@@ -202,17 +202,7 @@ h4.modal-title {
 
 .content-header .content-header-right a {
     position: relative;
-    /*padding-left: 24px;*/
     font-size: 14px;
-}
-
-.content-header .content-header-right a:before {
-    /*position: absolute;
-    top: 4px;
-    left: 5px;
-    font-family: 'FontAwesome', sans-serif;
-    font-size: 16px;
-    content: '\f067';*/
 }
 
 .checkbox-inline {
@@ -260,7 +250,7 @@ img.existing-photo {
     background: none repeat scroll 0 0 #9e9e9e !important;
     border-radius: 0;
     display: none;
-    height: 702.936px;
+    height: 703px;
     position: absolute;
     right: 1px;
     top: 145px;
@@ -347,10 +337,6 @@ fieldset legend {
     border-color: #333333;
 }
 
-iframe {
-    /* width: 300px!important; */
-}
-
 .sidebar-menu .treeview-menu > li > a {
     font-size: 12px;
 }
@@ -359,11 +345,6 @@ input,
 textarea,
 select {
     font-size: 12px !important;
-}
-
-
-.nav-v {
-
 }
 
 .nav-v .nav-tabs {
@@ -386,7 +367,8 @@ select {
     box-shadow: none !important;
 }
 
-.arr-nav .nav > li > a {
+.arr-nav .nav > li > a,
+.arr-nav .nav > li > button {
     padding-left: 12px;
     padding-right: 12px;
 }

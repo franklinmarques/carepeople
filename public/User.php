@@ -124,6 +124,9 @@ function login($pdo = null): false|string
     $_SESSION['user'] = $user;
     CSRF_Protect::setCookie(isset($_POST['remember_me']) ? strtotime('+1 month') : 0);
 
+    $statement = $pdo->prepare("UPDATE tbl_patients SET service_date=NULL WHERE user_id=?");
+    $statement->execute([$user['id']]);
+
     if (strlen($redirect = $_POST['redirect'] ?? null) == 0) {
         $redirect = match ($user['role']) {
             'Product Company', 'Service Company' => 'area-da-empresa.php',

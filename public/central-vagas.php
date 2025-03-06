@@ -590,14 +590,14 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
             <ul class="nav nav-tabs nav-justified" id="myTab" role="tablist">
                 <li class="nav-item" role="presentation">
-                    <a class="nav-link active" id="search_service-tab" data-toggle="tab" href="#search_service"
+                    <a class="nav-link active" id="search_service-tab" data-bs-toggle="tab" href="#search_service"
                        role="tab" aria-controls="search_service" aria-selected="true">
                         <span class="d-block d-sm-none">Procurar</span>
                         <span class="d-none d-sm-block">Procurar vagas</span>
                     </a>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <a class="nav-link" id="service-tab" data-toggle="tab" href="#service" role="tab"
+                    <a class="nav-link" id="service-tab" data-bs-toggle="tab" href="#service" role="tab"
                        aria-controls="service" aria-selected="false">
                         <span class="d-block d-sm-none">Cadastrar</span>
                         <span class="d-none d-sm-block">Cadastrar vagas</span>
@@ -607,8 +607,9 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             <br>
 
             <div class="tab-content" id="myTabContent">
+
                 <div class="tab-pane fade show active" id="search_service" role="tabpanel"
-                     aria-labelledby="search_service-tab">
+                     aria-labelledby="search_service-tab" tabindex="0">
 
                     <div class="row">
                         <div class="col-12 col-md">
@@ -630,7 +631,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                                 </div>
                                 <div class="col-auto">
                                     <label for="st">Estado</label>
-                                    <select id="st" class="form-control" onchange="search_cities_shifts();">
+                                    <select id="st" class="form-select" onchange="search_cities_shifts();">
                                         <option value=""<?= strlen($st) == 0 ? ' selected' : '' ?>>Todos</option>
                                         <?php foreach ($buscaEstados as $buscaEstado): ?>
                                             <option value="<?= $buscaEstado ?>"<?= $st === $buscaEstado ? ' selected' : '' ?>><?= $buscaEstado ?></option>
@@ -639,7 +640,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                                 </div>
                                 <div class="col-12 col-sm">
                                     <label for="ct">Cidade</label>
-                                    <select id="ct" class="form-control">
+                                    <select id="ct" class="form-select">
                                         <option value=""<?= strlen($ct) == 0 ? ' selected' : '' ?>>Todas</option>
                                         <?php foreach ($buscaCidades as $buscaCidade): ?>
                                             <option value="<?= $buscaCidade ?>"<?= $ct === $buscaCidade ? ' selected' : '' ?>><?= $buscaCidade ?></option>
@@ -662,10 +663,10 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                     </div>
                 </div>
 
-                <div class="tab-pane fade" id="service" role="tabpanel" aria-labelledby="service-tab">
+                <div class="tab-pane fade" id="service" role="tabpanel" aria-labelledby="service-tab" tabindex="0">
 
                     <div class="row">
-                        <div class="col text-right">
+                        <div class="col text-end">
                             <button type="button" class="btn btn-primary"
                                     onclick="add_job_exchange();">
                                 <i class="fa fa-plus"></i> Adicionar vaga
@@ -690,12 +691,10 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                     <div id="modal_job_exchange" class="modal fade" tabindex="-1" role="dialog">
                         <div class="modal-dialog modal-lg" role="document">
                             <div class="modal-content">
-                                <div class="modal-header text-right">
+                                <div class="modal-header text-end">
                                     <h4 class="modal-title">Adicionar vaga</h4>
-                                    <button type="button" class="close" data-dismiss="modal"
-                                            aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                            aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
                                     <form id="form_job_exchange" class="form" action="#"
@@ -738,8 +737,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                                             </div>
                                             <div class="col-12 col-md-3">
                                                 <label for="contractor_type">Tipo de contratante *</label>
-                                                <select name="contractor_type" id="contractor_type"
-                                                        class="form-control">
+                                                <select name="contractor_type" id="contractor_type" class="form-select">
                                                     <option value="">selecione...</option>
                                                     <option value="1">Pessoa física</option>
                                                     <option value="2">Pessoa jurídica</option>
@@ -749,8 +747,8 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-md-2">
-                                                <label for="status">Status *</label>
-                                                <select name="status" id="status" class="form-control">
+                                                <label for="contractor_status">Status *</label>
+                                                <select name="status" id="contractor_status" class="form-select">
                                                     <option value="1">Aberta</option>
                                                     <option value="2">Fechada</option>
                                                     <option value="3">Proc. seletivo</option>
@@ -760,7 +758,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                                             </div>
                                             <div class="col-12 col-md-2">
                                                 <label for="state_id">Estado</label>
-                                                <select name="state_id" id="state_id" class="form-control"
+                                                <select name="state_id" id="state_id" class="form-select"
                                                         onchange="search_job_exchange_cities();">
                                                     <option value="">selecione...</option>
                                                     <?php foreach ($states as $stateId => $stateCode): ?>
@@ -771,7 +769,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                                             </div>
                                             <div class="col-12 col-md-4">
                                                 <label for="city_id">Cidade</label>
-                                                <select name="city_id" id="city_id" class="form-control">
+                                                <select name="city_id" id="city_id" class="form-select">
                                                     <option value="">selecione...</option>
                                                     <?php foreach ($cities as $cityId => $cityName): ?>
                                                         <option value="<?= $cityId ?>"><?= $cityName ?></option>
@@ -781,7 +779,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                                             </div>
                                             <div class="col-12 col-md-3">
                                                 <label for="workday">Jornada de trabalho</label>
-                                                <select name="workday" id="workday" class="form-control">
+                                                <select name="workday" id="workday" class="form-select">
                                                     <option value="">selecione...</option>
                                                     <option value="1">Período integral</option>
                                                     <option value="2">Meio período</option>
@@ -837,7 +835,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                                     <button type="button" class="btn btn-primary" onclick="save_job_exchange();">
                                         Salvar vaga
                                     </button>
-                                    <button type="button" class="btn btn-default" data-dismiss="modal">
+                                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">
                                         Cancelar
                                     </button>
                                 </div>
@@ -846,6 +844,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                     </div>
 
                 </div>
+
             </div>
 
 

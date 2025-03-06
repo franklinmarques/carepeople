@@ -14,9 +14,7 @@
     .widget-item input[type="submit"] {
         padding: 0 5px;
     }
-
 }
-
 
 /*Tablet Layout*/
 
@@ -62,8 +60,7 @@
     }
 }
 
-
-/*mobail small layout*/
+/*Mobile small layout*/
 
 @media only screen and (max-width: 767px) {
     .top-header a {
@@ -81,7 +78,6 @@
         display: block;
         margin-right: 0;
         margin-top: 4px;
-
     }
 
     .menu {
@@ -165,8 +161,7 @@
     }
 }
 
-
-/*mobail large layout*/
+/*Mobile large layout*/
 
 @media only screen and (min-width: 480px) and (max-width: 767px) {
     .slider-item {
@@ -189,7 +184,6 @@
     .lightbox-item {
         line-height: 370px;
     }
-
 }
 
 @media (max-width: 575px) {
@@ -240,7 +234,6 @@
     }
 }
 
-
 @media only screen and (min-width: 992px) {
     .blog-item:nth-child(3n+1) {
         clear: both;
@@ -268,5 +261,4 @@
         text-align: left;
         float: none;
     }
-
 }

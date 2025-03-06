@@ -55,7 +55,7 @@ $code_body = $row['code_body'] ?? '';
                                 to get your comment codes.</p>
 
                             <div class="form-group row">
-                                <label for="code_body" class="col-sm-2 control-label text-right"><strong>Code to use
+                                <label for="code_body" class="col-sm-2 control-label text-end"><strong>Code to use
                                         after the opening &lt;body&gt; tag</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="code_body" name="code_body"

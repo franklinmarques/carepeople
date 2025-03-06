@@ -139,14 +139,14 @@ if (strlen($result['investment_value_company']) > 0) {
             <div class="col-12 col-sm">
                 <h4 id="i_want_to_be_a_caregiver" class="d-none d-md-block">Passos para conquistar novos clientes</h4>
             </div>
-            <div class="col-12 col-sm text-right d-block d-md-none" id="btn_activate_your_plan">
+            <div class="col-12 col-sm text-end d-block d-md-none" id="btn_activate_your_plan">
                 <?php /*if ($userPage): */ ?>
                 <!--<a href="<?php /*= BASE_URL */ ?>pagamentos.php" class="btn btn-sm btn-danger">
                     Ative o seu plano
                 </a>-->
                 <?php /*endif; */ ?>
             </div>
-            <div class="col-12 col-sm text-right d-none d-md-block">
+            <div class="col-12 col-sm text-end d-none d-md-block">
                 <?php /*if ($userPage): */ ?>
                 <a href="<?= BASE_URL ?>pagamentos.php" class="btn btn-danger">
                     Ative agora o seu plano
@@ -196,14 +196,14 @@ if (strlen($result['investment_value_company']) > 0) {
             <ul class="nav nav-tabs nav-justified my-1" id="myTab" role="tablist">
                 <li class="nav-item" role="presentation">
                     <a class="nav-link<?= $cat == 'profile' ? ' active' : ''; ?> py-1" id="professional-tab"
-                       data-toggle="tab" href="#professional" role="tab" aria-controls="home" aria-selected="true">
+                       data-bs-toggle="tab" href="#professional" role="tab" aria-controls="home" aria-selected="true">
                         <h6 class="d-block d-sm-none"><strong>Sou profissional</strong></h6>
                         <h4 class="d-none d-sm-block"><strong>Sou profissional</strong></h4>
                     </a>
                 </li>
                 <li class="nav-item" role="presentation">
                     <a class="nav-link<?= $cat == 'disclosure' ? ' active' : ''; ?> py-1" id="company-tab"
-                       data-toggle="tab"
+                       data-bs-toggle="tab"
                        href="#company" role="tab" aria-controls="company" aria-selected="false">
                         <h6 class="d-block d-sm-none"><strong>Sou empresa</strong></h6>
                         <h4 class="d-none d-sm-block"><strong>Sou empresa</strong></h4>
@@ -212,8 +212,9 @@ if (strlen($result['investment_value_company']) > 0) {
             </ul>
 
             <div class="tab-content" id="myTabContent">
-                <div class="tab-pane fade show active" id="professional" role="tabpanel"
-                     aria-labelledby="professional-tab">
+
+                <div class="tab-pane show active" id="professional" role="tabpanel"
+                     aria-labelledby="professional-tab" tabindex="0">
 
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item">
@@ -225,7 +226,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                             <div class="input-group-prepend">
                                                 <label class="input-group-text" for="average_value">R$</label>
                                             </div>
-                                            <select id="average_value" class="form-control" autocomplete="off">
+                                            <select id="average_value" class="form-select" autocomplete="off">
                                                 <option value="">Selecione...</option>
                                                 <?php for ($i = 10; $i <= 200; $i += 5) {
                                                     echo "<option value=\"{$i}\">{$i},00</option>";
@@ -237,7 +238,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                 <div class="col-12 col-md-auto offset-md-1">
                                     <div class="form-group">
                                         <label for="hours_per_month">Selecione a qtde. de horas por cliente</label>
-                                        <select id="hours_per_month" class="form-control" autocomplete="off">
+                                        <select id="hours_per_month" class="form-select" autocomplete="off">
                                             <option value="">Selecione...</option>
                                             <option value="4">4</option>
                                             <option value="8">8</option>
@@ -327,7 +328,7 @@ if (strlen($result['investment_value_company']) > 0) {
 
                 </div>
 
-                <div class="tab-pane fade" id="company" role="tabpanel" aria-labelledby="company-tab">
+                <div class="tab-pane" id="company" role="tabpanel" aria-labelledby="company-tab" tabindex="0">
 
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item">
@@ -339,7 +340,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                             <div class="input-group-prepend">
                                                 <label class="input-group-text" for="average_value_2">R$</label>
                                             </div>
-                                            <select id="average_value_2" class="form-control" autocomplete="off">
+                                            <select id="average_value_2" class="form-select" autocomplete="off">
                                                 <option value="">Selecione...</option>
                                                 <?php for ($i = 10; $i <= 200; $i += 5) {
                                                     echo "<option value=\"{$i}\">{$i},00</option>";
@@ -351,7 +352,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                 <div class="col-12 col-md-auto">
                                     <div class="form-group">
                                         <label for="hours_per_month_2">Qtde. produtos vendidos por semana</label>
-                                        <select id="hours_per_month_2" class="form-control" autocomplete="off">
+                                        <select id="hours_per_month_2" class="form-select" autocomplete="off">
                                             <option value="">Selecione...</option>
                                             <option value="4">4</option>
                                             <option value="8">8</option>
@@ -441,6 +442,7 @@ if (strlen($result['investment_value_company']) > 0) {
                     </ul>
 
                 </div>
+
             </div>
         </div>
 

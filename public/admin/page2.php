@@ -618,26 +618,56 @@ $status_privacy = $row['status'] ?? '';
 
                 <div class="nav-tabs-custom">
                     <ul class="nav nav-tabs">
-                        <li class="nav-item"><a class="nav-link active" href="#tab_1" data-toggle="tab">About Us</a>
+                        <li class="nav-item">
+                            <button class="nav-link active" id="tab_1" data-bs-toggle="tab" data-bs-target="#tab_pane_1"
+                                    type="button" role="tab" aria-controls="tab_pane_1" aria-selected="true">About Us
+                            </button>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_2" data-toggle="tab">FAQ</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_3" data-toggle="tab">Blog</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_4" data-toggle="tab">Testimonial</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_5" data-toggle="tab">Contact Us</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_6" data-toggle="tab">Terms</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_7" data-toggle="tab">Privacy</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_8" data-toggle="tab">Disclaimer</a></li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="tab_2" data-bs-toggle="tab" data-bs-target="#tab_pane_2"
+                                    type="button" role="tab" aria-controls="tab_pane_2" aria-selected="false">FAQ
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="tab_3" data-bs-toggle="tab" data-bs-target="#tab_pane_3"
+                                    type="button" role="tab" aria-controls="tab_pane_3" aria-selected="false">Blog
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="tab_4" data-bs-toggle="tab" data-bs-target="#tab_pane_4"
+                                    type="button" role="tab" aria-controls="tab_pane_4" aria-selected="false">Testimonial
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="tab_5" data-bs-toggle="tab" data-bs-target="#tab_pane_5"
+                                    type="button" role="tab" aria-controls="tab_pane_5" aria-selected="false">Contact Us
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="tab_6" data-bs-toggle="tab" data-bs-target="#tab_pane_6"
+                                    type="button" role="tab" aria-controls="tab_pane_6" aria-selected="false">Terms
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="tab_7" data-bs-toggle="tab" data-bs-target="#tab_pane_7"
+                                    type="button" role="tab" aria-controls="tab_pane_7" aria-selected="false">Privacy
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="tab_8" data-bs-toggle="tab" data-bs-target="#tab_pane_8"
+                                    type="button" role="tab" aria-controls="tab_pane_8" aria-selected="false">Disclaimer
+                            </button>
+                        </li>
                     </ul>
                     <div class="tab-content">
 
-
-                        <div class="tab-pane active" id="tab_1">
+                        <div class="tab-pane show active" id="tab_pane_1" role="tabpanel" aria-labelledby="tab_1" tabindex="0">
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="page_name_about"
-                                                   class="col-sm-3 control-label text-right"><strong>Page Name
+                                                   class="col-sm-3 control-label text-end"><strong>Page Name
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
@@ -645,7 +675,7 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="editor1" class="col-sm-3 control-label text-right"><strong>Page
+                                            <label for="editor1" class="col-sm-3 control-label text-end"><strong>Page
                                                     Content *</strong></label>
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" name="page_content"
@@ -653,7 +683,7 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
                                                     Banner</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_about ?>" alt=""
@@ -662,14 +692,14 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for=""
-                                                   class="col-sm-3 control-label text-right"><strong>Banner</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Banner</strong></label>
                                             <div class="col-sm-8" style="padding-top: 5px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_about"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_about" value="<?= $meta_title_about ?>">
@@ -677,7 +707,7 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_keyword_about"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta
+                                                   class="col-sm-3 control-label text-end"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
@@ -687,7 +717,7 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_description_about"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta
+                                                   class="col-sm-3 control-label text-end"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
@@ -696,9 +726,9 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="status_about" class="col-sm-3 control-label text-right"><strong>Status</strong></label>
+                                            <label for="status_about" class="col-sm-3 control-label text-end"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="status" id="status_about" class="form-control">
+                                                <select name="status" id="status_about" class="form-select">
                                                     <option value="Active"<?= $status_about == 'Active' ? ' selected' : '' ?>>
                                                         Active
                                                     </option>
@@ -718,7 +748,7 @@ $status_privacy = $row['status'] ?? '';
                                                        value="<?= $menu_id_about[$submenu_about] ?? '' ?>">
                                                 <div class="form-group">
                                                     <label for="menu_name_about_<?= $submenu_about ?>"
-                                                           class="col-sm-3 control-label text-right"><strong>Name
+                                                           class="col-sm-3 control-label text-end"><strong>Name
                                                             submenu <?= $submenu_about ?></strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
@@ -727,7 +757,7 @@ $status_privacy = $row['status'] ?? '';
                                                                value="<?= $menu_name_about[$submenu_about] ?? '' ?>">
                                                     </div>
                                                     <label for="menu_url_about_<?= $submenu_about ?>"
-                                                           class="col-sm-1 control-label text-right"><strong>URL</strong></label>
+                                                           class="col-sm-1 control-label text-end"><strong>URL</strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
                                                                name="menu_url_about[<?= $submenu_about ?>]"
@@ -762,14 +792,13 @@ $status_privacy = $row['status'] ?? '';
                             </form>
                         </div>
 
-
-                        <div class="tab-pane" id="tab_2">
+                        <div class="tab-pane" id="tab_pane_2" role="tabpanel" aria-labelledby="tab_2" tabindex="0">
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="page_name_faq"
-                                                   class="col-sm-3 control-label text-right"><strong>Page Name
+                                                   class="col-sm-3 control-label text-end"><strong>Page Name
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
@@ -777,7 +806,7 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
                                                     Banner</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_faq ?>"
@@ -786,14 +815,14 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for=""
-                                                   class="col-sm-3 control-label text-right"><strong>Banner</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Banner</strong></label>
                                             <div class="col-sm-8" style="padding-top: 5px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_faq"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_faq" value="<?= $meta_title_faq ?>">
@@ -801,7 +830,7 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_keyword_faq"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta
+                                                   class="col-sm-3 control-label text-end"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword" id="meta_keyword_faq"
@@ -809,7 +838,7 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_description_faq" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_description_faq" class="col-sm-3 control-label text-end"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
@@ -818,9 +847,9 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="status_faq" class="col-sm-3 control-label text-right"><strong>Status</strong></label>
+                                            <label for="status_faq" class="col-sm-3 control-label text-end"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="status" id="status_faq" class="form-control">
+                                                <select name="status" id="status_faq" class="form-select">
                                                     <option value="Active"<?= $status_faq == 'Active' ? ' selected' : '' ?>>
                                                         Active
                                                     </option>
@@ -843,14 +872,13 @@ $status_privacy = $row['status'] ?? '';
                             </form>
                         </div>
 
-
-                        <div class="tab-pane" id="tab_3">
+                        <div class="tab-pane" id="tab_pane_3" role="tabpanel" aria-labelledby="tab_3" tabindex="0">
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="page_name_blog"
-                                                   class="col-sm-3 control-label text-right"><strong>Page Name
+                                                   class="col-sm-3 control-label text-end"><strong>Page Name
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
@@ -858,7 +886,7 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
                                                     Banner</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_blog ?>"
@@ -867,14 +895,14 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for=""
-                                                   class="col-sm-3 control-label text-right"><strong>Banner</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Banner</strong></label>
                                             <div class="col-sm-8" style="padding-top: 5px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_blog"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_blog" value="<?= $meta_title_blog ?>">
@@ -882,7 +910,7 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_keyword_blog"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta
+                                                   class="col-sm-3 control-label text-end"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
@@ -892,7 +920,7 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_description_blog"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta
+                                                   class="col-sm-3 control-label text-end"><strong>Meta
                                                     Description</label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
@@ -901,9 +929,9 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="status_blog" class="col-sm-3 control-label text-right"><strong>Status</strong></label>
+                                            <label for="status_blog" class="col-sm-3 control-label text-end"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="status" id="status_blog" class="form-control">
+                                                <select name="status" id="status_blog" class="form-select">
                                                     <option value="Active"<?= $status_blog == 'Active' ? ' selected' : '' ?>>
                                                         Active
                                                     </option>
@@ -926,14 +954,13 @@ $status_privacy = $row['status'] ?? '';
                             </form>
                         </div>
 
-
-                        <div class="tab-pane" id="tab_4">
+                        <div class="tab-pane" id="tab_pane_4" role="tabpanel" aria-labelledby="tab_4" tabindex="0">
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="page_name_testimonial"
-                                                   class="col-sm-3 control-label text-right"><strong>Page Name
+                                                   class="col-sm-3 control-label text-end"><strong>Page Name
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
@@ -941,7 +968,7 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
                                                     Banner</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_testimonial ?>"
@@ -950,14 +977,14 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for=""
-                                                   class="col-sm-3 control-label text-right"><strong>Banner</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Banner</strong></label>
                                             <div class="col-sm-8" style="padding-top: 5px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_testimonial"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_testimonial"
@@ -966,7 +993,7 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_keyword_testimonial"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta
+                                                   class="col-sm-3 control-label text-end"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
@@ -976,7 +1003,7 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_description_testimonial"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta
+                                                   class="col-sm-3 control-label text-end"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
@@ -986,9 +1013,9 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="status_testimonial"
-                                                   class="col-sm-3 control-label text-right"><strong>Status</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="status" id="status_testimonial" class="form-control">
+                                                <select name="status" id="status_testimonial" class="form-select">
                                                     <option value="Active"<?= $status_testimonial == 'Active' ? ' selected' : '' ?>>
                                                         Active
                                                     </option>
@@ -1011,14 +1038,13 @@ $status_privacy = $row['status'] ?? '';
                             </form>
                         </div>
 
-
-                        <div class="tab-pane" id="tab_5">
+                        <div class="tab-pane" id="tab_pane_5" role="tabpanel" aria-labelledby="tab_5" tabindex="0">
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="page_name_contact"
-                                                   class="col-sm-3 control-label text-right"><strong>Page Name
+                                                   class="col-sm-3 control-label text-end"><strong>Page Name
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
@@ -1026,7 +1052,7 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
                                                     Banner</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_contact ?>"
@@ -1035,21 +1061,21 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for=""
-                                                   class="col-sm-3 control-label text-right"><strong>Banner</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Banner</strong></label>
                                             <div class="col-sm-8" style="padding-top: 5px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_contact"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_contact" value="<?= $meta_title_contact ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_keyword_contact" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_keyword_contact" class="col-sm-3 control-label text-end"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
@@ -1059,7 +1085,7 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_description_contact"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta
+                                                   class="col-sm-3 control-label text-end"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
@@ -1069,9 +1095,9 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="status_contact"
-                                                   class="col-sm-3 control-label text-right"><strong>Status</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="status" id="status_contact" class="form-control">
+                                                <select name="status" id="status_contact" class="form-select">
                                                     <option value="Active"<?= $status_contact == 'Active' ? ' selected' : '' ?>>
                                                         Active
                                                     </option>
@@ -1094,14 +1120,13 @@ $status_privacy = $row['status'] ?? '';
                             </form>
                         </div>
 
-
-                        <div class="tab-pane" id="tab_6">
+                        <div class="tab-pane" id="tab_pane_6" role="tabpanel" aria-labelledby="tab_6" tabindex="0">
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="page_name_term"
-                                                   class="col-sm-3 control-label text-right"><strong>Page Name
+                                                   class="col-sm-3 control-label text-end"><strong>Page Name
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
@@ -1109,7 +1134,7 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="editor2" class="col-sm-3 control-label text-right"><strong>Page
+                                            <label for="editor2" class="col-sm-3 control-label text-end"><strong>Page
                                                     Content *</strong></label>
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" name="page_content"
@@ -1117,7 +1142,7 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
                                                     Banner</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_term ?>"
@@ -1126,14 +1151,14 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for=""
-                                                   class="col-sm-3 control-label text-right"><strong>Banner</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Banner</strong></label>
                                             <div class="col-sm-8" style="padding-top: 5px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_term"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_term" value="<?= $meta_title_term ?>">
@@ -1141,7 +1166,7 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_keyword_term"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta
+                                                   class="col-sm-3 control-label text-end"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
@@ -1151,7 +1176,7 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_description_term"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta
+                                                   class="col-sm-3 control-label text-end"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
@@ -1160,9 +1185,9 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="status_term" class="col-sm-3 control-label text-right"><strong>Status</strong></label>
+                                            <label for="status_term" class="col-sm-3 control-label text-end"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="status" id="status_term" class="form-control">
+                                                <select name="status" id="status_term" class="form-select">
                                                     <option value="Active"<?= $status_term == 'Active' ? ' selected' : '' ?>>
                                                         Active
                                                     </option>
@@ -1185,14 +1210,13 @@ $status_privacy = $row['status'] ?? '';
                             </form>
                         </div>
 
-
-                        <div class="tab-pane" id="tab_7">
+                        <div class="tab-pane" id="tab_pane_7" role="tabpanel" aria-labelledby="tab_7" tabindex="0">
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="page_name_privacy"
-                                                   class="col-sm-3 control-label text-right"><strong>Page Name
+                                                   class="col-sm-3 control-label text-end"><strong>Page Name
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
@@ -1200,7 +1224,7 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="editor3" class="col-sm-3 control-label text-right"><strong>Page
+                                            <label for="editor3" class="col-sm-3 control-label text-end"><strong>Page
                                                     Content *</strong></label>
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" name="page_content"
@@ -1208,7 +1232,7 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
                                                     Banner</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_privacy ?>"
@@ -1217,14 +1241,14 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for=""
-                                                   class="col-sm-3 control-label text-right"><strong>Banner</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Banner</strong></label>
                                             <div class="col-sm-8" style="padding-top: 5px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_privacy"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_privacy"
@@ -1232,7 +1256,7 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_keyword_privacy" class="col-sm-3 control-label text-right"><strong>Meta
+                                            <label for="meta_keyword_privacy" class="col-sm-3 control-label text-end"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
@@ -1242,7 +1266,7 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_description_privacy"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta
+                                                   class="col-sm-3 control-label text-end"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
@@ -1252,9 +1276,9 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="status_privacy"
-                                                   class="col-sm-3 control-label text-right"><strong>Status</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="status" id="status_privacy" class="form-control">
+                                                <select name="status" id="status_privacy" class="form-select">
                                                     <option value="Active"<?= $status_privacy == 'Active' ? ' selected' : '' ?>>
                                                         Active
                                                     </option>
@@ -1274,7 +1298,7 @@ $status_privacy = $row['status'] ?? '';
                                                        value="<?= $menu_id_privacy[$submenu_privacy] ?? '' ?>">
                                                 <div class="form-group">
                                                     <label for="menu_name_privacy_<?= $submenu_privacy ?>"
-                                                           class="col-sm-3 control-label text-right"><strong>Name
+                                                           class="col-sm-3 control-label text-end"><strong>Name
                                                             submenu <?= $submenu_privacy ?></strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
@@ -1283,7 +1307,7 @@ $status_privacy = $row['status'] ?? '';
                                                                value="<?= $menu_name_privacy[$submenu_privacy] ?? '' ?>">
                                                     </div>
                                                     <label for="menu_url_privacy_<?= $submenu_privacy ?>"
-                                                           class="col-sm-1 control-label text-right"><strong>URL</strong></label>
+                                                           class="col-sm-1 control-label text-end"><strong>URL</strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
                                                                name="menu_url_privacy[<?= $submenu_privacy ?>]"
@@ -1318,13 +1342,12 @@ $status_privacy = $row['status'] ?? '';
                             </form>
                         </div>
 
-
-                        <div class="tab-pane" id="tab_8">
+                        <div class="tab-pane" id="tab_pane_8" role="tabpanel" aria-labelledby="tab_8" tabindex="0">
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="page_name_disclaimer" class="col-sm-3 control-label text-right"><strong>Page
+                                            <label for="page_name_disclaimer" class="col-sm-3 control-label text-end"><strong>Page
                                                     Name *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
@@ -1332,7 +1355,7 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="editor4" class="col-sm-3 control-label text-right"><strong>Page
+                                            <label for="editor4" class="col-sm-3 control-label text-end"><strong>Page
                                                     Content *</strong></label>
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" name="page_content"
@@ -1340,7 +1363,7 @@ $status_privacy = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-3 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
                                                     Banner</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_disclaimer ?>"
@@ -1349,14 +1372,14 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for=""
-                                                   class="col-sm-3 control-label text-right"><strong>Banner</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Banner</strong></label>
                                             <div class="col-sm-8" style="padding-top: 5px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>
                                         <div class="form-group">
                                             <label for="meta_title_disclaimer"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_disclaimer" value="<?= $meta_title_disclaimer ?>">
@@ -1364,7 +1387,7 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_keyword_disclaimer"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta
+                                                   class="col-sm-3 control-label text-end"><strong>Meta
                                                     Keyword</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
@@ -1374,7 +1397,7 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_description_disclaimer"
-                                                   class="col-sm-3 control-label text-right"><strong>Meta
+                                                   class="col-sm-3 control-label text-end"><strong>Meta
                                                     Description</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
@@ -1384,9 +1407,9 @@ $status_privacy = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="status_disclaimer"
-                                                   class="col-sm-3 control-label text-right"><strong>Status</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Status</strong></label>
                                             <div class="col-sm-2">
-                                                <select name="status" id="status_disclaimer" class="form-control">
+                                                <select name="status" id="status_disclaimer" class="form-select">
                                                     <option value="Active"<?= $status_disclaimer == 'Active' ? ' selected' : '' ?>>
                                                         Active
                                                     </option>
@@ -1407,7 +1430,7 @@ $status_privacy = $row['status'] ?? '';
                                                        value="<?= $menu_id_disclaimer[$submenu_disclaimer] ?? '' ?>">
                                                 <div class="form-group">
                                                     <label for="menu_name_disclaimer_<?= $submenu_disclaimer ?>"
-                                                           class="col-sm-3 control-label text-right"><strong>Name
+                                                           class="col-sm-3 control-label text-end"><strong>Name
                                                             submenu <?= $submenu_disclaimer ?></strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
@@ -1416,7 +1439,7 @@ $status_privacy = $row['status'] ?? '';
                                                                value="<?= $menu_name_disclaimer[$submenu_disclaimer] ?? '' ?>">
                                                     </div>
                                                     <label for="menu_url_disclaimer_<?= $submenu_disclaimer ?>"
-                                                           class="col-sm-1 control-label text-right"><strong>URL</strong></label>
+                                                           class="col-sm-1 control-label text-end"><strong>URL</strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
                                                                name="menu_url_disclaimer[<?= $submenu_disclaimer ?>]"
@@ -1450,7 +1473,6 @@ $status_privacy = $row['status'] ?? '';
                                 </div>
                             </form>
                         </div>
-
 
                     </div>
                 </div>

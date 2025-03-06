@@ -597,12 +597,12 @@ if (strlen($result['investment_value_company']) > 0) {
                 <div class="col">
                     <h4>Área do fornecedor</h4>
                 </div>
-                <div class="col-auto align-self-start text-right mb-2">
-                    <button type="button" class="btn btn-sm btn-primary" data-toggle="modal"
-                            data-target="#modal_planos">Planos
+                <div class="col-auto align-self-start text-end mb-2">
+                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#modal_planos">Planos
                     </button>
-                    <button type="button" class="btn btn-sm btn-primary" data-toggle="modal"
-                            data-target="#modal_plano_ouro">$
+                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#modal_plano_ouro">$
                     </button>
                     <button id="btn_delete_user_account" type="button" class="btn btn-sm btn-danger"
                             onclick="delete_user_account();">Excluir conta
@@ -619,36 +619,36 @@ if (strlen($result['investment_value_company']) > 0) {
                     <div class="single-cv">
                         <div class="d-block d-md-none">
                             <div class="row justify-content-around" style="font-size: 1.5rem;">
-                                <a id="btn_collapse_1" href="#list-tab" data-toggle="collapse" role="button"
+                                <a id="btn_collapse_1" href="#list-tab" data-bs-toggle="collapse" role="button"
                                    aria-expanded="false" aria-controls="list-tab"><i class="fa fa-caret-down"></i></a>
-                                <a id="btn_collapse_2" href="#list-tab" data-toggle="collapse" role="button"
+                                <a id="btn_collapse_2" href="#list-tab" data-bs-toggle="collapse" role="button"
                                    aria-expanded="false" aria-controls="list-tab"><i class="fa fa-caret-up"></i></a>
                             </div>
                         </div>
                         <div class="list-group collapse show list-group-flush" id="list-tab" role="tablist">
                             <a id="id_tab_1" role="tab" aria-controls="tab_1"
                                class="list-group-item list-group-item-action<?= $tab === '1' ? ' active' : '' ?>"
-                               href="#tab_1" data-toggle="list">
+                               href="#tab_1" data-bs-toggle="list">
                                 1. Dados da empresa
                             </a>
                             <a id="id_tab_2" role="tab" aria-controls="tab_2"
                                class="list-group-item list-group-item-action<?= $tab === '2' ? ' active' : '' ?>"
-                               href="#tab_2" data-toggle="list">
+                               href="#tab_2" data-bs-toggle="list">
                                 2. Dados de acesso
                             </a>
                             <a id="id_tab_3" role="tab" aria-controls="tab_3"
                                class="list-group-item list-group-item-action<?= $tab === '3' ? ' active' : '' ?>"
-                               href="#tab_3" data-toggle="list">
+                               href="#tab_3" data-bs-toggle="list">
                                 3. Logo
                             </a>
                             <a id="id_tab_4" role="tab" aria-controls="tab_4"
                                class="list-group-item list-group-item-action<?= $tab === '4' ? ' active' : '' ?>"
-                               href="#tab_4" data-toggle="list">
+                               href="#tab_4" data-bs-toggle="list">
                                 4. Produtos
                             </a>
                             <a id="id_tab_5" role="tab" aria-controls="tab_5"
                                class="list-group-item list-group-item-action<?= $tab === '5' ? ' active' : '' ?>"
-                               href="#tab_5" data-toggle="list">
+                               href="#tab_5" data-bs-toggle="list">
                                 5. Serviços
                             </a>
                             <a id="id_tab_7" aria-controls="tab_7"
@@ -671,7 +671,8 @@ if (strlen($result['investment_value_company']) > 0) {
 
                             <div class="tab-content">
 
-                                <div class="tab-pane<?= $tab === '1' ? ' active' : '' ?>" id="tab_1">
+                                <div class="tab-pane<?= $tab === '1' ? ' show active' : '' ?>" id="tab_1"
+                                     role="tabpanel" aria-labelledby="id_tab_1" tabindex="0">
                                     <div class="row justify-content-between">
                                     </div>
                                     <form action="#" id="form_personal_data" class="form-horizontal" autocomplete="off">
@@ -717,7 +718,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                         <div class="row">
                                             <div class="col-auto">
                                                 <label for="state_id">Estado</label>
-                                                <select name="state_id" id="state_id" class="form-control"
+                                                <select name="state_id" id="state_id" class="form-select"
                                                         onchange="search_cities_personal_data();">
                                                     <option value=""<?= empty($_SESSION['user']['state_id']) ? ' selected' : '' ?>>
                                                         Estado
@@ -730,7 +731,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                             </div>
                                             <div class="col">
                                                 <label for="city_id">Cidade</label>
-                                                <select name="city_id" id="city_id" class="form-control">
+                                                <select name="city_id" id="city_id" class="form-select">
                                                     <option value=""<?= empty($_SESSION['user']['city_id']) ? ' selected' : '' ?>>
                                                         Cidade
                                                     </option>
@@ -785,7 +786,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </form>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '2' ? ' active' : '' ?>" id="tab_2">
+                                <div class="tab-pane<?= $tab === '2' ? ' show active' : '' ?>" id="tab_2"
+                                     role="tabpanel" aria-labelledby="id_tab_2" tabindex="0">
                                     <div class="row justify-content-between">
                                     </div>
                                     <form action="#" id="form_access_data" class="form-horizontal" autocomplete="off">
@@ -839,7 +841,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </form>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '3' ? ' active' : '' ?>" id="tab_3">
+                                <div class="tab-pane<?= $tab === '3' ? ' show active' : '' ?>" id="tab_3"
+                                     role="tabpanel" aria-labelledby="id_tab_3" tabindex="0">
                                     <div class="row justify-content-between">
                                         <div class="col">
                                             <h6>Insira uma logomarca <i>(120x120 pixels)</i>
@@ -877,7 +880,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </form>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '4' ? ' active' : '' ?>" id="tab_4">
+                                <div class="tab-pane<?= $tab === '4' ? ' show active' : '' ?>" id="tab_4"
+                                     role="tabpanel" aria-labelledby="id_tab_4" tabindex="0">
                                     <div class="row justify-content-between">
                                         <div class="col">
                                             <h6>Clique no botão "+ Produto" e informe a seus clientes os
@@ -912,10 +916,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                             <div class="modal-content">
                                                 <div class="modal-header">
                                                     <h4 class="modal-title">Produto</h4>
-                                                    <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        <span aria-hidden="true">&times;</span>
-                                                    </button>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
                                                     <form id="form_company_product" enctype="multipart/form-data"
@@ -1006,7 +1008,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                             id="btn_save_company_product"
                                                             onclick="save_company_product();">Salvar
                                                     </button>
-                                                    <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                         Cancelar
                                                     </button>
                                                 </div>
@@ -1015,7 +1017,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '5' ? ' active' : '' ?>" id="tab_5">
+                                <div class="tab-pane<?= $tab === '5' ? ' show active' : '' ?>" id="tab_5"
+                                     role="tabpanel" aria-labelledby="id_tab_5" tabindex="0">
                                     <div class="row justify-content-between">
                                         <div class="col">
                                             <h6>Clique no botão "+ Serviço" e informe a seus clientes os
@@ -1050,10 +1053,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                             <div class="modal-content">
                                                 <div class="modal-header">
                                                     <h4 class="modal-title">Serviço</h4>
-                                                    <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        <span aria-hidden="true">&times;</span>
-                                                    </button>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
                                                     <form id="form_company_service" enctype="multipart/form-data"
@@ -1131,7 +1132,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                             id="btn_save_company_service"
                                                             onclick="save_company_service();">Salvar
                                                     </button>
-                                                    <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                         Cancelar
                                                     </button>
                                                 </div>
@@ -1140,7 +1141,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '6' ? ' active' : '' ?>" id="tab_6">
+                                <div class="tab-pane<?= $tab === '6' ? ' show active' : '' ?>" id="tab_6"
+                                     role="tabpanel" aria-labelledby="id_tab_6" tabindex="0">
                                     <div class="row">
                                         <div class="col">
                                             <h6>Clique no botão "+ Curso" e informe a seus clientes os cursos que sua
@@ -1175,10 +1177,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                             <div class="modal-content">
                                                 <div class="modal-header">
                                                     <h4 class="modal-title">Curso</h4>
-                                                    <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        <span aria-hidden="true">&times;</span>
-                                                    </button>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
                                                     <form id="form_company_course" class="form"
@@ -1202,7 +1202,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                             </div>
                                                             <div class="col-12 col-md-4">
                                                                 <label for="status">Status</label>
-                                                                <select name="status" id="status" class="form-control">
+                                                                <select name="status" id="status" class="form-select">
                                                                     <option value="">selecione...</option>
                                                                     <option value="Cursando">Cursando</option>
                                                                     <option value="Incompleto">Incompleto</option>
@@ -1218,7 +1218,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                             id="btn_save_company_course"
                                                             onclick="save_company_course();">Salvar
                                                     </button>
-                                                    <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                         Cancelar
                                                     </button>
                                                 </div>
@@ -1227,7 +1227,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '7' ? ' active' : '' ?>" id="tab_7">
+                                <div class="tab-pane<?= $tab === '7' ? ' show active' : '' ?>" id="tab_7"
+                                     role="tabpanel" aria-labelledby="id_tab_7" tabindex="0">
                                     <div class="row justify-content-between">
                                         <div class="col-auto">
                                             <button type="button" class="btn btn-outline-primary"
@@ -1259,10 +1260,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                             <div class="modal-content">
                                                 <div class="modal-header">
                                                     <h4 class="modal-title">Adicionar plantão</h4>
-                                                    <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        <span aria-hidden="true">&times;</span>
-                                                    </button>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
                                                     <form id="form_job_exchange" class="form" action="#"
@@ -1315,7 +1314,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                                 <label for="contractor_type">Tipo de contratante
                                                                     *</label>
                                                                 <select name="contractor_type" id="contractor_type"
-                                                                        class="form-control">
+                                                                        class="form-select">
                                                                     <option value="">selecione...</option>
                                                                     <option value="1">Pessoa física</option>
                                                                     <option value="2">Pessoa jurídica</option>
@@ -1325,7 +1324,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                             <div class="col-12 col-md-2">
                                                                 <label for="job_exchange_status">Status *</label>
                                                                 <select name="status" id="job_exchange_status"
-                                                                        class="form-control">
+                                                                        class="form-select">
                                                                     <option value="1">Aberta</option>
                                                                     <option value="2">Fechada</option>
                                                                     <option value="3">Proc. seletivo</option>
@@ -1338,7 +1337,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                             <div class="col-12 col-md-2">
                                                                 <label for="job_exchange_state_id">Estado</label>
                                                                 <select name="state_id" id="job_exchange_state_id"
-                                                                        class="form-control"
+                                                                        class="form-select"
                                                                         onchange="search_job_exchange_cities();">
                                                                     <option value="">selecione...</option>
                                                                     <?php foreach ($states as $stateId => $stateCode): ?>
@@ -1350,7 +1349,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                             <div class="col-12 col-md-4">
                                                                 <label for="job_exchange_city_id">Cidade</label>
                                                                 <select name="city_id" id="job_exchange_city_id"
-                                                                        class="form-control">
+                                                                        class="form-select">
                                                                     <option value="">selecione...</option>
                                                                     <?php foreach ($cities as $cityId => $cityName): ?>
                                                                         <option value="<?= $cityId ?>"><?= $cityName ?></option>
@@ -1360,8 +1359,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                             </div>
                                                             <div class="col-12 col-md-3">
                                                                 <label for="workday">Jornada de trabalho</label>
-                                                                <select name="workday" id="workday"
-                                                                        class="form-control">
+                                                                <select name="workday" id="workday" class="form-select">
                                                                     <option value="">selecione...</option>
                                                                     <option value="1">Período integral</option>
                                                                     <option value="2">Meio período</option>
@@ -1373,7 +1371,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                             <div class="col-12 col-md-3">
                                                                 <label for="type_of_contract">Tipo de contrato</label>
                                                                 <select name="type_of_contract" id="type_of_contract"
-                                                                        class="form-control">
+                                                                        class="form-select">
                                                                     <option value="">selecione...</option>
                                                                     <option value="Autônomo">Autônomo</option>
                                                                     <option value="CLT">CLT</option>
@@ -1459,7 +1457,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                                     mínima requerida</label>
                                                                 <select name="minimum_schooling_required"
                                                                         id="minimum_schooling_required"
-                                                                        class="form-control">
+                                                                        class="form-select">
                                                                     <option value="">selecione...</option>
                                                                     <option value="0">Nenhuma</option>
                                                                     <option value="1">Ensino fundamental completo
@@ -1482,7 +1480,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                                               id="addon_salary">$</span>
                                                                     </div>
                                                                     <input type="text" name="salary"
-                                                                           class="form-control text-right money"
+                                                                           class="form-control text-end money"
                                                                            maxlength="13"
                                                                            aria-label="Pretensão salarial"
                                                                            aria-describedby="addon_salary">
@@ -1493,7 +1491,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                                 <label for="compensation_type">Tipo de
                                                                     remuneração</label>
                                                                 <select name="compensation_type" id="compensation_type"
-                                                                        class="form-control">
+                                                                        class="form-select">
                                                                     <option value="">selecione...</option>
                                                                     <option value="1">Por mês</option>
                                                                     <option value="2">Por dia</option>
@@ -1527,7 +1525,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                             onclick="save_job_exchange();">
                                                         Salvar
                                                     </button>
-                                                    <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                         Cancelar
                                                     </button>
                                                 </div>
@@ -1536,7 +1534,8 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '8' ? ' active' : '' ?>" id="tab_8">
+                                <div class="tab-pane<?= $tab === '8' ? ' show active' : '' ?>" id="tab_8"
+                                     role="tabpanel" aria-labelledby="id_tab_8" tabindex="0">
                                     <div class="row justify-content-between">
                                         <div class="col-auto">
                                             <button type="button" class="btn btn-outline-primary"
@@ -1564,7 +1563,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                             <div class="row">
                                                 <div class="col-auto">
                                                     <label for="st2">Estado</label>
-                                                    <select id="st2" class="form-control"
+                                                    <select id="st2" class="form-select"
                                                             onchange="search_cities_shifts();">
                                                         <option value=""<?= empty($_SESSION['user']['state_code']) ? ' selected' : '' ?>>
                                                             Todos
@@ -1577,7 +1576,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                                 </div>
                                                 <div class="col">
                                                     <label for="ct2">Cidade</label>
-                                                    <select id="ct2" class="form-control">
+                                                    <select id="ct2" class="form-select">
                                                         <option value=""<?= empty($_SESSION['user']['city_name']) ? ' selected' : '' ?>>
                                                             Todas
                                                         </option>
@@ -1680,7 +1679,7 @@ if (strlen($result['investment_value_company']) > 0) {
                         <tr>
                             <td class="text-center" colspan="2">
                                 <button id="welcome_role" type="button" class="btn btn-default"
-                                        data-dismiss="modal">
+                                        data-bs-dismiss="modal">
                                     Fechar
                                 </button>
                             </td>
@@ -1714,7 +1713,7 @@ if (strlen($result['investment_value_company']) > 0) {
                                     <div class="input-group-prepend">
                                         <label class="input-group-text">R$</label>
                                     </div>
-                                    <select id="average_value" class="form-control" autocomplete="off">
+                                    <select id="average_value" class="form-select" autocomplete="off">
                                         <option value="">Selecione...</option>
                                         <?php for ($i = 10; $i <= 200; $i += 5): ?>
                                             <option value="<?= $i ?>"><?= $i ?>,00</option>
@@ -1724,7 +1723,7 @@ if (strlen($result['investment_value_company']) > 0) {
                             </div>
                             <div class="col-12 col-lg-6">
                                 <label for="hours_per_month" class="form-label">Produtos vendidos por semana</label>
-                                <select id="hours_per_month" class="form-control" autocomplete="off">
+                                <select id="hours_per_month" class="form-select" autocomplete="off">
                                     <option value="">Selecione...</option>
                                     <?php for ($i = 2; $i <= 20; $i += 2): ?>
                                         <option value="<?= $i ?>"><?= $i ?></option>
@@ -1772,7 +1771,7 @@ if (strlen($result['investment_value_company']) > 0) {
                             </button>
                         </div>
                         <div class="col">
-                            <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">
+                            <button type="button" class="btn btn-sm btn-default" data-bs-dismiss="modal">
                                 Fechar
                             </button>
                             <br>

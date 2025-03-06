@@ -189,7 +189,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="news_title" class="col-sm-2 control-label text-right"><strong>News Title
+                                <label for="news_title" class="col-sm-2 control-label text-end"><strong>News Title
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" class="form-control" id="news_title" name="news_title"
@@ -197,7 +197,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="editor1" class="col-sm-2 control-label text-right"><strong>News Content
+                                <label for="editor1" class="col-sm-2 control-label text-end"><strong>News Content
                                         <span>*</span></strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" name="news_content"
@@ -205,115 +205,118 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="datepicker" class="col-sm-2 control-label text-right"><strong>News Publish
+                                <label for="datepicker" class="col-sm-2 control-label text-end"><strong>News Publish
                                         Date <span>*</span></strong></label>
                                 <div class="col-sm-2">
                                     <input type="text" class="form-control" name="news_date" id="datepicker"
                                            value="<?= $news_date ?>">(Format: dd-mm-yyyy)
                                 </div>
                             </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for="" class="col-sm-2 control-label text-right"><strong>Type Used
-                                    <span>*</span></strong></label>
-                            <div class="col-sm-2">
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="media_type" id="media_type_image"
-                                           value="Image"<?= $mediaType === 'Image' ? ' checked' : '' ?>>
-                                    <label class="form-check-label" for="media_type_image">Image</label>
+
+                            <div class="form-group row">
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Type Used
+                                        <span>*</span></strong></label>
+                                <div class="col-sm-2">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="media_type"
+                                               id="media_type_image"
+                                               value="Image"<?= $mediaType === 'Image' ? ' checked' : '' ?>>
+                                        <label class="form-check-label" for="media_type_image">Image</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="media_type"
+                                               id="media_type_video"
+                                               value="Video"<?= $mediaType === 'Video' ? ' checked' : '' ?>>
+                                        <label class="form-check-label" for="media_type_video">Video</label>
+                                    </div>
                                 </div>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="media_type" id="media_type_video"
-                                           value="Video"<?= $mediaType === 'Video' ? ' checked' : '' ?>>
-                                    <label class="form-check-label" for="media_type_video">Video</label>
+                            </div>
+                            <div class="form-group row mb-2">
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Existing Featured
+                                        Photo</strong></label>
+                                <div class="col-sm-6" style="padding-top: 6px;">
+                                    <?php if (is_file('../assets/uploads/' . $photo)): ?>
+                                        <img src="../assets/uploads/<?= $photo ?>" class="existing-photo"
+                                             style="width: 200px;" alt="">
+                                    <?php else: ?>
+                                        <img src="../assets/uploads/no-photo.jpg" style="width: 200px;" alt="">
+                                    <?php endif; ?>
+                                    <input type="hidden" name="previous_photo" value="<?= $photo ?>">
                                 </div>
                             </div>
-                        </div>
-                        <div class="form-group row mb-2">
-                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing Featured
-                                    Photo</strong></label>
-                            <div class="col-sm-6" style="padding-top: 6px;">
-                                <?php if (is_file('../assets/uploads/' . $photo)): ?>
-                                    <img src="../assets/uploads/<?= $photo ?>" class="existing-photo"
-                                         style="width: 200px;" alt="">
-                                <?php else: ?>
-                                    <img src="../assets/uploads/no-photo.jpg" style="width: 200px;" alt="">
-                                <?php endif; ?>
-                                <input type="hidden" name="previous_photo" value="<?= $photo ?>">
+                            <div class="form-group row">
+                                <div class="col offset-2">
+                                    <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                            name="form_delete_photo"<?= strlen($photo) > 0 ? '' : ' disabled' ?>>
+                                        Delete existing photo
+                                    </button>
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group row">
-                            <div class="col offset-2">
-                                <button type="submit" class="btn btn-sm btn-danger pull-left"
-                                        name="form_delete_photo"<?= strlen($photo) > 0 ? '' : ' disabled' ?>>
-                                    Delete existing photo
-                                </button>
+                            <div class="form-group row">
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Change Featured
+                                        Photo</strong></label>
+                                <div class="col-sm-6" style="padding-top: 6px;">
+                                    <input type="file" name="photo">
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for="" class="col-sm-2 control-label text-right"><strong>Change Featured
-                                    Photo</strong></label>
-                            <div class="col-sm-6" style="padding-top: 6px;">
-                                <input type="file" name="photo">
+                            <div class="form-group row">
+                                <label for="video_url" class="col-sm-2 control-label text-end"><strong>Change Video
+                                        URL (YouTube)</strong></label>
+                                <div class="col-sm-6" style="padding-top: 6px;">
+                                    <input type="text" id="video_url" name="video_url" class="form-control"
+                                           value="<?= $videoURL ?>">
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for="video_url" class="col-sm-2 control-label text-right"><strong>Change Video
-                                    URL (YouTube)</strong></label>
-                            <div class="col-sm-6" style="padding-top: 6px;">
-                                <input type="text" id="video_url" name="video_url" class="form-control"
-                                       value="<?= $videoURL ?>">
+                            <div class="form-group row">
+                                <label for="category_id" class="col-sm-2 control-label text-end"><strong>Categories
+                                        <span>*</span></strong></label>
+                                <div class="col-sm-3">
+                                    <select class="form-select select2" id="category_id" name="category_id">
+                                        <?php foreach ($result as $row): ?>
+                                            <option value="<?= $row['category_id'] ?>"<?= $row['category_id'] == $category_id ? ' selected' : '' ?>><?= $row['category_name'] ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for="category_id" class="col-sm-2 control-label text-right"><strong>Categories
-                                    <span>*</span></strong></label>
-                            <div class="col-sm-3">
-                                <select class="form-control select2" id="category_id" name="category_id">
-                                    <?php foreach ($result as $row): ?>
-                                        <option value="<?= $row['category_id'] ?>"<?= $row['category_id'] == $category_id ? ' selected' : '' ?>><?= $row['category_name'] ?></option>
-                                    <?php endforeach; ?>
-                                </select>
+                            <div class="form-group row">
+                                <label for="publisher"
+                                       class="col-sm-2 control-label text-end"><strong>Publisher</strong></label>
+                                <div class="col-sm-6">
+                                    <input type="text" class="form-control" id="publisher" name="publisher"
+                                           value="<?= $publisher ?>"> (If you keep this blank, logged user will
+                                    be treated as the publisher)
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for="publisher"
-                                   class="col-sm-2 control-label text-right"><strong>Publisher</strong></label>
-                            <div class="col-sm-6">
-                                <input type="text" class="form-control" id="publisher" name="publisher"
-                                       value="<?= $publisher ?>"> (If you keep this blank, logged user will
-                                be treated as the publisher)
+                            <h3 class="seo-info">SEO Information</h3>
+                            <div class="form-group row">
+                                <label for="meta_title" class="col-sm-2 control-label text-end"><strong>Meta
+                                        Title</strong></label>
+                                <div class="col-sm-9">
+                                    <input type="text" class="form-control" id="meta_title" name="meta_title"
+                                           value="<?= $meta_title ?>">
+                                </div>
                             </div>
-                        </div>
-                        <h3 class="seo-info">SEO Information</h3>
-                        <div class="form-group row">
-                            <label for="meta_title" class="col-sm-2 control-label text-right"><strong>Meta
-                                    Title</strong></label>
-                            <div class="col-sm-9">
-                                <input type="text" class="form-control" id="meta_title" name="meta_title"
-                                       value="<?= $meta_title ?>">
+                            <div class="form-group row">
+                                <label for="meta_keyword" class="col-sm-2 control-label text-end"><strong>Meta
+                                        Keywords</strong></label>
+                                <div class="col-sm-9">
+                                    <input type="text" class="form-control" id="meta_keyword" name="meta_keyword"
+                                           value="<?= $meta_keyword ?>">
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for="meta_keyword" class="col-sm-2 control-label text-right"><strong>Meta
-                                    Keywords</strong></label>
-                            <div class="col-sm-9">
-                                <input type="text" class="form-control" id="meta_keyword" name="meta_keyword"
-                                       value="<?= $meta_keyword ?>">
-                            </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for="meta_description" class="col-sm-2 control-label text-right"><strong>Meta
-                                    Description</strong></label>
-                            <div class="col-sm-9">
+                            <div class="form-group row">
+                                <label for="meta_description" class="col-sm-2 control-label text-end"><strong>Meta
+                                        Description</strong></label>
+                                <div class="col-sm-9">
                                 <textarea class="form-control" id="meta_description" name="meta_description"
                                           style="height: 200px;"><?= $meta_description ?></textarea>
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for="" class="col-sm-2 control-label"></label>
-                            <div class="col-sm-6">
-                                <button type="submit" class="btn btn-success pull-left" name="form1">Update</button>
+                            <div class="form-group row">
+                                <label for="" class="col-sm-2 control-label"></label>
+                                <div class="col-sm-6">
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Update</button>
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -126,20 +126,34 @@ if (isset($_POST['form3'])) {
 
                 <div class="nav-tabs-custom">
                     <ul class="nav nav-tabs">
-                        <li class="nav-item"><a class="nav-link active" href="#tab_1" data-toggle="tab">Update Email</a>
+                        <li class="nav-item">
+                            <button class="nav-link active" id="tab_1" data-bs-toggle="tab" data-bs-target="#tab_pane_1"
+                                    type="button" role="tab" aria-controls="tab_pane_1" aria-selected="true">Update
+                                Email
+                            </button>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_2" data-toggle="tab">Update Photo</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#tab_3" data-toggle="tab">Update Password</a>
+                        <li class="nav-item">
+                            <button class="nav-link" id="tab_2" data-bs-toggle="tab" data-bs-target="#tab_pane_2"
+                                    type="button" role="tab" aria-controls="tab_pane_2" aria-selected="false">Update
+                                Photo
+                            </button>
+                        <li class="nav-item">
+                            <button class="nav-link" id="tab_3" data-bs-toggle="tab" data-bs-target="#tab_pane_3"
+                                    type="button" role="tab" aria-controls="tab_pane_3" aria-selected="false">Update
+                                Password
+                            </button>
                         </li>
                     </ul>
                     <div class="tab-content">
-                        <div class="tab-pane active" id="tab_1">
+
+                        <div class="tab-pane show active" id="tab_pane_1" role="tabpanel" aria-labelledby="tab_1"
+                             tabindex="0">
 
                             <form class="form-horizontal" action="" method="post">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="email" class="col-sm-2 control-label text-right"><strong>Email
+                                            <label for="email" class="col-sm-2 control-label text-end"><strong>Email
                                                     Address <span>*</span></strong></label>
                                             <div class="col-sm-4">
                                                 <input type="email" class="form-control" id="email" name="email"
@@ -158,12 +172,13 @@ if (isset($_POST['form3'])) {
                                 </div>
                             </form>
                         </div>
-                        <div class="tab-pane" id="tab_2">
+
+                        <div class="tab-pane" id="tab_pane_2" role="tabpanel" aria-labelledby="tab_2" tabindex="0">
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Existing
                                                     Photo</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $_SESSION['user']['photo'])): ?>
@@ -176,7 +191,7 @@ if (isset($_POST['form3'])) {
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-right"><strong>New
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>New
                                                     Photo</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="photo">
@@ -194,20 +209,21 @@ if (isset($_POST['form3'])) {
                                 </div>
                             </form>
                         </div>
-                        <div class="tab-pane" id="tab_3">
+
+                        <div class="tab-pane" id="tab_pane_3" role="tabpanel" aria-labelledby="tab_3" tabindex="0">
                             <form class="form-horizontal" action="" method="post">
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="password"
-                                                   class="col-sm-2 control-label text-right"><strong>Password</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Password</strong></label>
                                             <div class="col-sm-4">
                                                 <input type="password" class="form-control" id="password"
                                                        name="password">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="re_password" class="col-sm-2 control-label text-right"><strong>Retype
+                                            <label for="re_password" class="col-sm-2 control-label text-end"><strong>Retype
                                                     Password</strong></label>
                                             <div class="col-sm-4">
                                                 <input type="password" class="form-control" id="re_password"
@@ -227,6 +243,7 @@ if (isset($_POST['form3'])) {
                             </form>
 
                         </div>
+
                     </div>
                 </div>
 

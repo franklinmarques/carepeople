@@ -198,8 +198,8 @@ foreach ($result as $row) {
                                 <a href="<?= BASE_URL ?>plan-management.php" class="btn btn-info btn-block">Solicite
                                     orçamento gratuito</a>
                             <?php else: ?>
-                                <button class="btn btn-info btn-block" data-toggle="modal"
-                                        data-target="#modal_unauthorized" data-redirect="plan-management">Solicite
+                                <button class="btn btn-info btn-block" data-bs-toggle="modal"
+                                        data-bs-target="#modal_unauthorized" data-redirect="plan-management">Solicite
                                     orçamento gratuito
                                 </button>
                             <?php endif; ?>
@@ -272,8 +272,8 @@ foreach ($result as $row) {
                                 <a href="<?= BASE_URL ?>plan-management.php" class="btn btn-info btn-block">Contratar
                                     serviço</a>
                             <?php else: ?>
-                                <button class="btn btn-info btn-block" data-toggle="modal"
-                                        data-target="#modal_unauthorized" data-redirect="plan-management">Contratar
+                                <button class="btn btn-info btn-block" data-bs-toggle="modal"
+                                        data-bs-target="#modal_unauthorized" data-redirect="plan-management">Contratar
                                     serviço
                                 </button>
                             <?php endif; ?>

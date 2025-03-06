@@ -51,8 +51,8 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                         <a href="page-edit.php?id=<?= $row['page_id'] ?>"
                                            class="btn btn-primary btn-xs">Edit</a>
                                         <a href="#" class="btn btn-danger btn-xs"
-                                           data-href="page-delete.php?id=<?= $row['page_id'] ?>" data-toggle="modal"
-                                           data-target="#confirm-delete">Delete</a>
+                                           data-href="page-delete.php?id=<?= $row['page_id'] ?>" data-bs-toggle="modal"
+                                           data-bs-target="#confirm-delete">Delete</a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -72,14 +72,14 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                     <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     Are you sure want to delete this item?
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
                     <a class="btn btn-danger btn-ok">Delete</a>
                 </div>
             </div>

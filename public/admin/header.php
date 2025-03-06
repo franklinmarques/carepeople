@@ -56,9 +56,18 @@ $cur_page = substr($_SERVER["SCRIPT_NAME"], strrpos($_SERVER["SCRIPT_NAME"], "/"
     <link rel="stylesheet" href="css/on-off-switch.css">
     <link rel="stylesheet" href="css/summernote.css">
     <link rel="stylesheet" href="css/tagsinput.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 
     <style>
+        a {
+            text-decoration: none;
+        }
+
+        .form-group {
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
         .sidebar-menu > li > a,
         .sidebar-menu .treeview-menu > li > a {
             padding: 4px 5px 4px 15px;
@@ -118,7 +127,7 @@ $cur_page = substr($_SERVER["SCRIPT_NAME"], strrpos($_SERVER["SCRIPT_NAME"], "/"
 
         <nav class="navbar navbar-static-top">
             <div class="justify-content-start">
-                <a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button">
+                <a href="#" class="sidebar-toggle" data-bs-toggle="offcanvas" role="button">
                     <span class="sr-only">Toggle navigation</span>
                 </a>
                 <span style="float: left; line-height: 45px; color: #fff; padding-left: 15px; font-size: 18px;">Admin Panel</span>
@@ -130,20 +139,16 @@ $cur_page = substr($_SERVER["SCRIPT_NAME"], strrpos($_SERVER["SCRIPT_NAME"], "/"
                         <a class="nav-link" href="<?= BASE_URL ?>" target="_blank">Visit Website</a>
                     </li>
                     <li class="nav-item dropdown user user-menu">
-                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
+                        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                           aria-expanded="false">
                             <img src="../assets/uploads/<?= $_SESSION['user']['photo'] ?>"
                                  class="user-image rounded-circle rounded-sm" alt="User Image">
                             <span class="hidden-xs">Admin</span>
                         </a>
-                        <div class="dropdown-menu" style="padding: 10px;">
-                            <!-- <div class="dropdown-item"> -->
-                            <a class="dropdown-item btn btn-default btn-sm btn-block" href="profile-edit.php">Edit
-                                Profile</a>
-                            <!-- </div> -->
-                            <!-- <div class="dropdown-item"> -->
-                            <a class="dropdown-item btn btn-default btn-sm btn-block" href="logout.php">Log out</a>
-                            <!-- </div> -->
-                        </div>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="profile-edit.php">Edit Profile</a></li>
+                            <li><a class="dropdown-item" href="logout.php">Log out</a></li>
+                        </ul>
                     </li>
                 </ul>
             </div>

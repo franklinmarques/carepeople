@@ -75,7 +75,8 @@ function saveOccurrence($pdo): false|string
 {
     $id = $_POST['id'] ?? '';
     if (empty($_POST['has_occurrence'])) {
-        $occurrence = $occurrenceDetails = '';
+        $occurrence = 'Nenhuma';
+        $occurrenceDetails = '';
     } else {
         $occurrence = $_POST['occurrence'] ?? '';
         $occurrenceDetails = $_POST['occurrence_details'] ?? '';

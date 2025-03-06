@@ -3,6 +3,7 @@
 Import CSS and Google Fonts
 ================================
 */
+
 @import url(../css/custom.css);
 @import url(../css/font-awesome.min.css);
 @import url('https://fonts.googleapis.com/css?family=Lato:400,700|Roboto+Condensed:400,700|Roboto:300,400,500,700|Quicksand:300,400,500,700');
@@ -155,7 +156,7 @@ a {
 }
 
 .headline {
-    margin-bottom: 0; /*20px;*/
+    margin-bottom: 0;
     position: relative;
 }
 
@@ -174,19 +175,8 @@ a {
     font-weight: 700;
     text-transform: capitalize;
     margin: 0;
-    padding-bottom: 0; /*25px;*/
+    padding-bottom: 0;
 }
-
-/*.headline h2:after {
-    position: absolute;
-    content: '';
-    bottom: 0;
-    right: 48%;
-    margin-right: 0px;
-    width: 50px;
-    height: 3px;
-    background: #358fdc;
-}*/
 
 .headline-icon {
     position: absolute;
@@ -226,6 +216,10 @@ a {
     background-repeat: no-repeat;
     background-position: center;
     margin: -100px 0 0 -100px;
+}
+
+.input-group-text {
+    border-radius: 0;
 }
 
 /*.form-control,
@@ -270,13 +264,10 @@ a {
 .top-header-left p,
 .top-header-right,
 .top-header-right a {
-    /*font-family: 'Quicksand', sans-serif;*/
     display: inline-block;
     font-size: 14px;
-    /*font-weight: 700;*/
     color: #fff;
-    margin: 0;
-    margin-right: 15px;
+    margin: 0 15px 0 0;
 }
 
 .top-header-left {
@@ -298,7 +289,6 @@ a {
 
 .top-header-right a {
     margin: 0 6px 0 2px;
-    /*margin-right: 20px;*/
 }
 
 /*Menu*/
@@ -326,7 +316,7 @@ ul.main-menu {
 ul.main-menu li {
     position: relative;
     display: inline-block;
-    padding: 10px 0; /* 20px 0;*/
+    padding: 10px 0;
 }
 
 ul.main-menu li:last-child {
@@ -340,7 +330,7 @@ ul.main-menu li a {
     font-weight: 500;
     text-transform: capitalize;
     color: #358fdc;
-    padding: 10px; /* 23px 20px;*/
+    padding: 10px;
 }
 
 ul.main-menu li:hover a {
@@ -373,7 +363,6 @@ ul.main-menu li ul li:hover a {
 ul.main-menu li ul li a {
     display: block;
     text-transform: none;
-    /*padding: 10px 22px;*/
     font-size: 14px;
 }
 
@@ -382,8 +371,8 @@ ul.main-menu li:hover ul li {
     visibility: visible;
 }
 
-
 /*Slider-Area*/
+
 .slider-area {
     position: relative;
 }
@@ -405,8 +394,7 @@ ul.main-menu li:hover ul li {
     font-size: 56px;
     font-weight: 500;
     color: #fff;
-    margin: 0;
-    margin-bottom: 5px;
+    margin: 0 0 5px;
 }
 
 .slider-text p {
@@ -488,9 +476,8 @@ ul.main-menu li:hover ul li {
 .slider-area .nav-tabs > li > a {
     background-color: transparent;
     color: #fff;
-    border: 0;
+    border: 0 solid transparent;
     border-bottom: 5px solid #358fdc;
-    border-color: transparent;
     padding-left: 0;
     padding-right: 0;
     margin-right: 20px;
@@ -503,8 +490,8 @@ ul.main-menu li:hover ul li {
     border-bottom: 5px solid #358fdc;
 }
 
-
 /*Featured Area*/
+
 .featured-area {
     padding: 60px 0;
 }
@@ -593,7 +580,9 @@ ul.main-menu li:hover ul li {
 /*Featured-Owl*/
 
 .featured-gallery .owl-nav .owl-prev,
-.featured-gallery .owl-nav .owl-next {
+.featured-gallery .owl-nav .owl-next,
+.latest-gallery .owl-nav .owl-prev,
+.latest-gallery .owl-nav .owl-next {
     position: absolute;
     top: -70px;
     right: 0;
@@ -663,8 +652,7 @@ ul.main-menu li:hover ul li {
     font-size: 18px;
     font-weight: 600;
     text-transform: capitalize;
-    margin: 0;
-    margin-bottom: 40px;
+    margin: 0 0 40px;
 }
 
 .testimonial-pra {
@@ -678,8 +666,8 @@ ul.main-menu li:hover ul li {
     font-size: 16px;
 }
 
-
 /*Testimonial-owl*/
+
 .testimonial-gallery .owl-dots {
     text-align: center;
     margin-top: 35px;
@@ -711,7 +699,6 @@ ul.main-menu li:hover ul li {
 .testimonial-page .testimonial-gallery .owl-dots .owl-dot.active {
     background: #358fdc;
 }
-
 
 .latest-news {
     padding: 6px 0;
@@ -788,20 +775,6 @@ ul.main-menu li:hover ul li {
 
 /*Latest-Owl*/
 
-.latest-gallery .owl-nav .owl-prev,
-.latest-gallery .owl-nav .owl-next {
-    position: absolute;
-    top: -70px;
-    right: 0;
-    font-size: 20px;
-    background: #358fdc;
-    color: #fff;
-    padding: 5px 18px;
-    border-radius: 3px;
-    -webkit-transition: all 0.4s;
-    transition: all 0.4s;
-}
-
 .latest-gallery .owl-nav .owl-prev {
     margin-right: 60px;
 }
@@ -836,14 +809,11 @@ ul.main-menu li:hover ul li {
     width: 100%;
     height: auto;
     text-align: center;
-    background: #358fdc;
     color: #fff;
     padding: 60px 0;
-    background-repeat: no-repeat;
+    background: #358fdc no-repeat fixed center center;
     -webkit-background-size: cover;
     background-size: cover;
-    background-position: center center;
-    background-attachment: fixed;
     position: relative;
 }
 
@@ -855,6 +825,10 @@ ul.main-menu li:hover ul li {
     height: 100%;
     background: #358fdc;
     opacity: 0.8;
+}
+
+.newsletter-area .container {
+    position: relative;
 }
 
 .newsletter-headline {
@@ -920,8 +894,7 @@ ul.main-menu li:hover ul li {
     font-size: 26px;
     font-weight: 500;
     text-transform: capitalize;
-    margin: 0;
-    margin-bottom: 30px;
+    margin: 0 0 30px;
     color: #fff;
 }
 
@@ -943,7 +916,7 @@ ul.main-menu li:hover ul li {
 }
 
 .footer-item ul.fmain li:before {
-    font-family: 'Fontawesome';
+    font-family: 'Fontawesome', sans-serif;
     content: '\f0a9';
     color: #c7c7c7;
 }
@@ -960,8 +933,7 @@ ul.main-menu li:hover ul li {
     font-size: 26px;
     font-weight: 600;
     text-transform: capitalize;
-    margin: 0;
-    margin-bottom: 20px;
+    margin: 0 0 20px;
 }
 
 .footer-social-link ul li {
@@ -995,10 +967,6 @@ ul.main-menu li:hover ul li {
     padding-top: 15px;
 }
 
-.copyright .left {
-
-}
-
 .copyright .right {
     float: right;
 }
@@ -1024,7 +992,6 @@ ul.main-menu li:hover ul li {
     color: #358fdc;
 }
 
-
 .scroll {
     position: relative;
     z-index: 9999;
@@ -1033,7 +1000,7 @@ ul.main-menu li:hover ul li {
 .scroll:before {
     position: fixed;
     content: "\f106";
-    font-family: Fontawesome;
+    font-family: Fontawesome, sans-serif;
     cursor: pointer;
     font-size: 28px;
     bottom: 15px;
@@ -1062,7 +1029,7 @@ ul.main-menu li:hover ul li {
     position: relative;
 }
 
-.bannder-table {
+.banner-table {
     display: table;
     width: 100%;
     height: 100%;
@@ -1097,14 +1064,12 @@ ul.main-menu li:hover ul li {
     font-size: 22px;
     font-weight: 600;
     text-transform: uppercase;
-    margin: 0;
-    margin-bottom: 30px;
+    margin: 0 0 30px;
 }
 
 .about-text p {
     line-height: 1.5;
-    margin: 0;
-    margin-bottom: 15px;
+    margin: 0 0 15px;
 }
 
 .about-photo {
@@ -1146,15 +1111,10 @@ ul.main-menu li:hover ul li {
     overflow: hidden;
 }
 
-.listing-text {
-
-}
-
 .listing-text h2 {
     font-size: 22px;
     font-weight: 600;
-    margin: 0;
-    margin-bottom: 15px;
+    margin: 0 0 15px;
 }
 
 .listing-text ul li {
@@ -1177,8 +1137,7 @@ ul.main-menu li:hover ul li {
 .listing-price h2 {
     font-size: 22px;
     font-weight: 600;
-    margin: 0;
-    margin-bottom: 15px;
+    margin: 0 0 15px;
     text-align: right;
 }
 
@@ -1226,8 +1185,7 @@ ul.main-menu li:hover ul li {
 .widget-item h3 {
     font-size: 16px;
     font-weight: 600;
-    margin: 0;
-    margin-bottom: 12px;
+    margin: 0 0 12px;
 }
 
 .widget-item input[type='text'] {
@@ -1424,7 +1382,7 @@ ul.main-menu li:hover ul li {
     padding: 10px;
     background: #fff;
     border: 1px solid #ddd;
-    border-bottom: 0px;
+    border-bottom: 0;
 }
 
 .car-main-tab li:before {
@@ -1432,7 +1390,7 @@ ul.main-menu li:hover ul li {
     content: '';
     bottom: 0;
     left: 0;
-    width: 0%;
+    width: 0;
     height: 2px;
     background: #358fdc;
     transition: all 0.3s;
@@ -1521,8 +1479,7 @@ ul.main-menu li:hover ul li {
 .detail-item h3 {
     font-size: 22px;
     font-weight: 600;
-    margin: 0;
-    margin-bottom: 15px;
+    margin: 0 0 15px;
 }
 
 .car-detail-list table {
@@ -1640,8 +1597,7 @@ ul.main-menu li:hover ul li {
 .single-widget h3 {
     font-size: 20px;
     font-weight: 600;
-    margin: 0;
-    margin-bottom: 15px;
+    margin: 0 0 15px;
 }
 
 .single-widget input[type='text'] {
@@ -1675,7 +1631,7 @@ ul.main-menu li:hover ul li {
 .categories ul li:before {
     position: absolute;
     content: '\f054';
-    font-family: Fontawesome;
+    font-family: Fontawesome, sans-serif;
     top: 3px;
     left: 0;
     font-size: 12px;
@@ -1740,7 +1696,7 @@ ul.main-menu li:hover ul li {
 }
 
 .option-board ul li:last-child {
-    border-bottom: 0px;
+    border-bottom: 0;
 }
 
 .option-board ul li.active {
@@ -1925,8 +1881,7 @@ ul.main-menu li:hover ul li {
 .accordion-item h3 {
     font-size: 22px;
     font-weight: 600;
-    margin: 0;
-    margin-bottom: 15px;
+    margin: 0 0 15px;
 }
 
 .faq-accordion {
@@ -2008,8 +1963,7 @@ ul.main-menu li:hover ul li {
     color: #358fdc;
     font-weight: 600;
     text-transform: uppercase;
-    margin: 0;
-    margin-bottom: 15px;
+    margin: 0 0 15px;
     padding: 10px 0;
     border-top: 2px dashed #9e9e9e;
     border-bottom: 2px dashed #9e9e9e;
@@ -2018,8 +1972,7 @@ ul.main-menu li:hover ul li {
 .pack-head h2 {
     font-size: 36px;
     font-weight: 600;
-    margin: 0;
-    margin-bottom: 5px;
+    margin: 0 0 5px;
 }
 
 .pack-head h4 {
@@ -2222,13 +2175,10 @@ table.dataTable thead {
 
 div.pagination {
     padding: 3px;
-    margin: 3px;
     z-index: 1000;
     font-size: 16px;
-    margin-bottom: 20px;
-    margin-top: 30px;
     display: block;
-    margin-top: 40px;
+    margin: 40px 3px 20px;
     clear: both;
 }
 
@@ -2258,7 +2208,6 @@ div.pagination span.current {
     font-weight: bold;
     background-color: #a0a0a0;
     color: #FFF;
-    font-weight: bold;
     font-size: 16px;
 }
 
@@ -2278,7 +2227,6 @@ div.pagination span.disabled {
     background-color: #fff !important;
 }
 
-
 .child {
     display: none;
 }
@@ -2297,7 +2245,6 @@ div.pagination span.disabled {
     font-size: 18px;
     text-transform: uppercase;
 }
-
 
 .donner-list-area {
     padding-top: 50px;
@@ -2321,7 +2268,7 @@ div.pagination span.disabled {
     background: #358fdc;
     color: #fff;
     padding: 13px;
-    box-shadow: 3px -3px 0px 0px #ab142a;
+    box-shadow: 3px -3px 0 0 #ab142a;
 }
 
 .donner-photo {
@@ -2440,7 +2387,6 @@ div.pagination span.disabled {
     color: #fff;
 }
 
-
 .donner-profile {
     padding-top: 20px;
     padding-bottom: 50px;
@@ -2522,8 +2468,7 @@ div.pagination span.disabled {
     font-size: 20px;
     border-bottom: 1px solid #ddd;
     padding-bottom: 10px;
-    margin: 0;
-    margin-bottom: 15px;
+    margin: 0 0 15px;
 }
 
 .donner-contact-form .form-group input {
@@ -2559,8 +2504,7 @@ div.pagination span.disabled {
     font-size: 20px;
     border-bottom: 1px solid #ddd;
     padding-bottom: 15px;
-    margin: 0;
-    margin-bottom: 15px;
+    margin: 0 0 15px;
 }
 
 .donner-description p.description {
@@ -2578,7 +2522,7 @@ div.pagination span.disabled {
 }
 
 .donner-description-list ul li:last-child {
-    border-bottom: 0px;
+    border-bottom: 0;
     padding-bottom: 0;
 }
 
@@ -2604,7 +2548,6 @@ div.pagination span.disabled {
     color: #358fdc !important;
     font-weight: bold;
 }
-
 
 .agent-profile {
     padding-top: 20px;
@@ -2684,8 +2627,7 @@ div.pagination span.disabled {
     font-size: 20px;
     border-bottom: 1px solid #ddd;
     padding-bottom: 15px;
-    margin: 0;
-    margin-bottom: 15px;
+    margin: 0 0 15px;
 }
 
 .agent-description-list {
@@ -2699,7 +2641,7 @@ div.pagination span.disabled {
 }
 
 .agent-description-list ul li:last-child {
-    border-bottom: 0px;
+    border-bottom: 0;
     padding-bottom: 0;
 }
 
@@ -2774,7 +2716,6 @@ div.pagination span.disabled {
     height: 350px;
 }
 
-
 .job-company {
     padding-top: 20px;
     padding-bottom: 50px;
@@ -2799,10 +2740,6 @@ div.pagination span.disabled {
     left: 0;
     width: 100%;
     height: 100%;
-}
-
-.job-company-item .photo {
-    /*border: 1px solid #358fdc;*/
 }
 
 .job-company-item .photo img {
@@ -2838,8 +2775,8 @@ div.pagination span.disabled {
 
 .service-item {
     margin: 0;
-    border: 0; /* 1px solid #ddd;*/
-    background: transparent; /* #fff;*/
+    border: 0;
+    background: transparent;
 }
 
 .service-item .title h2 {
@@ -2889,7 +2826,6 @@ div.pagination span.disabled {
     background: #333;
 }
 
-
 .job-list {
     width: 100%;
     height: auto;
@@ -2914,7 +2850,6 @@ div.pagination span.disabled {
     color: #358fdc;
 }
 
-
 .job1 {
     width: 100%;
     height: auto;
@@ -2926,7 +2861,7 @@ div.pagination span.disabled {
     background: #fff;
     border: 1px solid #ddd;
     margin-bottom: 25px;
-    padding: 5px; /*15px;*/
+    padding: 5px;
     -webkit-transition: all 0.4s ease;
     transition: all 0.4s ease;
     position: relative;
@@ -2957,7 +2892,6 @@ div.pagination span.disabled {
     font-family: 'Roboto', sans-serif !important;
     font-weight: 600;
 }
-
 
 .job1 .item:hover {
     background: #358fdc;
@@ -2991,12 +2925,10 @@ div.pagination span.disabled {
     width: 100%;
     height: auto;
     overflow: hidden;
-    background-repeat: no-repeat;
-    background-position: top center;
     -webkit-background-size: cover;
     background-size: cover;
     position: relative;
-    background: transparent;
+    background: transparent no-repeat top center;
 }
 
 .partner-carousel .photo {
@@ -3032,12 +2964,10 @@ div.pagination span.disabled {
     width: 100%;
     height: auto;
     overflow: hidden;
-    background-repeat: no-repeat;
-    background-position: top center;
     -webkit-background-size: cover;
     background-size: cover;
     position: relative;
-    background: transparent;
+    background: transparent no-repeat top center;
 }
 
 .advertiser-carousel .photo {
@@ -3104,7 +3034,6 @@ div.pagination span.disabled {
     padding-right: 15px;
     padding-bottom: 15px;
     border-right: 1px solid #ddd;
-
 }
 
 .search-result .item .left p {

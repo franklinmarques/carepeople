@@ -437,7 +437,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                             </div>
                                         </li>
                                     </ul>
-                                    <div class="row form-group text-right">
+                                    <div class="row form-group text-end">
                                         <label for="plan_email" class="col col-form-label">Total mensal
                                             (R$)</label>
                                         <div class="col-4">

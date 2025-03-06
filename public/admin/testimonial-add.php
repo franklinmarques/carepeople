@@ -104,14 +104,14 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-2 control-label text-right"><strong>Name <span>*</span></strong></label>
+                                <label for="name" class="col-sm-2 control-label text-end"><strong>Name <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="name" name="name"
                                            value="<?= $name ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="designation" class="col-sm-2 control-label text-right"><strong>Designation
+                                <label for="designation" class="col-sm-2 control-label text-end"><strong>Designation
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="designation"
@@ -119,7 +119,7 @@ if (isset($_POST['form1'])) {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="company" class="col-sm-2 control-label text-right"><strong>Company
+                                <label for="company" class="col-sm-2 control-label text-end"><strong>Company
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="company"
@@ -127,14 +127,14 @@ if (isset($_POST['form1'])) {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Photo
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Photo
                                         <span>*</span></strong></label>
                                 <div class="col-sm-9" style="padding-top: 5px">
                                     <input type="file" name="photo">(Only jpg, jpeg, gif and png are allowed)
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="comment" class="col-sm-2 control-label text-right"><strong>Comment
+                                <label for="comment" class="col-sm-2 control-label text-end"><strong>Comment
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <textarea class="form-control" id="comment" name="comment"

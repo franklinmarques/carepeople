@@ -133,7 +133,7 @@ $comment = $row['comment'] ?? '';
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-2 control-label text-right"><strong>Name
+                                <label for="name" class="col-sm-2 control-label text-end"><strong>Name
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="name" name="name"
@@ -141,7 +141,7 @@ $comment = $row['comment'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="designation" class="col-sm-2 control-label text-right"><strong>Designation
+                                <label for="designation" class="col-sm-2 control-label text-end"><strong>Designation
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="designation"
@@ -149,7 +149,7 @@ $comment = $row['comment'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="company" class="col-sm-2 control-label text-right"><strong>Company
+                                <label for="company" class="col-sm-2 control-label text-end"><strong>Company
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="company"
@@ -157,7 +157,7 @@ $comment = $row['comment'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row mb-2">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Existing Photo</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Existing Photo</strong></label>
                                 <div class="col-sm-9" style="padding-top: 5px">
                                     <?php if (is_file('../assets/uploads/' . $photo)) : ?>
                                         <img src="<?= BASE_URL . 'assets/uploads/' . $photo ?>" alt="Slider Photo"
@@ -177,13 +177,13 @@ $comment = $row['comment'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Photo</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Photo</strong></label>
                                 <div class="col-sm-6" style="padding-top: 5px">
                                     <input type="file" name="photo">(Only jpg, jpeg, gif and png are allowed)
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="comment" class="col-sm-2 control-label text-right"><strong>Comment
+                                <label for="comment" class="col-sm-2 control-label text-end"><strong>Comment
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <textarea class="form-control" id="comment" name="comment"

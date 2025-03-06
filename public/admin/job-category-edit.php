@@ -82,7 +82,7 @@ $category_icon = $row['category_icon'] ?? '';
 
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="category_name" class="col-sm-2 control-label text-right"><strong>Category
+                                <label for="category_name" class="col-sm-2 control-label text-end"><strong>Category
                                         Name
                                         <span>*</span></strong></label>
                                 <div class="col-sm-4">
@@ -91,14 +91,14 @@ $category_icon = $row['category_icon'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Preview
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Preview
                                         Icon</strong></label>
                                 <div class="col-sm-4">
                                     <i class="<?= $category_icon ?>" style="font-size: 30px;"></i>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="category_icon" class="col-sm-2 control-label text-right"><strong>Category
+                                <label for="category_icon" class="col-sm-2 control-label text-end"><strong>Category
                                         Icon
                                         <span>*</span></strong></label>
                                 <div class="col-sm-4">
@@ -129,14 +129,14 @@ $category_icon = $row['category_icon'] ?? '';
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                     <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     Are you sure want to delete this item?
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
                     <a class="btn btn-danger btn-ok">Delete</a>
                 </div>
             </div>

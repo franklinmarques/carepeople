@@ -240,7 +240,7 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
                                 </button>
                             <?php else: ?>
                                 <button type="button" class="btn btn-primary btn-block font-weight-bold"
-                                        data-dismiss="modal" data-toggle="modal" data-target="#modal_register">Crie uma
+                                        data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#modal_register">Crie uma
                                     conta gratuita
                                 </button>
                             <?php endif; ?>
@@ -254,7 +254,7 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
                                 </button>
                             <?php else: ?>
                                 <button type="button" class="btn btn-primary btn-block font-weight-bold"
-                                        data-dismiss="modal" data-toggle="modal" data-target="#modal_login">Faça login
+                                        data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#modal_login">Faça login
                                 </button>
                             <?php endif; ?>
                         </div>
@@ -267,7 +267,7 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
                                 </button>
                             <?php else: ?>
                                 <button type="button" class="btn btn-primary btn-block font-weight-bold"
-                                        data-dismiss="modal" data-toggle="modal" data-target="#modal_login">Selecione o
+                                        data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#modal_login">Selecione o
                                     que deseja (contratar, comprar, divulgar)
                                 </button>
                             <?php endif; ?>

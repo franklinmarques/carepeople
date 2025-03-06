@@ -166,9 +166,9 @@ $companies = $statement->fetchAll();
                         <div class="box-body">
                             <div class="form-group row">
                                 <label for="adv_location"
-                                       class="col-sm-3 control-label text-right"><strong>Location</strong></label>
+                                       class="col-sm-3 control-label text-end"><strong>Location</strong></label>
                                 <div class="col-sm-6" style="width: auto;">
-                                    <select id="adv_location" name="adv_location" class="form-control">
+                                    <select id="adv_location" name="adv_location" class="form-select">
                                         <?php foreach ($locations as $location => $locationName): ?>
                                             <option value="<?= $location ?>"<?= $location === $adv_location ? ' selected' : '' ?>><?= $locationName ?></option>
                                         <?php endforeach; ?>
@@ -177,9 +177,9 @@ $companies = $statement->fetchAll();
                             </div>
                             <div class="form-group row">
                                 <label for="adv_type"
-                                       class="col-sm-3 control-label text-right"><strong>Type</strong></label>
+                                       class="col-sm-3 control-label text-end"><strong>Type</strong></label>
                                 <div class="col-sm-6" style="width: auto;">
-                                    <select id="adv_type" name="adv_type" class="form-control"
+                                    <select id="adv_type" name="adv_type" class="form-select"
                                             onchange="funcTab4(this)">
                                         <?php if ($adv_type == 'Image Advertisement'): ?>
                                             <option value="Image Advertisement" selected>Image Advertisement</option>
@@ -193,9 +193,9 @@ $companies = $statement->fetchAll();
                             </div>
                             <div class="form-group row">
                                 <label for="state_id"
-                                       class="col-sm-3 control-label text-right"><strong>State</strong></label>
+                                       class="col-sm-3 control-label text-end"><strong>State</strong></label>
                                 <div class="col-sm-2">
-                                    <select id="state_id" name="state_id" class="form-control"
+                                    <select id="state_id" name="state_id" class="form-select"
                                             onchange="change_adv_companies()">
                                         <option value=""<?= strlen($state_id) == 0 ? ' selected' : '' ?>>None
                                         </option>
@@ -205,9 +205,9 @@ $companies = $statement->fetchAll();
                                     </select>
                                 </div>
                                 <label for="city_id"
-                                       class="col-sm-1 control-label text-right"><strong>City</strong></label>
+                                       class="col-sm-1 control-label text-end"><strong>City</strong></label>
                                 <div class="col-sm-5">
-                                    <select id="city_id" name="city_id" class="form-control"
+                                    <select id="city_id" name="city_id" class="form-select"
                                             onchange="change_adv_companies()">
                                         <option value=""<?= strlen($city_id) == 0 ? ' selected' : '' ?>>None
                                         </option>
@@ -218,10 +218,10 @@ $companies = $statement->fetchAll();
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="company_id" class="col-sm-3 control-label text-right"><strong>Advertiser
+                                <label for="company_id" class="col-sm-3 control-label text-end"><strong>Advertiser
                                         Company</strong></label>
                                 <div class="col-sm-6">
-                                    <select id="company_id" name="company_id" class="form-control">
+                                    <select id="company_id" name="company_id" class="form-select">
                                         <option value=""<?= strlen($company_id) == 0 ? ' selected' : '' ?>>None
                                         </option>
                                         <?php foreach ($companies as $company): ?>
@@ -232,7 +232,7 @@ $companies = $statement->fetchAll();
                             </div>
                             <?php if ($adv_type == 'Image Advertisement'): ?>
                                 <div class="form-group row mb-2">
-                                    <label class="col-sm-3 control-label text-right"><strong>Existing
+                                    <label class="col-sm-3 control-label text-end"><strong>Existing
                                             Photo</strong></label>
                                     <div class="col-sm-5" style="padding-top: 5px;">
                                         <?php if ($adv_photo): ?>
@@ -253,7 +253,7 @@ $companies = $statement->fetchAll();
                                 </div>
                             <?php endif; ?>
                             <div class="form-group row">
-                                <label class="col-sm-3 control-label text-right"><strong>New Photo<br><span
+                                <label class="col-sm-3 control-label text-end"><strong>New Photo<br><span
                                                 style="font-size: 12px; font-weight: normal;">(Recommended Width: 1170 pixels and Height: any size)</span></strong></label>
                                 <div class="col-sm-5" style="padding-top: 5px;">
                                     <input type="file" name="photo">
@@ -261,14 +261,14 @@ $companies = $statement->fetchAll();
                             </div>
                             <div class="form-group row">
                                 <label for="adv_url"
-                                       class="col-sm-3 control-label text-right"><strong>URL</strong></label>
+                                       class="col-sm-3 control-label text-end"><strong>URL</strong></label>
                                 <div class="col-sm-5">
                                     <input type="text" id="adv_url" name="adv_url" class="form-control"
                                            value="<?= $adv_url ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="adv_adsense_code" class="col-sm-3 control-label text-right"><strong>Adsense
+                                <label for="adv_adsense_code" class="col-sm-3 control-label text-end"><strong>Adsense
                                         Code</strong></label>
                                 <div class="col-sm-8">
                                         <textarea id="adv_adsense_code" name="adv_adsense_code" class="form-control"
@@ -278,9 +278,9 @@ $companies = $statement->fetchAll();
                             </div>
                             <div class="form-group row">
                                 <label for="adv_status"
-                                       class="col-sm-3 control-label text-right"><strong>Status</strong></label>
+                                       class="col-sm-3 control-label text-end"><strong>Status</strong></label>
                                 <div class="col-sm-2">
-                                    <select id="adv_status" name="adv_status" class="form-control">
+                                    <select id="adv_status" name="adv_status" class="form-select">
                                         <?php if ($adv_status == 'Inactive'): ?>
                                             <option value="Active">Active</option>
                                             <option value="Inactive" selected>Inactive</option>

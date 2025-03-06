@@ -2,6 +2,12 @@
 
 require_once('header.php');
 
+/**
+ * @var PDO $pdo
+ * @var CSRF_Protect $csrf
+ * @var string $color_front_end
+ */
+
 $tab = $_GET['tab'] ?? '1';
 
 $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
@@ -90,13 +96,6 @@ foreach ($result as $row) {
          <button class="btn btn-danger btn-sm excluir" onclick="delete_job_exchange(' . $row['exchange_id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>'
     ];
 }
-//
-//$statement = $pdo->prepare('SELECT state_id, state_code FROM tbl_states ORDER BY state_code ASC');
-//$statement->execute([$_SESSION['user']['id'] ?? null]);
-//$states = $statement->fetchAll(PDO::FETCH_ASSOC);
-
-
-//var_dump()
 
 $statement = $pdo->prepare("SELECT * FROM tbl_curriculum_vitae WHERE user_id=?");
 $statement->execute([$_SESSION['user']['id'] ?? null]);
@@ -108,8 +107,8 @@ $levelAcademicTraining = [
     '1' => 'Médio',
     '2' => 'Superior',
     '3' => 'Pós-Graduação',
-    '3' => 'Mestrado',
-    '3' => 'Doutorado'
+    '4' => 'Mestrado',
+    '5' => 'Doutorado'
 ];
 
 $statusAcademicTraining = [
@@ -249,9 +248,6 @@ foreach ($result as $row) {
         $row['request_date'],
         $surveyStatus[$row['survey_status']] ?? null,
         '<button class="btn btn-secondary btn-sm" onclick="view_budget_request(' . $row['id'] . ')">Ver solicitação</button>'
-//        '<button class="btn btn-info btn-sm" onclick="edit_budgeting(' . $row['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
-//         <button class="btn btn-danger btn-sm" onclick="delete_budgeting(' . $row['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>
-//         <button class="btn btn-secondary btn-sm">Orçamento</button>'
     ];
 }
 
@@ -406,2498 +402,2350 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
 ?>
 
-    <link rel="stylesheet" href="<?= BASE_URL ?>css/rowReorder.dataTables.min.css">
-    <link rel="stylesheet" href="<?= BASE_URL ?>css/typeaheadjs.css">
-    <link rel="stylesheet" href="<?= BASE_URL ?>css/tagsinput.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>css/rowReorder.dataTables.min.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>css/typeaheadjs.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>css/tagsinput.css">
 
-    <style>
-        .single-blog {
-            padding-top: 0 !important;
-            padding-bottom: 60px;
+<style>
+    .single-blog {
+        padding-top: 0 !important;
+        padding-bottom: 60px;
+    }
+
+    .form-control,
+    .bootstrap-tagsinput {
+        border: 1px solid<?= '#' . $color_front_end ?>;
+        border-radius: .25rem !important;
+    }
+
+    .btn.btn-primary {
+        border-radius: .25rem !important;
+    }
+
+    #search_service img {
+        max-width: 60% !important;
+    }
+
+    .bg-area {
+        background-image: url('<?= BASE_URL . 'assets/uploads/empresa2.jpg' ?>');
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    .headline h4 {
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-weight: 600;
+        border-bottom: 1px solid<?= '#' . $color_front_end ?>;
+    }
+
+    .single-cv {
+        border: 1px solid #ddd;
+        background: #fff;
+        padding: 5px;
+    }
+
+    table.dataTable thead {
+        background: <?= '#' . $color_front_end ?>;
+        color: #fff;
+    }
+
+    .table tbody i.fa {
+        font-size: 15px;
+    }
+
+    .list-group-item {
+        padding: .4rem 1.5rem;
+        border: 0;
+    }
+
+    .list-group-item.active {
+        background-color: <?= '#' . $color_front_end ?>;
+        border-color: <?= '#' . $color_front_end ?>;
+    }
+
+    div.list-group a.free.active::before {
+        position: absolute;
+        content: '\47';
+        font-family: Fontawesome, sans-serif;
+        top: 12px;
+        left: 0;
+        font-size: 12px;
+        color: #fff;
+        padding: 0 8px;
+    }
+
+    div.list-group a.free::before {
+        position: absolute;
+        content: '\47';
+        font-family: Fontawesome, sans-serif;
+        top: 12px;
+        left: 0;
+        font-size: 12px;
+        color: <?= '#' . $color_front_end ?>;
+        padding: 0 8px;
+    }
+
+    div.list-group a.active::before {
+        position: absolute;
+        content: '\f155';
+        font-family: Fontawesome, sans-serif;
+        top: 12px;
+        left: 0;
+        font-size: 12px;
+        color: #fff;
+        padding: 0 8px;
+    }
+
+    div.list-group a::before {
+        position: absolute;
+        content: '\f155';
+        font-family: Fontawesome, sans-serif;
+        top: 12px;
+        left: 0;
+        font-size: 12px;
+        color: <?= '#' . $color_front_end ?>;
+        padding: 0 8px;
+    }
+
+    div.single-cv small {
+        font-size: 12px;
+        font-weight: bold;
+        color: <?= '#' . $color_front_end ?>;
+    }
+
+    .tab-pane h2 {
+        margin-top: 10px;
+        margin-bottom: 30px;
+    }
+
+    .btn-primary,
+    .btn-primary:hover {
+        color: #fff;
+        background-color: <?= '#' . $color_front_end ?>;
+        border-color: <?= '#' . $color_front_end ?>;
+        border-radius: 0;
+    }
+
+    .checkbox-inline input[type="checkbox"], .radio-inline input[type="radio"] {
+        margin: -10px 0 0 -20px;
+    }
+
+    .form-group textarea {
+        height: auto;
+    }
+
+    .input-group-addon:first-child {
+        border-radius: 0;
+    }
+
+    .table-responsive {
+        margin-top: 15px;
+        padding: 5px 0 15px;
+    }
+
+    #letter_offer label.btn {
+        margin-bottom: 4px;
+        padding: 0.25rem 0.5rem;
+    }
+
+    @media only screen and (max-width: 767px) {
+        body {
+            font-size: .8rem;
         }
 
-        .form-control,
-        .bootstrap-tagsinput {
-            border: 1px solid<?= '#' . $color_front_end ?>;
-            border-radius: .25rem !important;
-        }
-
-        .btn.btn-primary {
-            border-radius: .25rem !important;
-        }
-
-        #search_service img {
-            max-width: 60% !important;
-        }
-
-        .bg-area {
-            background-image: url('<?= BASE_URL . 'assets/uploads/empresa2.jpg' ?>');
-            background-repeat: no-repeat;
-            background-size: cover;
-        }
-
-        .headline h4 {
-            margin-top: 0;
-            margin-bottom: 20px;
-            /*padding-bottom: 8px;*/
-            font-weight: 600;
-            border-bottom: 1px solid<?= '#' . $color_front_end ?>;
-        }
-
-        .single-cv {
-            border: 1px solid #ddd;
-            background: #fff;
-            padding: 5px;
-            /*margin-top: 10px;*/
-        }
-
-        table.dataTable thead {
-            background: <?= '#' . $color_front_end ?>;
-            color: #fff;
-        }
-
-        .table tbody i.fa {
-            font-size: 15px;
-        }
-
-        .list-group-item {
-            padding: .4rem 1.5rem;
-            border: 0;
-        }
-
-        .list-group-item.active {
-            background-color: <?= '#' . $color_front_end ?>;
-            border-color: <?= '#' . $color_front_end ?>;
-        }
-
-        div.list-group a.free.active::before {
-            position: absolute;
-            content: '\47';
-            font-family: Fontawesome;
-            top: 12px;
-            left: 0;
-            font-size: 12px;
-            color: #fff;
-            padding: 0 8px;
-        }
-
-        div.list-group a.free::before {
-            position: absolute;
-            content: '\47';
-            font-family: Fontawesome;
-            top: 12px;
-            left: 0;
-            font-size: 12px;
-            color: <?= '#' . $color_front_end ?>;
-            padding: 0 8px;
-        }
-
-        div.list-group a.active::before {
-            position: absolute;
-            content: '\f155';
-            font-family: Fontawesome;
-            top: 12px;
-            left: 0;
-            font-size: 12px;
-            color: #fff;
-            padding: 0 8px;
-        }
-
-        div.list-group a::before {
-            position: absolute;
-            content: '\f155';
-            /*content: '\f054';*/
-            font-family: Fontawesome;
-            top: 12px;
-            left: 0;
-            font-size: 12px;
-            color: <?= '#' . $color_front_end ?>;
-            padding: 0 8px;
-        }
-
-        div.single-cv small {
-            font-size: 12px;
-            font-weight: bold;
-            color: <?= '#' . $color_front_end ?>;
-        }
-
-        .tab-pane h2 {
-            margin-top: 10px;
-            margin-bottom: 30px;
-        }
-
-        .btn-primary,
-        .btn-primary:hover {
-            color: #fff;
-            background-color: <?= '#' . $color_front_end ?>;
-            border-color: <?= '#' . $color_front_end ?>;
-            border-radius: 0;
-        }
-
-        .checkbox-inline input[type="checkbox"], .radio-inline input[type="radio"] {
-            margin: -10px 0 0 -20px;
-        }
-
-        .form-group textarea {
-            height: auto;
-        }
-
-        /*.btn-default {
-            -webkit-transition: all 0.4s ease;
-            transition: all 0.4s ease;
-            border-radius: 0;
-            padding: 10px 20px;
-        }*/
-
-        .input-group-addon:first-child {
-            border-radius: 0;
-        }
-
-        .table-responsive {
-            margin-top: 15px;
-            padding: 5px 0 15px;
-        }
-
-        #letter_offer label.btn {
-            margin-bottom: 4px;
-            padding: 0.25rem 0.5rem;
-        }
-
-        @media only screen and (max-width: 767px) {
-            body {
-                font-size: .8rem;
-            }
-
-            .card .tab-content .tab-pane h4 {
-                font-size: 1.25rem;
-            }
-
-            .modal-dialog {
-                padding-left: 5px;
-                padding-right: 5px;
-            }
-        }
-
-        .plan, .plan a {
-            font-weight: bold;
-            color: <?= '#' . $color_front_end ?>;
-        }
-
-        #myTab li a .d-none {
-            font-weight: bold;
+        .card .tab-content .tab-pane h4 {
             font-size: 1.25rem;
         }
 
-        #myTab li a .d-block {
-            font-weight: bold;
-            font-size: 1.05rem;
+        .modal-dialog {
+            padding-left: 5px;
+            padding-right: 5px;
         }
+    }
 
-        #myTab li a.active {
-            border-top: 1px solid;
-            border-right: 1px solid;
-            border-left: 1px solid;
-        }
+    .plan, .plan a {
+        font-weight: bold;
+        color: <?= '#' . $color_front_end ?>;
+    }
 
-        #myTab li a:not(.active) {
-            border-bottom: 1px solid;
-        }
+    #myTab li a .d-none {
+        font-weight: bold;
+        font-size: 1.25rem;
+    }
 
-    </style>
+    #myTab li a .d-block {
+        font-weight: bold;
+        font-size: 1.05rem;
+    }
 
-    <hr style="margin-top: 0; border: 1px solid <?= '#' . $color_front_end ?>">
-    <!--<div class="banner-slider"
-         style="background-image: url(<?php /*echo BASE_URL; */ ?>assets/uploads/<?php /*echo $banner; */ ?>)">
-        <div class="bg"></div>
-        <div class="bannder-table">
-            <div class="banner-text">
-            </div>
+    #myTab li a.active {
+        border-top: 1px solid;
+        border-right: 1px solid;
+        border-left: 1px solid;
+    }
+
+    #myTab li a:not(.active) {
+        border-bottom: 1px solid;
+    }
+
+</style>
+
+<hr style="margin-top: 0; border: 1px solid <?= '#' . $color_front_end ?>">
+
+<div class="single-blog">
+    <div class="container">
+        <div class="headline">
+            <h4>Central de Plantões</h4>
         </div>
-    </div>-->
 
+        <ul class="nav nav-tabs nav-justified" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <a class="nav-link active" id="search_service-tab" data-bs-toggle="tab" href="#search_service"
+                   role="tab" aria-controls="search_service" aria-selected="true">
+                    <span class="d-block d-sm-none">Procurar</span>
+                    <span class="d-none d-sm-block">Procurar plantões</span>
+                </a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="service-tab" data-bs-toggle="tab" href="#service" role="tab"
+                   aria-controls="service" aria-selected="false">
+                    <span class="d-block d-sm-none">Cadastrar</span>
+                    <span class="d-none d-sm-block">Cadastrar plantões</span>
+                </a>
+            </li>
+        </ul>
+        <br>
 
-    <div class="single-blog">
-        <div class="container">
-            <div class="headline">
-                <h4>Central de Plantões</h4>
-            </div>
+        <div class="tab-content" id="myTabContent">
 
-            <ul class="nav nav-tabs nav-justified" id="myTab" role="tablist">
-                <li class="nav-item" role="presentation">
-                    <a class="nav-link active" id="search_service-tab" data-toggle="tab" href="#search_service"
-                       role="tab" aria-controls="search_service" aria-selected="true">
-                        <span class="d-block d-sm-none">Procurar</span>
-                        <span class="d-none d-sm-block">Procurar plantões</span>
-                    </a>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <a class="nav-link" id="service-tab" data-toggle="tab" href="#service" role="tab"
-                       aria-controls="service" aria-selected="false">
-                        <span class="d-block d-sm-none">Cadastrar</span>
-                        <span class="d-none d-sm-block">Cadastrar plantões</span>
-                    </a>
-                </li>
-            </ul>
-            <br>
+            <div class="tab-pane fade show active" id="search_service" role="tabpanel"
+                 aria-labelledby="search_service-tab" tabindex="0">
 
-            <div class="tab-content" id="myTabContent">
-                <div class="tab-pane fade show active" id="search_service" role="tabpanel"
-                     aria-labelledby="search_service-tab">
-
-                    <!--<div class="row justify-content-between">
-                        <h6 class="col">
-                            <strong>Preencha os campos e acione "Procurar"</strong>
-                        </h6>
-                    </div>
-                    <br>-->
-                    <div class="row">
-                        <div class="col-12 col-md">
-                            <div class="row">
-                                <div class="col">
-                                    <label>Digite sua atividade (cuidador, enfermeiro, dentista, médico...)</label>
-                                    <input autocomplete="off" type="text" id="office"
-                                           class="form-control" placeholder="Todas"
-                                           value="<?= $kw ?>">
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-auto align-self-end">
-                                    <button type="button" class="btn btn-default" onclick="fill_via_localization();"
-                                            title="Clique para preencher os campos com a sua localização atual"
-                                            style="border: 1px solid <?= '#' . $color_front_end ?>">
-                                        <i class="fa fa-map-marker"></i>
-                                    </button>
-                                </div>
-                                <div class="col-auto">
-                                    <label>Estado</label>
-                                    <select id="st" class="form-control"
-                                            onchange="search_cities_shifts();">
-                                        <option value="" <?= strlen($st) == 0 ? 'selected' : '' ?>>Todos</option>
-                                        <?php foreach ($buscaEstados as $buscaEstado): ?>
-                                            <option value="<?= $buscaEstado ?>" <?= $st === $buscaEstado ? 'selected' : '' ?>><?= $buscaEstado ?></option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                </div>
-                                <div class="col">
-                                    <label>Cidade</label>
-                                    <select id="ct" class="form-control">
-                                        <option value="" <?= strlen($ct) == 0 ? 'selected' : '' ?>>Todas</option>
-                                        <?php foreach ($buscaCidades as $buscaCidade): ?>
-                                            <option value="<?= $buscaCidade ?>" <?= $ct === $buscaCidade ? 'selected' : '' ?>><?= $buscaCidade ?></option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                </div>
-                            </div>
-                            <!-- <div class="row">
-                                <div class="col">
-                                    <label>Bairro</label>
-                                    <input autocomplete="off" type="text" id="lc" class="form-control"
-                                           value="<?php // $lc ?>" placeholder="Todos(as)">
-                                </div>
-                            </div> -->
-                            <div class="row">
-                                <div class="col">
-                                    <br>
-                                    <button type="button" class="btn btn-primary" onclick="search_exchanges();">
-                                        Procurar
-                                    </button>
-                                </div>
+                <div class="row">
+                    <div class="col-12 col-md">
+                        <div class="row">
+                            <div class="col">
+                                <label for="office">Digite sua atividade (cuidador, enfermeiro, dentista,
+                                    médico...)</label>
+                                <input autocomplete="off" type="text" id="office"
+                                       class="form-control" placeholder="Todas"
+                                       value="<?= $kw ?>">
                             </div>
                         </div>
-                        <div class="col-12 text-center col-md d-none d-md-block">
-                            <img src="<?= BASE_URL . 'assets/uploads/Plantoes.jpg' ?>">
+                        <div class="row">
+                            <div class="col-auto align-self-end">
+                                <button type="button" class="btn btn-default" onclick="fill_via_localization();"
+                                        title="Clique para preencher os campos com a sua localização atual"
+                                        style="border: 1px solid <?= '#' . $color_front_end ?>">
+                                    <i class="fa fa-map-marker"></i>
+                                </button>
+                            </div>
+                            <div class="col-auto">
+                                <label for="st">Estado</label>
+                                <select id="st" class="form-select"
+                                        onchange="search_cities_shifts();">
+                                    <option value="" <?= strlen($st) == 0 ? 'selected' : '' ?>>Todos</option>
+                                    <?php foreach ($buscaEstados as $buscaEstado): ?>
+                                        <option value="<?= $buscaEstado ?>" <?= $st === $buscaEstado ? 'selected' : '' ?>><?= $buscaEstado ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <div class="col">
+                                <label for="ct">Cidade</label>
+                                <select id="ct" class="form-select">
+                                    <option value="" <?= strlen($ct) == 0 ? 'selected' : '' ?>>Todas</option>
+                                    <?php foreach ($buscaCidades as $buscaCidade): ?>
+                                        <option value="<?= $buscaCidade ?>" <?= $ct === $buscaCidade ? 'selected' : '' ?>><?= $buscaCidade ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <br>
+                                <button type="button" class="btn btn-primary" onclick="search_exchanges();">
+                                    Procurar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 text-center col-md d-none d-md-block">
+                        <img src="<?= BASE_URL . 'assets/uploads/Plantoes.jpg' ?>" alt="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="service" role="tabpanel" aria-labelledby="service-tab" tabindex="0">
+
+                <div class="row">
+                    <div class="col text-end">
+                        <button type="button" class="btn btn-primary"
+                                onclick="add_job_exchange();">
+                            <i class="fa fa-plus"></i> Adicionar plantão
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table id="table_job_exchanges" class="table table-striped table-sm"
+                           style="width:100%;">
+                        <thead>
+                        <tr>
+                            <th scope="col" class="d-none d-md-block">Publicação</th>
+                            <th scope="col">Profissional</th>
+                            <th scope="col">Cidade</th>
+                            <th scope="col">Ações</th>
+                        </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div id="modal_job_exchange" class="modal fade" tabindex="-1" role="dialog">
+                    <div class="modal-dialog modal-lg" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header text-end">
+                                <h4 class="modal-title">Adicionar plantão</h4>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="form_job_exchange" class="form" action="#"
+                                      method="post" autocomplete="off">
+                                    <?php $csrf->echoInputField(); ?>
+                                    <input type="hidden" name="exchange_id" value="">
+                                    <input type="hidden" name="company_id"
+                                           value="<?= $_SESSION['user']['id'] ?? ''; ?>">
+                                    <div class="row">
+                                        <div class="col-12 col-md-7">
+                                            <label for="requested_professional">Profissional desejado *</label>
+                                            <input type="text" class="form-control"
+                                                   name="requested_professional"
+                                                   id="requested_professional"
+                                                   placeholder="Profissional desejado">
+                                            <span class="help-block text-danger"></span>
+                                        </div>
+                                        <div class="col-12 col-md-3">
+                                            <label for="publication_date">Data de publicação *</label>
+                                            <input type="text" class="form-control text-center date"
+                                                   name="publication_date" id="publication_date"
+                                                   placeholder="dd/mm/aaaa">
+                                            <span class="help-block text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <label for="job_exchange_keywords">Palavras-chave (Cuidador, enfermeiro,
+                                                dentista, médico...)</label>
+                                            <textarea id="job_exchange_keywords" type="text"
+                                                      class="form-control tagsinput"
+                                                      data-role="tagsinput"
+                                                      name="keywords"></textarea>
+                                            <span class="help-block text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12 col-md-7">
+                                            <label for="contractor_name">Contratante *</label>
+                                            <input type="text" class="form-control"
+                                                   name="contractor_name"
+                                                   id="contractor_name"
+                                                   placeholder="Nome do contratante">
+                                            <span class="help-block text-danger"></span>
+                                        </div>
+                                        <div class="col-12 col-md-3">
+                                            <label for="contractor_type">Tipo de contratante *</label>
+                                            <select name="contractor_type" id="contractor_type" class="form-select">
+                                                <option value="">selecione...</option>
+                                                <option value="1">Pessoa física</option>
+                                                <option value="2">Pessoa jurídica</option>
+                                            </select>
+                                            <span class="help-block text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12 col-md-2">
+                                            <label for="contractor_status">Status *</label>
+                                            <select name="status" id="contractor_status" class="form-select">
+                                                <option value="1">Aberta</option>
+                                                <option value="2">Fechada</option>
+                                                <option value="3">Proc. seletivo</option>
+                                                <option value="4">Inativa</option>
+                                            </select>
+                                            <span class="help-block text-danger"></span>
+                                        </div>
+                                        <div class="col-12 col-md-2">
+                                            <label for="state_id">Estado</label>
+                                            <select name="state_id" id="state_id" class="form-select"
+                                                    onchange="search_job_exchange_cities();">
+                                                <option value="">selecione...</option>
+                                                <?php foreach ($states as $stateId => $stateCode): ?>
+                                                    <option value="<?= $stateId ?>"<?= $stateId == '35' ? ' selected' : '' ?>><?= $stateCode ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                            <span class="help-block text-danger"></span>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <label for="city_id">Cidade</label>
+                                            <select name="city_id" id="city_id" class="form-select">
+                                                <option value="">selecione...</option>
+                                                <?php foreach ($cities as $cityId => $cityName): ?>
+                                                    <option value="<?= $cityId ?>"><?= $cityName ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                            <span class="help-block text-danger"></span>
+                                        </div>
+                                        <div class="col-12 col-md-3">
+                                            <label for="workday">Jornada de trabalho</label>
+                                            <select name="workday" id="workday" class="form-select">
+                                                <option value="">selecione...</option>
+                                                <option value="1">Período integral</option>
+                                                <option value="2">Meio período</option>
+                                                <option value="3">Escala</option>
+                                            </select>
+                                            <span class="help-block text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12 col-md-6">
+                                            <label for="contact_email">E-mail para contato</label>
+                                            <input type="text" class="form-control"
+                                                   name="contact_email"
+                                                   id="contact_email"
+                                                   placeholder="E-mail para contato">
+                                            <span class="help-block text-danger"></span>
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <label for="contact_phone">Telefone para contato</label>
+                                            <input type="text" class="form-control"
+                                                   name="contact_phone"
+                                                   id="contact_phone"
+                                                   placeholder="Telefone para contato">
+                                            <span class="help-block text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <label for="contact_name">Pessoas de contato</label>
+                                            <input type="text" class="form-control"
+                                                   name="contact_name"
+                                                   id="contact_name"
+                                                   placeholder="Pessoas de contato">
+                                            <span class="help-block text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <label for="description_of_activities">Descrição das atividades</label>
+                                            <textarea type="text" class="form-control"
+                                                      name="description_of_activities"
+                                                      id="description_of_activities"></textarea>
+                                            <span class="help-block text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <label for="practical_experience_required">Experiência prática
+                                                requerida</label>
+                                            <textarea type="text" class="form-control"
+                                                      name="practical_experience_required"
+                                                      id="practical_experience_required"></textarea>
+                                            <span class="help-block text-danger"></span>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-primary"
+                                        onclick="save_job_exchange();">
+                                    Salvar plantão
+                                </button>
+                                <button type="button" class="btn btn-default" data-bs-dismiss="modal">
+                                    Cancelar
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="tab-pane fade" id="service" role="tabpanel" aria-labelledby="service-tab">
-
-                    <div class="row">
-                        <!--                        <h4 class="col">Anuncie plantões</h4>-->
-                        <div class="col text-right">
-                            <button type="button" class="btn btn-primary"
-                                    onclick="add_job_exchange();">
-                                <i class="fa fa-plus"></i> Adicionar plantão
-                            </button>
-                        </div>
-                    </div>
-                    <div class="table-responsive">
-                        <table id="table_job_exchanges" class="table table-striped table-sm"
-                               style="width:100%;">
-                            <thead>
-                            <tr>
-                                <th scope="col" class="d-none d-md-block">Publicação</th>
-                                <th scope="col">Profissional</th>
-                                <th scope="col">Cidade</th>
-                                <th scope="col">Ações</th>
-                            </tr>
-                            </thead>
-                            <tbody></tbody>
-                        </table>
-                    </div>
-
-                    <div id="modal_job_exchange" class="modal fade" tabindex="-1" role="dialog">
-                        <div class="modal-dialog modal-lg" role="document">
-                            <div class="modal-content">
-                                <div class="modal-header text-right">
-                                    <h4 class="modal-title">Adicionar plantão</h4>
-                                    <button type="button" class="close" data-dismiss="modal"
-                                            aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
-                                </div>
-                                <div class="modal-body">
-                                    <form id="form_job_exchange" class="form" action="#"
-                                          method="post" autocomplete="off">
-                                        <?php $csrf->echoInputField(); ?>
-                                        <input type="hidden" name="exchange_id" value="">
-                                        <input type="hidden" name="company_id"
-                                               value="<?= $_SESSION['user']['id'] ?? ''; ?>">
-                                        <div class="row">
-                                            <div class="col-12 col-md-7">
-                                                <label for="">Profissional desejado *</label>
-                                                <input type="text" class="form-control"
-                                                       name="requested_professional"
-                                                       placeholder="Profissional desejado">
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                            <div class="col-12 col-md-3">
-                                                <label for="">Data de publicação *</label>
-                                                <input type="text" class="form-control text-center date"
-                                                       name="publication_date" placeholder="dd/mm/aaaa">
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col">
-                                                <label for="">Palavras-chave (Cuidador, enfermeiro,
-                                                    dentista, médico...)</label>
-                                                <textarea id="job_exchange_keywords" type="text"
-                                                          class="form-control tagsinput"
-                                                          data-role="tagsinput"
-                                                          name="keywords"></textarea>
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-12 col-md-7">
-                                                <label for="">Contratante *</label>
-                                                <input type="text" class="form-control"
-                                                       name="contractor_name"
-                                                       placeholder="Nome do contratante">
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                            <div class="col-12 col-md-3">
-                                                <label for="">Tipo de contratante *</label>
-                                                <select name="contractor_type" class="form-control">
-                                                    <option value="">selecione...</option>
-                                                    <option value="1">Pessoa física</option>
-                                                    <option value="2">Pessoa jurídica</option>
-                                                </select>
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-12 col-md-2">
-                                                <label for="">Status *</label>
-                                                <select name="status" class="form-control">
-                                                    <option value="1">Aberta</option>
-                                                    <option value="2">Fechada</option>
-                                                    <option value="3">Proc. seletivo</option>
-                                                    <option value="4">Inativa</option>
-                                                </select>
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                            <div class="col-12 col-md-2">
-                                                <label for="">Estado</label>
-                                                <select name="state_id" class="form-control"
-                                                        onchange="search_job_exchange_cities();">
-                                                    <option value="">selecione...</option>
-                                                    <?php
-                                                    foreach ($states as $stateId => $stateCode) {
-                                                        echo '<option value="' . $stateId . ($stateId == '35' ? '" selected' : '"') . '>' . $stateCode . '</option>';
-                                                    }
-                                                    ?>
-                                                </select>
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                            <div class="col-12 col-md-4">
-                                                <label for="">Cidade</label>
-                                                <select name="city_id" class="form-control">
-                                                    <option value="">selecione...</option>
-                                                    <?php
-                                                    foreach ($cities as $cityId => $cityName) {
-                                                        echo '<option value="' . $cityId . '">' . $cityName . '</option>';
-                                                    }
-                                                    ?>
-                                                </select>
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                            <div class="col-12 col-md-3">
-                                                <label for="">Jornada de trabalho</label>
-                                                <select name="workday" class="form-control">
-                                                    <option value="">selecione...</option>
-                                                    <option value="1">Período integral</option>
-                                                    <option value="2">Meio período</option>
-                                                    <option value="3">Escala</option>
-                                                </select>
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-
-                                            <!--<div class="col-12 col-md-3">
-                                                <label for="">Tipo de contrato</label>
-                                                <select name="type_of_contract" class="form-control">
-                                                    <option value="">selecione...</option>
-                                                    <option value="Autônomo">Autônomo</option>
-                                                    <option value="CLT">CLT</option>
-                                                    <option value="PJ">PJ</option>
-                                                    <option value="MEI">MEI</option>
-                                                    <option value="Temporário">Temporário</option>
-                                                    <option value="Estágio">Estágio</option>
-                                                    <option value="Jovem aprendiz">Jovem aprendiz
-                                                    </option>
-                                                </select>
-                                                <span class="help-block text-danger"></span>
-                                            </div>-->
-                                        </div>
-                                        <!--<div class="row">
-                                            <div class="col-12 col-md-6">
-                                                <label for="">Horário de trabalho</label>
-                                                <input type="text" class="form-control"
-                                                       name="work_schedule"
-                                                       placeholder="Horário de trabalho">
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                            <div class="col-12 col-md-6">
-                                                <label for="">Dias da semana</label>
-                                                <input type="text" class="form-control"
-                                                       name="weekdays"
-                                                       placeholder="Dias da semana">
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                        </div>-->
-                                        <div class="row">
-                                            <div class="col-12 col-md-6">
-                                                <label for="">E-mail para contato</label>
-                                                <input type="text" class="form-control"
-                                                       name="contact_email"
-                                                       placeholder="E-mail para contato">
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                            <div class="col-12 col-md-6">
-                                                <label for="">Telefone para contato</label>
-                                                <input type="text" class="form-control"
-                                                       name="contact_phone"
-                                                       placeholder="Telefone para contato">
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col">
-                                                <label for="">Pessoas de contato</label>
-                                                <input type="text" class="form-control"
-                                                       name="contact_name"
-                                                       placeholder="Pessoas de contato">
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-12">
-                                                <label for="">Descrição das atividades</label>
-                                                <textarea type="text" class="form-control"
-                                                          name="description_of_activities"></textarea>
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                        </div>
-                                        <!--<div class="row">
-                                            <div class="col-12">
-                                                <label for="">Formação requerida</label>
-                                                <textarea type="text" class="form-control"
-                                                          name="required_training"></textarea>
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-12 col-md-6">
-                                                <label for="">Escolaridade mínima requerida</label>
-                                                <select name="minimum_schooling_required"
-                                                        class="form-control">
-                                                    <option value="">selecione...</option>
-                                                    <option value="0">Nenhuma</option>
-                                                    <option value="1">Ensino fundamental completo
-                                                    </option>
-                                                    <option value="2">Ensino médio completo</option>
-                                                    <option value="3">Ensino técnico (nível médio)
-                                                    </option>
-                                                    <option value="4">Ensino superior completo</option>
-                                                    <option value="5">Pós-graduação completa</option>
-                                                    <option value="6">Mestrado</option>
-                                                    <option value="7">Doutorado</option>
-                                                </select>
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                            <div class="col-12 col-md-3">
-                                                <label for="">Remuneração</label>
-                                                <div class="input-group">
-                                                    <div class="input-group-prepend">
-                                                                        <span class="input-group-text"
-                                                                              id="addon_salary">$</span>
-                                                    </div>
-                                                    <input type="text" name="salary"
-                                                           class="form-control text-right money"
-                                                           maxlength="13"
-                                                           aria-label="Pretensão salarial"
-                                                           aria-describedby="addon_salary">
-                                                    <span class="help-block text-danger"></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-12 col-md-3">
-                                                <label for="">Tipo de remuneração</label>
-                                                <select name="compensation_type" class="form-control">
-                                                    <option value="">selecione...</option>
-                                                    <option value="1">Por mês</option>
-                                                    <option value="2">Por dia</option>
-                                                    <option value="3">Por hora</option>
-                                                    <option value="4">Por job</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-12">
-                                                <label for="">Benefícios</label>
-                                                <textarea type="text" class="form-control"
-                                                          name="benefits"></textarea>
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                        </div>-->
-                                        <div class="row">
-                                            <div class="col-12">
-                                                <label for="">Experiência prática requerida</label>
-                                                <textarea type="text" class="form-control"
-                                                          name="practical_experience_required"></textarea>
-                                                <span class="help-block text-danger"></span>
-                                            </div>
-                                        </div>
-                                    </form>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-primary"
-                                            onclick="save_job_exchange();">
-                                        Salvar plantão
-                                    </button>
-                                    <button type="button" class="btn btn-default" data-dismiss="modal">
-                                        Cancelar
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
             </div>
 
-
         </div>
+
     </div>
+</div>
 
 <?php require_once('scripts_js.php'); ?>
 
-    <script src="<?= BASE_URL; ?>js/rowReorder.dataTables.min.js"></script>
-    <script src="<?= BASE_URL; ?>js/typeahead.jquery.min.js"></script>
-    <script src="<?= BASE_URL; ?>js/inputmask.js"></script>
-    <script src="<?= BASE_URL; ?>js/inputmask.extensions.js"></script>
-    <script src="<?= BASE_URL; ?>js/inputmask.date.extensions.js"></script>
-    <script src="<?= BASE_URL; ?>js/jquery.maskMoney.min.js"></script>
-    <script src="<?= BASE_URL; ?>js/tagsinput.js"></script>
-    <script src="<?= BASE_URL; ?>js/pdf.js"></script>
-    <script src="<?= BASE_URL; ?>js/pdf.worker.js"></script>
-    <script src="<?= BASE_URL; ?>js/pdf-to-png.js"></script>
+<script src="<?= BASE_URL; ?>js/rowReorder.dataTables.min.js"></script>
+<script src="<?= BASE_URL; ?>js/typeahead.jquery.min.js"></script>
+<script src="<?= BASE_URL; ?>js/inputmask.js"></script>
+<script src="<?= BASE_URL; ?>js/inputmask.extensions.js"></script>
+<script src="<?= BASE_URL; ?>js/inputmask.date.extensions.js"></script>
+<script src="<?= BASE_URL; ?>js/jquery.maskMoney.min.js"></script>
+<script src="<?= BASE_URL; ?>js/tagsinput.js"></script>
+<script src="<?= BASE_URL; ?>js/pdf.js"></script>
+<script src="<?= BASE_URL; ?>js/pdf.worker.js"></script>
+<script src="<?= BASE_URL; ?>js/pdf-to-png.js"></script>
 
-    <script>
-        var product_name = ['teste'];
-        var substringMatcher = function (strs) {
-            return function findMatches(q, cb) {
-                var matches, substringRegex;
+<script>
+    const product_name = ['teste'];
+    const substringMatcher = function (strs) {
+        return function findMatches(q, cb) {
+            let matches, substringRegex;
 
-                // an array that will be populated with substring matches
-                matches = [];
+            // an array that will be populated with substring matches
+            matches = [];
 
-                // regex used to determine if a string contains the substring `q`
-                substrRegex = new RegExp(q, 'i');
+            // regex used to determine if a string contains the substring `q`
+            const substrRegex = new RegExp(q, 'i');
 
-                // iterate through the pool of strings and for any string that
-                // contains the substring `q`, add it to the `matches` array
-                $.each(strs, function (i, str) {
-                    if (substrRegex.test(str)) {
-                        matches.push(str);
-                    }
-                });
-
-                cb(matches);
-            };
-        };
-
-        var product_names = <?= json_encode($productList); ?>;
-
-        $('.typeahead').typeahead({
-                hint: true,
-                highlight: true,
-                minLength: 1
-            },
-            {
-                name: 'product_names',
-                source: substringMatcher(product_names)
+            // iterate through the pool of strings and for any string that
+            // contains the substring `q`, add it to the `matches` array
+            $.each(strs, function (i, str) {
+                if (substrRegex.test(str)) {
+                    matches.push(str);
+                }
             });
 
-        // $('.select2').select2({'theme': 'bootstrap4',});
-        $('.cpf').inputmask({'mask': '999.999.999-99', 'greedy': false});
-        $('.zip_code').inputmask({'mask': '99999-999', 'clearIncomplete': false});
-        $('.date').inputmask({
-            'alias': 'datetime',
-            'inputFormat': 'dd/mm/yyyy',
-            'placeholder': 'dd/mm/aaaa',
-            'showMaskOnHover': false,
-            'showMaskOnFocus': false
-        });
-        // $('.time').inputmask({'mask': '00:00', 'greedy': false});
-        $('.year').inputmask({'mask': '9999', 'greedy': false});
-        $(".percent").maskMoney({
-            'allowZero': true,
-            'defaultZero': false,
-            'decimal': ',',
-            'thousands': '',
-            'precision': 1
-        });
-        $(".money").maskMoney({
-            'allowZero': true,
-            'defaultZero': false,
-            'decimal': ',',
-            'thousands': '.'
+            cb(matches);
+        };
+    };
+
+    const product_names = <?= json_encode($productList); ?>;
+
+    $('.typeahead').typeahead({
+            hint: true,
+            highlight: true,
+            minLength: 1
+        },
+        {
+            name: 'product_names',
+            source: substringMatcher(product_names)
         });
 
-        $('#job_vacancy_keywords, #job_offer_keywords, #course_keywords').tagsinput({
-            // 'maxTags': 4,
-            // 'maxChars': 25,
-            'trimValue': true
-        });
+    $('.cpf').inputmask({'mask': '999.999.999-99', 'greedy': false});
+    $('.zip_code').inputmask({'mask': '99999-999', 'clearIncomplete': false});
+    $('.date').inputmask({
+        'alias': 'datetime',
+        'inputFormat': 'dd/mm/yyyy',
+        'placeholder': 'dd/mm/aaaa',
+        'showMaskOnHover': false,
+        'showMaskOnFocus': false
+    });
+    $('.year').inputmask({'mask': '9999', 'greedy': false});
+    $(".percent").maskMoney({
+        'allowZero': true,
+        'defaultZero': false,
+        'decimal': ',',
+        'thousands': '',
+        'precision': 1
+    });
+    $(".money").maskMoney({
+        'allowZero': true,
+        'defaultZero': false,
+        'decimal': ',',
+        'thousands': '.'
+    });
 
-        $('#form_job_offer select[name="product_type"]').on('change', function () {
-            $('#form_job_offer input[name="discount_value"], #form_job_offer input[name="discount_percentage"]').prop('disabled', this.value === 'Featured');
-            if (this.value === 'Sponsored') {
-                $('#form_job_offer [name="product_name"]').parents('div.col').children('label').html('Nome do anúncio *');
-                $('#form_job_offer_sponsored, #sponsored_video').show();
-                $('#form_job_offer_offer, #form_job_offer_featured, #offer_address').hide();
-                if ($('#sponsored_media_type_banner').is(':checked')) {
-                    $('#offer_address').hide();
-                } else {
-                    $('#offer_address').show();
-                }
-            } else if (this.value === 'Featured') {
-                $('#form_job_offer_offer, #form_job_offer_sponsored').hide();
-                $('#form_job_offer_featured, #offer_address').show();
-                $('#form_job_offer [name="product_name"]').parents('div.col').children('label').html('Nome do folheto/encarte *');
-            } else if (this.value === 'Offer') {
-                $('#form_job_offer_offer, #offer_address').show();
-                $('#form_job_offer_featured, #form_job_offer_sponsored').hide();
-                $('#form_job_offer [name="product_name"]').parents('div.col').children('label').html('Nome do produto (máximo 70 caracteres) *');
+    $('#job_vacancy_keywords, #job_offer_keywords, #course_keywords').tagsinput({
+        'trimValue': true
+    });
+
+    $('#form_job_offer select[name="product_type"]').on('change', function () {
+        $('#form_job_offer input[name="discount_value"], #form_job_offer input[name="discount_percentage"]').prop('disabled', this.value === 'Featured');
+        if (this.value === 'Sponsored') {
+            $('#form_job_offer [name="product_name"]').parents('div.col').children('label').html('Nome do anúncio *');
+            $('#form_job_offer_sponsored, #sponsored_video').show();
+            $('#form_job_offer_offer, #form_job_offer_featured, #offer_address').hide();
+            if ($('#sponsored_media_type_banner').is(':checked')) {
+                $('#offer_address').hide();
+            } else {
+                $('#offer_address').show();
             }
-        });
+        } else if (this.value === 'Featured') {
+            $('#form_job_offer_offer, #form_job_offer_sponsored').hide();
+            $('#form_job_offer_featured, #offer_address').show();
+            $('#form_job_offer [name="product_name"]').parents('div.col').children('label').html('Nome do folheto/encarte *');
+        } else if (this.value === 'Offer') {
+            $('#form_job_offer_offer, #offer_address').show();
+            $('#form_job_offer_featured, #form_job_offer_sponsored').hide();
+            $('#form_job_offer [name="product_name"]').parents('div.col').children('label').html('Nome do produto (máximo 70 caracteres) *');
+        }
+    });
 
 
-        $('#form_job_offer .featured_media_type').on('change', function () {
-            if ($('#form_job_offer [name="id"]').val().length > 0) {
-                if (this.value === 'pdf') {
-                    $('#featured_media_image').hide();
-                    $('#featured_media_pdf').show();
-                } else {
-                    $('#featured_media_image').show();
-                    $('#featured_media_pdf').hide();
-                }
+    $('#form_job_offer .featured_media_type').on('change', function () {
+        if ($('#form_job_offer [name="id"]').val().length > 0) {
+            if (this.value === 'pdf') {
+                $('#featured_media_image').hide();
+                $('#featured_media_pdf').show();
+            } else {
+                $('#featured_media_image').show();
+                $('#featured_media_pdf').hide();
+            }
+        } else {
+            $('#featured_media_pdf').hide();
+            if (this.value === 'pdf') {
+                $('#featured_media_pdf').show();
             } else {
                 $('#featured_media_pdf').hide();
-                if (this.value === 'pdf') {
-                    $('#featured_media_pdf').show();
+            }
+        }
+    });
+
+    $('#form_job_offer .sponsored_media_type').on('change', function () {
+        if ($('#sponsored_media_type_url').is(':checked')) {
+            $('#sponsored_url, #offer_address').show();
+            $('#sponsored_video, #sponsored_banner').hide();
+        } else if ($('#sponsored_media_type_banner').is(':checked')) {
+            $('#sponsored_banner').show();
+            $('#sponsored_video, #sponsored_url, #offer_address').hide();
+        } else {
+            $('#sponsored_video, #offer_address').show();
+            $('#sponsored_url, #sponsored_banner').hide();
+        }
+    });
+
+
+    function find_zip_code() {
+        const zip_code = $('#tab_4 input[name="zip_code"]').val();
+        if (zip_code.length === 0) {
+            $('#tab_4 form [name="zip_code"]').parent('.form-group').addClass('has-error');
+            $('#tab_4 form [name="zip_code"] + span.help-block').html('O CEP é obrigatório');
+            return false;
+        }
+        $.ajax({
+            'url': '<?= BASE_URL . 'UserCV.php/findZipCode'; ?>',
+            'data': {'zip_code': zip_code},
+            'type': 'GET',
+            'beforeSend': function () {
+                $('#btn_find_zip_code, #btn_find_zip_code_2').html('<i class="fa fa-search"></i> Buscando...').prop('disabled', true);
+            },
+            'success': function (json) {
+                if (json.erro) {
+                    $('#tab_4 form [name="zip_code"]').parent('.form-group').addClass('has-error');
+                    $('#tab_4 form [name="zip_code"] + span.help-block').html(json.erro);
                 } else {
-                    $('#featured_media_pdf').hide();
+                    $('#zip_code_help').html('');
+                    $.each(json, function (key, value) {
+                        $('#tab_4 form [name="' + key + '"]').parent('.form-group').removeClass('has-error');
+                        $('#tab_4 form [name="' + key + '"] ~ span.help-block').text('');
+                        $('#tab_4 form [name="' + key + '"]').val(value);
+                    });
+                }
+            },
+            'complete': function () {
+                $('#btn_find_zip_code, #btn_find_zip_code_2').html('<i class="fa fa-search"></i> Buscar CEP').prop('disabled', false);
+            }
+        });
+    }
+
+
+    $('#table_job_vacancies').DataTable({
+        'info': false,
+        'lengthChange': false,
+        'iDisplayLength': -1,
+        'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        'searching': false,
+        'data': <?= json_encode($jobVacancies); ?>,
+        'columnDefs': [
+            {
+                'width': '100%',
+                'targets': [1]
+            },
+            {
+                'className': 'text-center',
+                'targets': [0]
+            },
+            {
+                'className': 'text-center text-nowrap',
+                'orderable': false,
+                'targets': [-1]
+            }
+        ]
+    });
+
+    $('#table_job_exchanges').DataTable({
+        'info': false,
+        'lengthChange': false,
+        'iDisplayLength': -1,
+        'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        'paging': false,
+        'searching': false,
+        'data': <?= json_encode($jobExchanges); ?>,
+        'columnDefs': [
+            {
+                'className': 'text-center',
+                'targets': [0, 1]
+            },
+            {
+                'className': 'd-block d-md-none',
+                'targets': [0]
+            },
+            {
+                'width': '40%',
+                'targets': [1, 2]
+            },
+            {
+                'className': 'text-center text-nowrap',
+                'orderable': false,
+                'targets': [-1]
+            }
+        ]
+    });
+
+    $(document).on('shown.bs.tab', function () {
+        $.fn.dataTable.tables({visible: true, api: true}).columns.adjust();
+    });
+
+    const table_professionals_views = $('#table_professionals_views').DataTable({
+        'info': false,
+        'lengthChange': false,
+        'iDisplayLength': -1,
+        'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        'processing': true,
+        'serverSide': true,
+        'searching': false,
+        'ajax': {
+            'url': '<?= BASE_URL . 'Company.php/getAllProfessionalsViews'; ?>',
+            'type': 'POST',
+            'data': function (d) {
+                d.company_id = '<?= $_SESSION['user']['id'] ?? null; ?>';
+                return d;
+            }
+        },
+        'columnDefs': [
+            {
+                'width': '50%',
+                'targets': [0, 1]
+            },
+            {
+                'width': 'texxt-center',
+                'targets': [2]
+            },
+            {
+                'className': 'text-center text-nowrap',
+                'orderable': false,
+                'targets': [-1]
+            }
+        ]
+    });
+
+    function create_professional_view() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/createProfessionalView'; ?>',
+            'data': $('#form_professionals').serialize(),
+            'beforeSend': function () {
+                $('#form_professionals .form-group').removeClass('has-error');
+                $('#form_professionals span.help-block').text('');
+            },
+            'success': function (json) {
+                if (json.status) {
+                    table_professionals_views.ajax.reload(null, false);
+                    $('#form_professionals')[0].reset();
+                    $('#form_professionals_collapse').removeClass('show');
+                } else {
+                    $.each(json, function (key, value) {
+                        $('#form_professionals [name="' + key + '"]').parent('.form-group').addClass('has-error');
+                        $('#form_professionals [name="' + key + '"] ~ span.help-block').text(value);
+                    });
                 }
             }
         });
+    }
 
-        $('#form_job_offer .sponsored_media_type').on('change', function () {
-            if ($('#sponsored_media_type_url').is(':checked')) {
-                $('#sponsored_url, #offer_address').show();
-                $('#sponsored_video, #sponsored_banner').hide();
-            } else if ($('#sponsored_media_type_banner').is(':checked')) {
-                $('#sponsored_banner').show();
-                $('#sponsored_video, #sponsored_url, #offer_address').hide();
-            } else {
-                $('#sponsored_video, #offer_address').show();
-                $('#sponsored_url, #sponsored_banner').hide();
-            }
-        });
-
-
-        // $('#form_job_offer [name="featured_photo"]').on('change', function () {
-        //     showPDF(URL.createObjectURL($('#form_job_offer [name="featured_photo"]').get(0).files[0]), '#job_offer_featured_photo');
-        // });
-
-
-        function find_zip_code() {
-            var zip_code = $('#tab_4 input[name="zip_code"]').val();
-            if (zip_code.length === 0) {
-                $('#tab_4 form [name="zip_code"]').parent('.form-group').addClass('has-error');
-                $('#tab_4 form [name="zip_code"] + span.help-block').html('O CEP é obrigatório');
-                return false;
-            }
+    function delete_professional_view(id) {
+        if (confirm('Deseja excluir a pesquisa da lista?')) {
             $.ajax({
-                'url': '<?= BASE_URL . 'UserCV.php/findZipCode'; ?>',
-                'data': {'zip_code': zip_code},
-                'type': 'GET',
-                'beforeSend': function () {
-                    $('#btn_find_zip_code, #btn_find_zip_code_2').html('<i class="fa fa-search"></i> Buscando...').prop('disabled', true);
-                },
+                'url': '<?= BASE_URL . 'Company.php/deleteProfessionalView'; ?>',
+                'data': {'id': id},
                 'success': function (json) {
                     if (json.erro) {
-                        $('#tab_4 form [name="zip_code"]').parent('.form-group').addClass('has-error');
-                        $('#tab_4 form [name="zip_code"] + span.help-block').html(json.erro);
+                        alert(json.erro);
                     } else {
-                        $('#zip_code_help').html('');
-                        $.each(json, function (key, value) {
-                            $('#tab_4 form [name="' + key + '"]').parent('.form-group').removeClass('has-error');
-                            $('#tab_4 form [name="' + key + '"] ~ span.help-block').text('');
-                            $('#tab_4 form [name="' + key + '"]').val(value);
-                        });
-                    }
-                },
-                'complete': function () {
-                    $('#btn_find_zip_code, #btn_find_zip_code_2').html('<i class="fa fa-search"></i> Buscar CEP').prop('disabled', false);
-                }
-            });
-        }
-
-
-        $('#table_job_vacancies').DataTable({
-            'info': false,
-            'lengthChange': false,
-            'iDisplayLength': -1,
-            'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
-            'searching': false,
-            'data': <?= json_encode($jobVacancies); ?>,
-            'columnDefs': [
-                {
-                    'width': '100%',
-                    'targets': [1]
-                },
-                {
-                    'className': 'text-center',
-                    'targets': [0]
-                },
-                {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
-                }
-            ]
-        });
-
-        $('#table_job_exchanges').DataTable({
-            'info': false,
-            'lengthChange': false,
-            'iDisplayLength': -1,
-            'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
-            'paging': false,
-            'searching': false,
-            'data': <?= json_encode($jobExchanges); ?>,
-            'columnDefs': [
-                {
-                    'className': 'text-center',
-                    'targets': [0, 1]
-                },
-                {
-                    'className': 'd-block d-md-none',
-                    'targets': [0]
-                },
-                {
-                    'width': '40%',
-                    'targets': [1, 2]
-                },
-                {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
-                }
-            ]
-        });
-
-        $(document).on('shown.bs.tab', function () {
-            $.fn.dataTable.tables({visible: true, api: true}).columns.adjust();
-        });
-
-        function create_professional_view() {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/createProfessionalView'; ?>',
-                'data': $('#form_professionals').serialize(),
-                'beforeSend': function () {
-                    $('#form_professionals .form-group').removeClass('has-error');
-                    $('#form_professionals span.help-block').text('');
-                },
-                'success': function (json) {
-                    if (json.status) {
                         table_professionals_views.ajax.reload(null, false);
-                        $('#form_professionals')[0].reset();
-                        $('#form_professionals_collapse').removeClass('show');
-                    } else {
-                        $.each(json, function (key, value) {
-                            $('#form_professionals [name="' + key + '"]').parent('.form-group').addClass('has-error');
-                            $('#form_professionals [name="' + key + '"] ~ span.help-block').text(value);
-                        });
+                        check_professionals('');
                     }
                 }
             });
         }
+    }
 
-        function delete_professional_view(id) {
-            if (confirm('Deseja excluir a pesquisa da lista?')) {
-                $.ajax({
-                    'url': '<?= BASE_URL . 'Company.php/deleteProfessionalView'; ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.erro) {
-                            alert(json.erro);
-                        } else {
-                            table_professionals_views.ajax.reload(null, false);
-                            check_professionals('');
-                        }
-                    }
-                });
+
+    let profressional_view_id = null;
+
+    const table_professionals = $('#table_professionals').DataTable({
+        'info': false,
+        'lengthChange': false,
+        'iDisplayLength': -1,
+        'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        'processing': true,
+        'serverSide': true,
+        'searching': false,
+        'ajax': {
+            'url': '<?= BASE_URL . 'Company.php/getAllProfessionals'; ?>',
+            'type': 'POST',
+            'data': function (d) {
+                d.id = profressional_view_id;
+                return d;
             }
-        }
+        },
+        'columnDefs': [
+            {
+                'width': '40%',
+                'targets': [0]
+            },
+            {
+                'visible': false,
+                'targets': [1, 2]
+            },
+            {
+                'width': '30%',
+                'targets': [3, 4]
+            },
+            {
+                'className': 'text-center text-nowrap',
+                'orderable': false,
+                'targets': [-1]
+            }
+        ]
+    });
 
-        var table_professionals_views = $('#table_professionals_views').DataTable({
-            'info': false,
-            'lengthChange': false,
-            'iDisplayLength': -1,
-            'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
-            'processing': true,
-            'serverSide': true,
-            'searching': false,
-            'ajax': {
-                'url': '<?= BASE_URL . 'Company.php/getAllProfessionalsViews'; ?>',
+    function check_professionals(id) {
+        profressional_view_id = id;
+        table_professionals.ajax.reload();
+    }
+
+
+    $('#table_job_offers').dataTable({
+        'info': false,
+        'lengthChange': false,
+        'iDisplayLength': -1,
+        'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        'searching': false,
+        'data': <?= json_encode($jobOffers); ?>,
+        'columnDefs': [
+            {
+                'width': '80%',
+                'targets': [1]
+            },
+            {
+                'orderable': false,
+                'targets': [0]
+            },
+            {
+                'className': 'text-center',
+                'targets': [2, 3, 4]
+            },
+            {
+                'className': 'text-center text-nowrap',
+                'orderable': false,
+                'targets': [-1]
+            }
+        ]
+    });
+
+    $('#table_job_featured').dataTable({
+        'info': false,
+        'lengthChange': false,
+        'iDisplayLength': -1,
+        'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        'searching': false,
+        'data': <?= json_encode($jobOffersFeatured); ?>,
+        'columnDefs': [
+            {
+                'orderable': false,
+                'targets': [0]
+            },
+            {
+                'width': '80%',
+                'targets': [1]
+            },
+            {
+                'className': 'text-center',
+                'targets': [2, 3]
+            },
+            {
+                'className': 'text-center text-nowrap',
+                'orderable': false,
+                'targets': [-1]
+            }
+        ]
+    });
+
+    $('#table_job_sponsored').dataTable({
+        'info': false,
+        'lengthChange': false,
+        'iDisplayLength': -1,
+        'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        'searching': false,
+        'data': <?= json_encode($jobOffersSponsored); ?>,
+        'columnDefs': [
+            {
+                'orderable': false,
+                'targets': [0]
+            },
+            {
+                'width': '80%',
+                'targets': [1]
+            },
+            {
+                'className': 'text-center',
+                'targets': [2, 3]
+            },
+            {
+                'className': 'text-center text-nowrap',
+                'orderable': false,
+                'targets': [-1]
+            }
+        ]
+    });
+
+    $('#table_job_banners').dataTable({
+        'info': false,
+        'lengthChange': false,
+        'iDisplayLength': -1,
+        'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        'searching': false,
+        'data': <?= json_encode($jobOffersBanners); ?>,
+        'columnDefs': [
+            {
+                'className': 'text-center text-nowrap',
+                'orderable': false,
+                'targets': [0, -1]
+            },
+            {
+                'width': '80%',
+                'targets': [2]
+            }
+        ]
+    });
+
+
+    const table_job_offer_media = $('#table_job_offers_media').DataTable({
+        'info': false,
+        'searching': false,
+        'lengthChange': false,
+        'iDisplayLength': -1,
+        'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        'data': [],
+        'rowReorder': {
+            'selector': 'td.reorder',
+            'update': false
+        },
+        createdRow: function (row, data, dataIndex) {
+            $(row).find('td:eq(0)').attr('scope', 'row');
+        },
+        'columnDefs': [
+            {
+                'className': 'reorder',
+                'targets': [0]
+            },
+            {
+                'orderable': false,
+                'className': 'text-center',
+                'targets': [1]
+            },
+            {
+                'width': '100%',
+                'targets': [2]
+            },
+            {
+                'className': 'text-center text-nowrap',
+                'orderable': false,
+                'targets': [-1]
+            }
+        ]
+    }).on('row-reorder', function (e, diff) {
+        if (diff.length > 1) {
+            const colunas = [];
+            let i = 0, ien = diff.length;
+            for (; i < ien; i++) {
+                colunas[i] = {oldData: diff[i].oldData, newData: diff[i].newData};
+            }
+
+            $.ajax({
+                'url': '<?= BASE_URL . 'Company.php/reorderJobOfferMedia/'; ?>',
                 'type': 'POST',
-                'data': function (d) {
-                    d.company_id = '<?= $_SESSION['user']['id'] ?? null; ?>';
-                    return d;
-                }
-            },
-            'columnDefs': [
-                {
-                    'width': '50%',
-                    'targets': [0, 1]
+                'data': {
+                    'offer_id': $('#form_job_offer [name="id"]').val(),
+                    'table-dnd': colunas
                 },
-                {
-                    'width': 'texxt-center',
-                    'targets': [2]
-                },
-                {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+                'success': function (json) {
+                    e.preventDefault();
+                    reload_job_offer_media(json.media);
+                    ;
                 }
-            ]
-        });
-
-        var profressional_view_id = null;
-
-        function check_professionals(id) {
-            profressional_view_id = id;
-            table_professionals.ajax.reload(null, false);
+            });
         }
+    });
 
 
-        var table_professionals = $('#table_professionals').DataTable({
-            'info': false,
-            'lengthChange': false,
-            'iDisplayLength': -1,
-            'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
-            'processing': true,
-            'serverSide': true,
-            'searching': false,
-            'ajax': {
-                'url': '<?= BASE_URL . 'Company.php/getAllProfessionals'; ?>',
-                'type': 'POST',
-                'data': function (d) {
-                    d.id = profressional_view_id;
-                    return d;
-                }
+    $('#table_budget_requests').DataTable({
+        'info': false,
+        'lengthChange': false,
+        'iDisplayLength': -1,
+        'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        'searching': false,
+        'data': <?= json_encode($budgetRequests); ?>,
+        'columnDefs': [
+            {
+                'width': '100%',
+                'targets': [0]
             },
-            'columnDefs': [
-                {
-                    'width': '40%',
-                    'targets': [0]
-                },
-                {
-                    'visible': false,
-                    'targets': [1, 2]
-                },
-                {
-                    'width': '30%',
-                    'targets': [3, 4]
-                },
-                {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
-                }
-            ]
-        });
-
-
-        $('#table_job_offers').dataTable({
-            'info': false,
-            'lengthChange': false,
-            'iDisplayLength': -1,
-            'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
-            'searching': false,
-            'data': <?= json_encode($jobOffers); ?>,
-            'columnDefs': [
-                {
-                    'width': '80%',
-                    'targets': [1]
-                },
-                {
-                    'orderable': false,
-                    'targets': [0]
-                },
-                {
-                    'className': 'text-center',
-                    'targets': [2, 3, 4]
-                },
-                {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
-                }
-            ]
-        });
-
-        $('#table_job_featured').dataTable({
-            'info': false,
-            'lengthChange': false,
-            'iDisplayLength': -1,
-            'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
-            'searching': false,
-            'data': <?= json_encode($jobOffersFeatured); ?>,
-            'columnDefs': [
-                {
-                    'orderable': false,
-                    'targets': [0]
-                },
-                {
-                    'width': '80%',
-                    'targets': [1]
-                },
-                {
-                    'className': 'text-center',
-                    'targets': [2, 3]
-                },
-                {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
-                }
-            ]
-        });
-
-        $('#table_job_sponsored').dataTable({
-            'info': false,
-            'lengthChange': false,
-            'iDisplayLength': -1,
-            'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
-            'searching': false,
-            'data': <?= json_encode($jobOffersSponsored); ?>,
-            'columnDefs': [
-                {
-                    'orderable': false,
-                    'targets': [0]
-                },
-                {
-                    'width': '80%',
-                    'targets': [1]
-                },
-                {
-                    'className': 'text-center',
-                    'targets': [2, 3]
-                },
-                {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
-                }
-            ]
-        });
-
-        $('#table_job_banners').dataTable({
-            'info': false,
-            'lengthChange': false,
-            'iDisplayLength': -1,
-            'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
-            'searching': false,
-            'data': <?= json_encode($jobOffersBanners); ?>,
-            'columnDefs': [
-                {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [0, -1]
-                },
-                {
-                    'width': '80%',
-                    'targets': [2]
-                }
-            ]
-        });
-
-
-        var table_job_offer_media = $('#table_job_offers_media').DataTable({
-            'info': false,
-            'searching': false,
-            'lengthChange': false,
-            'iDisplayLength': -1,
-            'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
-            'data': [],
-            'rowReorder': {
-                'selector': 'td.reorder',
-                'update': false
+            {
+                'className': 'text-center',
+                'targets': [1, 2]
             },
-            createdRow: function (row, data, dataIndex) {
-                $(row).find('td:eq(0)').attr('scope', 'row');
-            },
-            'columnDefs': [
-                {
-                    'className': 'reorder',
-                    'targets': [0]
-                },
-                {
-                    'orderable': false,
-                    'className': 'text-center',
-                    'targets': [1]
-                },
-                {
-                    'width': '100%',
-                    'targets': [2]
-                },
-                {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
-                }
-            ]
-        }).on('row-reorder', function (e, diff) {
-            if (diff.length > 1) {
-                var colunas = new Array();
-                for (var i = 0, ien = diff.length; i < ien; i++) {
-                    colunas[i] = {oldData: diff[i].oldData, newData: diff[i].newData};
-                }
+            {
+                'className': 'text-center text-nowrap',
+                'orderable': false,
+                'targets': [-1]
+            }
+        ]
+    });
 
-                $.ajax({
-                    'url': '<?= BASE_URL . 'Company.php/reorderJobOfferMedia/'; ?>',
-                    'type': 'POST',
-                    'data': {
-                        'offer_id': $('#form_job_offer [name="id"]').val(),
-                        'table-dnd': colunas
-                    },
-                    'success': function (json) {
-                        e.preventDefault();
-                        reload_job_offer_media(json.media);
-                        ;
-                    }
-                });
+
+    $('#table_courses').dataTable({
+        'info': false,
+        'lengthChange': false,
+        'iDisplayLength': -1,
+        'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        'searching': false,
+        'data': <?= json_encode($courses); ?>,
+        'columnDefs': [
+            {
+                'width': '50%',
+                'targets': [0, 1]
+            },
+            {
+                'className': 'text-center',
+                'targets': [2, 3]
+            },
+            {
+                'className': 'text-center text-nowrap',
+                'orderable': false,
+                'targets': [-1]
+            }
+        ]
+    });
+
+
+    function delete_professional(id) {
+        table_professionals.ajax.reload();
+    }
+
+
+    $('#table_products').dataTable({
+        'info': false,
+        'lengthChange': false,
+        'iDisplayLength': -1,
+        'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
+        'searching': false,
+        'data': <?= json_encode($language); ?>,
+        'columnDefs': [
+            {
+                'width': '100%',
+                'targets': [0]
+            },
+            {
+                'className': 'text-center text-nowrap',
+                'orderable': false,
+                'targets': [-1]
+            }
+        ]
+    });
+
+
+    function search_exchanges() {
+        let kw = $('#office').val();
+        let st = $('#st').val();
+        let ct = $('#ct').val();
+        let lc = $('#lc').val();
+        window.location.href = '<?= BASE_URL; ?>' + 'search-exchange.php?kw=' + kw + '&st=' + st + '&ct=' + ct + '&lc=' + lc + '&p=1';
+    }
+
+
+    function add_job_vacancy() {
+        $('#form_job_vacancy')[0].reset();
+        $('#job_vacancy_keywords').tagsinput('removeAll');
+        $('#form_job_vacancy span.help-block').text('');
+        $('#form_job_vacancy input[name="id"]').val('');
+        $('#form_job_vacancy input[name="publication_date"]').val('<?= date('d/m/Y'); ?>');
+        $('#form_job_vacancy input[name="state"]').val(35);
+        $('#modal_job_vacancy .modal-title').html('Adicionar vaga');
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/getUser'; ?>',
+            'data': {'user_id': '<?= $_SESSION['user']['id']; ?>'},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $('#form_job_vacancy [name="contractor_name"]').val(json.name);
+                    $('#form_job_vacancy [name="state_id"]').val(json.state_id);
+                    $('#form_job_vacancy [name="city_id"]').html(json.cities).val(json.city_id);
+                    $('#modal_job_vacancy').modal('show');
+                }
             }
         });
+    }
 
 
-        $('#table_budget_requests').DataTable({
-            'info': false,
-            'lengthChange': false,
-            'iDisplayLength': -1,
-            'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
-            'searching': false,
-            'data': <?= json_encode($budgetRequests); ?>,
-            'columnDefs': [
-                {
-                    'width': '100%',
-                    'targets': [0]
-                },
-                {
-                    'className': 'text-center',
-                    'targets': [1, 2]
-                },
-                {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+    function edit_job_vacancy(vacancy_id) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/getJobVacancy'; ?>',
+            'data': {'vacancy_id': vacancy_id},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $('#form_job_vacancy [name="city_id"]').html(json.cities);
+                    $.each(json, function (key, value) {
+                        if (key !== 'cities') {
+                            $('#form_job_vacancy [name="' + key + '"]').val(value);
+                            $('#form_job_vacancy [name="' + key + '"] ~ span.help-block').text('');
+                        }
+                    });
+                    $('#job_vacancy_keywords').tagsinput('removeAll');
+                    json.keywords.split(',').forEach(function (v) {
+                        $('#job_vacancy_keywords').tagsinput('add', v);
+                    })
+                    $('#modal_job_vacancy .modal-title').html('Editar vaga');
+                    $('#modal_job_vacancy').modal('show');
                 }
-            ]
+            }
+        });
+    }
+
+
+    function add_job_exchange() {
+        $('#form_job_exchange')[0].reset();
+        $('#job_exchange_keywords').tagsinput('removeAll');
+        $('#form_job_exchange span.help-block').text('');
+        $('#form_job_exchange input[name="id"]').val('');
+        $('#form_job_exchange input[name="publication_date"]').val('<?= date('d/m/Y'); ?>');
+        $('#form_job_exchange input[name="state"]').val(35);
+        $('#modal_job_exchange .modal-title').html('Adicionar plantão');
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/getUser'; ?>',
+            'data': {'user_id': '<?= $_SESSION['user']['id']; ?>'},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $('#form_job_exchange [name="contractor_name"]').val(json.name);
+                    $('#form_job_exchange [name="state_id"]').val(json.state_id);
+                    $('#form_job_exchange [name="city_id"]').html(json.cities).val(json.city_id);
+                    $('#modal_job_exchange').modal('show');
+                }
+            }
+        });
+    }
+
+
+    function edit_job_exchange(exchange_id) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/getJobExchange'; ?>',
+            'data': {'exchange_id': exchange_id},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $('#form_job_exchange [name="city_id"]').html(json.cities);
+                    $.each(json, function (key, value) {
+                        if (key !== 'cities') {
+                            $('#form_job_exchange [name="' + key + '"]').val(value);
+                            $('#form_job_exchange [name="' + key + '"] ~ span.help-block').text('');
+                        }
+                    });
+                    $('#job_exchange_keywords').tagsinput('removeAll');
+                    json.keywords.split(',').forEach(function (v) {
+                        $('#job_exchange_keywords').tagsinput('add', v);
+                    })
+                    $('#modal_job_exchange .modal-title').html('Editar plantão');
+                    $('#modal_job_exchange').modal('show');
+                }
+            }
+        });
+    }
+
+
+    function add_job_offer() {
+        $('#form_job_offer')[0].reset();
+        $('#form_job_offer select[name="product_type"]').trigger('change');
+        $('#job_offer_keywords').tagsinput('removeAll');
+        $('#form_job_offer [name="url"]').val('<?= $_SESSION['user']['company_url']; ?>');
+        $('#form_job_offer [name="zip_code"]').val('<?= $_SESSION['user']['zip_code']; ?>');
+        $('#form_job_offer [name="phone"]').val('<?= $_SESSION['user']['phone']; ?>');
+        $('#form_job_offer [name="email"]').val('<?= $_SESSION['user']['email']; ?>');
+        $('#form_job_offer [name="state_id"]').val('<?= $stateOptionId; ?>');
+        $('#form_job_offer [name="city_id"]').html('<?= $cityDropdown; ?>').val('<?= $cityOptionId; ?>');
+        $('#form_job_offer [name="photo"]').next('label.custom-file-label').html('');
+        $('#form_job_offer [name="second_photo"]').next('label.custom-file-label').html('');
+        $('#form_job_offer [name="third_photo"]').next('label.custom-file-label').html('');
+        $('#form_job_offer [name="fourth_photo"]').next('label.custom-file-label').html('');
+        $('#form_job_offer [name="fifth_photo"]').next('label.custom-file-label').html('');
+        $('#form_job_offer [name="sixth_photo"]').next('label.custom-file-label').html('');
+        $('#form_job_offer [name="seventh_photo"]').next('label.custom-file-label').html('');
+        $('#form_job_offer [name="eighth_photo"]').next('label.custom-file-label').html('');
+        $('#form_job_offer [name="featured_photo"]').next('label.custom-file-label').html('');
+        $('#job_offer_photo').prop({
+            'src': '/assets/uploads/no-photo.jpg',
+            'alt': 'Sem imagem'
+        });
+        $('#job_offer_photo').next('figcaption').html('');
+        $('#job_offer_second_photo').prop({
+            'src': '/assets/uploads/no-photo.jpg',
+            'alt': 'Sem imagem'
+        });
+        $('#job_offer_second_photo').next('figcaption').html('');
+        $('#job_offer_third_photo').prop({
+            'src': '/assets/uploads/no-photo.jpg',
+            'alt': 'Sem imagem'
+        });
+        $('#job_offer_third_photo').next('figcaption').html('');
+        $('#job_offer_fourth_photo').prop({
+            'src': '/assets/uploads/no-photo.jpg',
+            'alt': 'Sem imagem'
+        });
+        $('#job_offer_fourth_photo').next('figcaption').html('');
+        $('#job_offer_fifth_photo').prop({
+            'src': '/assets/uploads/no-photo.jpg',
+            'alt': 'Sem imagem'
+        });
+        $('#job_offer_fifth_photo').next('figcaption').html('');
+        $('#job_offer_sixth_photo').prop({
+            'src': '/assets/uploads/no-photo.jpg',
+            'alt': 'Sem imagem'
+        });
+        $('#job_offer_sixth_photo').next('figcaption').html('');
+        $('#job_offer_seventh_photo').prop({
+            'src': '/assets/uploads/no-photo.jpg',
+            'alt': 'Sem imagem'
+        });
+        $('#job_offer_seventh_photo').next('figcaption').html('');
+        $('#job_offer_eighth_photo').prop({
+            'src': '/assets/uploads/no-photo.jpg',
+            'alt': 'Sem imagem'
+        });
+        $('#job_offer_eighth_photo').next('figcaption').html('');
+
+        $('#job_offer_featured_photo').prop({
+            'src': '/assets/uploads/no-photo1.jpg',
+            'alt': 'Sem imagem'
+        });
+        $('#job_offer_featured_photo').next('figcaption').html('');
+        $('.delete_offer_photo, .delete_offer_banner').prop('disabled', true);
+
+        $('#job_offer_sponsored_video_thumb').prop({
+            'src': 'https://i1.ytimg.com/vi/',
+            'alt': 'Sem vídeo'
+        });
+        $('#job_offer_sponsored_video_thumb').next('figcaption').html('');
+
+        $('#job_offer_sponsored_banner_1, #job_offer_sponsored_banner_2, #job_offer_sponsored_banner_3').next('figcaption').html('');
+        $('#job_offer_sponsored_banner_1, #job_offer_sponsored_banner_2, #job_offer_sponsored_banner_3').prop({
+            'src': '/assets/uploads/no-photo1.jpg',
+            'alt': 'Sem imagem'
         });
 
+        $('#form_job_offer select[name="product_type"]').trigger('change');
+        $('#modal_job_offer .modal-title').html('Adicionar novo produto/oferta/anúncio');
 
-        $('#table_courses').dataTable({
-            'info': false,
-            'lengthChange': false,
-            'iDisplayLength': -1,
-            'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
-            'searching': false,
-            'data': <?= json_encode($courses); ?>,
-            'columnDefs': [
-                {
-                    'width': '50%',
-                    'targets': [0, 1]
-                },
-                {
-                    'className': 'text-center',
-                    'targets': [2, 3]
-                },
-                {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+        $('#featured_media_image, #featured_media_pdf').hide();
+        $('#sponsored_video, #sponsored_banner, #sponsored_url').hide();
+
+        $('#modal_job_offer').modal('show');
+    }
+
+
+    function edit_job_offer(id) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/getJobOffer'; ?>',
+            'data': {'id': id},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $('#form_job_offer [name="city_id"]').html(json.cities);
+                    $.each(json, function (key, value) {
+                        if (key !== 'photo' && key !== 'second_photo' && key !== 'third_photo' &&
+                            key !== 'fourth_photo' && key !== 'fifth_photo' && key !== 'sixth_photo' &&
+                            key !== 'seventh_photo' && key !== 'eighth_photo' &&
+                            key !== 'featured_thumb' && key !== 'sponsored_video_thumb' && key !== 'sponsored_url_thumb' &&
+                            key !== 'sponsored_banner_1' && key !== 'sponsored_banner_2' && key !== 'sponsored_banner_3' &&
+                            key !== 'featured_photo' && key !== 'featured_media_type' && key !== 'sponsored_media_type') {
+                            $('#form_job_offer [name="' + key + '"]').val(value);
+                            $('#form_job_offer [name="' + key + '"] ~ span.help-block').text('');
+                        }
+                    });
+                    $('#form_job_offer select[name="product_type"]').trigger('change');
+                    $('#form_job_offer input[name="featured_media_type"][value="' + (json.featured_media_type !== null ? json.featured_media_type : 'image') + '"]').prop('checked', true).trigger('change');
+                    $('#form_job_offer input[name="sponsored_media_type"][value="' + (json.sponsored_media_type !== null ? json.sponsored_media_type : 'Video') + '"]').prop('checked', true).trigger('change');
+
+
+                    $('#job_offer_keywords').tagsinput('removeAll');
+                    json.keywords.split(',').forEach(function (v) {
+                        $('#job_offer_keywords').tagsinput('add', v);
+                    })
+
+                    if (json.photo) {
+                        $('#form_job_offer [name="photo"]').next('label.custom-file-label').html(json.photo);
+                        $('#job_offer_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.photo);
+                        $('#job_offer_photo').next('figcaption').html(json.photo);
+                    } else {
+                        $('#job_offer_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
+                    }
+
+                    if (json.second_photo) {
+                        $('#form_job_offer [name="second_photo"]').next('label.custom-file-label').html(json.second_photo);
+                        $('#job_offer_second_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.second_photo);
+                        $('#job_offer_second_photo').next('figcaption').html(json.second_photo);
+                    } else {
+                        $('#job_offer_second_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
+                    }
+
+                    if (json.third_photo) {
+                        $('#form_job_offer [name="third_photo"]').next('label.custom-file-label').html(json.third_photo);
+                        $('#job_offer_third_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.third_photo);
+                        $('#job_offer_third_photo').next('figcaption').html(json.third_photo);
+                    } else {
+                        $('#job_offer_third_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
+                    }
+
+                    if (json.fourth_photo) {
+                        $('#form_job_offer [name="fourth_photo"]').next('label.custom-file-label').html(json.fourth_photo);
+                        $('#job_offer_fourth_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.fourth_photo);
+                        $('#job_offer_fourth_photo').next('figcaption').html(json.fourth_photo);
+                    } else {
+                        $('#job_offer_fourth_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
+                    }
+
+                    if (json.fifth_photo) {
+                        $('#form_job_offer [name="fifth_photo"]').next('label.custom-file-label').html(json.fifth_photo);
+                        $('#job_offer_fifth_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.fifth_photo);
+                        $('#job_offer_fifth_photo').next('figcaption').html(json.fifth_photo);
+                    } else {
+                        $('#job_offer_fifth_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
+                    }
+
+                    if (json.sixth_photo) {
+                        $('#form_job_offer [name="sixth_photo"]').next('label.custom-file-label').html(json.sixth_photo);
+                        $('#job_offer_sixth_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.sixth_photo);
+                        $('#job_offer_sixth_photo').next('figcaption').html(json.sixth_photo);
+                    } else {
+                        $('#job_offer_sixth_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
+                    }
+
+                    if (json.seventh_photo) {
+                        $('#form_job_offer [name="seventh_photo"]').next('label.custom-file-label').html(json.seventh_photo);
+                        $('#job_offer_seventh_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.seventh_photo);
+                        $('#job_offer_seventh_photo').next('figcaption').html(json.seventh_photo);
+                    } else {
+                        $('#job_offer_seventh_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
+                    }
+
+                    if (json.eighth_photo) {
+                        $('#form_job_offer [name="eighth_photo"]').next('label.custom-file-label').html(json.eighth_photo);
+                        $('#job_offer_eighth_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.eighth_photo);
+                        $('#job_offer_eighth_photo').next('figcaption').html(json.eighth_photo);
+                    } else {
+                        $('#job_offer_eighth_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
+                    }
+
+                    if (json.featured_photo) {
+                        $('#form_job_offer [name="featured_photo"]').next('label.custom-file-label').html(json.featured_photo);
+                        if (json.featured_media_type == 'pdf') {
+                            $('#form_job_offer [name="featured_thumb"]').next('label.custom-file-label').html(json.featured_thumb);
+                            $('#job_offer_featured_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.featured_thumb);
+                            $('#job_offer_featured_photo').next('figcaption').html(json.featured_thumb);
+                        } else {
+                            $('#job_offer_featured_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.featured_photo);
+                            $('#job_offer_featured_photo').next('figcaption').html(json.featured_photo);
+                        }
+                    } else {
+                        $('#job_offer_featured_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo1.jpg');
+                    }
+
+
+                    if (json.sponsored_video) {
+                        $('#form_job_offer [name="sponsored_video"]').next('label.custom-file-label').html(json.sponsored_video);
+                        $('#form_job_offer [name="sponsored_video_thumb"]').next('label.custom-file-label').html(json.sponsored_video_thumb);
+                        $('#job_offer_sponsored_video iframe').prop({
+                            'src': json.sponsored_video,
+                            'alt': 'Sem video'
+                        });
+                        $('#job_offer_sponsored_video_thumb').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.sponsored_video_thumb);
+                        $('#job_offer_sponsored_video').next('figcaption').html(json.sponsored_video);
+                        $('#job_offer_sponsored_video_thumb').next('figcaption').html(json.sponsored_video_thumb);
+                    } else {
+                        $('#job_offer_sponsored_video').prop({
+                            'src': 'https://i1.ytimg.com/vi',
+                            'alt': 'Sem vídeo'
+                        });
+                        $('#job_offer_sponsored_video_thumb').prop({
+                            'src': '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg',
+                            'alt': 'Sem vídeo'
+                        });
+                    }
+
+
+                    if (json.sponsored_banner_1) {
+                        $('#form_job_offer [name="sponsored_banner_1"]').next('label.custom-file-label').html(json.sponsored_banner_1);
+                        $('#job_offer_sponsored_banner_1').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.sponsored_banner_1);
+                        $('#job_offer_sponsored_banner_1').next('figcaption').html(json.sponsored_banner_1);
+                    } else {
+                        $('#job_offer_sponsored_banner_1').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
+                    }
+
+                    if (json.sponsored_banner_2) {
+                        $('#form_job_offer [name="sponsored_banner_2"]').next('label.custom-file-label').html(json.sponsored_banner_2);
+                        $('#job_offer_sponsored_banner_2').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.sponsored_banner_2);
+                        $('#job_offer_sponsored_banner_2').next('figcaption').html(json.sponsored_banner_2);
+                    } else {
+                        $('#job_offer_sponsored_banner_2').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
+                    }
+
+                    if (json.sponsored_banner_3) {
+                        $('#form_job_offer [name="sponsored_banner_3"]').next('label.custom-file-label').html(json.sponsored_banner_3);
+                        $('#job_offer_sponsored_banner_3').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.sponsored_banner_3);
+                        $('#job_offer_sponsored_banner_3').next('figcaption').html(json.sponsored_banner_3);
+                    } else {
+                        $('#job_offer_sponsored_banner_3').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
+                    }
+
+                    if (json.sponsored_url) {
+                        $('#form_job_offer [name="sponsored_url"]').next('label.custom-file-label').html(json.sponsored_url);
+                        $('#form_job_offer [name="sponsored_url_thumb"]').next('label.custom-file-label').html(json.sponsored_url_thumb);
+                        $('#job_offer_sponsored_url_thumb').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.sponsored_url_thumb);
+                        $('#job_offer_sponsored_url_thumb').next('figcaption').html(json.sponsored_url_thumb);
+                    } else {
+                        $('#job_offer_sponsored_url_thumb').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo1.jpg');
+                    }
+
+                    $('.delete_offer_photo:eq(0)').prop('disabled', json.photo === null);
+                    $('.delete_offer_photo:eq(1)').prop('disabled', json.second_photo === null);
+                    $('.delete_offer_photo:eq(2)').prop('disabled', json.third_photo === null);
+                    $('.delete_offer_photo:eq(3)').prop('disabled', json.fourth_photo === null);
+                    $('.delete_offer_photo:eq(4)').prop('disabled', json.fifth_photo === null);
+                    $('.delete_offer_photo:eq(5)').prop('disabled', json.sixth_photo === null);
+                    $('.delete_offer_photo:eq(6)').prop('disabled', json.seventh_photo === null);
+                    $('.delete_offer_photo:eq(7)').prop('disabled', json.eighth_photo === null);
+                    $('.delete_offer_photo:eq(8)').prop('disabled', json.featured_photo === null);
+
+                    $('.delete_offer_banner:eq(0)').prop('disabled', json.sponsored_banner_1 === null);
+                    $('.delete_offer_banner:eq(1)').prop('disabled', json.sponsored_banner_2 === null);
+                    $('.delete_offer_banner:eq(2)').prop('disabled', json.sponsored_banner_3 === null);
+
+                    $('#modal_job_offer .modal-title').html('Editar novo produto/oferta/anúncio');
+                    $('#form_job_offer select[name="product_type"]').trigger('change');
+                    if (json.sponsored_media_type === null) {
+                        $('#form_job_offer input[name="sponsored_media_type"][value="Video"]').trigger('change');
+                    } else {
+                        $('#form_job_offer input[name="sponsored_media_type"][value="' + json.sponsored_media_type + '"]').trigger('change');
+                    }
+
+                    cancel_job_offer_media();
+                    reload_job_offer_media(json.media);
+
+                    $('#modal_job_offer').modal('show');
                 }
-            ]
+            }
         });
+    }
 
 
-        function delete_professional(id) {
-            table_professionals.ajax.reload(null, false);
-        }
+    function add_job_offer_media() {
+        $('#btnSaveJobOfferMedia, #btnCancelJobOfferMedia, #form_featured_media_image').show();
+        $('#featured_media_image [name="media_id"]').val('');
+        $('#featured_media_image [name="media_number"]').val('');
+        $('#featured_media_image [name="media_photo"]').val('');
+        $('#featured_media_image [name="media_photo"]').next('label.custom-file-label').html('');
+        $('#featured_media_image [name="media_description"]').val('');
+    }
 
 
-        function set_job_offer_photo() {
-            // $('#job_offer_photo').append('<input type="hidden" name="photo" value="">');
-            // console.log('buu');
-        }
+    function cancel_job_offer_media() {
+        $('#btnSaveJobOfferMedia, #btnCancelJobOfferMedia, #form_featured_media_image').hide();
+    }
 
 
-        $('#table_products').dataTable({
-            'info': false,
-            'lengthChange': false,
-            'iDisplayLength': -1,
-            'lengthMenu': [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
-            'searching': false,
-            'data': <?= json_encode($language); ?>,
-            'columnDefs': [
-                {
-                    'width': '100%',
-                    'targets': [0]
-                },
-                {
-                    'className': 'text-center text-nowrap',
-                    'orderable': false,
-                    'targets': [-1]
+    function edit_job_offer_media(id) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/editJobOfferMedia'; ?>',
+            'data': {'id': id},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    add_job_offer_media();
+                    $('#featured_media_image [name="media_id"]').val(json.id);
+                    $('#featured_media_image [name="media_number"]').val(json.number);
+                    $('#featured_media_image [name="media_photo"]').next('label.custom-file-label').html(json.photo);
+                    $('#featured_media_image [name="media_description"]').val(json.description);
                 }
-            ]
+            }
         });
+    }
+
+    function reload_job_offer_media(data = []) {
+        table_job_offer_media.clear();
+        table_job_offer_media.rows.add(data).draw();
+    }
 
 
-        function search_exchanges() {
-            let kw = $('#office').val();
-            let st = $('#st').val();
-            let ct = $('#ct').val();
-            let lc = $('#lc').val();
-            window.location.href = '<?= BASE_URL; ?>' + 'search-exchange.php?kw=' + kw + '&st=' + st + '&ct=' + ct + '&lc=' + lc + '&p=1';
-        }
-
-
-        function add_job_vacancy() {
-            $('#form_job_vacancy')[0].reset();
-            $('#job_vacancy_keywords').tagsinput('removeAll');
-            $('#form_job_vacancy span.help-block').text('');
-            $('#form_job_vacancy input[name="id"]').val('');
-            $('#form_job_vacancy input[name="publication_date"]').val('<?= date('d/m/Y'); ?>');
-            $('#form_job_vacancy input[name="state"]').val(35);
-            <!--$('#form_job_vacancy input[name="city"]').val('<?= date('d/m/Y'); ?>');-->
-            $('#modal_job_vacancy .modal-title').html('Adicionar vaga');
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/getUser'; ?>',
-                'data': {'user_id': '<?= $_SESSION['user']['id']; ?>'},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        $('#form_job_vacancy [name="contractor_name"]').val(json.name);
-                        $('#form_job_vacancy [name="state_id"]').val(json.state_id);
-                        $('#form_job_vacancy [name="city_id"]').html(json.cities).val(json.city_id);
-                        $('#modal_job_vacancy').modal('show');
-                    }
+    function save_job_offer_media() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/saveJobOfferMedia'; ?>',
+            'data': new FormData($('#form_job_offer')[0]),
+            'enctype': 'multipart/form-data',
+            'processData': false,
+            'contentType': false,
+            'cache': false,
+            'dataType': 'json',
+            'type': 'POST',
+            'beforeSend': function () {
+                $('#featured_media_image .form-group').removeClass('has-error');
+                $('#featured_media_image span.help-block').text('');
+            },
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    reload_job_offer_media(json.media);
+                    cancel_job_offer_media();
                 }
-            });
-        }
-
-
-        function edit_job_vacancy(vacancy_id) {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/getJobVacancy'; ?>',
-                'data': {'vacancy_id': vacancy_id},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        $('#form_job_vacancy [name="city_id"]').html(json.cities);
-                        $.each(json, function (key, value) {
-                            if (key !== 'cities') {
-                                $('#form_job_vacancy [name="' + key + '"]').val(value);
-                                $('#form_job_vacancy [name="' + key + '"] ~ span.help-block').text('');
-                            }
-                        });
-                        $('#job_vacancy_keywords').tagsinput('removeAll');
-                        json.keywords.split(',').forEach(function (v) {
-                            $('#job_vacancy_keywords').tagsinput('add', v);
-                        })
-                        $('#modal_job_vacancy .modal-title').html('Editar vaga');
-                        $('#modal_job_vacancy').modal('show');
-                    }
-                }
-            });
-        }
-
-
-        function add_job_exchange() {
-            $('#form_job_exchange')[0].reset();
-            $('#job_exchange_keywords').tagsinput('removeAll');
-            $('#form_job_exchange span.help-block').text('');
-            $('#form_job_exchange input[name="id"]').val('');
-            $('#form_job_exchange input[name="publication_date"]').val('<?= date('d/m/Y'); ?>');
-            $('#form_job_exchange input[name="state"]').val(35);
-            <!--$('#form_job_exchange input[name="city"]').val('<?= date('d/m/Y'); ?>');-->
-            $('#modal_job_exchange .modal-title').html('Adicionar plantão');
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/getUser'; ?>',
-                'data': {'user_id': '<?= $_SESSION['user']['id']; ?>'},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        $('#form_job_exchange [name="contractor_name"]').val(json.name);
-                        $('#form_job_exchange [name="state_id"]').val(json.state_id);
-                        $('#form_job_exchange [name="city_id"]').html(json.cities).val(json.city_id);
-                        $('#modal_job_exchange').modal('show');
-                    }
-                }
-            });
-        }
-
-
-        function edit_job_exchange(exchange_id) {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/getJobExchange'; ?>',
-                'data': {'exchange_id': exchange_id},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        $('#form_job_exchange [name="city_id"]').html(json.cities);
-                        $.each(json, function (key, value) {
-                            if (key !== 'cities') {
-                                $('#form_job_exchange [name="' + key + '"]').val(value);
-                                $('#form_job_exchange [name="' + key + '"] ~ span.help-block').text('');
-                            }
-                        });
-                        $('#job_exchange_keywords').tagsinput('removeAll');
-                        json.keywords.split(',').forEach(function (v) {
-                            $('#job_exchange_keywords').tagsinput('add', v);
-                        })
-                        $('#modal_job_exchange .modal-title').html('Editar plantão');
-                        $('#modal_job_exchange').modal('show');
-                    }
-                }
-            });
-        }
-
-
-        function add_job_offer() {
-            $('#form_job_offer')[0].reset();
-            $('#form_job_offer select[name="product_type"]').trigger('change');
-            $('#job_offer_keywords').tagsinput('removeAll');
-            $('#form_job_offer [name="url"]').val('<?= $_SESSION['user']['company_url']; ?>');
-            $('#form_job_offer [name="zip_code"]').val('<?= $_SESSION['user']['zip_code']; ?>');
-            $('#form_job_offer [name="phone"]').val('<?= $_SESSION['user']['phone']; ?>');
-            $('#form_job_offer [name="email"]').val('<?= $_SESSION['user']['email']; ?>');
-            $('#form_job_offer [name="state_id"]').val('<?= $stateOptionId; ?>');
-            $('#form_job_offer [name="city_id"]').html('<?= $cityDropdown; ?>').val('<?= $cityOptionId; ?>');
-            $('#form_job_offer [name="photo"]').next('label.custom-file-label').html('');
-            $('#form_job_offer [name="second_photo"]').next('label.custom-file-label').html('');
-            $('#form_job_offer [name="third_photo"]').next('label.custom-file-label').html('');
-            $('#form_job_offer [name="fourth_photo"]').next('label.custom-file-label').html('');
-            $('#form_job_offer [name="fifth_photo"]').next('label.custom-file-label').html('');
-            $('#form_job_offer [name="sixth_photo"]').next('label.custom-file-label').html('');
-            $('#form_job_offer [name="seventh_photo"]').next('label.custom-file-label').html('');
-            $('#form_job_offer [name="eighth_photo"]').next('label.custom-file-label').html('');
-            $('#form_job_offer [name="featured_photo"]').next('label.custom-file-label').html('');
-            $('#job_offer_photo').prop({
-                'src': '/assets/uploads/no-photo.jpg',
-                'alt': 'Sem imagem'
-            });
-            $('#job_offer_photo').next('figcaption').html('');
-            $('#job_offer_second_photo').prop({
-                'src': '/assets/uploads/no-photo.jpg',
-                'alt': 'Sem imagem'
-            });
-            $('#job_offer_second_photo').next('figcaption').html('');
-            $('#job_offer_third_photo').prop({
-                'src': '/assets/uploads/no-photo.jpg',
-                'alt': 'Sem imagem'
-            });
-            $('#job_offer_third_photo').next('figcaption').html('');
-            $('#job_offer_fourth_photo').prop({
-                'src': '/assets/uploads/no-photo.jpg',
-                'alt': 'Sem imagem'
-            });
-            $('#job_offer_fourth_photo').next('figcaption').html('');
-            $('#job_offer_fifth_photo').prop({
-                'src': '/assets/uploads/no-photo.jpg',
-                'alt': 'Sem imagem'
-            });
-            $('#job_offer_fifth_photo').next('figcaption').html('');
-            $('#job_offer_sixth_photo').prop({
-                'src': '/assets/uploads/no-photo.jpg',
-                'alt': 'Sem imagem'
-            });
-            $('#job_offer_sixth_photo').next('figcaption').html('');
-            $('#job_offer_seventh_photo').prop({
-                'src': '/assets/uploads/no-photo.jpg',
-                'alt': 'Sem imagem'
-            });
-            $('#job_offer_seventh_photo').next('figcaption').html('');
-            $('#job_offer_eighth_photo').prop({
-                'src': '/assets/uploads/no-photo.jpg',
-                'alt': 'Sem imagem'
-            });
-            $('#job_offer_eighth_photo').next('figcaption').html('');
-
-            $('#job_offer_featured_photo').prop({
-                'src': '/assets/uploads/no-photo1.jpg',
-                'alt': 'Sem imagem'
-            });
-            $('#job_offer_featured_photo').next('figcaption').html('');
-            $('.delete_offer_photo, .delete_offer_banner').prop('disabled', true);
-
-            $('#job_offer_sponsored_video_thumb').prop({
-                'src': 'https://i1.ytimg.com/vi/',
-                'alt': 'Sem vídeo'
-            });
-            $('#job_offer_sponsored_video_thumb').next('figcaption').html('');
-
-            $('#job_offer_sponsored_banner_1, #job_offer_sponsored_banner_2, #job_offer_sponsored_banner_3').next('figcaption').html('');
-            $('#job_offer_sponsored_banner_1, #job_offer_sponsored_banner_2, #job_offer_sponsored_banner_3').prop({
-                'src': '/assets/uploads/no-photo1.jpg',
-                'alt': 'Sem imagem'
-            });
-
-            $('#form_job_offer select[name="product_type"]').trigger('change');
-            $('#modal_job_offer .modal-title').html('Adicionar novo produto/oferta/anúncio');
-
-            $('#featured_media_image, #featured_media_pdf').hide();
-            $('#sponsored_video, #sponsored_banner, #sponsored_url').hide();
-
-            $('#modal_job_offer').modal('show');
-        }
-
-
-        function edit_job_offer(id) {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/getJobOffer'; ?>',
-                'data': {'id': id},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        $('#form_job_offer [name="city_id"]').html(json.cities);
-                        $.each(json, function (key, value) {
-                            if (key !== 'photo' && key !== 'second_photo' && key !== 'third_photo' &&
-                                key !== 'fourth_photo' && key !== 'fifth_photo' && key !== 'sixth_photo' &&
-                                key !== 'seventh_photo' && key !== 'eighth_photo' &&
-                                key !== 'featured_thumb' && key !== 'sponsored_video_thumb' && key !== 'sponsored_url_thumb' &&
-                                key !== 'sponsored_banner_1' && key !== 'sponsored_banner_2' && key !== 'sponsored_banner_3' &&
-                                key !== 'featured_photo' && key !== 'featured_media_type' && key !== 'sponsored_media_type') {
-                                $('#form_job_offer [name="' + key + '"]').val(value);
-                                $('#form_job_offer [name="' + key + '"] ~ span.help-block').text('');
-                            }
-                        });
-                        $('#form_job_offer select[name="product_type"]').trigger('change');
-                        $('#form_job_offer input[name="featured_media_type"][value="' + (json.featured_media_type !== null ? json.featured_media_type : 'image') + '"]').prop('checked', true).trigger('change');
-                        $('#form_job_offer input[name="sponsored_media_type"][value="' + (json.sponsored_media_type !== null ? json.sponsored_media_type : 'Video') + '"]').prop('checked', true).trigger('change');
-
-
-                        $('#job_offer_keywords').tagsinput('removeAll');
-                        json.keywords.split(',').forEach(function (v) {
-                            $('#job_offer_keywords').tagsinput('add', v);
-                        })
-
-                        if (json.photo) {
-                            $('#form_job_offer [name="photo"]').next('label.custom-file-label').html(json.photo);
-                            $('#job_offer_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.photo);
-                            $('#job_offer_photo').next('figcaption').html(json.photo);
-                        } else {
-                            $('#job_offer_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
-                        }
-
-                        if (json.second_photo) {
-                            $('#form_job_offer [name="second_photo"]').next('label.custom-file-label').html(json.second_photo);
-                            $('#job_offer_second_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.second_photo);
-                            $('#job_offer_second_photo').next('figcaption').html(json.second_photo);
-                        } else {
-                            $('#job_offer_second_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
-                        }
-
-                        if (json.third_photo) {
-                            $('#form_job_offer [name="third_photo"]').next('label.custom-file-label').html(json.third_photo);
-                            $('#job_offer_third_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.third_photo);
-                            $('#job_offer_third_photo').next('figcaption').html(json.third_photo);
-                        } else {
-                            $('#job_offer_third_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
-                        }
-
-                        if (json.fourth_photo) {
-                            $('#form_job_offer [name="fourth_photo"]').next('label.custom-file-label').html(json.fourth_photo);
-                            $('#job_offer_fourth_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.fourth_photo);
-                            $('#job_offer_fourth_photo').next('figcaption').html(json.fourth_photo);
-                        } else {
-                            $('#job_offer_fourth_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
-                        }
-
-                        if (json.fifth_photo) {
-                            $('#form_job_offer [name="fifth_photo"]').next('label.custom-file-label').html(json.fifth_photo);
-                            $('#job_offer_fifth_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.fifth_photo);
-                            $('#job_offer_fifth_photo').next('figcaption').html(json.fifth_photo);
-                        } else {
-                            $('#job_offer_fifth_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
-                        }
-
-                        if (json.sixth_photo) {
-                            $('#form_job_offer [name="sixth_photo"]').next('label.custom-file-label').html(json.sixth_photo);
-                            $('#job_offer_sixth_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.sixth_photo);
-                            $('#job_offer_sixth_photo').next('figcaption').html(json.sixth_photo);
-                        } else {
-                            $('#job_offer_sixth_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
-                        }
-
-                        if (json.seventh_photo) {
-                            $('#form_job_offer [name="seventh_photo"]').next('label.custom-file-label').html(json.seventh_photo);
-                            $('#job_offer_seventh_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.seventh_photo);
-                            $('#job_offer_seventh_photo').next('figcaption').html(json.seventh_photo);
-                        } else {
-                            $('#job_offer_seventh_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
-                        }
-
-                        if (json.eighth_photo) {
-                            $('#form_job_offer [name="eighth_photo"]').next('label.custom-file-label').html(json.eighth_photo);
-                            $('#job_offer_eighth_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.eighth_photo);
-                            $('#job_offer_eighth_photo').next('figcaption').html(json.eighth_photo);
-                        } else {
-                            $('#job_offer_eighth_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
-                        }
-
-                        if (json.featured_photo) {
-                            $('#form_job_offer [name="featured_photo"]').next('label.custom-file-label').html(json.featured_photo);
-                            if (json.featured_media_type == 'pdf') {
-                                $('#form_job_offer [name="featured_thumb"]').next('label.custom-file-label').html(json.featured_thumb);
-                                $('#job_offer_featured_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.featured_thumb);
-                                $('#job_offer_featured_photo').next('figcaption').html(json.featured_thumb);
-                            } else {
-                                $('#job_offer_featured_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.featured_photo);
-                                $('#job_offer_featured_photo').next('figcaption').html(json.featured_photo);
-                            }
-                        } else {
-                            $('#job_offer_featured_photo').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo1.jpg');
-                        }
-
-
-                        if (json.sponsored_video) {
-                            $('#form_job_offer [name="sponsored_video"]').next('label.custom-file-label').html(json.sponsored_video);
-                            $('#form_job_offer [name="sponsored_video_thumb"]').next('label.custom-file-label').html(json.sponsored_video_thumb);
-                            $('#job_offer_sponsored_video iframe').prop({
-                                'src': json.sponsored_video,
-                                'alt': 'Sem video'
-                            });
-                            $('#job_offer_sponsored_video_thumb').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.sponsored_video_thumb);
-                            $('#job_offer_sponsored_video').next('figcaption').html(json.sponsored_video);
-                            $('#job_offer_sponsored_video_thumb').next('figcaption').html(json.sponsored_video_thumb);
-                        } else {
-                            $('#job_offer_sponsored_video').prop({
-                                'src': 'https://i1.ytimg.com/vi',
-                                'alt': 'Sem vídeo'
-                            });
-                            $('#job_offer_sponsored_video_thumb').prop({
-                                'src': '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg',
-                                'alt': 'Sem vídeo'
-                            });
-                        }
-
-
-                        if (json.sponsored_banner_1) {
-                            $('#form_job_offer [name="sponsored_banner_1"]').next('label.custom-file-label').html(json.sponsored_banner_1);
-                            $('#job_offer_sponsored_banner_1').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.sponsored_banner_1);
-                            $('#job_offer_sponsored_banner_1').next('figcaption').html(json.sponsored_banner_1);
-                        } else {
-                            $('#job_offer_sponsored_banner_1').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
-                        }
-
-                        if (json.sponsored_banner_2) {
-                            $('#form_job_offer [name="sponsored_banner_2"]').next('label.custom-file-label').html(json.sponsored_banner_2);
-                            $('#job_offer_sponsored_banner_2').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.sponsored_banner_2);
-                            $('#job_offer_sponsored_banner_2').next('figcaption').html(json.sponsored_banner_2);
-                        } else {
-                            $('#job_offer_sponsored_banner_2').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
-                        }
-
-                        if (json.sponsored_banner_3) {
-                            $('#form_job_offer [name="sponsored_banner_3"]').next('label.custom-file-label').html(json.sponsored_banner_3);
-                            $('#job_offer_sponsored_banner_3').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.sponsored_banner_3);
-                            $('#job_offer_sponsored_banner_3').next('figcaption').html(json.sponsored_banner_3);
-                        } else {
-                            $('#job_offer_sponsored_banner_3').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
-                        }
-
-                        if (json.sponsored_url) {
-                            $('#form_job_offer [name="sponsored_url"]').next('label.custom-file-label').html(json.sponsored_url);
-                            $('#form_job_offer [name="sponsored_url_thumb"]').next('label.custom-file-label').html(json.sponsored_url_thumb);
-                            $('#job_offer_sponsored_url_thumb').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.sponsored_url_thumb);
-                            $('#job_offer_sponsored_url_thumb').next('figcaption').html(json.sponsored_url_thumb);
-                        } else {
-                            $('#job_offer_sponsored_url_thumb').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo1.jpg');
-                        }
-
-                        $('.delete_offer_photo:eq(0)').prop('disabled', json.photo === null);
-                        $('.delete_offer_photo:eq(1)').prop('disabled', json.second_photo === null);
-                        $('.delete_offer_photo:eq(2)').prop('disabled', json.third_photo === null);
-                        $('.delete_offer_photo:eq(3)').prop('disabled', json.fourth_photo === null);
-                        $('.delete_offer_photo:eq(4)').prop('disabled', json.fifth_photo === null);
-                        $('.delete_offer_photo:eq(5)').prop('disabled', json.sixth_photo === null);
-                        $('.delete_offer_photo:eq(6)').prop('disabled', json.seventh_photo === null);
-                        $('.delete_offer_photo:eq(7)').prop('disabled', json.eighth_photo === null);
-                        $('.delete_offer_photo:eq(8)').prop('disabled', json.featured_photo === null);
-
-                        $('.delete_offer_banner:eq(0)').prop('disabled', json.sponsored_banner_1 === null);
-                        $('.delete_offer_banner:eq(1)').prop('disabled', json.sponsored_banner_2 === null);
-                        $('.delete_offer_banner:eq(2)').prop('disabled', json.sponsored_banner_3 === null);
-
-                        $('#modal_job_offer .modal-title').html('Editar novo produto/oferta/anúncio');
-                        $('#form_job_offer select[name="product_type"]').trigger('change');
-                        if (json.sponsored_media_type === null) {
-                            $('#form_job_offer input[name="sponsored_media_type"][value="Video"]').trigger('change');
-                        } else {
-                            $('#form_job_offer input[name="sponsored_media_type"][value="' + json.sponsored_media_type + '"]').trigger('change');
-                        }
-
-                        cancel_job_offer_media();
-                        reload_job_offer_media(json.media);
-
-                        $('#modal_job_offer').modal('show');
-                    }
-                }
-            });
-        }
-
-
-        function add_job_offer_media() {
-            $('#btnSaveJobOfferMedia, #btnCancelJobOfferMedia, #form_featured_media_image').show();
-            $('#featured_media_image [name="media_id"]').val('');
-            $('#featured_media_image [name="media_number"]').val('');
-            $('#featured_media_image [name="media_photo"]').val('');
-            $('#featured_media_image [name="media_photo"]').next('label.custom-file-label').html('');
-            $('#featured_media_image [name="media_description"]').val('');
-        }
-
-
-        function cancel_job_offer_media() {
-            $('#btnSaveJobOfferMedia, #btnCancelJobOfferMedia, #form_featured_media_image').hide();
-        }
-
-
-        function edit_job_offer_media(id) {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/editJobOfferMedia'; ?>',
-                'data': {'id': id},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        add_job_offer_media();
-                        $('#featured_media_image [name="media_id"]').val(json.id);
-                        $('#featured_media_image [name="media_number"]').val(json.number);
-                        $('#featured_media_image [name="media_photo"]').next('label.custom-file-label').html(json.photo);
-                        $('#featured_media_image [name="media_description"]').val(json.description);
-                    }
-                }
-            });
-        }
-
-        function reload_job_offer_media(data = []) {
-            table_job_offer_media.clear();
-            table_job_offer_media.rows.add(data).draw();
-        }
-
-
-        function save_job_offer_media() {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/saveJobOfferMedia'; ?>',
-                'data': new FormData($('#form_job_offer')[0]),
-                'enctype': 'multipart/form-data',
-                'processData': false,
-                'contentType': false,
-                'cache': false,
-                'dataType': 'json',
-                'type': 'POST',
-                'beforeSend': function () {
-                    $('#featured_media_image .form-group').removeClass('has-error');
-                    $('#featured_media_image span.help-block').text('');
-                },
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        reload_job_offer_media(json.media);
-                        cancel_job_offer_media();
-                    }
-                }
-            });
-        }
-
-        function delete_job_offer_media(id) {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/deleteJobOfferMedia'; ?>',
-                'data': {'id': id},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        reload_job_offer_media(json.media);
-                    }
-                }
-            });
-        }
-
-
-        /*$('#nav-banners-tab').on('show.bs.tab', function (e) {
-            $('#btnAddJobOffer').hide();
-            $('#btnAddJobBanner').show();
+            }
         });
+    }
 
-        $('#nav-banners-tab').on('hide.bs.tab', function (e) {
-            $('#btnAddJobOffer').show();
-            $('#btnAddJobBanner').hide();
-        });*/
+    function delete_job_offer_media(id) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/deleteJobOfferMedia'; ?>',
+            'data': {'id': id},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    reload_job_offer_media(json.media);
+                }
+            }
+        });
+    }
 
 
-        function add_job_banner() {
-            $('#form_job_banner')[0].reset();
-            $('#form_job_banner [name="adv_id"]').val('');
-            $('#job_offer_banner_3').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
-            $('#modal_job_banner').modal('show');
-        }
+    function add_job_banner() {
+        $('#form_job_banner')[0].reset();
+        $('#form_job_banner [name="adv_id"]').val('');
+        $('#job_offer_banner_3').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
+        $('#modal_job_banner').modal('show');
+    }
 
 
-        function edit_job_banner(id) {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/editJobBanner'; ?>',
-                'data': {'id': id},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        $.each(json, function (key, value) {
-                            if (key !== 'adv_photo') {
-                                $('#form_job_banner [name="' + key + '"]').val(value);
-                            }
-                        });
-
-                        if (json.adv_photo) {
-                            $('#form_job_banner [name="adv_photo"]').next('label.custom-file-label').html(json.adv_photo);
-                            $('#job_offer_banner').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.adv_photo);
-                            $('#job_offer_banner').next('figcaption').html(json.adv_photo);
-                        } else {
-                            $('#job_offer_banner').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
+    function edit_job_banner(id) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/editJobBanner'; ?>',
+            'data': {'id': id},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $.each(json, function (key, value) {
+                        if (key !== 'adv_photo') {
+                            $('#form_job_banner [name="' + key + '"]').val(value);
                         }
+                    });
 
-                        $('#modal_job_banner').modal('show');
-                    }
-                }
-            });
-        }
-
-
-        function save_job_banner() {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/saveJobBanner'; ?>',
-                'data': new FormData($('#form_job_banner')[0]),
-                'enctype': 'multipart/form-data',
-                'processData': false,
-                'contentType': false,
-                'cache': false,
-                'dataType': 'json',
-                'type': 'POST',
-                'beforeSend': function () {
-                    $('#form_job_banner .form-group').removeClass('has-error');
-                    $('#form_job_banner span.help-block').text('');
-                },
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
+                    if (json.adv_photo) {
+                        $('#form_job_banner [name="adv_photo"]').next('label.custom-file-label').html(json.adv_photo);
+                        $('#job_offer_banner').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/' + json.adv_photo);
+                        $('#job_offer_banner').next('figcaption').html(json.adv_photo);
                     } else {
-                        $('#modal_job_banner').modal('hide');
-                        location.reload();
+                        $('#job_offer_banner').prop('src', '<?= BASE_URL; ?>' + 'assets/uploads/no-photo.jpg');
                     }
+
+                    $('#modal_job_banner').modal('show');
                 }
-            });
-        }
+            }
+        });
+    }
 
 
-        function delete_job_banner(id) {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/deleteJobBanner'; ?>',
-                'data': {'id': id},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        location.reload();
-                    }
+    function save_job_banner() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/saveJobBanner'; ?>',
+            'data': new FormData($('#form_job_banner')[0]),
+            'enctype': 'multipart/form-data',
+            'processData': false,
+            'contentType': false,
+            'cache': false,
+            'dataType': 'json',
+            'type': 'POST',
+            'beforeSend': function () {
+                $('#form_job_banner .form-group').removeClass('has-error');
+                $('#form_job_banner span.help-block').text('');
+            },
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $('#modal_job_banner').modal('hide');
+                    location.reload();
                 }
-            });
-        }
+            }
+        });
+    }
 
 
-        function view_budget_request(id) {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/viewBudgetRequest'; ?>',
-                'data': {'id': id},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        $.each(json, function (key, value) {
-                            $('#budget_request_' + key).html(value);
-                        });
-                        $('#modal_budget_request').modal('show');
-                    }
+    function delete_job_banner(id) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/deleteJobBanner'; ?>',
+            'data': {'id': id},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    location.reload();
                 }
-            });
-        }
+            }
+        });
+    }
 
 
-        var letter_offer = null;
+    function view_budget_request(id) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/viewBudgetRequest'; ?>',
+            'data': {'id': id},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $.each(json, function (key, value) {
+                        $('#budget_request_' + key).html(value);
+                    });
+                    $('#modal_budget_request').modal('show');
+                }
+            }
+        });
+    }
 
-        $('#category_offer').on('change', function () {
-            $('.letter_offer').prop('checked', false);
+
+    let letter_offer = null;
+
+    $('#category_offer').on('change', function () {
+        $('.letter_offer').prop('checked', false);
+        $('#letter_offer').find('label.active').removeClass('active').focusout();
+        letter_offer = null;
+
+        search_products();
+    });
+
+
+    $('.letter_offer').on('click', function () {
+        $('#letter_offer label').removeClass('btn-success').addClass('btn-primary');
+        if (this === letter_offer) {
+            $(this).prop('checked', false);
             $('#letter_offer').find('label.active').removeClass('active').focusout();
             letter_offer = null;
+        } else {
+            $('#letter_offer').find('label.active').addClass('btn-success').removeClass('btn-primary');
+            letter_offer = this;
+        }
+        search_products();
+    });
 
-            search_products();
+    $('#form_budgeting [name="form_of_receipt"]').on('change', function () {
+        $('#form_budgeting input[name="email_receipt"]').prop('disabled', this.value !== 'Email');
+        $('#form_budgeting input[name="phone_receipt"]').prop('disabled', this.value !== 'Contact');
+    });
+
+
+    function search_products() {
+        const lt = $('.letter_offer:checked').val();
+        $.ajax({
+            'url': '<?= BASE_URL . 'User.php/searchProducts'; ?>',
+            'data': {
+                'cg': $('#category_offer').val(),
+                'lt': (lt === undefined ? null : lt)
+            },
+            'type': 'GET',
+            'beforeSend': function () {
+                $('#letter_offer, #product_offer, #form_budgeting input[name="product_name"], .btn_offer').prop('disabled', true);
+            },
+            'success': function (json) {
+                $('#product_offer').html(json.products).val(json.product);
+                $('#form_budgeting input[name="product_name"]').val($('#product_offer').val());
+            },
+            'complete': function () {
+                $('#letter_offer, #product_offer, #form_budgeting input[name="product_name"], .btn_offer').prop('disabled', false);
+            }
+        });
+    }
+
+
+    function search_cities() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Purchaser.php/searchCities'; ?>',
+            'data': {
+                'uf': $('#form_budgeting select[name="state_id"]').val()
+            },
+            'type': 'GET',
+            'beforeSend': function () {
+                $('#form_budgeting select[name="state_id"], #form_budgeting select[name="city_id"], .btn_offer').prop('disabled', true);
+            },
+            'success': function (json) {
+                $('#form_budgeting select[name="city_id"]').html(json.cities);
+            },
+            'complete': function () {
+                $('#form_budgeting select[name="state_id"], #form_budgeting select[name="city_id"], .btn_offer').prop('disabled', false);
+            }
+        });
+    }
+
+
+    function add_course() {
+        $('#form_course')[0].reset();
+        $('#course_keywords').tagsinput('removeAll');
+        $('#form_course select[name="specialization_id"]').html('<option value="">Selecione...</option>');
+        $('#modal_course .modal-title').html('Adicionar curso');
+        $('#modal_course').modal('show');
+    }
+
+
+    function edit_course(id) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/getCourse'; ?>',
+            'data': {'id': id},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $('#form_course select[name="specialization_id"]').html(json.specializations);
+                    $.each(json, function (key, value) {
+                        if (key !== 'specializations') {
+                            $('#form_course [name="' + key + '"]').val(value);
+                            $('#form_course [name="' + key + '"] ~ span.help-block').text('');
+                        }
+                    });
+
+                    $('#course_keywords').tagsinput('removeAll');
+                    json.keywords.split(',').forEach(function (v) {
+                        $('#course_keywords').tagsinput('add', v);
+                    })
+
+
+                    $('#modal_course .modal-title').html('Editar curso');
+                    $('#modal_course .modal-title').html('Editar curso');
+                    $('#form_course select[name="product_type"]').trigger('change');
+
+                    $('#modal_course').modal('show');
+                }
+            }
+        });
+    }
+
+
+    function filter_course_specialization(elem) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/filterCourseSpecialization'; ?>',
+            'data': {'knowledge_area_id': elem.value},
+            'beforeSend': function () {
+                $(elem).prop('disabled', true);
+                $('#form_course [name="specialization_id"]').prop('disabled', true);
+            },
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $('#form_course [name="specialization_id"]').html(json.specializations);
+                }
+            },
+            'complete': function () {
+                $(elem).prop('disabled', false);
+                $('#form_course [name="specialization_id"]').prop('disabled', false);
+            }
+        });
+    }
+
+
+    function get_locale_by_zip_code() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/getLocaleByZipCode'; ?>',
+            'data': {'zip_code': $('#form_job_offer [name="zip_code"]').val()},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $('#form_job_offer [name="state_id"]').val(json.state_id);
+                    $('#form_job_offer [name="city_id"]').html(json.cities).val(json.city_id);
+                }
+            }
+        });
+    }
+
+
+    function search_professional_cities() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/searchCities'; ?>',
+            'data': {'state_id': $('#form_professionals [name="state_id"]').val()},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $('#form_professionals [name="city_id"]').html(json.cities);
+                    $('#form_professionals [name="office"]').html(json.offices);
+                }
+            }
+        });
+    }
+
+
+    function search_offices() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/searchOffices'; ?>',
+            'data': {
+                'state_id': $('#form_professionals [name="state_id"]').val(),
+                'city_id': $('#form_professionals [name="city_id"]').val()
+            },
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $('#form_professionals [name="office"]').html(json.offices);
+                }
+            }
+        });
+    }
+
+
+    function clear_search_professional() {
+        $('#form_professionals [name="state"]').val('35');
+        const p = new Promise((resolve) => {
+            resolve(search_professional_cities());
+            $('#form_professionals_collapse').removeClass('show');
         });
 
+        p.then(table_professionals.ajax.reload(null, false));
+    }
 
-        $('.letter_offer').on('click', function () {
-            $('#letter_offer label').removeClass('btn-success').addClass('btn-primary');
-            if (this === letter_offer) {
-                $(this).prop('checked', false);
-                $('#letter_offer').find('label.active').removeClass('active').focusout();
-                letter_offer = null;
-            } else {
-                $('#letter_offer').find('label.active').addClass('btn-success').removeClass('btn-primary');
-                letter_offer = this;
+
+    function filter_cities(elem) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/filterCities'; ?>',
+            'data': {'state_id': elem.value},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $('#form_job_offer [name="city_id"]').html(json.cities);
+                }
             }
-            search_products();
+        });
+    }
+
+
+    function filter_cities_2(elem) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/filterCities'; ?>',
+            'data': {'state_id': elem.value},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $('#form_job_offer [name="city_id_2"]').html(json.cities);
+                }
+            }
+        });
+    }
+
+
+    function check_professional(user_id) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/getProfessional'; ?>',
+            'data': {'id': user_id},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $('#modal_professional_name').val([json.name, json.last_name].join(' '));
+                    $('#modal_professional_age').val(json.age);
+                    $('#modal_professional_marital_status').val(json.marital_status);
+                    $('#modal_professional_photo').prop('src', 'assets/uploads/' + json.photo);
+
+                    $('#modal_professional').modal('show');
+                }
+            }
         });
 
-        $('#form_budgeting [name="form_of_receipt"]').on('change', function () {
-            $('#form_budgeting input[name="email_receipt"]').prop('disabled', this.value !== 'Email');
-            $('#form_budgeting input[name="phone_receipt"]').prop('disabled', this.value !== 'Contact');
+    }
+
+
+    $('#form_job_offer [name="usual_value"], #form_job_offer [name="discount_value"]').on('change', function () {
+        let usual_value = parseFloat($('#form_job_offer [name="usual_value"]').val().replace('.', '').replace(',', '.'));
+        let discount_value = parseFloat($('#form_job_offer [name="discount_value"]').val().replace('.', '').replace(',', '.'));
+        if (isNaN(usual_value)) {
+            usual_value = 0;
+        }
+        if (isNaN(discount_value)) {
+            discount_value = 0;
+        }
+
+        const discount_percentage = (usual_value > 0 ? (discount_value / usual_value * 100) : 0).toFixed(1);
+
+        $('#form_job_offer [name="discount_percentage"]').val(discount_percentage.toString().replace(',', '').replace('.', ','));
+    });
+
+
+    function edit_product(id) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/getProduct'; ?>',
+            'data': {'id': id},
+            'success': function (json) {
+                if (json.erro) {
+                    alert(json.erro);
+                } else {
+                    $.each(json, function (key, value) {
+                        $('#form_product [name="' + key + '"]').val(value);
+                        $('#form_product [name="' + key + '"] ~ span.help-block').text('');
+                    });
+                    $('#modal_product').modal('show');
+                }
+            }
         });
+    }
 
 
-        function search_products() {
-            var lt = $('.letter_offer:checked').val();
-            $.ajax({
-                'url': '<?= BASE_URL . 'User.php/searchProducts'; ?>',
-                'data': {
-                    'cg': $('#category_offer').val(),
-                    'lt': (lt === undefined ? null : lt)
-                },
-                'type': 'GET',
-                'beforeSend': function () {
-                    $('#letter_offer, #product_offer, #form_budgeting input[name="product_name"], .btn_offer').prop('disabled', true);
-                },
-                'success': function (json) {
-                    $('#product_offer').html(json.products).val(json.product);
-                    $('#form_budgeting input[name="product_name"]').val($('#product_offer').val());
-                },
-                'complete': function () {
-                    $('#letter_offer, #product_offer, #form_budgeting input[name="product_name"], .btn_offer').prop('disabled', false);
+    function save_identification() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/identification'; ?>',
+            'data': $('#form_identification').serialize(),
+            'dataType': 'json',
+            'type': 'POST',
+            'beforeSend': function () {
+                $('#form_identification .form-group').removeClass('has-error');
+                $('#form_identification span.help-block').text('');
+            },
+            'success': function (json) {
+                if (json.status) {
+                    location.reload();
+                } else {
+                    $.each(json, function (key, value) {
+                        $('#form_identification [name="' + key + '"]').parent('.form-group').addClass('has-error');
+                        $('#form_identification [name="' + key + '"] ~ span.help-block').text(value);
+                    });
                 }
-            });
-        }
-
-
-        function search_cities() {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Purchaser.php/searchCities'; ?>',
-                'data': {
-                    'uf': $('#form_budgeting select[name="state_id"]').val()
-                },
-                'type': 'GET',
-                'beforeSend': function () {
-                    $('#form_budgeting select[name="state_id"], #form_budgeting select[name="city_id"], .btn_offer').prop('disabled', true);
-                },
-                'success': function (json) {
-                    $('#form_budgeting select[name="city_id"]').html(json.cities);
-                },
-                'complete': function () {
-                    $('#form_budgeting select[name="state_id"], #form_budgeting select[name="city_id"], .btn_offer').prop('disabled', false);
-                }
-            });
-        }
-
-
-        function add_course() {
-            $('#form_course')[0].reset();
-            $('#course_keywords').tagsinput('removeAll');
-            $('#form_course select[name="specialization_id"]').html('<option value="">Selecione...</option>');
-            $('#modal_course .modal-title').html('Adicionar curso');
-            $('#modal_course').modal('show');
-        }
-
-
-        function edit_course(id) {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/getCourse'; ?>',
-                'data': {'id': id},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        $('#form_course select[name="specialization_id"]').html(json.specializations);
-                        $.each(json, function (key, value) {
-                            if (key !== 'specializations') {
-                                $('#form_course [name="' + key + '"]').val(value);
-                                $('#form_course [name="' + key + '"] ~ span.help-block').text('');
-                            }
-                        });
-
-                        $('#course_keywords').tagsinput('removeAll');
-                        json.keywords.split(',').forEach(function (v) {
-                            $('#course_keywords').tagsinput('add', v);
-                        })
-
-
-                        $('#modal_course .modal-title').html('Editar curso');
-                        $('#modal_course .modal-title').html('Editar curso');
-                        $('#form_course select[name="product_type"]').trigger('change');
-
-                        $('#modal_course').modal('show');
-                    }
-                }
-            });
-        }
-
-
-        function filter_course_specialization(elem) {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/filterCourseSpecialization'; ?>',
-                'data': {'knowledge_area_id': elem.value},
-                'beforeSend': function () {
-                    $(elem).prop('disabled', true);
-                    $('#form_course [name="specialization_id"]').prop('disabled', true);
-                },
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        $('#form_course [name="specialization_id"]').html(json.specializations);
-                    }
-                },
-                'complete': function () {
-                    $(elem).prop('disabled', false);
-                    $('#form_course [name="specialization_id"]').prop('disabled', false);
-                }
-            });
-        }
-
-
-        function get_locale_by_zip_code() {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/getLocaleByZipCode'; ?>',
-                'data': {'zip_code': $('#form_job_offer [name="zip_code"]').val()},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        $('#form_job_offer [name="state_id"]').val(json.state_id);
-                        $('#form_job_offer [name="city_id"]').html(json.cities).val(json.city_id);
-                    }
-                }
-            });
-        }
-
-
-        function search_professional_cities() {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/searchCities'; ?>',
-                'data': {'state_id': $('#form_professionals [name="state_id"]').val()},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        $('#form_professionals [name="city_id"]').html(json.cities);
-                        $('#form_professionals [name="office"]').html(json.offices);
-                    }
-                }
-            });
-        }
-
-
-        function search_offices() {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/searchOffices'; ?>',
-                'data': {
-                    'state_id': $('#form_professionals [name="state_id"]').val(),
-                    'city_id': $('#form_professionals [name="city_id"]').val()
-                },
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        $('#form_professionals [name="office"]').html(json.offices);
-                    }
-                }
-            });
-        }
-
-
-        function clear_search_professional() {
-            $('#form_professionals [name="state"]').val('35');
-            const p = new Promise((resolve) => {
-                resolve(search_professional_cities());
-                $('#form_professionals_collapse').removeClass('show');
-            });
-
-            p.then(table_professionals.ajax.reload(null, false));
-        }
-
-
-        function filter_cities(elem) {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/filterCities'; ?>',
-                'data': {'state_id': elem.value},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        $('#form_job_offer [name="city_id"]').html(json.cities);
-                    }
-                }
-            });
-        }
-
-
-        function filter_cities_2(elem) {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/filterCities'; ?>',
-                'data': {'state_id': elem.value},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        $('#form_job_offer [name="city_id_2"]').html(json.cities);
-                    }
-                }
-            });
-        }
-
-
-        function check_professional(user_id) {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/getProfessional'; ?>',
-                'data': {'id': user_id},
-                'success': function (json) {
-                    if (json.erro) {
-                        alert(json.erro);
-                    } else {
-                        $('#modal_professional_name').val([json.name, json.last_name].join(' '));
-                        $('#modal_professional_age').val(json.age);
-                        $('#modal_professional_marital_status').val(json.marital_status);
-                        $('#modal_professional_photo').prop('src', 'assets/uploads/' + json.photo);
-
-                        $('#modal_professional').modal('show');
-                    }
-                }
-            });
-
-        }
-
-
-        $('#form_job_offer [name="usual_value"], #form_job_offer [name="discount_value"]').on('change', function () {
-            var usual_value = parseFloat($('#form_job_offer [name="usual_value"]').val().replace('.', '').replace(',', '.'));
-            var discount_value = parseFloat($('#form_job_offer [name="discount_value"]').val().replace('.', '').replace(',', '.'));
-            if (isNaN(usual_value)) {
-                usual_value = 0;
             }
-            if (isNaN(discount_value)) {
-                discount_value = 0;
-            }
-
-            var discount_percentage = (usual_value > 0 ? (discount_value / usual_value * 100) : 0).toFixed(1);
-
-            $('#form_job_offer [name="discount_percentage"]').val(discount_percentage.toString().replace(',', '').replace('.', ','));
         });
+    }
+
+    function save_localization() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/localization'; ?>',
+            'data': $('#form_localization').serialize(),
+            'beforeSend': function () {
+                $('#form_localization .form-group').removeClass('has-error');
+                $('#form_localization span.help-block').text('');
+            },
+            'success': function (json) {
+                if (json.status) {
+                    location.reload();
+                } else {
+                    $.each(json, function (key, value) {
+                        $('#form_localization [name="' + key + '"]').parent('.form-group').addClass('has-error');
+                        $('#form_localization [name="' + key + '"] ~ span.help-block').text(value);
+                    });
+                }
+            }
+        });
+    }
 
 
-        function edit_product(id) {
+    function save_job_vacancy() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/jobVacancy'; ?>',
+            'data': $('#form_job_vacancy').serialize(),
+            'beforeSend': function () {
+                $('#form_job_vacancy .form-group').removeClass('has-error');
+                $('#form_job_vacancy span.help-block').text('');
+            },
+            'success': function (json) {
+                if (json.result) {
+                    $('#modal_job_vacancy').modal('hide');
+
+                    location.reload();
+                } else {
+                    $.each(json, function (key, value) {
+                        $('#form_job_vacancy [name="' + key + '"]').parent('.form-group').addClass('has-error');
+                        $('#form_job_vacancy [name="' + key + '"] ~ span.help-block').text(value);
+                    });
+                }
+            }
+        });
+    }
+
+    function save_job_exchange() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/jobExchange'; ?>',
+            'data': $('#form_job_exchange').serialize(),
+            'beforeSend': function () {
+                $('#form_job_exchange .form-group').removeClass('has-error');
+                $('#form_job_exchange span.help-block').text('');
+            },
+            'success': function (json) {
+                if (json.result) {
+                    $('#modal_job_exchange').modal('hide');
+
+                    location.reload();
+                } else {
+                    $.each(json, function (key, value) {
+                        $('#form_job_exchange [name="' + key + '"]').parent('.form-group').addClass('has-error');
+                        $('#form_job_exchange [name="' + key + '"] ~ span.help-block').text(value);
+                    });
+                }
+            }
+        });
+    }
+
+
+    function save_job_offer() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/jobOffer'; ?>',
+            'data': new FormData($('#form_job_offer')[0]),
+            'enctype': 'multipart/form-data',
+            'processData': false,
+            'contentType': false,
+            'cache': false,
+            'dataType': 'json',
+            'type': 'POST',
+            'beforeSend': function () {
+                $('#form_job_offer .form-group').removeClass('has-error');
+                $('#form_job_offer span.help-block').text('');
+                $('.delete_offer_photo, #btn_save_job_offer').prop('disabled', true);
+            },
+            'success': function (json) {
+                if (json.result) {
+                    $('#modal_job_offer').modal('hide');
+                    location.reload();
+                } else {
+                    $.each(json, function (key, value) {
+                        $('#form_job_offer [name="' + key + '"]').parent('.form-group').addClass('has-error');
+                        $('#form_job_offer [name="' + key + '"] ~ span.help-block').text(value);
+                    });
+                }
+            },
+            'complete': function () {
+                $('.delete_offer_photo, #btn_save_job_offer').prop('disabled', false);
+            }
+        });
+    }
+
+
+    function delete_offer_photo(field) {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/deleteOfferPhoto'; ?>',
+            'data': {
+                'id': $('#form_job_offer input[name="id"]').val(),
+                'field': field
+            },
+            'dataType': 'json',
+            'type': 'POST',
+            'beforeSend': function () {
+                $('#form_job_offer .form-group').removeClass('has-error');
+                $('#form_job_offer span.help-block').text('');
+                $('.delete_offer_photo, #btn_save_job_offer').prop('disabled', true);
+            },
+            'success': function (json) {
+                if (json.status) {
+                    $('#modal_job_offer').modal('hide');
+                    location.reload();
+                }
+            },
+            'complete': function () {
+                $('.delete_offer_photo, #btn_save_job_offer').prop('disabled', false);
+            }
+        });
+    }
+
+
+    function save_product() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/product'; ?>',
+            'data': $('#form_product').serialize(),
+            'beforeSend': function () {
+                $('#form_product .form-group').removeClass('has-error');
+                $('#form_product span.help-block').text('');
+            },
+            'success': function (json) {
+                if (json.status) {
+                    $('#modal_product').modal('hide');
+
+                    location.reload();
+                } else {
+                    $.each(json, function (key, value) {
+                        $('#form_product [name="' + key + '"]').parent('.form-group').addClass('has-error');
+                        $('#form_product [name="' + key + '"] ~ span.help-block').text(value);
+                    });
+                }
+            }
+        });
+    }
+
+
+    function save_professional_goals() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/professionalGoals'; ?>',
+            'data': $('#form_professional_goals').serialize(),
+            'beforeSend': function () {
+                $('#form_professional_goals .form-group').removeClass('has-error');
+                $('#form_professional_goals span.help-block').text('');
+            },
+            'success': function (json) {
+                if (json.status) {
+                    location.reload();
+                } else {
+                    $.each(json, function (key, value) {
+                        $('#form_professional_goals [name="' + key + '"]').parent('.form-group').addClass('has-error');
+                        $('#form_professional_goals [name="' + key + '"] ~ span.help-block').text(value);
+                    });
+                }
+            }
+        });
+    }
+
+
+    function save_social_media() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/socialMedia'; ?>',
+            'data': $('#form_social_media').serialize(),
+            'beforeSend': function () {
+                $('#form_social_media .form-group').removeClass('has-error');
+                $('#form_social_media span.help-block').text('');
+            },
+            'success': function (json) {
+                if (json.status) {
+                    location.reload();
+                } else {
+                    $.each(json, function (key, value) {
+                        $('#form_social_media [name="' + key + '"]').parent('.form-group').addClass('has-error');
+                        $('#form_social_media [name="' + key + '"] ~ span.help-block').text(value);
+                    });
+                }
+            }
+        });
+    }
+
+
+    function save_additional_information() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/additionalInformation'; ?>',
+            'data': $('#form_additional_information').serialize(),
+            'beforeSend': function () {
+                $('#form_additional_information .form-group').removeClass('has-error');
+                $('#form_additional_information span.help-block').text('');
+            },
+            'success': function (json) {
+                if (json.status) {
+                    location.reload();
+                } else {
+                    $.each(json, function (key, value) {
+                        $('#form_additional_information [name="' + key + '"]').parent('.form-group').addClass('has-error');
+                        $('#form_additional_information [name="' + key + '"] ~ span.help-block').text(value);
+                    });
+                }
+            }
+        });
+    }
+
+
+    function delete_job_vacancy(vacancy_id) {
+        if (confirm('Deseja excluir a vaga de emprego da lista?')) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/getProduct'; ?>',
-                'data': {'id': id},
+                'url': '<?= BASE_URL . 'Company.php/deleteJobVacancy'; ?>',
+                'data': {'vacancy_id': vacancy_id},
                 'success': function (json) {
-                    if (json.erro) {
+                    if (json.status) {
+                        location.reload();
+                    } else if (json.erro) {
                         alert(json.erro);
-                    } else {
-                        $.each(json, function (key, value) {
-                            $('#form_product [name="' + key + '"]').val(value);
-                            $('#form_product [name="' + key + '"] ~ span.help-block').text('');
-                        });
-                        $('#modal_product').modal('show');
                     }
                 }
             });
         }
+    }
 
-
-        function save_identification() {
+    function delete_job_exchange(exchange_id) {
+        if (confirm('Deseja excluir o plantão da lista?')) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/identification'; ?>',
-                'data': $('#form_identification').serialize(),
-                'dataType': 'json',
-                'type': 'POST',
-                'beforeSend': function () {
-                    $('#form_identification .form-group').removeClass('has-error');
-                    $('#form_identification span.help-block').text('');
-                },
+                'url': '<?= BASE_URL . 'Company.php/deleteJobExchange'; ?>',
+                'data': {'exchange_id': exchange_id},
                 'success': function (json) {
                     if (json.status) {
                         location.reload();
-                    } else {
-                        $.each(json, function (key, value) {
-                            $('#form_identification [name="' + key + '"]').parent('.form-group').addClass('has-error');
-                            $('#form_identification [name="' + key + '"] ~ span.help-block').text(value);
-                        });
+                    } else if (json.erro) {
+                        alert(json.erro);
                     }
                 }
             });
         }
+    }
 
-        function save_localization() {
+
+    function delete_course(id) {
+        if (confirm('Deseja excluir o curso da lista?')) {
             $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/localization'; ?>',
-                'data': $('#form_localization').serialize(),
-                'beforeSend': function () {
-                    $('#form_localization .form-group').removeClass('has-error');
-                    $('#form_localization span.help-block').text('');
-                },
-                'success': function (json) {
-                    if (json.status) {
-                        location.reload();
-                    } else {
-                        $.each(json, function (key, value) {
-                            $('#form_localization [name="' + key + '"]').parent('.form-group').addClass('has-error');
-                            $('#form_localization [name="' + key + '"] ~ span.help-block').text(value);
-                        });
-                    }
-                }
-            });
-        }
-
-
-        function save_job_vacancy() {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/jobVacancy'; ?>',
-                'data': $('#form_job_vacancy').serialize(),
-                'beforeSend': function () {
-                    $('#form_job_vacancy .form-group').removeClass('has-error');
-                    $('#form_job_vacancy span.help-block').text('');
-                },
-                'success': function (json) {
-                    if (json.result) {
-                        $('#modal_job_vacancy').modal('hide');
-
-                        location.reload();
-                    } else {
-                        $.each(json, function (key, value) {
-                            $('#form_job_vacancy [name="' + key + '"]').parent('.form-group').addClass('has-error');
-                            $('#form_job_vacancy [name="' + key + '"] ~ span.help-block').text(value);
-                        });
-                    }
-                }
-            });
-        }
-
-        function save_job_exchange() {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/jobExchange'; ?>',
-                'data': $('#form_job_exchange').serialize(),
-                'beforeSend': function () {
-                    $('#form_job_exchange .form-group').removeClass('has-error');
-                    $('#form_job_exchange span.help-block').text('');
-                },
-                'success': function (json) {
-                    if (json.result) {
-                        $('#modal_job_exchange').modal('hide');
-
-                        location.reload();
-                    } else {
-                        $.each(json, function (key, value) {
-                            $('#form_job_exchange [name="' + key + '"]').parent('.form-group').addClass('has-error');
-                            $('#form_job_exchange [name="' + key + '"] ~ span.help-block').text(value);
-                        });
-                    }
-                }
-            });
-        }
-
-
-        function save_job_offer() {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/jobOffer'; ?>',
-                'data': new FormData($('#form_job_offer')[0]),
-                'enctype': 'multipart/form-data',
-                'processData': false,
-                'contentType': false,
-                'cache': false,
-                'dataType': 'json',
-                'type': 'POST',
-                'beforeSend': function () {
-                    $('#form_job_offer .form-group').removeClass('has-error');
-                    $('#form_job_offer span.help-block').text('');
-                    $('.delete_offer_photo, #btn_save_job_offer').prop('disabled', true);
-                },
-                'success': function (json) {
-                    if (json.result) {
-                        $('#modal_job_offer').modal('hide');
-                        location.reload();
-                    } else {
-                        $.each(json, function (key, value) {
-                            $('#form_job_offer [name="' + key + '"]').parent('.form-group').addClass('has-error');
-                            $('#form_job_offer [name="' + key + '"] ~ span.help-block').text(value);
-                        });
-                    }
-                },
-                'complete': function () {
-                    $('.delete_offer_photo, #btn_save_job_offer').prop('disabled', false);
-                }
-            });
-        }
-
-
-        function delete_offer_photo(field) {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/deleteOfferPhoto'; ?>',
-                'data': {
-                    'id': $('#form_job_offer input[name="id"]').val(),
-                    'field': field
-                },
-                'dataType': 'json',
-                'type': 'POST',
-                'beforeSend': function () {
-                    $('#form_job_offer .form-group').removeClass('has-error');
-                    $('#form_job_offer span.help-block').text('');
-                    $('.delete_offer_photo, #btn_save_job_offer').prop('disabled', true);
-                },
-                'success': function (json) {
-                    if (json.status) {
-                        $('#modal_job_offer').modal('hide');
-                        location.reload();
-                    }
-                },
-                'complete': function () {
-                    $('.delete_offer_photo, #btn_save_job_offer').prop('disabled', false);
-                }
-            });
-        }
-
-
-        function save_product() {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/product'; ?>',
-                'data': $('#form_product').serialize(),
-                'beforeSend': function () {
-                    $('#form_product .form-group').removeClass('has-error');
-                    $('#form_product span.help-block').text('');
-                },
-                'success': function (json) {
-                    if (json.status) {
-                        $('#modal_product').modal('hide');
-
-                        location.reload();
-                    } else {
-                        $.each(json, function (key, value) {
-                            $('#form_product [name="' + key + '"]').parent('.form-group').addClass('has-error');
-                            $('#form_product [name="' + key + '"] ~ span.help-block').text(value);
-                        });
-                    }
-                }
-            });
-        }
-
-
-        function save_professional_goals() {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/professionalGoals'; ?>',
-                'data': $('#form_professional_goals').serialize(),
-                'beforeSend': function () {
-                    $('#form_professional_goals .form-group').removeClass('has-error');
-                    $('#form_professional_goals span.help-block').text('');
-                },
-                'success': function (json) {
-                    if (json.status) {
-                        location.reload();
-                    } else {
-                        $.each(json, function (key, value) {
-                            $('#form_professional_goals [name="' + key + '"]').parent('.form-group').addClass('has-error');
-                            $('#form_professional_goals [name="' + key + '"] ~ span.help-block').text(value);
-                        });
-                    }
-                }
-            });
-        }
-
-
-        function save_social_media() {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/socialMedia'; ?>',
-                'data': $('#form_social_media').serialize(),
-                'beforeSend': function () {
-                    $('#form_social_media .form-group').removeClass('has-error');
-                    $('#form_social_media span.help-block').text('');
-                },
-                'success': function (json) {
-                    if (json.status) {
-                        location.reload();
-                    } else {
-                        $.each(json, function (key, value) {
-                            $('#form_social_media [name="' + key + '"]').parent('.form-group').addClass('has-error');
-                            $('#form_social_media [name="' + key + '"] ~ span.help-block').text(value);
-                        });
-                    }
-                }
-            });
-        }
-
-
-        function save_additional_information() {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/additionalInformation'; ?>',
-                'data': $('#form_additional_information').serialize(),
-                'beforeSend': function () {
-                    $('#form_additional_information .form-group').removeClass('has-error');
-                    $('#form_additional_information span.help-block').text('');
-                },
-                'success': function (json) {
-                    if (json.status) {
-                        location.reload();
-                    } else {
-                        $.each(json, function (key, value) {
-                            $('#form_additional_information [name="' + key + '"]').parent('.form-group').addClass('has-error');
-                            $('#form_additional_information [name="' + key + '"] ~ span.help-block').text(value);
-                        });
-                    }
-                }
-            });
-        }
-
-
-        function delete_job_vacancy(vacancy_id) {
-            if (confirm('Deseja excluir a vaga de emprego da lista?')) {
-                $.ajax({
-                    'url': '<?= BASE_URL . 'Company.php/deleteJobVacancy'; ?>',
-                    'data': {'vacancy_id': vacancy_id},
-                    'success': function (json) {
-                        if (json.status) {
-                            location.reload();
-                        } else if (json.erro) {
-                            alert(json.erro);
-                        }
-                    }
-                });
-            }
-        }
-
-        function delete_job_exchange(exchange_id) {
-            if (confirm('Deseja excluir o plantão da lista?')) {
-                $.ajax({
-                    'url': '<?= BASE_URL . 'Company.php/deleteJobExchange'; ?>',
-                    'data': {'exchange_id': exchange_id},
-                    'success': function (json) {
-                        if (json.status) {
-                            location.reload();
-                        } else if (json.erro) {
-                            alert(json.erro);
-                        }
-                    }
-                });
-            }
-        }
-
-
-        function delete_course(id) {
-            if (confirm('Deseja excluir o curso da lista?')) {
-                $.ajax({
-                    'url': '<?= BASE_URL . 'Company.php/deleteCourse'; ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
-                            location.reload();
-                        } else if (json.erro) {
-                            alert(json.erro);
-                        }
-                    }
-                });
-            }
-        }
-
-
-        function delete_job_offer(id) {
-            if (confirm('Deseja excluir a oferta de emprego da lista?')) {
-                $.ajax({
-                    'url': '<?= BASE_URL . 'Company.php/deleteJobOffer'; ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
-                            location.reload();
-                        } else if (json.erro) {
-                            alert(json.erro);
-                        }
-                    }
-                });
-            }
-        }
-
-
-        function save_course() {
-            $.ajax({
-                'url': '<?= BASE_URL . 'Company.php/course'; ?>',
-                'data': $('#form_course').serialize(),
-                'dataType': 'json',
-                'type': 'POST',
-                'beforeSend': function () {
-                    $('#form_course .form-group').removeClass('has-error');
-                    $('#form_course span.help-block').text('');
-                    $('#btn_save_course').prop('disabled', true);
-                },
-                'success': function (json) {
-                    if (json.status) {
-                        $('#modal_course').modal('hide');
-                        location.reload();
-                    } else {
-                        $.each(json, function (key, value) {
-                            $('#form_course [name="' + key + '"]').parent('.form-group').addClass('has-error');
-                            $('#form_course [name="' + key + '"] ~ span.help-block').text(value);
-                        });
-                    }
-                },
-                'complete': function () {
-                    $('#btn_save_course').prop('disabled', false);
-                }
-            });
-        }
-
-
-        function delete_product(id) {
-            if (confirm('Deseja excluir o produto da lista?')) {
-                $.ajax({
-                    'url': '<?= BASE_URL . 'Company.php/deleteProduct'; ?>',
-                    'data': {'id': id},
-                    'success': function (json) {
-                        if (json.status) {
-                            location.reload();
-                        } else if (json.erro) {
-                            alert(json.erro);
-                        }
-                    }
-                });
-            }
-        }
-
-        function search_job_vacancy_cities() {
-            let id = $('#form_job_vacancy [name="state_id"]').val();
-            $.ajax({
-                'url': '<?= BASE_URL . 'User.php/searchCities'; ?>',
-                'type': 'GET',
+                'url': '<?= BASE_URL . 'Company.php/deleteCourse'; ?>',
                 'data': {'id': id},
-                'beforeSend': function () {
-                    $('#fform_job_vacancy[name="state_id"], #form_job_vacancy [name="city_id"]').prop('disabled', true);
-                },
                 'success': function (json) {
-                    $('#form_job_vacancy [name="city_id"]').html(json.cities);
-                },
-                'complete': function () {
-                    $('#form_job_vacancy [name="state_id"], #form_job_vacancy [name="city_id"]').prop('disabled', false);
+                    if (json.status) {
+                        location.reload();
+                    } else if (json.erro) {
+                        alert(json.erro);
+                    }
                 }
             });
         }
+    }
 
-        function search_job_exchange_cities() {
-            let id = $('#form_job_exchange [name="state_id"]').val();
+
+    function delete_job_offer(id) {
+        if (confirm('Deseja excluir a oferta de emprego da lista?')) {
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/searchCities'; ?>',
-                'type': 'GET',
+                'url': '<?= BASE_URL . 'Company.php/deleteJobOffer'; ?>',
                 'data': {'id': id},
-                'beforeSend': function () {
-                    $('#fform_job_exchange[name="state_id"], #form_job_exchange [name="city_id"]').prop('disabled', true);
-                },
                 'success': function (json) {
-                    $('#form_job_exchange [name="city_id"]').html(json.cities);
-                },
-                'complete': function () {
-                    $('#form_job_exchange [name="state_id"], #form_job_exchange [name="city_id"]').prop('disabled', false);
+                    if (json.status) {
+                        location.reload();
+                    } else if (json.erro) {
+                        alert(json.erro);
+                    }
                 }
             });
         }
+    }
 
 
-        function search_cities_shifts() {
-            let uf = $('#st').val();
+    function save_course() {
+        $.ajax({
+            'url': '<?= BASE_URL . 'Company.php/course'; ?>',
+            'data': $('#form_course').serialize(),
+            'dataType': 'json',
+            'type': 'POST',
+            'beforeSend': function () {
+                $('#form_course .form-group').removeClass('has-error');
+                $('#form_course span.help-block').text('');
+                $('#btn_save_course').prop('disabled', true);
+            },
+            'success': function (json) {
+                if (json.status) {
+                    $('#modal_course').modal('hide');
+                    location.reload();
+                } else {
+                    $.each(json, function (key, value) {
+                        $('#form_course [name="' + key + '"]').parent('.form-group').addClass('has-error');
+                        $('#form_course [name="' + key + '"] ~ span.help-block').text(value);
+                    });
+                }
+            },
+            'complete': function () {
+                $('#btn_save_course').prop('disabled', false);
+            }
+        });
+    }
+
+
+    function delete_product(id) {
+        if (confirm('Deseja excluir o produto da lista?')) {
             $.ajax({
-                'url': '<?= BASE_URL . 'User.php/searchCitiesByName' ?>',
-                'type': 'GET',
-                'data': {'uf': uf},
+                'url': '<?= BASE_URL . 'Company.php/deleteProduct'; ?>',
+                'data': {'id': id},
+                'success': function (json) {
+                    if (json.status) {
+                        location.reload();
+                    } else if (json.erro) {
+                        alert(json.erro);
+                    }
+                }
+            });
+        }
+    }
+
+    function search_job_vacancy_cities() {
+        let id = $('#form_job_vacancy [name="state_id"]').val();
+        $.ajax({
+            'url': '<?= BASE_URL . 'User.php/searchCities'; ?>',
+            'type': 'GET',
+            'data': {'id': id},
+            'beforeSend': function () {
+                $('#fform_job_vacancy[name="state_id"], #form_job_vacancy [name="city_id"]').prop('disabled', true);
+            },
+            'success': function (json) {
+                $('#form_job_vacancy [name="city_id"]').html(json.cities);
+            },
+            'complete': function () {
+                $('#form_job_vacancy [name="state_id"], #form_job_vacancy [name="city_id"]').prop('disabled', false);
+            }
+        });
+    }
+
+    function search_job_exchange_cities() {
+        let id = $('#form_job_exchange [name="state_id"]').val();
+        $.ajax({
+            'url': '<?= BASE_URL . 'User.php/searchCities'; ?>',
+            'type': 'GET',
+            'data': {'id': id},
+            'beforeSend': function () {
+                $('#fform_job_exchange[name="state_id"], #form_job_exchange [name="city_id"]').prop('disabled', true);
+            },
+            'success': function (json) {
+                $('#form_job_exchange [name="city_id"]').html(json.cities);
+            },
+            'complete': function () {
+                $('#form_job_exchange [name="state_id"], #form_job_exchange [name="city_id"]').prop('disabled', false);
+            }
+        });
+    }
+
+
+    function search_cities_shifts() {
+        let uf = $('#st').val();
+        $.ajax({
+            'url': '<?= BASE_URL . 'User.php/searchCitiesByName' ?>',
+            'type': 'GET',
+            'data': {'uf': uf},
+            'beforeSend': function () {
+                $('#st, #ct').prop('disabled', true);
+            },
+            'success': function (json) {
+                $('#ct').html(json.cities);
+            },
+            'complete': function () {
+                $('#st, #ct').prop('disabled', false);
+            }
+        });
+    }
+
+
+    function fill_via_localization() {
+        $.get('https://ipinfo.io/json', function (response) {
+            $.ajax({
+                'url': '<?= BASE_URL . 'User.php/getLocalization' ?>',
+                'type': 'POST',
+                'data': response,
                 'beforeSend': function () {
                     $('#st, #ct').prop('disabled', true);
                 },
-                'success': function (json) {
-                    $('#ct').html(json.cities);
+                'success': function ({state_code, allCities, city_name}) {
+                    $('#st').val(state_code);
+                    $('#ct').html(allCities).val(city_name);
                 },
                 'complete': function () {
                     $('#st, #ct').prop('disabled', false);
                 }
             });
-        }
+        });
+    }
 
-
-        function fill_via_localization() {
-            $.get('https://ipinfo.io/json', function (response) {
-                $.ajax({
-                    'url': '<?= BASE_URL . 'User.php/getLocalization' ?>',
-                    'type': 'POST',
-                    'data': response,
-                    'beforeSend': function () {
-                        $('#st, #ct').prop('disabled', true);
-                    },
-                    'success': function ({state_code, allCities, city_name}) {
-                        $('#st').val(state_code);
-                        $('#ct').html(allCities).val(city_name);
-                    },
-                    'complete': function () {
-                        $('#st, #ct').prop('disabled', false);
-                    }
-                });
-            });
-        }
-
-    </script>
+</script>
 
 <?php require_once('footer.php'); ?>

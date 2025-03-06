@@ -154,7 +154,7 @@ $cities = $statement->fetchAll();
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-2 control-label text-right"><strong>Name
+                                <label for="name" class="col-sm-2 control-label text-end"><strong>Name
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="name" name="name"
@@ -162,16 +162,16 @@ $cities = $statement->fetchAll();
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="url" class="col-sm-2 control-label text-right"><strong>URL</strong></label>
+                                <label for="url" class="col-sm-2 control-label text-end"><strong>URL</strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="url" name="url"
                                            value="<?= $url ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="type" class="col-2 control-label text-right"><strong>Type</strong></label>
+                                <label for="type" class="col-2 control-label text-end"><strong>Type</strong></label>
                                 <div class="col-sm-3">
-                                    <select id="type" name="type" class="form-control">
+                                    <select id="type" name="type" class="form-select">
                                         <option value=""<?= $cityId === '' ? ' selected' : '' ?>>None</option>
                                         <?php foreach ($types as $typeValue => $typeName): ?>
                                             <option value="<?= $typeValue ?>"<?= $typeValue == $type ? ' selected' : '' ?>><?= $typeName ?></option>
@@ -181,9 +181,9 @@ $cities = $statement->fetchAll();
                             </div>
                             <div class="form-group row">
                                 <label for="state_id"
-                                       class="col-sm-2 control-label text-right"><strong>State</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>State</strong></label>
                                 <div class="col-sm-2">
-                                    <select id="state_id" name="state_id" class="form-control"
+                                    <select id="state_id" name="state_id" class="form-select"
                                             onchange="change_cities();">
                                         <option value=""<?= $stateId === '' ? ' selected' : '' ?>>None</option>
                                         <?php foreach ($states as $row): ?>
@@ -192,9 +192,9 @@ $cities = $statement->fetchAll();
                                     </select>
                                 </div>
                                 <label for="city_id"
-                                       class="col-1 control-label text-right"><strong>City</strong></label>
+                                       class="col-1 control-label text-end"><strong>City</strong></label>
                                 <div class="col-sm-4">
-                                    <select id="city_id" name="city_id" class="form-control">
+                                    <select id="city_id" name="city_id" class="form-select">
                                         <option value=""<?= $cityId === '' ? ' selected' : '' ?>>None</option>
                                         <?php foreach ($cities as $row): ?>
                                             <option value="<?= $row['city_id'] ?>"<?= $row['city_id'] == $cityId ? ' selected' : '' ?>><?= $row['city_name'] ?></option>
@@ -219,7 +219,7 @@ $cities = $statement->fetchAll();
                                 </div>
                             </div>
                             <div class="form-group row mb-2">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Existing Photo</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Existing Photo</strong></label>
                                 <div class="col-sm-7" style="padding-top: 5px">
                                     <img id="current_photo" src="<?= BASE_URL . 'assets/uploads/' . $photo ?>"
                                          alt="Slider Photo" style="width: 180px;">
@@ -234,7 +234,7 @@ $cities = $statement->fetchAll();
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Photo</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Photo</strong></label>
                                 <div class="col-sm-6" style="padding-top: 5px">
                                     <input type="file" name="photo">(Only jpg, jpeg, gif and png are allowed)
                                 </div>

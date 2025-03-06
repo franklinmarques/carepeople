@@ -89,7 +89,7 @@ $faq_category_name = $row['faq_category_name'] ?? '';
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="faq_category_name" class="col-sm-3 control-label text-right"><strong>FAQ
+                                <label for="faq_category_name" class="col-sm-3 control-label text-end"><strong>FAQ
                                         Category Name <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="faq_category_name"

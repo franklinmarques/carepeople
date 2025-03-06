@@ -123,7 +123,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="news_title" class="col-sm-2 control-label text-right"><strong>News Title
+                                <label for="news_title" class="col-sm-2 control-label text-end"><strong>News Title
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" class="form-control" id="news_title" name="news_title"
@@ -131,14 +131,14 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="editor1" class="col-sm-2 control-label text-right"><strong>News Content
+                                <label for="editor1" class="col-sm-2 control-label text-end"><strong>News Content
                                         <span>*</span></strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" name="news_content" id="editor1"></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="datepicker" class="col-sm-2 control-label text-right"><strong>News Publish
+                                <label for="datepicker" class="col-sm-2 control-label text-end"><strong>News Publish
                                         Date <span>*</span></strong></label>
                                 <div class="col-sm-2">
                                     <input type="text" class="form-control" name="news_date" id="datepicker"
@@ -146,7 +146,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Type Used
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Type Used
                                         <span>*</span></strong></label>
                                 <div class="col-sm-2">
                                     <div class="form-check form-check-inline">
@@ -162,24 +162,24 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Featured Photo</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Featured Photo</strong></label>
                                 <div class="col-sm-6" style="padding-top: 6px;">
                                     <input type="file" name="photo">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="video_url" class="col-sm-2 control-label text-right"><strong>Video URL
+                                <label for="video_url" class="col-sm-2 control-label text-end"><strong>Video URL
                                         (YouTube)</strong></label>
                                 <div class="col-sm-6" style="padding-top: 6px;">
                                     <input type="text" id="video_url" name="video_url" class="form-control" value="">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="category_id" class="col-sm-2 control-label text-right"><strong>Select
+                                <label for="category_id" class="col-sm-2 control-label text-end"><strong>Select
                                         Category
                                         <span>*</span></strong></label>
                                 <div class="col-sm-3">
-                                    <select class="form-control select2" id="category_id" name="category_id">
+                                    <select class="form-select select2" id="category_id" name="category_id">
                                         <option value="">Select a category</option>
                                         <?php foreach ($result as $row): ?>
                                             <option value="<?= $row['category_id']; ?>"><?= $row['category_name']; ?></option>
@@ -189,7 +189,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             </div>
                             <div class="form-group row">
                                 <label for="publisher"
-                                       class="col-sm-2 control-label text-right"><strong>Publisher</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>Publisher</strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" class="form-control" id="publisher" name="publisher"> (If you
                                     keep this blank,
@@ -198,21 +198,21 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             </div>
                             <h3 class="seo-info">SEO Information</h3>
                             <div class="form-group row">
-                                <label for="meta_title" class="col-sm-2 control-label text-right"><strong>Meta
+                                <label for="meta_title" class="col-sm-2 control-label text-end"><strong>Meta
                                         Title</strong></label>
                                 <div class="col-sm-9">
                                     <input type="text" class="form-control" id="meta_title" name="meta_title">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="meta_keyword" class="col-sm-2 control-label text-right"><strong>Meta
+                                <label for="meta_keyword" class="col-sm-2 control-label text-end"><strong>Meta
                                         Keywords</strong></label>
                                 <div class="col-sm-9">
                                     <input type="text" class="form-control" id="meta_keyword" name="meta_keyword">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="meta_description" class="col-sm-2 control-label text-right"><strong>Meta
+                                <label for="meta_description" class="col-sm-2 control-label text-end"><strong>Meta
                                         Description</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="meta_description" name="meta_description"

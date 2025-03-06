@@ -159,7 +159,7 @@ foreach ($result as $row) {
         implode('/', array_filter([$months[$row['end_month']] ?? '', $row['end_year']])),
         $row['actual_job'] ? '<i class="fa fa-check text-success"></i>' : '<i class="fa fa-times text-danger"></i>',
         $row['hide_for_companies'] ? '<i class="fa fa-check text-success"></i>' : '<i class="fa fa-times text-danger"></i>',
-        '<button class="btn btn-info btn-sm" onclick="edit_professional_experience(' . $row['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+        '<button class="btn btn-primary btn-sm" onclick="edit_professional_experience(' . $row['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_professional_experience(' . $row['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
         $row['id']
     ];
@@ -186,7 +186,7 @@ foreach ($result as $row) {
         $row['requested_professional'],
         $row['state_code'],
         $row['city_name'],
-        '<button class="btn btn-info btn-sm" onclick="edit_job_exchange(' . $row['exchange_id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+        '<button class="btn btn-primary btn-sm" onclick="edit_job_exchange(' . $row['exchange_id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_job_exchange(' . $row['exchange_id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>'
     ];
 }
@@ -218,7 +218,7 @@ foreach ($result as $row) {
         implode('/', array_filter([$months[$row['start_month']], $row['start_year']])),
         implode('/', array_filter([$months[$row['end_month']] ?? '', $row['end_year']])),
         $statusAcademicTraining[$row['status']] ?? null,
-        '<button class="btn btn-info btn-sm" onclick="edit_academic_training(' . $row['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+        '<button class="btn btn-primary btn-sm" onclick="edit_academic_training(' . $row['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_academic_training(' . $row['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
         $row['id']
     ];
@@ -240,7 +240,7 @@ foreach ($result as $row) {
     $language[] = [
         $languageList[$row['language']] ?? null,
         $levelLanguage[$row['level']] ?? null,
-        '<button class="btn btn-info btn-sm" onclick="edit_language(' . $row['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+        '<button class="btn btn-primary btn-sm" onclick="edit_language(' . $row['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_language(' . $row['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
         $row['id']
     ];
@@ -398,7 +398,7 @@ $professionalServicesProvided = [];
 foreach ($professionalServicesProvidedResult as $professionalServiceProvidedResult) {
     $professionalServicesProvided[] = [
         $professionalServiceProvidedResult['description'],
-        '<button class="btn btn-info btn-sm" onclick="edit_professional_service_provided(' . $professionalServiceProvidedResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+        '<button class="btn btn-primary btn-sm" onclick="edit_professional_service_provided(' . $professionalServiceProvidedResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_professional_service_provided(' . $professionalServiceProvidedResult['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
     ];
 }
@@ -416,7 +416,7 @@ foreach ($professionalCoursesResult as $professionalCourseResult) {
         $professionalCourseResult['course'],
         $professionalCourseResult['year'],
         $professionalCourseResult['status'],
-        '<button class="btn btn-info btn-sm" onclick="edit_professional_course(' . $professionalCourseResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+        '<button class="btn btn-primary btn-sm" onclick="edit_professional_course(' . $professionalCourseResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_professional_course(' . $professionalCourseResult['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
     ];
 }
@@ -431,7 +431,7 @@ $professionalExperiences = [];
 foreach ($professionalExperiencesResult as $professionalExperienceResult) {
     $professionalExperiences[] = [
         $professionalExperienceResult['description'],
-        '<button class="btn btn-info btn-sm" onclick="edit_professional_experience(' . $professionalExperienceResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+        '<button class="btn btn-primary btn-sm" onclick="edit_professional_experience(' . $professionalExperienceResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_professional_experience(' . $professionalExperienceResult['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
     ];
 }
@@ -446,7 +446,7 @@ $professionalPreferences = [];
 foreach ($professionalPreferencesResult as $professionalPreferenceResult) {
     $professionalPreferences[] = [
         $professionalPreferenceResult['description'],
-        '<button class="btn btn-info btn-sm" onclick="edit_professional_preference(' . $professionalPreferenceResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+        '<button class="btn btn-primary btn-sm" onclick="edit_professional_preference(' . $professionalPreferenceResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_professional_preference(' . $professionalPreferenceResult['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
     ];
 }
@@ -461,7 +461,7 @@ $professionalRestrictions = [];
 foreach ($professionalRestrictionsResult as $professionalRestrictionResult) {
     $professionalRestrictions[] = [
         $professionalRestrictionResult['description'],
-        '<button class="btn btn-info btn-sm" onclick="edit_professional_restriction(' . $professionalRestrictionResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+        '<button class="btn btn-primary btn-sm" onclick="edit_professional_restriction(' . $professionalRestrictionResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_professional_restriction(' . $professionalRestrictionResult['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
     ];
 }
@@ -653,16 +653,16 @@ $references = $statement->fetch();
                 <div class="col">
                     <h4>Área do profissional</h4>
                 </div>
-                <div class="col-auto align-self-end text-right mb-2">
+                <div class="col-auto align-self-end text-end mb-2">
                     <button type="button" class="btn btn-sm btn-primary rounded-circle btnAudio" style="width: 31px;"
                             onclick="executarAudio();">
                         <i class="fa fa-volume-up text-white"></i>
                     </button>
-                    <button type="button" class="btn btn-sm btn-primary" data-toggle="modal"
-                            data-target="#modal_planos">Planos
+                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#modal_planos">Planos
                     </button>
-                    <button type="button" class="btn btn-sm btn-primary" data-toggle="modal"
-                            data-target="#modal_plano_ouro">$
+                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#modal_plano_ouro">$
                     </button>
                     <button id="btn_delete_user_account" type="button"
                             class="btn btn-sm btn-danger"
@@ -680,10 +680,10 @@ $references = $statement->fetch();
                     <div class="single-cv">
                         <div class="d-block d-md-none">
                             <div class="row justify-content-around" style="font-size: 1.5rem;">
-                                <a id="btn_collapse_1" href="#list-tab" data-toggle="collapse" role="button"
+                                <a id="btn_collapse_1" href="#list-tab" data-bs-toggle="collapse" role="button"
                                    aria-expanded="false"
                                    aria-controls="list-tab"><i class="fa fa-caret-down"></i></a>
-                                <a id="btn_collapse_2" href="#list-tab" data-toggle="collapse" role="button"
+                                <a id="btn_collapse_2" href="#list-tab" data-bs-toggle="collapse" role="button"
                                    aria-expanded="false"
                                    aria-controls="list-tab"><i class="fa fa-caret-up"></i></a>
                             </div>
@@ -691,34 +691,34 @@ $references = $statement->fetch();
                         <div class="list-group collapse show list-group-flush" id="list-tab" role="tablist">
                             <a id="id_tab_1" role="tab" aria-controls="tab_1"
                                class="list-group-item list-group-item-action<?= $tab === '1' ? ' active' : '' ?>"
-                               href="#tab_1" data-toggle="list">1. Dados pessoais</a>
+                               href="#tab_1" data-bs-toggle="list">1. Dados pessoais</a>
                             <a id="id_tab_2" role="tab" aria-controls="tab_2"
                                class="list-group-item list-group-item-action<?= $tab === '2' ? ' active' : '' ?>"
-                               href="#tab_2" data-toggle="list">2. Referências pessoais</a>
+                               href="#tab_2" data-bs-toggle="list">2. Referências pessoais</a>
                             <a id="id_tab_3" role="tab" aria-controls="tab_3"
                                class="list-group-item list-group-item-action<?= $tab === '3' ? ' active' : '' ?>"
-                               href="#tab_3" data-toggle="list">3. Dados de acesso</a>
+                               href="#tab_3" data-bs-toggle="list">3. Dados de acesso</a>
                             <a id="id_tab_4" role="tab" aria-controls="tab_4"
                                class="list-group-item list-group-item-action<?= $tab === '4' ? ' active' : '' ?>"
-                               href="#tab_4" data-toggle="list">4. Foto</a>
+                               href="#tab_4" data-bs-toggle="list">4. Foto</a>
                             <a id="id_tab_5" role="tab" aria-controls="tab_5"
                                class="list-group-item list-group-item-action<?= $tab === '5' ? ' active' : '' ?>"
-                               href="#tab_5" data-toggle="list">5. Área de Atuação</a>
+                               href="#tab_5" data-bs-toggle="list">5. Área de Atuação</a>
                             <a id="id_tab_6" role="tab" aria-controls="tab_6"
                                class="list-group-item list-group-item-action<?= $tab === '6' ? ' active' : '' ?>"
-                               href="#tab_6" data-toggle="list">6. Especialidades</a>
+                               href="#tab_6" data-bs-toggle="list">6. Especialidades</a>
                             <a id="id_tab_7" role="tab" aria-controls="tab_7"
                                class="list-group-item list-group-item-action<?= $tab === '7' ? ' active' : '' ?>"
-                               href="#tab_7" data-toggle="list">7. Cursos/Formação</a>
+                               href="#tab_7" data-bs-toggle="list">7. Cursos/Formação</a>
                             <a id="id_tab_8" role="tab" aria-controls="tab_8"
                                class="list-group-item list-group-item-action<?= $tab === '8' ? ' active' : '' ?>"
-                               href="#tab_8" data-toggle="list">8. Experiências/Vivências</a>
+                               href="#tab_8" data-bs-toggle="list">8. Experiências/Vivências</a>
                             <a id="id_tab_9" role="tab" aria-controls="tab_9"
                                class="list-group-item list-group-item-action<?= $tab === '9' ? ' active' : '' ?>"
-                               href="#tab_9" data-toggle="list">9. Preferências</a>
+                               href="#tab_9" data-bs-toggle="list">9. Preferências</a>
                             <a id="id_tab_10" role="tab" aria-controls="tab_10"
                                class="list-group-item list-group-item-action<?= $tab === '10' ? ' active' : '' ?>"
-                               href="#tab_10" data-toggle="list">10. Restrições</a>
+                               href="#tab_10" data-bs-toggle="list">10. Restrições</a>
                             <a id="id_tab_11" aria-controls="tab_11"
                                class="list-group-item list-group-item-action<?= $tab === '11' ? ' active' : '' ?>"
                                href="<?= BASE_URL . 'privacy-policy.php?tab=1' ?>">11. <u>Central de plantões</u></a>
@@ -735,7 +735,8 @@ $references = $statement->fetch();
 
                             <div class="tab-content">
 
-                                <div class="tab-pane<?= $tab === '1' ? ' active' : '' ?>" id="tab_1">
+                                <div class="tab-pane<?= $tab === '1' ? ' show active' : '' ?>" id="tab_1"
+                                     role="tabpanel" aria-labelledby="id_tab_1">
                                     <form action="#" id="form_personal_data" class="form-horizontal" autocomplete="off">
                                         <div class="row">
                                             <div class="col mb-3">
@@ -758,7 +759,7 @@ $references = $statement->fetch();
                                                 <label for="form_personal_data_regulatory_body">Órgão
                                                     regulamentador</label>
                                                 <select id="form_personal_data_regulatory_body" name="regulatory_body"
-                                                        class="form-control">
+                                                        class="form-select">
                                                     <?php
                                                     $regulartoryBodies = [
                                                         '' => 'selecione...',
@@ -786,8 +787,7 @@ $references = $statement->fetch();
                                             <div class="col-auto mb-3">
                                                 <label for="form_personal_data_state_id">Estado</label>
                                                 <select id="form_personal_data_state_id" name="state_id"
-                                                        class="form-control"
-                                                        onchange="search_cities_personal_data();">
+                                                        class="form-select" onchange="search_cities_personal_data();">
                                                     <option value=""<?= empty($_SESSION['user']['state_id']) ? ' selected' : '' ?>>
                                                         Estado
                                                     </option>
@@ -800,7 +800,7 @@ $references = $statement->fetch();
                                             <div class="col mb-3">
                                                 <label for="form_personal_data_city_id">Cidade</label>
                                                 <select id="form_personal_data_city_id" name="city_id"
-                                                        class="form-control">
+                                                        class="form-select">
                                                     <option value=""<?= empty($_SESSION['user']['city_id']) ? ' selected' : '' ?>>
                                                         Cidade
                                                     </option>
@@ -840,7 +840,8 @@ $references = $statement->fetch();
                                     </form>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '2' ? ' active' : '' ?>" id="tab_2">
+                                <div class="tab-pane<?= $tab === '2' ? ' show active' : '' ?>" id="tab_2"
+                                     role="tabpanel" aria-labelledby="id_tab_2">
                                     <div class="row justify-content-between">
                                         <div class="col">
                                             <h6>Contato - Informe os dados de referência profissional</h6>
@@ -938,10 +939,11 @@ $references = $statement->fetch();
                                     </form>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '3' ? ' active' : '' ?>" id="tab_3">
+                                <div class="tab-pane<?= $tab === '3' ? ' show active' : '' ?>" id="tab_3"
+                                     role="tabpanel" aria-labelledby="id_tab_3">
                                     <form action="#" id="form_access_data" class="form-horizontal" autocomplete="off">
                                         <div class="row">
-                                            <div class="col">
+                                            <div class="col mb-3">
                                                 <label for="form_personal_data_email">E-mail *</label>
                                                 <input type="email" id="form_personal_data_email" class="form-control"
                                                        name="email" value="<?= $_SESSION['user']['email'] ?>">
@@ -949,7 +951,7 @@ $references = $statement->fetch();
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="col">
+                                            <div class="col mb-3">
                                                 <label for="form_personal_data_password">Senha</label>
                                                 <input type="password" id="form_personal_data_password" name="password"
                                                        class="form-control password_access" autocomplete="new-password"
@@ -958,7 +960,7 @@ $references = $statement->fetch();
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="col">
+                                            <div class="col mb-3">
                                                 <label for="form_personal_data_confirm_password">Confirmar senha</label>
                                                 <input type="password" id="form_personal_data_confirm_password"
                                                        name="confirm_password" class="form-control password_access"
@@ -967,14 +969,13 @@ $references = $statement->fetch();
                                             </div>
                                         </div>
                                         <div class="row justify-content-between">
-                                            <div class="col">
-                                                <br>
-                                                <div class="checkbox">
-                                                    <label>
-                                                        <input type="checkbox" id="edit_password_access"
-                                                               name="edit_password">
-                                                        Editar senha <span class="help-block text-danger"></span>
+                                            <div class="col mb-3">
+                                                <div class="form-check">
+                                                    <input name="edit_password" class="form-check-input" type="checkbox" value="1" id="edit_password_access">
+                                                    <label class="form-check-label" for="edit_password_access">
+                                                        Editar senha
                                                     </label>
+                                                    <span class="help-block text-danger"></span>
                                                 </div>
                                             </div>
                                         </div>
@@ -989,7 +990,8 @@ $references = $statement->fetch();
                                     </form>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '4' ? ' active' : '' ?>" id="tab_4">
+                                <div class="tab-pane<?= $tab === '4' ? ' show active' : '' ?>" id="tab_4"
+                                     role="tabpanel" aria-labelledby="id_tab_4">
                                     <div class="row justify-content-between">
                                         <div class="col">
                                             <h6>Insira uma foto de apresentação</h6>
@@ -1026,7 +1028,8 @@ $references = $statement->fetch();
                                     </form>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '5' ? ' active' : '' ?>" id="tab_5">
+                                <div class="tab-pane<?= $tab === '5' ? ' show active' : '' ?>" id="tab_5"
+                                     role="tabpanel" aria-labelledby="id_tab_5">
                                     <div class="row">
                                         <div class="col-12 col-md">
                                             <div class="row justify-content-between">
@@ -1061,7 +1064,8 @@ $references = $statement->fetch();
                                     </div>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '6' ? ' active' : '' ?>" id="tab_6">
+                                <div class="tab-pane<?= $tab === '6' ? ' show active' : '' ?>" id="tab_6"
+                                     role="tabpanel" aria-labelledby="id_tab_6">
                                     <div class="row">
                                         <div class="col-12 col-md">
                                             <div class="row justify-content-between">
@@ -1101,10 +1105,9 @@ $references = $statement->fetch();
                                         <div class="modal-dialog" role="document">
                                             <div class="modal-content">
                                                 <div class="modal-header">
-                                                    <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        <span aria-hidden="true">&times;</span>
-                                                    </button>
+                                                    <h4 class="modal-title">Especialidade</h4>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
                                                     <form id="form_professional_service_provided" class="form"
@@ -1128,7 +1131,7 @@ $references = $statement->fetch();
                                                             id="btn_save_professional_service_provided"
                                                             onclick="save_specialties();">Salvar
                                                     </button>
-                                                    <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                         Cancelar
                                                     </button>
                                                 </div>
@@ -1137,7 +1140,8 @@ $references = $statement->fetch();
                                     </div>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '7' ? ' active' : '' ?>" id="tab_7">
+                                <div class="tab-pane<?= $tab === '7' ? ' show active' : '' ?>" id="tab_7"
+                                     role="tabpanel" aria-labelledby="id_tab_7">
                                     <div class="row">
                                         <div class="col">
                                             <h6>Clique no botão "+ Curso/Formação" e informe a seus clientes sua
@@ -1173,10 +1177,8 @@ $references = $statement->fetch();
                                             <div class="modal-content">
                                                 <div class="modal-header">
                                                     <h4 class="modal-title">Curso/Formação</h4>
-                                                    <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        <span aria-hidden="true">&times;</span>
-                                                    </button>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
                                                     <form id="form_professional_course" class="form"
@@ -1202,7 +1204,7 @@ $references = $statement->fetch();
                                                             <div class="col-12 col-md-4">
                                                                 <label for="form_professional_course_status">Status</label>
                                                                 <select id="form_professional_course_status"
-                                                                        name="status" class="form-control">
+                                                                        name="status" class="form-select">
                                                                     <option value="">selecione...</option>
                                                                     <option value="Cursando">Cursando</option>
                                                                     <option value="Incompleto">Incompleto</option>
@@ -1218,7 +1220,7 @@ $references = $statement->fetch();
                                                             id="btn_save_professional_course"
                                                             onclick="save_professional_course();">Salvar
                                                     </button>
-                                                    <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                         Cancelar
                                                     </button>
                                                 </div>
@@ -1227,7 +1229,8 @@ $references = $statement->fetch();
                                     </div>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '8' ? ' active' : '' ?>" id="tab_8">
+                                <div class="tab-pane<?= $tab === '8' ? ' show active' : '' ?>" id="tab_8"
+                                     role="tabpanel" aria-labelledby="id_tab_8">
                                     <div class="row justify-content-between">
                                         <div class="col-12 col-md">
                                             <div class="col">
@@ -1297,10 +1300,9 @@ $references = $statement->fetch();
                                         <div class="modal-dialog modal-lg" role="document">
                                             <div class="modal-content">
                                                 <div class="modal-header">
-                                                    <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        <span aria-hidden="true">&times;</span>
-                                                    </button>
+                                                    <h4 class="modal-title">Experiência/vivência</h4>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
                                                     <form id="form_professional_experience" class="form" action="#"
@@ -1324,7 +1326,7 @@ $references = $statement->fetch();
                                                             id="btn_save_professional_experience"
                                                             onclick="save_professional_experience();">Salvar
                                                     </button>
-                                                    <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                         Cancelar
                                                     </button>
                                                 </div>
@@ -1333,7 +1335,8 @@ $references = $statement->fetch();
                                     </div>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '9' ? ' active' : '' ?>" id="tab_9">
+                                <div class="tab-pane<?= $tab === '9' ? ' show active' : '' ?>" id="tab_9"
+                                     role="tabpanel" aria-labelledby="id_tab_9">
                                     <div class="row justify-content-between">
                                         <div class="col">
                                             <h6>Clique no botão "+ Preferência" e informe a seus clientes suas
@@ -1367,10 +1370,8 @@ $references = $statement->fetch();
                                             <div class="modal-content">
                                                 <div class="modal-header">
                                                     <h4 class="modal-title">Preferência</h4>
-                                                    <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        <span aria-hidden="true">&times;</span>
-                                                    </button>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
                                                     <form id="form_professional_preference" class="form" action="#"
@@ -1395,7 +1396,7 @@ $references = $statement->fetch();
                                                             id="btn_save_professional_preference"
                                                             onclick="save_professional_preference();">Salvar
                                                     </button>
-                                                    <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                         Cancelar
                                                     </button>
                                                 </div>
@@ -1404,7 +1405,8 @@ $references = $statement->fetch();
                                     </div>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '10' ? ' active' : '' ?>" id="tab_10">
+                                <div class="tab-pane<?= $tab === '10' ? ' show active' : '' ?>" id="tab_10"
+                                     role="tabpanel" aria-labelledby="id_tab_10">
                                     <div class="row justify-content-between">
                                         <div class="col">
                                             <h6>Clique no botão "+ Restrição" e informe a seus clientes se você tem
@@ -1437,10 +1439,9 @@ $references = $statement->fetch();
                                         <div class="modal-dialog modal-lg" role="document">
                                             <div class="modal-content">
                                                 <div class="modal-header">
-                                                    <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        <span aria-hidden="true">&times;</span>
-                                                    </button>
+                                                    <h4 class="modal-title">Restrição</h4>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
                                                     <form id="form_professional_restriction" class="form" action="#"
@@ -1465,7 +1466,7 @@ $references = $statement->fetch();
                                                             id="btn_save_professional_restriction"
                                                             onclick="save_professional_restriction();">Salvar
                                                     </button>
-                                                    <button type="button" class="btn btn-light" data-dismiss="modal">
+                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                                                         Cancelar
                                                     </button>
                                                 </div>
@@ -1474,7 +1475,8 @@ $references = $statement->fetch();
                                     </div>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '11' ? ' active' : '' ?>" id="tab_11">
+                                <div class="tab-pane<?= $tab === '11' ? ' show active' : '' ?>" id="tab_11"
+                                     role="tabpanel" aria-labelledby="id_tab_11">
                                     <div class="row justify-content-between">
                                         <div class="col-auto">
                                             <button type="button" class="btn btn-outline-primary"
@@ -1506,10 +1508,8 @@ $references = $statement->fetch();
                                             <div class="modal-content">
                                                 <div class="modal-header">
                                                     <h4 class="modal-title">Adicionar plantão</h4>
-                                                    <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        <span aria-hidden="true">&times;</span>
-                                                    </button>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
                                                     <form id="form_job_exchange" class="form" action="#"
@@ -1562,7 +1562,7 @@ $references = $statement->fetch();
                                                                 <label for="form_job_exchange_contractor_type">Tipo de
                                                                     contratante *</label>
                                                                 <select id="form_job_exchange_contractor_type"
-                                                                        name="contractor_type" class="form-control">
+                                                                        name="contractor_type" class="form-select">
                                                                     <option value="">selecione...</option>
                                                                     <option value="1">Pessoa física</option>
                                                                     <option value="2">Pessoa jurídica</option>
@@ -1572,7 +1572,7 @@ $references = $statement->fetch();
                                                             <div class="col-12 col-md-2">
                                                                 <label for="form_job_exchange_status">Status *</label>
                                                                 <select id="form_job_exchange_status" name="status"
-                                                                        class="form-control">
+                                                                        class="form-select">
                                                                     <option value="1">Aberta</option>
                                                                     <option value="2">Fechada</option>
                                                                     <option value="3">Proc. seletivo</option>
@@ -1585,7 +1585,7 @@ $references = $statement->fetch();
                                                             <div class="col-12 col-md-2">
                                                                 <label for="form_job_exchange_state_id">Estado</label>
                                                                 <select id="form_job_exchange_state_id" name="state_id"
-                                                                        class="form-control"
+                                                                        class="form-select"
                                                                         onchange="search_job_exchange_cities();">
                                                                     <option value="">selecione...</option>
                                                                     <?php foreach ($states as $stateId => $stateCode): ?>
@@ -1597,7 +1597,7 @@ $references = $statement->fetch();
                                                             <div class="col-12 col-md-4">
                                                                 <label for="form_job_exchange_city_id">Cidade</label>
                                                                 <select id="form_job_exchange_city_id" name="city_id"
-                                                                        class="form-control">
+                                                                        class="form-select">
                                                                     <option value="">selecione...</option>
                                                                     <?php foreach ($cities as $cityId => $cityName): ?>
                                                                         <option value="<?= $cityId ?>"><?= $cityName ?></option>
@@ -1609,7 +1609,7 @@ $references = $statement->fetch();
                                                                 <label for="form_job_exchange_workday">Jornada de
                                                                     trabalho</label>
                                                                 <select id="form_job_exchange_workday" name="workday"
-                                                                        class="form-control">
+                                                                        class="form-select">
                                                                     <option value="">selecione...</option>
                                                                     <option value="1">Período integral</option>
                                                                     <option value="2">Meio período</option>
@@ -1622,7 +1622,7 @@ $references = $statement->fetch();
                                                                 <label for="form_job_exchange_type_of_contract">Tipo de
                                                                     contrato</label>
                                                                 <select id="form_job_exchange_type_of_contract"
-                                                                        name="type_of_contract" class="form-control">
+                                                                        name="type_of_contract" class="form-select">
                                                                     <option value="">selecione...</option>
                                                                     <option value="Autônomo">Autônomo</option>
                                                                     <option value="CLT">CLT</option>
@@ -1713,7 +1713,7 @@ $references = $statement->fetch();
                                                                     mínima requerida</label>
                                                                 <select id="form_job_exchange_minimum_schooling_required"
                                                                         name="minimum_schooling_required"
-                                                                        class="form-control">
+                                                                        class="form-select">
                                                                     <option value="">selecione...</option>
                                                                     <option value="0">Nenhuma</option>
                                                                     <option value="1">Ensino fundamental completo
@@ -1736,7 +1736,7 @@ $references = $statement->fetch();
                                                                               id="addon_salary">$</span>
                                                                     </div>
                                                                     <input type="text" name="salary"
-                                                                           class="form-control text-right money"
+                                                                           class="form-control text-end money"
                                                                            maxlength="13"
                                                                            aria-label="Pretensão salarial"
                                                                            aria-describedby="addon_salary">
@@ -1747,7 +1747,7 @@ $references = $statement->fetch();
                                                                 <label for="form_job_exchange_compensation_type">Tipo de
                                                                     remuneração</label>
                                                                 <select id="form_job_exchange_compensation_type"
-                                                                        name="compensation_type" class="form-control">
+                                                                        name="compensation_type" class="form-select">
                                                                     <option value="">selecione...</option>
                                                                     <option value="1">Por mês</option>
                                                                     <option value="2">Por dia</option>
@@ -1782,7 +1782,8 @@ $references = $statement->fetch();
                                                             onclick="save_job_exchange();">
                                                         Salvar plantão
                                                     </button>
-                                                    <button type="button" class="btn btn-default" data-dismiss="modal">
+                                                    <button type="button" class="btn btn-default"
+                                                            data-bs-dismiss="modal">
                                                         Cancelar
                                                     </button>
                                                 </div>
@@ -1791,7 +1792,8 @@ $references = $statement->fetch();
                                     </div>
                                 </div>
 
-                                <div class="tab-pane<?= $tab === '12' ? ' active' : '' ?>" id="tab_12">
+                                <div class="tab-pane<?= $tab === '12' ? ' show active' : '' ?>" id="tab_12"
+                                     role="tabpanel" aria-labelledby="id_tab_12">
                                     <div class="row justify-content-between">
                                         <div class="col-auto">
                                             <button type="button" class="btn btn-outline-primary"
@@ -1819,7 +1821,7 @@ $references = $statement->fetch();
                                             <div class="row">
                                                 <div class="col-auto">
                                                     <label for="st2">Estado</label>
-                                                    <select id="st2" class="form-control"
+                                                    <select id="st2" class="form-select"
                                                             onchange="search_cities_shifts();">
                                                         <option value=""<?= empty($_SESSION['user']['state_code']) ? ' selected' : '' ?>>
                                                             Todos
@@ -1832,7 +1834,7 @@ $references = $statement->fetch();
                                                 </div>
                                                 <div class="col">
                                                     <label for="ct2">Cidade</label>
-                                                    <select id="ct2" class="form-control">
+                                                    <select id="ct2" class="form-select">
                                                         <option value=""<?= empty($_SESSION['user']['city_name']) ? ' selected' : '' ?>>
                                                             Todas
                                                         </option>
@@ -1912,7 +1914,7 @@ $references = $statement->fetch();
                         <tr>
                             <td class="text-center" colspan="2">
                                 <button id="welcome_role" type="button" class="btn btn-default"
-                                        data-dismiss="modal">
+                                        data-bs-dismiss="modal">
                                     Fechar
                                 </button>
                             </td>
@@ -1946,7 +1948,7 @@ $references = $statement->fetch();
                                     <div class="input-group-prepend">
                                         <label class="input-group-text">R$</label>
                                     </div>
-                                    <select id="average_value" class="form-control" autocomplete="off">
+                                    <select id="average_value" class="form-select" autocomplete="off">
                                         <option value="">Selecione...</option>
                                         <?php for ($i = 10; $i <= 200; $i += 5): ?>
                                             <option value="<?= $i ?>"><?= $i ?>,00</option>
@@ -1956,7 +1958,7 @@ $references = $statement->fetch();
                             </div>
                             <div class="col-12 col-lg-6">
                                 <label for="hours_per_month" class="form-label">Quantidade de horas/cliente</label>
-                                <select id="hours_per_month" class="form-control" autocomplete="off">
+                                <select id="hours_per_month" class="form-select" autocomplete="off">
                                     <option value="">Selecione...</option>
                                     <option value="4">4 horas</option>
                                     <option value="8">8 horas</option>
@@ -2007,7 +2009,7 @@ $references = $statement->fetch();
                             </button>
                         </div>
                         <div class="col">
-                            <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">
+                            <button type="button" class="btn btn-sm btn-default" data-bs-dismiss="modal">
                                 Fechar
                             </button>
                             <br>
@@ -2020,9 +2022,7 @@ $references = $statement->fetch();
 
 <?php require_once('scripts_js.php'); ?>
 
-    <script src="<?= BASE_URL ?>js/jquery.inputmask.js"></script>
-    <script src="<?= BASE_URL ?>js/inputmask.extensions.js"></script>
-    <script src="<?= BASE_URL ?>js/inputmask.date.extensions.js"></script>
+    <script src="<?= BASE_URL ?>js/inputmask.js"></script>
     <script src="<?= BASE_URL ?>js/jquery.maskMoney.min.js"></script>
 
     <script>

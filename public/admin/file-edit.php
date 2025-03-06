@@ -100,7 +100,7 @@ $file_name = $row['file_name'] ?? '';
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="file_title" class="col-sm-2 control-label text-right"><strong>File Title
+                                <label for="file_title" class="col-sm-2 control-label text-end"><strong>File Title
                                         <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="file_title" name="file_title"
@@ -108,7 +108,7 @@ $file_name = $row['file_name'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Existing
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Existing
                                         File</strong></label>
                                 <div class="col-sm-6" style="padding-top: 6px;">
                                     <?php $fn = explode('.', $file_name);
@@ -120,7 +120,7 @@ $file_name = $row['file_name'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Upload New File
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Upload New File
                                         <span>*</span></strong></label>
                                 <div class="col-sm-4" style="padding-top: 6px;">
                                     <input type="file" name="file">

@@ -127,7 +127,7 @@ $photo = $row['photo'] ?? '';
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-2 control-label text-right"><strong>Name
+                                <label for="name" class="col-sm-2 control-label text-end"><strong>Name
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="name" name="name"
@@ -135,10 +135,10 @@ $photo = $row['photo'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="category" class="col-sm-2 control-label text-right"><strong>Category
+                                <label for="category" class="col-sm-2 control-label text-end"><strong>Category
                                         <span>*</span></strong></label>
                                 <div class="col-sm-3">
-                                    <select id="category" name="category" class="form-control">
+                                    <select id="category" name="category" class="form-select">
                                         <option value="Affiliate"<?= $category == 'Affiliate' ? ' selected' : '' ?>>
                                             Affiliate
                                         </option>
@@ -155,7 +155,7 @@ $photo = $row['photo'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="short_des" class="col-sm-2 control-label text-right"><strong>Short
+                                <label for="short_des" class="col-sm-2 control-label text-end"><strong>Short
                                         Description <span>*</span></strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="short_des" name="short_des"
@@ -163,14 +163,14 @@ $photo = $row['photo'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="editor1" class="col-sm-2 control-label text-right"><strong>Description
+                                <label for="editor1" class="col-sm-2 control-label text-end"><strong>Description
                                         <span>*</span></strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" name="des" id="editor1"><?= $des ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row mb-2">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Existing Photo</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Existing Photo</strong></label>
                                 <div class="col-sm-9" style="padding-top: 5px;">
                                     <?php if (is_file('../assets/uploads/' . $photo)) : ?>
                                         <img src="<?= BASE_URL . 'assets/uploads/' . $photo ?>" alt="Slider Photo"
@@ -190,7 +190,7 @@ $photo = $row['photo'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Photo</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Photo</strong></label>
                                 <div class="col-sm-6" style="padding-top: 5px;">
                                     <input type="file" name="photo">(Only jpg, jpeg, gif and png are allowed)
                                 </div>

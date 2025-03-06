@@ -149,14 +149,14 @@ foreach ($result as $row) {
 
                             <div class="form-group row">
                                 <label for="facebook"
-                                       class="col-sm-2 control-label text-right"><strong>Facebook</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>Facebook</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="facebook" name="facebook"
                                            value="<?= $facebook ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="twitter" class="col-sm-2 control-label text-right"><strong>Twitter</strong></label>
+                                <label for="twitter" class="col-sm-2 control-label text-end"><strong>Twitter</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="twitter" name="twitter"
                                            value="<?= $twitter ?>">
@@ -164,14 +164,14 @@ foreach ($result as $row) {
                             </div>
                             <div class="form-group row">
                                 <label for="linkedin"
-                                       class="col-sm-2 control-label text-right"><strong>LinkedIn</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>LinkedIn</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="linkedin" name="linkedin"
                                            value="<?= $linkedin ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="googleplus" class="col-sm-2 control-label text-right"><strong>Google
+                                <label for="googleplus" class="col-sm-2 control-label text-end"><strong>Google
                                         Plus</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="googleplus" name="googleplus"
@@ -180,14 +180,14 @@ foreach ($result as $row) {
                             </div>
                             <div class="form-group row">
                                 <label for="pinterest"
-                                       class="col-sm-2 control-label text-right"><strong>Pinterest</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>Pinterest</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="pinterest" name="pinterest"
                                            value="<?= $pinterest ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="youtube" class="col-sm-2 control-label text-right"><strong>YouTube</strong></label>
+                                <label for="youtube" class="col-sm-2 control-label text-end"><strong>YouTube</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="youtube" name="youtube"
                                            value="<?= $youtube ?>">
@@ -195,7 +195,7 @@ foreach ($result as $row) {
                             </div>
                             <div class="form-group row">
                                 <label for="instagram"
-                                       class="col-sm-2 control-label text-right"><strong>Instagram</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>Instagram</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="instagram" name="instagram"
                                            value="<?= $instagram ?>">
@@ -203,7 +203,7 @@ foreach ($result as $row) {
                             </div>
                             <div class="form-group row">
                                 <label for="tumblr"
-                                       class="col-sm-2 control-label text-right"><strong>Tumblr</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>Tumblr</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="tumblr" name="tumblr"
                                            value="<?= $tumblr ?>">
@@ -211,7 +211,7 @@ foreach ($result as $row) {
                             </div>
                             <div class="form-group row">
                                 <label for="flickr"
-                                       class="col-sm-2 control-label text-right"><strong>Flickr</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>Flickr</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="flickr" name="flickr"
                                            value="<?= $flickr ?>">
@@ -219,7 +219,7 @@ foreach ($result as $row) {
                             </div>
                             <div class="form-group row">
                                 <label for="reddit"
-                                       class="col-sm-2 control-label text-right"><strong>Reddit</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>Reddit</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="reddit" name="reddit"
                                            value="<?= $reddit ?>">
@@ -227,7 +227,7 @@ foreach ($result as $row) {
                             </div>
                             <div class="form-group row">
                                 <label for="snapchat"
-                                       class="col-sm-2 control-label text-right"><strong>Snapchat</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>Snapchat</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="snapchat" name="snapchat"
                                            value="<?= $snapchat ?>">
@@ -235,7 +235,7 @@ foreach ($result as $row) {
                             </div>
                             <div class="form-group row">
                                 <label for="whatsapp"
-                                       class="col-sm-2 control-label text-right"><strong>WhatsApp</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>WhatsApp</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="whatsapp" name="whatsapp"
                                            value="<?= $whatsapp ?>">
@@ -243,7 +243,7 @@ foreach ($result as $row) {
                             </div>
                             <div class="form-group row">
                                 <label for="quora"
-                                       class="col-sm-2 control-label text-right"><strong>Quora</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>Quora</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="quora" name="quora"
                                            value="<?= $quora ?>">
@@ -251,7 +251,7 @@ foreach ($result as $row) {
                             </div>
                             <div class="form-group row">
                                 <label for="stumbleupon"
-                                       class="col-sm-2 control-label text-right"><strong>StumbleUpon</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>StumbleUpon</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="stumbleupon" name="stumbleupon"
                                            value="<?= $stumbleupon ?>">
@@ -259,7 +259,7 @@ foreach ($result as $row) {
                             </div>
                             <div class="form-group row">
                                 <label for="delicious"
-                                       class="col-sm-2 control-label text-right"><strong>Delicious</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>Delicious</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="delicious" name="delicious"
                                            value="<?= $delicious ?>">
@@ -267,13 +267,13 @@ foreach ($result as $row) {
                             </div>
                             <div class="form-group row">
                                 <label for="digg"
-                                       class="col-sm-2 control-label text-right"><strong>Digg</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>Digg</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="digg" name="digg" value="<?= $digg ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"></label>
+                                <label for="" class="col-sm-2 control-label text-end"></label>
                                 <div class="col-sm-6">
                                     <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
                                 </div>

@@ -32,23 +32,36 @@ $states = array_column($result, 'state_code', 'state_id');
 
 ?>
 
+    <audio id="background_music">
+        <source src="<?= BASE_URL . 'assets/uploads/OrientacoesCuidador.mp3' ?>" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
     <div class="container">
         <div class="row my-4">
             <div class="col">
                 <h4 class="color-theme">Plantões</h4>
+            </div>
+            <div class="col-auto align-self-end text-end mb-2">
+                <button type="button" class="btn btn-sm btn-primary rounded-circle btnAudio" style="width: 31px;"
+                        onclick="executarAudio();">
+                    <i class="fa fa-volume-up text-white"></i></button>
+                <a href="<?= APP_CUIDADOR_URL ?>index.php" class="btn btn-sm btn-primary">
+                    <i class="fa fa-arrow-left"></i> Acompanhados
+                </a>
             </div>
         </div>
         <hr class="mb-4" style="border: 1px solid <?= '#' . $color_front_end ?>;">
 
         <ul class="nav nav-tabs nav-fill" id="myTab" role="tablist">
             <li class="nav-item" role="presentation">
-                <a class="nav-link active" id="home-tab" data-toggle="tab" data-target="#home" type="button"
+                <a class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button"
                    role="tab" aria-controls="home" aria-selected="true">
                     Procurar plantões
                 </a>
             </li>
             <li class="nav-item" role="presentation">
-                <a class="nav-link" id="profile-tab" data-toggle="tab" data-target="#profile" type="button"
+                <a class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button"
                    role="tab" aria-controls="profile" aria-selected="false">
                     Cadastrar plantões
                 </a>
@@ -61,7 +74,7 @@ $states = array_column($result, 'state_code', 'state_id');
             </div>
             <div class="tab-pane" id="profile" role="tabpanel" aria-labelledby="profile-tab">
                 <div class="row my-3">
-                    <div class="col text-right">
+                    <div class="col text-end">
                         <button type="button" class="btn btn-sm ml-1 btn-primary d-flex float-right align-items-center"
                                 onclick="add_duty()">
                             <i class="fa fa-plus"></i>&nbsp;Novo plantão
@@ -92,10 +105,8 @@ $states = array_column($result, 'state_code', 'state_id');
             <div class="modal-content">
                 <div class="modal-header">
                     <h4>Adicionar plantão</h4>
-                    <button type="button" class="close" data-dismiss="modal"
-                            aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <form id="form_duty" class="form" action="#" method="post" autocomplete="off">
@@ -147,7 +158,7 @@ $states = array_column($result, 'state_code', 'state_id');
                                 </div>
                                 <div class="col-auto">
                                     <label for="contractor_type">Tipo de contratante</label>
-                                    <select name="contractor_type" id="contractor_type" class="form-control">
+                                    <select name="contractor_type" id="contractor_type" class="form-select">
                                         <option value="">selecione...</option>
                                     </select>
                                     <span class="help-block text-danger"></span>
@@ -156,14 +167,14 @@ $states = array_column($result, 'state_code', 'state_id');
                             <div class="row">
                                 <div class="col-auto">
                                     <label for="statusx">Status</label>
-                                    <select name="statusx" id="statusx" class="form-control">
+                                    <select name="statusx" id="statusx" class="form-select">
                                         <option value="">selecione...</option>
                                     </select>
                                     <span class="help-block text-danger"></span>
                                 </div>
                                 <div class="col-auto">
                                     <label for="state_id">Estado</label>
-                                    <select name="state_id" id="state_id" class="form-control"
+                                    <select name="state_id" id="state_id" class="form-select"
                                             onchange="search_cities();">
                                         <option value="">selecione...</option>
                                         <?php foreach ($states as $stateId => $stateCode): ?>
@@ -174,14 +185,14 @@ $states = array_column($result, 'state_code', 'state_id');
                                 </div>
                                 <div class="col">
                                     <label for="city_id">Cidade</label>
-                                    <select name="city_id" id="city_id" class="form-control">
+                                    <select name="city_id" id="city_id" class="form-select">
                                         <option value="">selecione...</option>
                                     </select>
                                     <span class="help-block text-danger"></span>
                                 </div>
                                 <div class="col-auto">
                                     <label for="working_day">Jornada de trabalho</label>
-                                    <select name="working_day" id="working_day" class="form-control">
+                                    <select name="working_day" id="working_day" class="form-select">
                                         <option value="">selecione...</option>
                                     </select>
                                     <span class="help-block text-danger"></span>
@@ -239,7 +250,7 @@ $states = array_column($result, 'state_code', 'state_id');
                     <button type="button" class="btn btn-success" id="btn_save_duty" onclick="save_duty();">
                         Salvar
                     </button>
-                    <button type="button" class="btn btn-light" data-dismiss="modal">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                         Cancelar
                     </button>
                 </div>

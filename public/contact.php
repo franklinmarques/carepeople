@@ -183,28 +183,32 @@ if (isset($_POST['form_contact'])) {
 
                         <form action="<?= BASE_URL . 'contact.php' ?>" method="post">
                             <?php $csrf->echoInputField(); ?>
-                            <div class="form-group">
-                                <label for="visitor_name">Nome completo*</label>
-                                <input type="text" class="form-control" name="visitor_name" id="visitor_name" placeholder="Nome completo">
+                            <div class="form-group mb-3">
+                                <label for="visitor_name">Nome completo <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="visitor_name" id="visitor_name"
+                                       placeholder="Nome completo">
                                 <span class="help-block text-danger"><?= $error_visitor_name ?? '' ?></span>
                             </div>
 
-                            <div class="form-group">
-                                <label for="visitor_phone">Número de telefone*</label>
-                                <input type="text" class="form-control" name="visitor_phone" id="visitor_phone" placeholder="Número de telefone">
+                            <div class="form-group mb-3">
+                                <label for="visitor_phone">Número de telefone <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="visitor_phone" id="visitor_phone"
+                                       placeholder="Número de telefone">
                                 <span class="help-block text-danger"><?= $error_visitor_phone ?? '' ?></span>
                             </div>
 
-                            <div class="form-group">
-                                <label for="visitor_email">E-mail*</label>
-                                <input type="text" class="form-control" name="visitor_email" id="visitor_email" placeholder="E-mail">
+                            <div class="form-group mb-3">
+                                <label for="visitor_email">E-mail <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="visitor_email" id="visitor_email"
+                                       placeholder="E-mail">
                                 <span class="help-block text-danger"><?= $error_visitor_email ?? '' ?></span>
                             </div>
 
 
-                            <div class="form-group">
-                                <label for="visitor_comment">Mensagem*</label>
-                                <textarea class="form-control" name="visitor_comment" id="visitor_comment" rows="3"></textarea>
+                            <div class="form-group mb-3">
+                                <label for="visitor_comment">Mensagem <span class="text-danger">*</span></label>
+                                <textarea class="form-control" name="visitor_comment" id="visitor_comment"
+                                          rows="3"></textarea>
                                 <span class="help-block text-danger"><?= $error_visitor_comment ?? '' ?></span>
                             </div>
 
@@ -216,7 +220,7 @@ if (isset($_POST['form_contact'])) {
                 <!--<div class="col-md-6">
                     <h3 class="contact-head">Encontre-nos no mapa</h3>
                     <div class="map-area">
-                        <?php /*= $contact_map_iframe; */?>
+                        <?php /*= $contact_map_iframe; */ ?>
                     </div>
                 </div>-->
             </div>

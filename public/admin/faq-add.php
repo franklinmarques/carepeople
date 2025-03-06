@@ -68,24 +68,24 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="faq_title" class="col-sm-3 control-label text-right"><strong>FAQ Title
+                                <label for="faq_title" class="col-sm-3 control-label text-end"><strong>FAQ Title
                                         <span>*</span></strong></label>
                                 <div class="col-sm-8">
                                     <input type="text" class="form-control" id="faq_title" name="faq_title">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="editor1" class="col-sm-3 control-label text-right"><strong>FAQ Content
+                                <label for="editor1" class="col-sm-3 control-label text-end"><strong>FAQ Content
                                         <span>*</span></strong></label>
                                 <div class="col-sm-8">
                                     <textarea class="form-control" name="faq_content" id="editor1"></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="faq_category_id" class="col-sm-3 control-label text-right"><strong>Select
+                                <label for="faq_category_id" class="col-sm-3 control-label text-end"><strong>Select
                                         FAQ Category <span>*</span></strong></label>
                                 <div class="col-sm-4">
-                                    <select class="form-control select2" id="faq_category_id" name="faq_category_id">
+                                    <select class="form-select select2" id="faq_category_id" name="faq_category_id">
                                         <option value="">Select a faq category</option>
                                         <?php foreach ($result as $row) : ?>
                                             <option value="<?= $row['faq_category_id'] ?>"><?= $row['faq_category_name'] ?></option>

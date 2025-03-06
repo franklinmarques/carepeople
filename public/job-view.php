@@ -213,7 +213,7 @@ $job = $statement->fetch();
                                    value="<?= $_REQUEST['lc'] ?>">
                         </div>
                         <div class="col-md-auto col-sm-6">
-                            <select name="ct" class="form-control">
+                            <select name="ct" class="form-select">
                                 <option value="">Tipo de colocação</option>
                                 <option value="Permanent" <?php if ($_REQUEST['ct'] == 'Permanent') {
                                     echo 'selected';
@@ -238,7 +238,7 @@ $job = $statement->fetch();
                             </select>
                         </div>
                         <div class="col-md-auto col-sm-6">
-                            <select name="cp" class="form-control">
+                            <select name="cp" class="form-select">
                                 <option value="Diurnal" <?php if ($_REQUEST['cp'] == 'Diurnal') {
                                     echo 'selected';
                                 } ?>>Diurno

@@ -153,16 +153,16 @@ if (isset($_POST['form1']) or isset($_POST['form2'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="" class="col-sm-3 control-label text-right"><strong>Usuário</strong></label>
+                                <label for="" class="col-sm-3 control-label text-end"><strong>Usuário</strong></label>
                                 <div class="col-sm-4">
                                     <p class="form-control-static"><?= $user['name'] ?></p>
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label for="issue_month"
-                                       class="col-sm-3 control-label text-right"><strong>Mês/ano<span>*</span></strong></label>
+                                       class="col-sm-3 control-label text-end"><strong>Mês/ano<span>*</span></strong></label>
                                 <div class="col-sm-2">
-                                    <select id="issue_month" name="issue_month" class="form-control">
+                                    <select id="issue_month" name="issue_month" class="form-select">
                                         <?php foreach ($months as $value => $name): ?>
                                             <option value="<?= $value ?>"<?= $value == date('m') ? ' selected' : '' ?>><?= $name ?></option>
                                         <?php endforeach; ?>
@@ -175,7 +175,7 @@ if (isset($_POST['form1']) or isset($_POST['form2'])) {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="generated_value" class="col-sm-3 control-label text-right"><strong>Valor
+                                <label for="generated_value" class="col-sm-3 control-label text-end"><strong>Valor
                                         (R$)<span>*</span></strong></label>
                                 <div class="col-sm-2">
                                     <input type="text" class="form-control money" id="generated_value"
@@ -183,7 +183,7 @@ if (isset($_POST['form1']) or isset($_POST['form2'])) {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="due_date" class="col-sm-3 control-label text-right"><strong>Data de
+                                <label for="due_date" class="col-sm-3 control-label text-end"><strong>Data de
                                         vencimento<span>*</span></strong></label>
                                 <div class="col-sm-2">
                                     <input type="text" class="form-control text-center date" id="due_date"

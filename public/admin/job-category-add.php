@@ -62,14 +62,14 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="category_name" class="col-sm-2 control-label text-right"><strong>Category
+                                <label for="category_name" class="col-sm-2 control-label text-end"><strong>Category
                                         Name *</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="category_name" name="category_name">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="category_icon" class="col-sm-2 control-label text-right"><strong>Category
+                                <label for="category_icon" class="col-sm-2 control-label text-end"><strong>Category
                                         Icon *</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="category_icon" name="category_icon">

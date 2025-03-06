@@ -271,7 +271,7 @@ foreach ($result as $row) {
         div.list-group a.active::before {
             position: absolute;
             content: '\f054';
-            font-family: Fontawesome sans-serif;
+            font-family: Fontawesome, sans-serif;
             top: 12px;
             left: 0;
             font-size: 12px;
@@ -282,7 +282,7 @@ foreach ($result as $row) {
         div.list-group a::before {
             position: absolute;
             content: '\f054';
-            font-family: Fontawesome sans-serif;
+            font-family: Fontawesome, sans-serif;
             top: 12px;
             left: 0;
             font-size: 12px;
@@ -335,7 +335,7 @@ foreach ($result as $row) {
                 <div class="col-12 col-sm">
                     <h3>Cadastre seu currículo</h3>
                 </div>
-                <div class="col-12 col-sm text-right">
+                <div class="col-12 col-sm text-end">
                     <?php if ($userPage): ?>
                         <a href="<?= BASE_URL . $userPage ?>" class="btn btn-sm btn-primary">
                             <i class="fa fa-long-arrow-left"></i> Área <?= $userLabel ?>
@@ -348,41 +348,42 @@ foreach ($result as $row) {
                     <div class="single-cv">
                         <div class="d-block d-md-none">
                             <div class="row justify-content-around" style="font-size: 1.5rem;">
-                                <a id="btn_collapse_1" href="#list-tab" data-toggle="collapse" role="button"
+                                <a id="btn_collapse_1" href="#list-tab" data-bs-toggle="collapse" role="button"
                                    aria-expanded="false"
                                    aria-controls="list-tab"><i class="fa fa-caret-down"></i></a>
-                                <a id="btn_collapse_2" href="#list-tab" data-toggle="collapse" role="button"
+                                <a id="btn_collapse_2" href="#list-tab" data-bs-toggle="collapse" role="button"
                                    aria-expanded="false"
                                    aria-controls="list-tab"><i class="fa fa-caret-up"></i></a>
                             </div>
                         </div>
                         <div class="list-group list-group-flush collapse show" id="list-tab" role="tablist">
                             <a id="id_tab_1" role="tab" aria-controls="tab_1"
-                               class="list-group-item list-group-item-action active" href="#tab_1" data-toggle="list">1.
+                               class="list-group-item list-group-item-action active" href="#tab_1"
+                               data-bs-toggle="list">1.
                                 Identificação</a>
                             <a id="id_tab_2" role="tab" aria-controls="tab_2"
                                class="list-group-item list-group-item-action text-nowrap" href="#tab_2"
-                               data-toggle="list">2.
+                               data-bs-toggle="list">2.
                                 Residência/Localização</a>
                             <a id="id_tab_3" role="tab" aria-controls="tab_3"
                                class="list-group-item list-group-item-action text-nowrap" href="#tab_3"
-                               data-toggle="list">3.
+                               data-bs-toggle="list">3.
                                 Experiência profissional</a>
                             <a id="id_tab_4" role="tab" aria-controls="tab_4"
-                               class="list-group-item list-group-item-action" href="#tab_4" data-toggle="list">4.
+                               class="list-group-item list-group-item-action" href="#tab_4" data-bs-toggle="list">4.
                                 Formação acadêmica</a>
                             <a id="id_tab_5" role="tab" aria-controls="tab_5"
-                               class="list-group-item list-group-item-action" href="#tab_5" data-toggle="list">5.
+                               class="list-group-item list-group-item-action" href="#tab_5" data-bs-toggle="list">5.
                                 Idiomas</a>
                             <a id="id_tab_6" role="tab" aria-controls="tab_6"
                                class="list-group-item list-group-item-action text-nowrap" href="#tab_6"
-                               data-toggle="list">6.
+                               data-bs-toggle="list">6.
                                 Objetivos profissionais</a>
                             <a id="id_tab_7" role="tab" aria-controls="tab_7"
-                               class="list-group-item list-group-item-action" href="#tab_7" data-toggle="list">7. Redes
-                                sociais</a>
+                               class="list-group-item list-group-item-action" href="#tab_7" data-bs-toggle="list">7.
+                                Redes sociais</a>
                             <a id="id_tab_8" role="tab" aria-controls="tab_8"
-                               class="list-group-item list-group-item-action" href="#tab_8" data-toggle="list">8.
+                               class="list-group-item list-group-item-action" href="#tab_8" data-bs-toggle="list">8.
                                 Informações complementares</a>
                         </div>
                     </div>
@@ -393,7 +394,8 @@ foreach ($result as $row) {
 
                             <div class="tab-content">
 
-                                <div class="tab-pane show active" id="tab_1" role="tabpanel" aria-labelledby="id_tab_1">
+                                <div class="tab-pane show active" id="tab_1" role="tabpanel" aria-labelledby="id_tab_1"
+                                     tabindex="0">
                                     <div class="row">
                                         <h4 class="col">Identificação</h4>
                                     </div>
@@ -409,7 +411,7 @@ foreach ($result as $row) {
                                                     Excluir foto
                                                 </button>
                                             </div>
-                                            <div class="col-6 text-right d-block d-md-none">
+                                            <div class="col-6 text-end d-block d-md-none">
                                                 <?php if (file_exists('assets/uploads/' . $user['photo'])): ?>
                                                     <img src="assets/uploads/<?= $user['photo'] ?>"
                                                          class="existing-photo" style="width: 140px;" alt="">
@@ -433,7 +435,7 @@ foreach ($result as $row) {
                                                     Excluir foto
                                                 </button>
                                             </div>
-                                            <div class="col-12 col-sm-3 text-right d-none d-md-block">
+                                            <div class="col-12 col-sm-3 text-end d-none d-md-block">
                                                 <?php if ($user['photo']): ?>
                                                     <img src="assets/uploads/<?= $user['photo'] ?>"
                                                          class="existing-photo" style="width: 140px;" alt="">
@@ -483,7 +485,7 @@ foreach ($result as $row) {
                                             </div>
                                             <div class="col-12 col-sm">
                                                 <label for="gender">Sexo*</label>
-                                                <select class="form-control" name="gender" id="gender">
+                                                <select class="form-select" name="gender" id="gender">
                                                     <option value="">Selecione...</option>
                                                     <option value="M"<?= ($curriculumVitae['gender'] ?? '') === 'M' ? ' selected' : '' ?>>
                                                         Masculino
@@ -496,7 +498,7 @@ foreach ($result as $row) {
                                             </div>
                                             <div class="col-12 col-sm">
                                                 <label for="marital_status">Estado civil</label>
-                                                <select class="form-control" name="marital_status" id="marital_status">
+                                                <select class="form-select" name="marital_status" id="marital_status">
                                                     <option value=""<?= ($curriculumVitae['marital_status'] ?? '') === '' ? ' selected' : '' ?>>
                                                         selecione...
                                                     </option>
@@ -522,7 +524,7 @@ foreach ($result as $row) {
                                         <div class="row">
                                             <div class="col-12 col-md-5">
                                                 <label for="deficiency_id">Deficiência</label>
-                                                <select class="form-control" name="deficiency_id" id="deficiency_id">
+                                                <select class="form-select" name="deficiency_id" id="deficiency_id">
                                                     <?php foreach ($deficiencies as $id => $name): ?>
                                                         <option value="<?= $id ?>"<?= $id === intval($curriculumVitae['deficiency_id'] ?? $user['deficiency_id']) ? ' selected' : '' ?>><?= $name ?></option>
                                                     <?php endforeach; ?>
@@ -532,7 +534,7 @@ foreach ($result as $row) {
                                                 <label for="office">Profissão</label>
                                                 <input type="text" class="form-control" name="office" id="office"
                                                        placeholder="Profissão"
-                                                       value="<?= $curriculumVitae['office'] ?>">
+                                                       value="<?= $curriculumVitae['office'] ?? '' ?>">
                                             </div>
                                         </div>
                                         <hr>
@@ -547,7 +549,8 @@ foreach ($result as $row) {
                                     </form>
                                 </div>
 
-                                <div class="tab-pane" id="tab_2" role="tabpanel" aria-labelledby="id_tab_2">
+                                <div class="tab-pane" id="tab_2" role="tabpanel" aria-labelledby="id_tab_2"
+                                     tabindex="0">
                                     <div class="row">
                                         <h4 class="col">Residência/Localização</h4>
                                     </div>
@@ -660,7 +663,8 @@ foreach ($result as $row) {
                                     </form>
                                 </div>
 
-                                <div class="tab-pane" id="tab_3" role="tabpanel" aria-labelledby="id_tab_3">
+                                <div class="tab-pane" id="tab_3" role="tabpanel" aria-labelledby="id_tab_3"
+                                     tabindex="0">
                                     <div class="row justify-content-between">
                                         <h5 class="col">Experiência profissional</h5>
                                         <div class="col-auto">
@@ -693,10 +697,8 @@ foreach ($result as $row) {
                                             <div class="modal-content">
                                                 <div class="modal-header">
                                                     <h4 class="modal-title">Experiência profissional</h4>
-                                                    <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        <span aria-hidden="true">&times;</span>
-                                                    </button>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
                                                     <form id="form_professional_experience" class="form" action="#"
@@ -729,7 +731,7 @@ foreach ($result as $row) {
                                                                               id="addon_salary">$</span>
                                                                     </div>
                                                                     <input type="text" name="salary"
-                                                                           class="form-control text-right money"
+                                                                           class="form-control text-end money"
                                                                            maxlength="13" aria-label="Último salário"
                                                                            aria-describedby="addon_salary">
                                                                     <span class="help-block text-danger"></span>
@@ -764,7 +766,7 @@ foreach ($result as $row) {
                                                                               id="addon_penult_salary">$</span>
                                                                     </div>
                                                                     <input type="text" name="penult_salary"
-                                                                           class="form-control text-right money"
+                                                                           class="form-control text-end money"
                                                                            maxlength="13" aria-label="Penúltino salário"
                                                                            aria-describedby="addon_penult_salary">
                                                                     <span class="help-block text-danger"></span>
@@ -788,7 +790,7 @@ foreach ($result as $row) {
                                                                               id="addon_antepenult_salary">$</span>
                                                                     </div>
                                                                     <input type="text" name="antepenult_salary"
-                                                                           class="form-control text-right money"
+                                                                           class="form-control text-end money"
                                                                            maxlength="13"
                                                                            aria-label="Antepenúltino salário"
                                                                            aria-describedby="addon_antepenult_salary">
@@ -810,7 +812,7 @@ foreach ($result as $row) {
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                             <div class="col-12 col-sm-4">
-                                                                <label for=city2"">Cidade</label>
+                                                                <label for="city2">Cidade</label>
                                                                 <input type="text" class="form-control" name="city"
                                                                        id="city2">
                                                                 <span class="help-block text-danger"></span>
@@ -819,7 +821,7 @@ foreach ($result as $row) {
                                                         <div class="row">
                                                             <div class="col-12 col-sm-2">
                                                                 <label for="start_month">Mês de início</label>
-                                                                <select class="form-control" name="start_month"
+                                                                <select class="form-select" name="start_month"
                                                                         id="start_month">
                                                                     <?= $optionMonths ?>
                                                                 </select>
@@ -834,7 +836,7 @@ foreach ($result as $row) {
                                                             </div>
                                                             <div class="col-12 col-sm-2">
                                                                 <label for="end_month">Mês de término</label>
-                                                                <select class="form-control" name="end_month"
+                                                                <select class="form-select" name="end_month"
                                                                         id="end_month">
                                                                     <?= $optionMonths ?>
                                                                 </select>
@@ -929,7 +931,7 @@ foreach ($result as $row) {
                                                             onclick="save_professional_experience();">
                                                         Adicionar à lista
                                                     </button>
-                                                    <button type="button" class="btn btn-default" data-dismiss="modal">
+                                                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">
                                                         Cancelar
                                                     </button>
                                                 </div>
@@ -938,12 +940,13 @@ foreach ($result as $row) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane" id="tab_4" role="tabpanel" aria-labelledby="id_tab_4">
+                                <div class="tab-pane" id="tab_4" role="tabpanel" aria-labelledby="id_tab_4"
+                                     tabindex="0">
                                     <div class="row justify-content-between">
                                         <h4 class="col">Formação acadêmica</h4>
                                         <div class="col-auto">
-                                            <button type="button" class="btn btn-outline-primary" data-toggle="modal"
-                                                    data-target="#modal_academic_training"><i class="fa fa-plus"></i>
+                                            <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal"
+                                                    data-bs-target="#modal_academic_training"><i class="fa fa-plus"></i>
                                                 Adicionar
                                             </button>
                                         </div>
@@ -970,10 +973,8 @@ foreach ($result as $row) {
                                             <div class="modal-content">
                                                 <div class="modal-header">
                                                     <h4 class="modal-title">Formação acadêmica</h4>
-                                                    <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        <span aria-hidden="true">&times;</span>
-                                                    </button>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
                                                     <form id="form_academic_training" class="form" action="#"
@@ -994,7 +995,7 @@ foreach ($result as $row) {
                                                         <div class="row">
                                                             <div class="col-12 col-sm-6">
                                                                 <label for="level">Nível</label>
-                                                                <select name="level" id="level" class="form-control">
+                                                                <select name="level" id="level" class="form-select">
                                                                     <option value="Nenhum">Nenhum</option>
                                                                     <option value="Ensino fundamental">Ensino
                                                                         fundamental
@@ -1047,7 +1048,7 @@ foreach ($result as $row) {
                                                         <div class="row">
                                                             <div class="col-12 col-sm">
                                                                 <label for="start_month2">Mês de início</label>
-                                                                <select class="form-control" name="start_month"
+                                                                <select class="form-select" name="start_month"
                                                                         id="start_month2">
                                                                     <?= $optionMonths ?>
                                                                 </select>
@@ -1062,7 +1063,7 @@ foreach ($result as $row) {
                                                             </div>
                                                             <div class="col-12 col-sm">
                                                                 <label for="end_month2">Mês de término</label>
-                                                                <select class="form-control" name="end_month"
+                                                                <select class="form-select" name="end_month"
                                                                         id="end_month2">
                                                                     <?= $optionMonths ?>
                                                                 </select>
@@ -1075,9 +1076,9 @@ foreach ($result as $row) {
                                                                        placeholder="aaaa">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
-                                                            <div class="col-12">
-                                                                <label for="status">Status</label>
-                                                                <select name="status" id="status" class="form-control">
+                                                            <div class="col-auto">
+                                                                <label for="cv_status">Status</label>
+                                                                <select name="status" id="cv_status" class="form-select">
                                                                     <option value="0">Cursando</option>
                                                                     <option value="1">Concluído</option>
                                                                     <option value="-1">Trancado</option>
@@ -1092,7 +1093,7 @@ foreach ($result as $row) {
                                                             onclick="save_academic_training();">
                                                         Adicionar à lista
                                                     </button>
-                                                    <button type="button" class="btn btn-default" data-dismiss="modal">
+                                                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">
                                                         Cancelar
                                                     </button>
                                                 </div>
@@ -1101,12 +1102,13 @@ foreach ($result as $row) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane" id="tab_5" role="tabpanel" aria-labelledby="id_tab_5">
+                                <div class="tab-pane" id="tab_5" role="tabpanel" aria-labelledby="id_tab_5"
+                                     tabindex="0">
                                     <div class="row justify-content-between">
                                         <h4 class="col">Idioma</h4>
                                         <div class="col-auto">
-                                            <button type="button" class="btn btn-outline-primary" data-toggle="modal"
-                                                    data-target="#modal_language"><i class="fa fa-plus"></i> Adicionar
+                                            <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal"
+                                                    data-bs-target="#modal_language"><i class="fa fa-plus"></i> Adicionar
                                             </button>
                                         </div>
                                     </div>
@@ -1129,10 +1131,8 @@ foreach ($result as $row) {
                                             <div class="modal-content">
                                                 <div class="modal-header">
                                                     <h4 class="modal-title">Idioma</h4>
-                                                    <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        <span aria-hidden="true">&times;</span>
-                                                    </button>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
                                                     <form id="form_language" class="form" action="#" method="post"
@@ -1145,7 +1145,7 @@ foreach ($result as $row) {
                                                             <div class="col">
                                                                 <label for="language">Idioma</label>
                                                                 <select name="language" id="language"
-                                                                        class="form-control">
+                                                                        class="form-select">
                                                                     <option value="">Selecione...</option>
                                                                     <?php foreach ($languageList as $code => $languageName): ?>
                                                                         <option value="<?= $code ?>"><?= $languageName ?></option>
@@ -1157,7 +1157,7 @@ foreach ($result as $row) {
                                                         <div class="row">
                                                             <div class="col">
                                                                 <label for="level2">Nível</label>
-                                                                <select name="level" id="level2" class="form-control">
+                                                                <select name="level" id="level2" class="form-select">
                                                                     <option value="">Selecione...</option>
                                                                     <option value="0">Básico</option>
                                                                     <option value="1">Intermediário</option>
@@ -1174,7 +1174,7 @@ foreach ($result as $row) {
                                                             onclick="save_language();">
                                                         Adicionar à lista
                                                     </button>
-                                                    <button type="button" class="btn btn-default" data-dismiss="modal">
+                                                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">
                                                         Cancelar
                                                     </button>
                                                 </div>
@@ -1183,7 +1183,8 @@ foreach ($result as $row) {
                                     </div>
                                 </div>
 
-                                <div class="tab-pane" id="tab_6" role="tabpanel" aria-labelledby="id_tab_6">
+                                <div class="tab-pane" id="tab_6" role="tabpanel" aria-labelledby="id_tab_6"
+                                     tabindex="0">
                                     <div class="row">
                                         <h4 class="col">Objetivos profissionais</h4>
                                     </div>
@@ -1195,7 +1196,7 @@ foreach ($result as $row) {
                                         <div class="row">
                                             <div class="col-12 col-sm-6">
                                                 <label for="workday">Jornada de trabalho</label>
-                                                <select name="workday" id="workday" class="form-control">
+                                                <select name="workday" id="workday" class="form-select">
                                                     <?php
                                                     $workday = [
                                                         '' => 'Selecione...',
@@ -1214,7 +1215,7 @@ foreach ($result as $row) {
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <label for="form_of_hiring">Tipo de contratação</label>
-                                                <select name="form_of_hiring" id="form_of_hiring" class="form-control">
+                                                <select name="form_of_hiring" id="form_of_hiring" class="form-select">
                                                     <?php
                                                     $formOfHiring = [
                                                         '' => 'Selecione...',
@@ -1238,7 +1239,7 @@ foreach ($result as $row) {
                                             <div class="col-12 col-sm-6">
                                                 <label for="minimum_hierarchical_level">Hierarquia mínima</label>
                                                 <select name="minimum_hierarchical_level"
-                                                        id="minimum_hierarchical_level" class="form-control">
+                                                        id="minimum_hierarchical_level" class="form-select">
                                                     <?php
                                                     $hierarchicalLevel = [
                                                         '' => 'Selecione...',
@@ -1269,7 +1270,7 @@ foreach ($result as $row) {
                                             <div class="col-12 col-sm-6">
                                                 <label for="maximum_hierarchical_level">Hierarquia máxima</label>
                                                 <select name="maximum_hierarchical_level"
-                                                        id="maximum_hierarchical_level" class="form-control">
+                                                        id="maximum_hierarchical_level" class="form-select">
                                                     <?php foreach ($hierarchicalLevel as $value => $label): ?>
                                                         <option value="<?= $value ?>"<?= ($curriculumVitae['maximum_hierarchical_level'] ?? '') == $value ? ' selected' : '' ?>><?= $label ?></option>
                                                     <?php endforeach; ?>
@@ -1286,7 +1287,7 @@ foreach ($result as $row) {
                                                               id="addon_minimum_wage_claim">$</span>
                                                     </div>
                                                     <input type="text" name="minimum_wage_claim"
-                                                           class="form-control text-right money"
+                                                           class="form-control text-end money"
                                                            maxlength="13" aria-label="Pretensão salarial mínima"
                                                            aria-describedby="addon_minimum_wage_claim"
                                                            value="<?= !empty($curriculumVitae['minimum_wage_claim']) ? number_format($curriculumVitae['minimum_wage_claim'], 2, ',', '.') : '' ?>">
@@ -1301,7 +1302,7 @@ foreach ($result as $row) {
                                                               id="addon_maximum_wage_claim">$</span>
                                                     </div>
                                                     <input type="text" name="maximum_wage_claim"
-                                                           class="form-control text-right money"
+                                                           class="form-control text-end money"
                                                            maxlength="13" aria-label="Pretensão salarial máxima"
                                                            aria-describedby="addon_maximum_wage_claim"
                                                            value="<?= !empty($curriculumVitae['maximum_wage_claim']) ? number_format($curriculumVitae['maximum_wage_claim'], 2, ',', '.') : '' ?>">
@@ -1331,7 +1332,8 @@ foreach ($result as $row) {
                                     </form>
                                 </div>
 
-                                <div class="tab-pane" id="tab_7" role="tabpanel" aria-labelledby="id_tab_7">
+                                <div class="tab-pane" id="tab_7" role="tabpanel" aria-labelledby="id_tab_7"
+                                     tabindex="0">
                                     <div class="row">
                                         <h4 class="col">Redes sociais</h4>
                                     </div>
@@ -1401,7 +1403,8 @@ foreach ($result as $row) {
                                     </form>
                                 </div>
 
-                                <div class="tab-pane" id="tab_8" role="tabpanel" aria-labelledby="id_tab_8">
+                                <div class="tab-pane" id="tab_8" role="tabpanel" aria-labelledby="id_tab_8"
+                                     tabindex="0">
                                     <div class="row">
                                         <h4 class="col">Informações complementares</h4>
                                     </div>
@@ -1412,7 +1415,7 @@ foreach ($result as $row) {
                                                value="<?= $curriculumVitae['user_id'] ?? $_SESSION['user']['id'] ?>">
                                         <input type="hidden" name="full_age"
                                                value="<?= date('Y') - date('Y', strtotime($curriculumVitae['birth_date'])) ?>">
-                                        <div class="form-group row">
+                                        <div class="row mb-3">
                                             <div class="col">
                                                 <label for="abilities">Habilidades</label>
                                                 <textarea class="form-control tagsinput" rows="5" id="abilities"
@@ -1420,7 +1423,7 @@ foreach ($result as $row) {
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
-                                        <div class="form-group row">
+                                        <div class="row mb-3">
                                             <label class="col-auto col-form-label" for="">Carteira de
                                                 habilitação</label>
                                             <div class="col-12 col-sm-6">
@@ -1457,7 +1460,7 @@ foreach ($result as $row) {
                                                 <span id="driving_license" class="help-block text-danger"></span>
                                             </div>
                                         </div>
-                                        <div class="form-group row">
+                                        <div class="row mb-3">
                                             <label class="col-auto col-form-label" for="">Veículo próprio</label>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-check form-check-inline">
@@ -1487,7 +1490,7 @@ foreach ($result as $row) {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="form-group row">
+                                        <div class="row mb-3">
                                             <label class="col-auto col-form-label" for="">Disponibilidade para
                                                 viagens</label>
                                             <div class="col-12 col-sm-6">
@@ -1507,7 +1510,7 @@ foreach ($result as $row) {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="form-group row">
+                                        <div class="row mb-3">
                                             <label class="col-auto col-form-label" for="">Disponibilidade para
                                                 mudanças</label>
                                             <div class="col-12 col-sm-6">

@@ -680,6 +680,7 @@ function saveWorkPlan(PDO $pdo): false|string
     $patientId = $_POST['patient_id'] ?? null;
     $weekday = $_POST['weekday'] ?? null;
     $time = $_POST['time'] ?? null;
+    $defaultActivity = $_POST['default_activity'] ?? null;
     $activities = $_POST['activities'] ?? null;
 
     $response = [];
@@ -701,6 +702,7 @@ function saveWorkPlan(PDO $pdo): false|string
         $patientId,
         $weekday,
         $time,
+        $defaultActivity,
         $activities,
     ];
     $data = array_map(function ($value) {
@@ -709,11 +711,11 @@ function saveWorkPlan(PDO $pdo): false|string
 
     if (empty($id)) {
         $statement = $pdo->prepare("INSERT INTO tbl_patient_work_plans 
-                                    (patient_id,weekday,time,activities,created_at,updated_at) 
-                                    VALUES (?,?,?,?,NOW(),NOW())");
+                                    (patient_id,weekday,time,default_activity,activities,created_at,updated_at) 
+                                    VALUES (?,?,?,?,?,NOW(),NOW())");
     } else {
         $data[] = $id;
-        $statement = $pdo->prepare("UPDATE tbl_patient_work_plans SET patient_id=?,weekday=?,time=?,activities=?,updated_at=NOW() WHERE id=?");
+        $statement = $pdo->prepare("UPDATE tbl_patient_work_plans SET patient_id=?,weekday=?,time=?,default_activity=?,activities=?,updated_at=NOW() WHERE id=?");
     }
     $statement->execute($data);
 

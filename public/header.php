@@ -559,23 +559,25 @@ foreach ($result as $row) {
                         <a href="central-vagas?tab=1" style="color: #fff;"><u>Vagas</u></a>&emsp;
                         <a href="cursos" class="mx-1" style="color: #fff;"><u>Cursos</u></a>
                     <?php else: ?>
-                        <a href="javascript:void(0)" class="mx-1" data-toggle="modal" data-target="#modal_unauthorized"
+                        <a href="javascript:void(0)" class="mx-1" data-bs-toggle="modal"
+                           data-bs-target="#modal_unauthorized"
                            style="color:#fff;" data-redirect="privacy-policy?tab=1"><u>Plantões</u></a>&emsp;
-                        <a href="javascript:void(0)" data-toggle="modal" data-target="#modal_unauthorized"
+                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
                            style="color:#fff;" data-redirect="central-vagas?tab=1"><u>Vagas</u></a>&emsp;
-                        <a href="javascript:void(0)" class="mx-1" data-toggle="modal" data-target="#modal_unauthorized"
+                        <a href="javascript:void(0)" class="mx-1" data-bs-toggle="modal"
+                           data-bs-target="#modal_unauthorized"
                            style="color:#fff;" data-redirect="cursos"><u>Cursos</u></a>
                     <?php endif; ?>
                 </div>
             </div>
-            <div class="col-md-auto d-none d-md-block text-right">
+            <div class="col-md-auto d-none d-md-block text-end">
                 <div class="top-header-right">
                     <?php if (isset($_SESSION['user'])): ?>
                         <div class="form-inline">
                             <?php if ($_SESSION['user']['name'] == 'Contractor'): ?>
                                 <div id="menu_user" class="dropdown">
                                     <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink"
-                                       data-toggle="dropdown" aria-haspopup="true"
+                                       data-bs-toggle="dropdown" aria-haspopup="true"
                                        aria-expanded="false"><u>Olá, <?= $_SESSION['user']['name'] ?>!</u></a>
                                     <div class="dropdown-menu main-submenu" aria-labelledby="dropdownMenuButton">
                                         <a class="dropdown-item" href="javascript:void(0)"
@@ -597,8 +599,9 @@ foreach ($result as $row) {
                             <a href="<?= BASE_URL . 'User.php/logout' ?>"><u>Sair</u></a>
                         </div>
                     <?php else: ?>
-                        <a href="javascript:void(0)" data-toggle="modal" data-target="#modal_login" style="color:#fff;"><u>Entrar</u></a>|
-                        <a href="javascript:void(0)" data-toggle="modal" data-target="#modal_register"
+                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_login"
+                           style="color:#fff;"><u>Entrar</u></a>|
+                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_register"
                            style="color:#fff;"><u>Cadastre-se</u></a>
                     <?php endif; ?>
                 </div>
@@ -635,12 +638,12 @@ foreach ($result as $row) {
                         <a href="central-vagas?tab=1" style="color:#fff; font-size: 11px;"><u>Vagas</u></a>
                         <a href="cursos.php" class="mx-1" style="color:#fff; font-size: 11px;"><u>Cursos</u></a>
                     <?php else: ?>
-                        <a href="privacy-policy?tab=1" data-toggle="modal" data-target="#modal_unauthorized"
+                        <a href="privacy-policy?tab=1" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
                            style="color:#fff; font-size: 10px;" class="mx-1"
                            data-redirect="privacy-policy?tab=1"><u>Plantões</u></a>
-                        <a href="javascript::void(0);" data-toggle="modal" data-target="#modal_unauthorized"
+                        <a href="javascript::void(0);" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
                            style="color:#fff; font-size: 10px;" data-redirect="central-vagas?tab=1"><u>Vagas</u></a>
-                        <a href="javascript::void(0);" data-toggle="modal" data-target="#modal_unauthorized"
+                        <a href="javascript::void(0);" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
                            style="color:#fff; font-size: 10px;" class="mx-1" data-redirect="cursos"><u>Cursos</u></a>
                     <?php endif; ?>
                 </div>
@@ -666,9 +669,9 @@ foreach ($result as $row) {
                                style="color:#fff; font-size: 11px;"><u>Sair</u></a>
                         </div>
                     <?php else: ?>
-                        <a href="javascript:void(0)" data-toggle="modal" data-target="#modal_login"
+                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_login"
                            style="color:#fff; font-size: 10px;"><u>Entrar</u></a>&emsp;
-                        <a href="javascript:void(0)" data-toggle="modal" data-target="#modal_register"
+                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_register"
                            style="color:#fff; font-size: 10px;"><u>Cadastre-se</u></a>
                     <?php endif; ?>
                 </div>
@@ -680,7 +683,7 @@ foreach ($result as $row) {
 <?php if (false and isset($_SESSION['user'])): ?>
     <div class="container">
         <div class="row w-100">
-            <div class="col text-right">
+            <div class="col text-end">
                 <small><?= $_SESSION['user']['name'] ?> <span class="text-success">on</span></small>
             </div>
         </div>
@@ -777,7 +780,7 @@ foreach ($result as $row) {
                                                                     } elseif ($user['role'] == 'Company') {
                                                                         echo '<li><a href="javascript:void(0)" style="cursor: not-allowed;">' . $submenu['menu_name'] . '</a></li>';
                                                                     } else {
-                                                                        echo '<li><a href="javascript:void(0)" data-toggle="modal" data-target="#modal_unauthorized">' . $submenu['menu_name'] . '</a></li>';
+                                                                        echo '<li><a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_unauthorized">' . $submenu['menu_name'] . '</a></li>';
                                                                     }
                                                                 }
                                                                 */ ?>
@@ -800,8 +803,8 @@ foreach ($result as $row) {
                                                 <a href="javascript:void(0)"
                                                    style="cursor: not-allowed;"><?= $submenu['menu_name'] ?></a>
                                             <?php else: ?>
-                                                <a href="javascript:void(0)" data-toggle="modal"
-                                                   data-target="#modal_unauthorized"><?= $submenu['menu_name'] ?></a>
+                                                <a href="javascript:void(0)" data-bs-toggle="modal"
+                                                   data-bs-target="#modal_unauthorized"><?= $submenu['menu_name'] ?></a>
                                             <?php endif; ?>
                                         </li>
                                     <?php endforeach; ?>
@@ -824,8 +827,8 @@ foreach ($result as $row) {
                                                 <a href="javascript:void(0)"
                                                    style="cursor: not-allowed;"><?= $submenu['menu_name'] ?></a>
                                             <?php else: ?>
-                                                <a href="javascript:void(0)" data-toggle="modal"
-                                                   data-target="#modal_unauthorized"><?= $submenu['menu_name'] ?></a>
+                                                <a href="javascript:void(0)" data-bs-toggle="modal"
+                                                   data-bs-target="#modal_unauthorized"><?= $submenu['menu_name'] ?></a>
                                             <?php endif; ?>
                                         </li>
                                     <?php endforeach; ?>
@@ -842,8 +845,8 @@ foreach ($result as $row) {
                                 <?php if (isset($_SESSION['user'])): ?>
                                     <a href="<?= BASE_URL ?>contratar-cuidador.php"><?= $page_name_faq ?></a>
                                 <?php else: ?>
-                                    <a role="link" style="cursor: pointer;" data-toggle="modal"
-                                       data-target="#modal_unauthorized"
+                                    <a role="link" style="cursor: pointer;" data-bs-toggle="modal"
+                                       data-bs-target="#modal_unauthorized"
                                        data-redirect="contratar-cuidador"><?= $page_name_faq ?></a>
                                 <?php endif; ?>
                             </li>
@@ -854,8 +857,8 @@ foreach ($result as $row) {
                                 <?php if (isset($_SESSION['user'])): ?>
                                     <a href="<?= BASE_URL ?>quero-ser-cuidador.php"><?= $page_name_testimonial ?></a>
                                 <?php else: ?>
-                                    <a role="link" style="cursor: pointer;" data-toggle="modal"
-                                       data-target="#modal_unauthorized"
+                                    <a role="link" style="cursor: pointer;" data-bs-toggle="modal"
+                                       data-bs-target="#modal_unauthorized"
                                        data-redirect="quero-ser-cuidador"><?= $page_name_testimonial ?></a>
                                 <?php endif; ?>
                             </li>
@@ -897,8 +900,9 @@ foreach ($result as $row) {
                                 <li><a href="javascript:void(0)" onclick="set_profile();">Editar perfil</a></li>
                                 <li><a href="<?= BASE_URL . 'User.php/logout' ?>">Sair</a></li>
                             <?php else: ?>
-                                <li><a href="#" data-toggle="modal" data-target="#modal_login">Entrar</a></li>&emsp;
-                                <li><a href="#" data-toggle="modal" data-target="#modal_register">Cadastre-se</a>
+                                <li><a href="#" data-bs-toggle="modal" data-bs-target="#modal_login">Entrar</a>
+                                </li>&emsp;
+                                <li><a href="#" data-bs-toggle="modal" data-bs-target="#modal_register">Cadastre-se</a>
                                 </li>
                             <?php endif; ?>
                         </div>
@@ -915,9 +919,7 @@ foreach ($result as $row) {
             <div class="modal-header">
                 <h4 class="modal-title login" style="color: <?= '#' . $color_front_end ?>">Entrar no portal</h4>
                 <h4 class="modal-title forget_password">Recuperar senha</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <form id="form_login" action="#" method="post" class="login">
@@ -986,9 +988,7 @@ foreach ($result as $row) {
                 <div class="modal-title d-block d-sm-none">
                     <h4 style="font-family: inherit; font-weight: bold;">CarePeople</h4>
                 </div>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body" style="padding: 0 1rem;">
                 <form id="form_register" action="#" method="post">
@@ -1106,24 +1106,23 @@ foreach ($result as $row) {
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title">Aviso</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <p>Para usar os serviços gratuitos do portal, é necessário cadastrar-se ou fazer login.</p>
 
                 <div class="row">
                     <div class="col-12 col-md-6">
-                        <button id="aa" type="button" class="btn btn-primary btn-block" data-dismiss="modal"
-                                data-toggle="modal"
-                                data-target="#modal_login" data-redirect="">Já sou cadastrado - Entrar
+                        <button id="aa" type="button" class="btn btn-primary btn-block" data-bs-dismiss="modal"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modal_login" data-redirect="">Já sou cadastrado - Entrar
                         </button>
                         <br>
                     </div>
                     <div class="col-12 col-md-6">
-                        <button type="button" class="btn btn-primary btn-block" data-dismiss="modal" data-toggle="modal"
-                                data-target="#modal_register">Quero me cadastrar
+                        <button type="button" class="btn btn-primary btn-block" data-bs-dismiss="modal"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modal_register">Quero me cadastrar
                         </button>
                     </div>
                 </div>
@@ -1164,36 +1163,34 @@ foreach ($result as $row) {
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title">Cadastro do usuário</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="card">
                 <div class="card-header">
                     <ul class="nav nav-tabs card-header-tabs">
                         <?php if ($user['role'] == 'Contractor'): ?>
                             <li class="nav-item">
-                                <a class="nav-link active" data-toggle="tab" href="#user_info" role="tab"
+                                <a class="nav-link active" data-bs-toggle="tab" href="#user_info" role="tab"
                                    aria-controls="user_info" aria-selected="false"><h6>Meus dados</h6></a>
                             </li>
                         <?php endif; ?>
                         <li class="nav-item">
                             <a class="nav-link <?= $user['role'] != 'Contractor' ? 'active' : '' ?>"
-                               data-toggle="tab" href="#user_account" role="tab"
+                               data-bs-toggle="tab" href="#user_account" role="tab"
                                aria-controls="user_account" aria-selected="false"><h6>Dados de acesso</h6></a>
                         </li>
                         <?php if (in_array($user['role'], ['Company', 'Professional'])): ?>
                             <li class="nav-item">
-                                <a class="nav-link" data-toggle="tab" href="#user_profile" role="tab"
+                                <a class="nav-link" data-bs-toggle="tab" href="#user_profile" role="tab"
                                    aria-controls="user_profile" aria-selected="true"><h6>Foto/vídeo</h6></a>
                             </li>
                         <?php endif; ?>
-                        <li class="nav-item text-right text-nowrap d-none d-md-block">
+                        <li class="nav-item text-end text-nowrap d-none d-md-block">
                             <button id="btn_delete_user_account" type="button" class="btn btn-danger"
                                     style="margin-left: 200%;" onclick="delete_user_account();">Excluir conta
                             </button>
                         </li>
-                        <li class="nav-item text-right text-nowrap d-block d-md-none">
+                        <li class="nav-item text-end text-nowrap d-block d-md-none">
                             <button id="btn_delete_user_account" type="button" class="btn btn-danger"
                                     style="margin-left: 15%;" onclick="delete_user_account();">Excluir conta
                             </button>
@@ -1236,7 +1233,7 @@ foreach ($result as $row) {
                                 <div class="row">
                                     <div class="col-auto">
                                         <label for="form_user_info_state_id">Estado</label>
-                                        <select class="form-control" name="state_id" id="form_user_info_state_id"
+                                        <select class="form-select" name="state_id" id="form_user_info_state_id"
                                                 onchange="search_cities_profile();">
                                             <option value=""<?= strlen($user['state_id'] ?? '') == 0 ? ' selected' : '' ?>>
                                                 Estado
@@ -1249,7 +1246,7 @@ foreach ($result as $row) {
                                     </div>
                                     <div class="col">
                                         <label for="form_user_info_city_id">Cidade</label>
-                                        <select class="form-control" name="city_id" id="form_user_info_city_id">
+                                        <select class="form-select" name="city_id" id="form_user_info_city_id">
                                             <option value=""<?= strlen($user['city_id'] ?? '') == 0 ? ' selected' : '' ?>>
                                                 Cidade
                                             </option>
@@ -1263,7 +1260,7 @@ foreach ($result as $row) {
                                 <div class="row">
                                     <div class="col-12 col-md">
                                         <label for="form_user_info_source">Como ficou sabendo</label>
-                                        <select class="form-control" name="source" id="form_user_info_source">
+                                        <select class="form-select" name="source" id="form_user_info_source">
                                             <option value="Facebook">Facebook</option>
                                             <option value="Instagram">Instagram</option>
                                             <option value="Twitter">Twitter</option>
@@ -1284,7 +1281,7 @@ foreach ($result as $row) {
                             <button id="btn_save_user_info" type="button" class="btn btn-primary"
                                     onclick="save_user_info();">Salvar
                             </button>
-                            <button type="button" class="btn btn-default" data-dismiss="modal">
+                            <button type="button" class="btn btn-default" data-bs-dismiss="modal">
                                 Cancelar
                             </button>
                         </div>
@@ -1330,7 +1327,7 @@ foreach ($result as $row) {
                                         <button id="btn_save_user_account" type="button" class="btn btn-primary"
                                                 onclick="save_user_account();">Salvar
                                         </button>
-                                        <button type="button" class="btn btn-default" data-dismiss="modal">
+                                        <button type="button" class="btn btn-default" data-bs-dismiss="modal">
                                             Cancelar
                                         </button>
                                     </div>
@@ -1386,7 +1383,7 @@ foreach ($result as $row) {
                             <button id="btn_save_user_profile" type="button" class="btn btn-primary" value=""
                                     onclick="save_user_profile();">Salvar
                             </button>
-                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                            <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancelar</button>
                         </div>
                     </div>
                 </div>

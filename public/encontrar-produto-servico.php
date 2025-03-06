@@ -363,7 +363,7 @@ if (count($availableProviders) % 2 == 1) {
                                     <i class="fa fa-user"></i>
                                 </span>
                         </div>
-                        <select name="pd" id="tipo_produto_servico" class="form-control">
+                        <select name="pd" id="tipo_produto_servico" class="form-select">
                             <option value="" <?= strlen($pd) == 0 ? 'selected' : '' ?>>Todos</option>
                             <?php foreach ($companyProducts as $companyProduct): ?>
                                 <option value="<?= $companyProduct ?>"<?= $pd === $companyProduct ? ' selected' : '' ?>><?= $companyProduct ?></option>
@@ -379,7 +379,7 @@ if (count($availableProviders) % 2 == 1) {
                                     <i class="fa fa-map-marker"></i>
                                 </span>
                         </div>
-                        <select name="st" id="state_code" class="form-control"
+                        <select name="st" id="state_code" class="form-select"
                                 onchange="search_cities_professionals();">
                             <option value="" <?= strlen($st) == 0 ? 'selected' : '' ?>>Todos</option>
                             <?php foreach ($buscaEstados as $buscaEstado): ?>
@@ -398,7 +398,7 @@ if (count($availableProviders) % 2 == 1) {
                                     <i class="fa fa-map-marker"></i>
                                 </span>
                                 </div>
-                                <select name="ct" id="city_name" class="form-control">
+                                <select name="ct" id="city_name" class="form-select">
                                     <option value="" <?= strlen($ct) == 0 ? 'selected' : '' ?>>Todas</option>
                                     <?php foreach ($buscaCidades as $buscaCidade): ?>
                                         <option value="<?= $buscaCidade ?>"<?= $ct === $buscaCidade ? ' selected' : '' ?>><?= $buscaCidade ?></option>
@@ -466,7 +466,7 @@ if (count($availableProviders) % 2 == 1) {
             <br>
 
             <div class="row">
-                <div class="col text-right col-md-12">
+                <div class="col text-end col-md-12">
                     <div class="pagination" style="margin-top: 0 !important;">
 
                         <?php if ($page > 1): ?>
@@ -508,9 +508,7 @@ if (count($availableProviders) % 2 == 1) {
             <div class="modal-header">
                 <h4 class="modal-title" style="font-weight: bold; color: <?= '#' . $color_front_end ?>;"><span
                             id="product_company" class="profile_input"></span></h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -570,7 +568,7 @@ if (count($availableProviders) % 2 == 1) {
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
             </div>
         </div>
     </div>

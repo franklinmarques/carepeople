@@ -112,7 +112,7 @@ $states = array_column($result, 'state_code', 'state_id');
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-2 control-label text-right"><strong>Name
+                                <label for="name" class="col-sm-2 control-label text-end"><strong>Name
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="name" name="name"
@@ -120,16 +120,16 @@ $states = array_column($result, 'state_code', 'state_id');
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="url" class="col-sm-2 control-label text-right"><strong>URL</strong></label>
+                                <label for="url" class="col-sm-2 control-label text-end"><strong>URL</strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="url" name="url"
                                            value="<?= $_POST['url'] ?? '' ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="type" class="col-2 control-label text-right"><strong>Type</strong></label>
+                                <label for="type" class="col-2 control-label text-end"><strong>Type</strong></label>
                                 <div class="col-sm-3">
-                                    <select id="type" name="type" class="form-control">
+                                    <select id="type" name="type" class="form-select">
                                         <option value="">None</option>
                                         <option value="1">Parceiro</option>
                                         <option value="2">Anunciante Pág. Home</option>
@@ -139,9 +139,9 @@ $states = array_column($result, 'state_code', 'state_id');
                             </div>
                             <div class="form-group row">
                                 <label for="state_id"
-                                       class="col-sm-2 control-label text-right"><strong>State</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>State</strong></label>
                                 <div class="col-sm-2">
-                                    <select id="state_id" name="state_id" class="form-control"
+                                    <select id="state_id" name="state_id" class="form-select"
                                             onchange="change_cities();">
                                         <option value="">None</option>
                                         <?php foreach ($states as $stateId => $stateCode): ?>
@@ -150,9 +150,9 @@ $states = array_column($result, 'state_code', 'state_id');
                                     </select>
                                 </div>
                                 <label for="city_id"
-                                       class="col-1 control-label text-right"><strong>City</strong></label>
+                                       class="col-1 control-label text-end"><strong>City</strong></label>
                                 <div class="col-sm-4">
-                                    <select id="city_id" name="city_id" class="form-control">
+                                    <select id="city_id" name="city_id" class="form-select">
                                         <option value="">None</option>
                                     </select>
                                 </div>
@@ -174,7 +174,7 @@ $states = array_column($result, 'state_code', 'state_id');
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Photo
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Photo
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6" style="padding-top: 5px">
                                     <input type="file" name="photo">(Only jpg, jpeg, gif and png are allowed)

@@ -83,14 +83,14 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="file_title" class="col-sm-2 control-label text-right"><strong>File Title
+                                <label for="file_title" class="col-sm-2 control-label text-end"><strong>File Title
                                         <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="file_title" name="file_title">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-right"><strong>Upload File
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Upload File
                                         <span>*</span></strong></label>
                                 <div class="col-sm-4" style="padding-top: 6px;">
                                     <input type="file" name="file">

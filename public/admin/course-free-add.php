@@ -69,11 +69,11 @@ $coursesKnowledgeAreasList = array_column($result, 'name', 'id');
                 <div class="box box-info">
                     <div class="box-body">
                         <div class="form-group row">
-                            <label for="knowledge_area_id" class="col-sm-3 control-label text-right">
+                            <label for="knowledge_area_id" class="col-sm-3 control-label text-end">
                                 <strong>Área de conhecimento</strong>
                             </label>
                             <div class="col-sm-4">
-                                <select id="knowledge_area_id" name="knowledge_area_id" class="form-control"
+                                <select id="knowledge_area_id" name="knowledge_area_id" class="form-select"
                                         onchange="filter_course_specialization(this);">
                                     <option value="">Selecione...</option>
                                     <?php foreach ($coursesKnowledgeAreasList as $id => $name) : ?>
@@ -83,21 +83,21 @@ $coursesKnowledgeAreasList = array_column($result, 'name', 'id');
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="specialization_id" class="col-sm-3 control-label text-right">
+                            <label for="specialization_id" class="col-sm-3 control-label text-end">
                                 <strong>Especialização/curso</strong>
                             </label>
                             <div class="col-sm-4">
-                                <select id="specialization_id" name="specialization_id" class="form-control">
+                                <select id="specialization_id" name="specialization_id" class="form-select">
                                     <option value="">Selecione...</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="type" class="col-sm-3 control-label text-right">
+                            <label for="type" class="col-sm-3 control-label text-end">
                                 <strong>Tipo</strong>
                             </label>
                             <div class="col-sm-4">
-                                <select id="type" name="type" class="form-control">
+                                <select id="type" name="type" class="form-select">
                                     <option value="Presencial">Presencial</option>
                                     <option value="À distancia (EAD)">À distancia (EAD)</option>
                                     <option value="Semi-presencial">Semi-presencial</option>
@@ -105,7 +105,7 @@ $coursesKnowledgeAreasList = array_column($result, 'name', 'id');
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="course_keywords" class="col-sm-3 control-label text-right">
+                            <label for="course_keywords" class="col-sm-3 control-label text-end">
                                 <strong>Palavras-chave</strong>
                             </label>
                             <div class="col-sm-4">
@@ -113,7 +113,7 @@ $coursesKnowledgeAreasList = array_column($result, 'name', 'id');
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="course_load" class="col-sm-3 control-label text-right">
+                            <label for="course_load" class="col-sm-3 control-label text-end">
                                 <strong>Carga horária (horas)</strong>
                             </label>
                             <div class="col-sm-4">
@@ -121,7 +121,7 @@ $coursesKnowledgeAreasList = array_column($result, 'name', 'id');
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="email" class="col-sm-3 control-label text-right">
+                            <label for="email" class="col-sm-3 control-label text-end">
                                 <strong>Email</strong>
                             </label>
                             <div class="col-sm-4">
@@ -129,7 +129,7 @@ $coursesKnowledgeAreasList = array_column($result, 'name', 'id');
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="description" class="col-sm-3 control-label text-right">
+                            <label for="description" class="col-sm-3 control-label text-end">
                                 <strong>Descrição</strong>
                             </label>
                             <div class="col-sm-4">
@@ -137,7 +137,7 @@ $coursesKnowledgeAreasList = array_column($result, 'name', 'id');
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="educational_institution" class="col-sm-3 control-label text-right"><strong>Instituição
+                            <label for="educational_institution" class="col-sm-3 control-label text-end"><strong>Instituição
                                     de ensino</strong></label>
                             <div class="col-sm-4">
                                 <input type="text" name="educational_institution" id="educational_institution"
@@ -145,14 +145,14 @@ $coursesKnowledgeAreasList = array_column($result, 'name', 'id');
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="price" class="col-sm-3 control-label text-right"><strong>Preço</strong></label>
+                            <label for="price" class="col-sm-3 control-label text-end"><strong>Preço</strong></label>
                             <div class="col-sm-4">
                                 <input type="text" name="price" id="price" class="form-control money">
                             </div>
                         </div>
                         <div class="form-group row">
                             <label for="website"
-                                   class="col-sm-3 control-label text-right"><strong>Website</strong></label>
+                                   class="col-sm-3 control-label text-end"><strong>Website</strong></label>
                             <div class="col-sm-4">
                                 <input type="text" name="website" id="website" class="form-control">
                             </div>

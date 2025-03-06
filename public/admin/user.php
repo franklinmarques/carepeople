@@ -69,41 +69,43 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
             <div class="col">
 
                 <div class="box box-info">
-                    <form id="search_user" class="form" action="#" method="post" autocomplete="off">
-                        <div class="form-group row">
-                            <label for="state_id"
-                                   class="col-sm-1 control-label text-right"><strong>State</strong></label>
-                            <div class="col-sm-2">
-                                <select id="state_id" class="form-control" onchange="filter_user();">
-                                    <option value=""<?= strlen($uf) == 0 ? ' selected' : '' ?>>All</option>
-                                    <?php foreach ($states as $stateId => $stateCode): ?>
-                                        <option value="<?= $stateId ?>"<?= $stateId == $uf ? ' selected' : '' ?>><?= $stateCode ?></option>
-                                    <?php endforeach; ?>
-                                </select>
+                    <div class="box-body">
+                        <form id="search_user" class="form" action="#" method="post" autocomplete="off">
+                            <div class="form-group row">
+                                <label for="state_id"
+                                       class="col-sm-1 control-label text-end"><strong>State</strong></label>
+                                <div class="col-sm-2">
+                                    <select id="state_id" class="form-select" onchange="filter_user();">
+                                        <option value=""<?= strlen($uf) == 0 ? ' selected' : '' ?>>All</option>
+                                        <?php foreach ($states as $stateId => $stateCode): ?>
+                                            <option value="<?= $stateId ?>"<?= $stateId == $uf ? ' selected' : '' ?>><?= $stateCode ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                                <label for="city_id"
+                                       class="col-sm-1 control-label text-end"><strong>City</strong></label>
+                                <div class="col-sm-4">
+                                    <select id="city_id" class="form-select" onchange="filter_user();">
+                                        <option value=""<?= strlen($lc) == 0 ? ' selected' : '' ?>>All</option>
+                                        <?php foreach ($cities as $cityId => $cityName): ?>
+                                            <option value="<?= $cityId ?>"<?= $cityId == $lc ? ' selected' : '' ?>><?= $cityName ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                                <label for="role"
+                                       class="col-sm-1 control-label text-end"><strong>Role</strong></label>
+                                <div class="col-sm-2">
+                                    <select id="role" class="form-select" onchange="filter_user();">
+                                        <option value=""<?= strlen($rl) == 0 ? ' selected' : '' ?>>All</option>
+                                        <?php foreach ($roles as $role): ?>
+                                            <option value="<?= $role ?>"<?= $role == $rl ? ' selected' : '' ?>><?= $role ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
                             </div>
-                            <label for="city_id" class="col-sm-1 control-label text-right"><strong>City</strong></label>
-                            <div class="col-sm-4">
-                                <select id="city_id" class="form-control" onchange="filter_user();">
-                                    <option value=""<?= strlen($lc) == 0 ? ' selected' : '' ?>>All</option>
-                                    <?php foreach ($cities as $cityId => $cityName): ?>
-                                        <option value="<?= $cityId ?>"<?= $cityId == $lc ? ' selected' : '' ?>><?= $cityName ?></option>
-                                    <?php endforeach; ?>
-                                </select>
-                            </div>
-                            <label for="role" class="col-sm-1 control-label text-right"><strong>Role</strong></label>
-                            <div class="col-sm-2">
-                                <select id="role" class="form-control" onchange="filter_user();">
-                                    <option value=""<?= strlen($rl) == 0 ? ' selected' : '' ?>>All</option>
-                                    <?php foreach ($roles as $role): ?>
-                                        <option value="<?= $role ?>"<?= $role == $rl ? ' selected' : '' ?>><?= $role ?></option>
-                                    <?php endforeach; ?>
-                                </select>
-                            </div>
-                        </div>
-                    </form>
-
+                        </form>
+                    </div>
                     <hr>
-
                     <div class="box-body table-responsive">
                         <table id="example1" class="table table-bordered table-striped table-sm" style="width: 100%;">
                             <thead class="thead-dark">
@@ -124,7 +126,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             <tbody>
                             <?php foreach ($result as $i => $row): ?>
                                 <tr>
-                                    <th scope="row" class="text-right"><?= $i + 1 ?></th>
+                                    <th scope="row" class="text-end"><?= $i + 1 ?></th>
                                     <td><?= $row['role'] ?></td>
                                     <td><?= $row['status'] ?></td>
                                     <td><?= $row['name'] ?></td>
@@ -147,8 +149,8 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                    class="btn btn-success btn-sm">Activate</a>
                                             <?php endif; ?>
                                             <a href="#" class="btn btn-danger btn-sm"
-                                               data-href="user-delete.php?id=<?= $row['id'] ?>" data-toggle="modal"
-                                               data-target="#confirm-delete">Delete</a>
+                                               data-href="user-delete.php?id=<?= $row['id'] ?>" data-bs-toggle="modal"
+                                               data-bs-target="#confirm-delete">Delete</a>
                                         </div>
                                     </td>
                                 </tr>
@@ -169,16 +171,14 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     Are you sure want to delete this item?<br>
                     Be Careful! All the news under this category will be deleted too.
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
                     <a class="btn btn-danger btn-ok">Delete</a>
                 </div>
             </div>

@@ -1,24 +1,26 @@
 <?php
 
+/**
+ * @var PDO $pdo
+ * @var CSRF_Protect $csrf
+ */
+
 require_once('header.php');
 
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $search_photo = $row['search_photo'];
-    $color_front_end = $row['color_front_end'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$search_photo = $row['search_photo'];
+$color_front_end = $row['color_front_end'];
+
 ?>
 
 <style>
     .login-form {
         width: 100%;
         max-width: 400px;
-        margin: 0 auto;
         background: #fff !important;
-        margin-top: 20px;
-        margin-bottom: 20px;
+        margin: 20px auto;
         padding: 2px 20px 20px 20px;
         position: relative;
     }
@@ -45,23 +47,24 @@ foreach ($result as $row) {
 
 <div class="slider-area">
     <div class="slider-item"
-         style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $search_photo ?>); padding: 40px 0px 40px 0px;">
+         style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $search_photo ?>); padding: 40px 0 40px 0;">
         <div class="bg-2" style="opacity:0.1;"></div>
         <div class="container">
             <div class="login-form">
                 <h3 class="login-head">Entrar no portal</h3>
 
-                <form accept="<?= BASE_URL . basename($_SERVER['REQUEST_URI']) ?>" method="post">
+                <form action="<?= BASE_URL . basename($_SERVER['REQUEST_URI']) ?>" method="post">
                     <?php $csrf->echoInputField(); ?>
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="">E-mail</label>
-                            <input type="email" class="form-control" name="email" placeholder="E-mail">
+                            <label for="login_email">E-mail</label>
+                            <input type="email" class="form-control" name="email" id="login_email" placeholder="E-mail">
                         </div>
 
                         <div class="form-group">
-                            <label for="">Senha</label>
-                            <input type="password" class="form-control" name="password" placeholder="Senha">
+                            <label for="login_password">Senha</label>
+                            <input type="password" class="form-control" name="password" id="login_password"
+                                   placeholder="Senha">
                         </div>
 
                         <button type="submit" class="btn btn-primary" name="form_login">Entrar</button>

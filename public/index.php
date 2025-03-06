@@ -221,6 +221,10 @@ $cities = array_column($result, 'city_name', 'city_name');
     /*    background-size: contain;*/
     /*}*/
 
+    a {
+        text-decoration: none;
+    }
+
     .job-company {
         padding-top: 20px;
         padding-bottom: 10px;
@@ -760,7 +764,18 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                          ; */
+
+
+
+
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                                     ; */
         font-size: 1.3rem;
     }
 
@@ -822,7 +837,18 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                          ; */
+
+
+
+
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                                     ; */
         font-size: 1.2rem;
     }
 
@@ -900,7 +926,7 @@ if (($_SESSION['user']['role'] ?? '') == 'Professional') {
                                 Plantões | Cadastrar/Encontrar
                             </a>';
 } else {
-    $btn_url_exchange = '<button type="button" data-toggle="modal" data-target="#modal_unauthorized" class="btn btn-sm btn-outline-primary text-nowrap">
+    $btn_url_exchange = '<button type="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized" class="btn btn-sm btn-outline-primary text-nowrap">
                                 Plantões | Cadastrar/Encontrar
                             </button>';
 }
@@ -1236,7 +1262,7 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
                        onclick="exibirModalDivulgacao();">Divulgar</a>
                 </div>
             </div>
-            <div class="col-auto text-right">
+            <div class="col-auto text-end">
                 <div class="top-header-right">
                     <a href="javascript:void(0);" role="button" class="px-2"
                        onclick="exibirModalAfiliados();">Afiliados</a>
@@ -1322,7 +1348,7 @@ $advertisers = $q->fetchAll();
                                 </button>
                             <?php /*else: */ ?>
                                 <button type="button" class="btn btn-primary btn-block font-weight-bold"
-                                        data-dismiss="modal" data-toggle="modal" data-target="#modal_register">Crie uma
+                                        data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#modal_register">Crie uma
                                     conta gratuita
                                 </button>
                             <?php /*endif; */ ?>
@@ -1337,7 +1363,7 @@ $advertisers = $q->fetchAll();
                                 </button>
                             <?php /*else: */ ?>
                                 <button type="button" class="btn btn-primary btn-block font-weight-bold"
-                                        data-dismiss="modal" data-toggle="modal" data-target="#modal_login">Faça login
+                                        data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#modal_login">Faça login
                                 </button>
                             <?php /*endif; */ ?>
                         </div>
@@ -1354,8 +1380,8 @@ $advertisers = $q->fetchAll();
                                         </button>
                                     <?php /*else: */ ?>
                                         <button type="button" class="btn btn-primary btn-block font-weight-bold"
-                                                data-dismiss="modal" data-toggle="modal"
-                                                data-target="#modal_unauthorized">
+                                                data-bs-dismiss="modal" data-bs-toggle="modal"
+                                                data-bs-target="#modal_unauthorized">
                                             Quero contratar/comprar
                                         </button>
                                     <?php /*endif; */ ?>
@@ -1370,8 +1396,8 @@ $advertisers = $q->fetchAll();
                                         </button>
                                     <?php /*else: */ ?>
                                         <button type="button" class="btn btn-primary btn-block font-weight-bold"
-                                                data-dismiss="modal" data-toggle="modal"
-                                                data-target="#modal_unauthorized">
+                                                data-bs-dismiss="modal" data-bs-toggle="modal"
+                                                data-bs-target="#modal_unauthorized">
                                             Quero divulgar/vender
                                         </button>
                                     <?php /*endif; */ ?>
@@ -1458,58 +1484,61 @@ foreach ($submenuPrivacy as $k => $submenu) {
                                     Profissionais
                                 </a>
                             <?php else: ?>
-                                <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
+                                <a role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
                                    data-redirect="contratar-cuidador.php?cat=professional" style="cursor: pointer;"
                                    class="btn-block text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                                     Profissionais
                                 </a>
                             <?php endif; ?>
-
-
-                            <div class="form-check">
-                                <label for="professional"></label>
+                        </div>
+                        <div class="col-4 pb-3 col-md text-center">
+                            <?php if (isset($_SESSION['user'])): ?>
+                                <a href="<?= BASE_URL . 'contratar-cuidador.php?cat=product'; ?>"
+                                   class="btn-block text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                                    Produtos
+                                </a>
+                            <?php else: ?>
+                                <a role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
+                                   style="cursor: pointer;" data-redirect="contratar-cuidador.php?cat=product"
+                                   class="btn-block text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                                    Produtos
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                        <div class="col-4 pb-3 col-md text-center">
+                            <?php if (isset($_SESSION['user'])): ?>
+                                <a href="<?= BASE_URL . 'contratar-cuidador.php?cat=product'; ?>"
+                                   class="btn-block text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                                    Serviços
+                                </a>
+                            <?php else: ?>
+                                <a role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
+                                   style="cursor: pointer;" data-redirect="contratar-cuidador.php?cat=product"
+                                   class="btn-block text-light link_label bg-info rounded-pill px-2 py-1 m-1">
+                                    Serviços
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center mt-0">
+                        <div class="col-4 pb-3 col-md text-center">
+                            <div>
                                 <input class="form-check-input category" type="radio" name="cat" id="professionals"
-                                       value="professionals"<?= $cat == 'professionals' ? 'checked' : '' ?>>
+                                       value="professionals"
+                                       aria-label="..."<?= $cat == 'professionals' ? 'checked' : '' ?>>
                             </div>
                         </div>
                         <div class="col-4 pb-3 col-md text-center">
-                            <?php if (isset($_SESSION['user'])): ?>
-                                <a href="<?= BASE_URL . 'contratar-cuidador.php?cat=product'; ?>"
-                                   class="btn-block text-light link_label bg-info rounded-pill px-2 py-1 m-1">
-                                    Produtos
-                                </a>
-                            <?php else: ?>
-                                <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
-                                   style="cursor: pointer;" data-redirect="contratar-cuidador.php?cat=product"
-                                   class="btn-block text-light link_label bg-info rounded-pill px-2 py-1 m-1">
-                                    Produtos
-                                </a>
-                            <?php endif; ?>
-
-                            <div class="form-check">
-                                <label for="products"></label>
+                            <div>
                                 <input class="form-check-input category" type="radio" name="cat" id="products"
-                                       value="products"<?= $cat == 'products' ? 'checked' : '' ?>>
+                                       value="products" aria-label="..."<?= $cat == 'products' ? 'checked' : '' ?>>
+                                <label class="form-check-label" for="products"></label>
                             </div>
                         </div>
                         <div class="col-4 pb-3 col-md text-center">
-                            <?php if (isset($_SESSION['user'])): ?>
-                                <a href="<?= BASE_URL . 'contratar-cuidador.php?cat=product'; ?>"
-                                   class="btn-block text-light link_label bg-info rounded-pill px-2 py-1 m-1">
-                                    Serviços
-                                </a>
-                            <?php else: ?>
-                                <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
-                                   style="cursor: pointer;" data-redirect="contratar-cuidador.php?cat=product"
-                                   class="btn-block text-light link_label bg-info rounded-pill px-2 py-1 m-1">
-                                    Serviços
-                                </a>
-                            <?php endif; ?>
-
-                            <div class="form-check">
-                                <label for="services"></label>
+                            <div>
                                 <input class="form-check-input category" type="radio" name="cat" id="services"
-                                       value="services"<?= $cat == 'services' ? ' checked' : '' ?>>
+                                       value="services" aria-label="..."<?= $cat == 'services' ? ' checked' : '' ?>>
                             </div>
                         </div>
                     </div>
@@ -1530,12 +1559,12 @@ foreach ($submenuPrivacy as $k => $submenu) {
                             Comprar produtos
                         </a>
                     <?php /*else: */ ?>
-                        <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
+                        <a role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
                            data-redirect="contratar-cuidador.php?cat=professional" style="cursor: pointer;"
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                             Contratar profissionais
                         </a>
-                        <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
+                        <a role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
                            style="cursor: pointer;" data-redirect="contratar-cuidador.php?cat=product"
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                             Comprar produtos
@@ -1554,12 +1583,12 @@ foreach ($submenuPrivacy as $k => $submenu) {
                             Meus produtos
                         </a>
                     <?php /*else: */ ?>
-                        <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
+                        <a role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
                            data-redirect="quero-ser-cuidador.php?cat=profile" style="cursor: pointer;"
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                             Meus serviços
                         </a>
-                        <a role="button" data-toggle="modal" data-target="#modal_unauthorized"
+                        <a role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
                            data-redirect="quero-ser-cuidador.php?cat=disclosure" style="cursor: pointer;"
                            class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
                             Meus produtos
@@ -1624,7 +1653,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 </div>
                 <div class="row">
                     <?php
-                    $link = 'role="button" data-toggle="modal" data-target="#modal_unauthorized"
+                    $link = 'role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
                        data-redirect="contratar-cuidador.php?cat=professional" style="cursor: pointer;"';
                     foreach ($res1 as $row) {
                         if (isset($_SESSION['user'])) {
@@ -1633,7 +1662,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                         ?>
                         <div class="col-4 col-md-2">
                             <a <?= $link ?>>
-                                <!--                            <div class="service-item" data-toggle="tooltip" data-placement="top"-->
+                                <!--                            <div class="service-item" data-bs-toggle="tooltip" data-placement="top"-->
                                 <!--                                 title="-->
                                 <?php //echo $row['short_des']; ?><!--">-->
                                 <div class="service-item">
@@ -1675,15 +1704,15 @@ foreach ($submenuPrivacy as $k => $submenu) {
                                 ?>
                                 <li class="nav-item">
                                     <a class="nav-link<?= ($k == 0 ? ' active' : '') . ($rows[$k] ? ' text_strong' : ' text-muted') ?>"
-                                       id="nav_product_<?= $k ?>_tab" data-toggle="pill"
-                                       data-target="#pills_product_<?= $k ?>" type="button" role="tab"
+                                       id="nav_product_<?= $k ?>_tab" data-bs-toggle="pill"
+                                       data-bs-target="#pills_product_<?= $k ?>" type="button" role="tab"
                                        aria-controls="pills_product_<?= $k ?>" aria-selected="true"><?= $letter ?></a>
                                 </li>
                             <?php endforeach; ?>
                         </ul>
                         <div class="tab-content mt-2">
                             <?php
-                            $link = 'role="button" data-toggle="modal" data-target="#modal_unauthorized" data-redirect="contratar-cuidador.php?cat=product" style="cursor: pointer;"';
+                            $link = 'role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized" data-redirect="contratar-cuidador.php?cat=product" style="cursor: pointer;"';
                             foreach ($letter_indexes as $k => $letter): ?>
                                 <div class="tab-pane<?= $k == 0 ? ' show active' : '' ?>" id="pills_product_<?= $k ?>"
                                      role="tabpanel" aria-labelledby="pills_product_<?= $k ?>_tab">
@@ -1743,15 +1772,15 @@ foreach ($submenuPrivacy as $k => $submenu) {
                                 ?>
                                 <li class="nav-item">
                                     <a class="nav-link<?= ($k == 0 ? ' active' : '') . ($rows[$k] ? ' text_strong' : ' text-muted') ?>"
-                                       id="nav_service_<?= $k ?>_tab" data-toggle="pill"
-                                       data-target="#pills_service_<?= $k ?>" type="button" role="tab"
+                                       id="nav_service_<?= $k ?>_tab" data-bs-toggle="pill"
+                                       data-bs-target="#pills_service_<?= $k ?>" type="button" role="tab"
                                        aria-controls="pills_service_<?= $k ?>" aria-selected="true"><?= $letter ?></a>
                                 </li>
                             <?php endforeach; ?>
                         </ul>
                         <div class="tab-content mt-2">
                             <?php
-                            $link = 'role="button" data-toggle="modal" data-target="#modal_unauthorized" data-redirect="contratar-cuidador.php?cat=service" style="cursor: pointer;"';
+                            $link = 'role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized" data-redirect="contratar-cuidador.php?cat=service" style="cursor: pointer;"';
                             foreach ($letter_indexes as $k => $letter): ?>
                                 <div class="tab-pane<?= $k == 0 ? ' show active' : '' ?>" id="pills_service_<?= $k ?>"
                                      role="tabpanel" aria-labelledby="pills_service_<?= $k ?>_tab">
@@ -2100,21 +2129,9 @@ foreach ($submenuPrivacy as $k => $submenu) {
                         onclick="executarAudioBoasVindas();" style="width: 38px;">
                     <i class="fa fa-volume-up text-white"></i>
                 </button>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <!--                <div class="text-center">-->
-                <!--                    <img src="assets/uploads/Imagem_Modais_Home.jpg" alt="">-->
-                <!--                    <br>-->
-
-                <!--<video width="100%" height="240" controls>
-                    <source src="./assets/uploads/home.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>-->
-                <!--                </div>-->
-                <!--                <br>-->
 
                 <h4 class="text-primary font-weight-bold text-center">O que é CarePeople?</h4>
                 <p>Somos a sua central de profissionais e empresas da área de cuidados pessoais e saúde!</p>
@@ -2126,14 +2143,14 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 <img src="assets/uploads/quemsomos.jpg" alt="">
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                        data-toggle="modal" data-target="#modal_register">1. Crie uma conta gratuita
+                <button type="button" class="btn btn-primary btn-block text-nowrap" data-bs-dismiss="modal"
+                        data-bs-toggle="modal" data-bs-target="#modal_register">1. Crie uma conta gratuita
                 </button>
-                <button type="button" class="btn btn-primary btn-block text-nowrap" data-dismiss="modal"
-                        data-toggle="modal" data-target="#modal_login">2. Faça login
+                <button type="button" class="btn btn-primary btn-block text-nowrap" data-bs-dismiss="modal"
+                        data-bs-toggle="modal" data-bs-target="#modal_login">2. Faça login
                 </button>
-                <button type="button" class="btn btn-primary btn-block" data-dismiss="modal"
-                        data-toggle="modal" data-target="#modal_register">3. Selecione o que deseja (contratar,
+                <button type="button" class="btn btn-primary btn-block" data-bs-dismiss="modal"
+                        data-bs-toggle="modal" data-bs-target="#modal_register">3. Selecione o que deseja (contratar,
                     comprar, divulgar)
                 </button>
             </div>
@@ -2153,9 +2170,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                         style="width: 38px;">
                     <i class="fa fa-volume-up text-white"></i>
                 </button>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <h4 class="text-primary font-weight-bold">Olá, visitante!</h4>
@@ -2184,9 +2199,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                         onclick="executarAudioAfiliados();" style="width: 38px;">
                     <i class="fa fa-volume-up text-white"></i>
                 </button>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <h4 class="text-primary font-weight-bold">Olá, visitante!</h4>

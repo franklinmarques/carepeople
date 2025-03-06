@@ -200,8 +200,8 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
                                class="btn btn-primary"><<< Pesquisar novo plantão
                             </a>
                             <!--<button type="button" id="btn_vacancies" class="btn btn-sm btn-outline-primary"
-                                    data-toggle="modal"
-                                    data-target="#modal_search_vacancies">
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modal_search_vacancies">
                                 Nova busca
                             </button>-->
 
