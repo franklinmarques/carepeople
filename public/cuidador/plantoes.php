@@ -145,7 +145,7 @@ $states = array_column($result, 'state_code', 'state_id');
                             <div class="col">
                                 <label for="keywords">Palavras-chave (cuidador, enfermeiro, dentista, médico,
                                     etc.)</label>
-                                <input name="keywords" id="keywords" type="text" class="form-control">
+                                <input name="keywords" id="keywords" type="text" class="form-control tagsinput">
                                 <span class="help-block text-danger"></span>
                             </div>
                         </div>

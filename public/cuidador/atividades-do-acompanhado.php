@@ -73,7 +73,8 @@ foreach ($result as $row) {
     $activities[] = [
         $row['time'] ? date('H:i', strtotime($row['time'])) : '',
         $row['description'],
-        '<button onclick="check_occurrence(' . $row['id'] . ', \'' . $row['description'] . '\');" class="btn btn-' . $btnOccurrenceColor . ' rounded-circle btn-sm" title="Checar ocorrência ' . lcfirst($row['occurrence'] ?? '') . '"><i class="fa fa-check"></i></button>',
+        '<button onclick="view_details(' . $row['id'] . ', \'' . $row['description'] . '\');" class="btn btn-default rounded-circle btn-sm" title="Visualizar detalhes da atividade ' . lcfirst($row['occurrence'] ?? '') . '"><i class="fa fa-search"></i></button>
+         <button onclick="check_occurrence(' . $row['id'] . ', \'' . $row['description'] . '\');" class="btn btn-' . $btnOccurrenceColor . ' rounded-circle btn-sm" title="Checar ocorrência ' . lcfirst($row['occurrence'] ?? '') . '"><i class="fa fa-check"></i></button>',
         '<button onclick="edit_activity(' . $row['id'] . ', \'' . $row['description'] . '\');" class="btn btn-primary btn-sm" title="Editar cadastro"><i class="fa fa-pencil"></i></button>
          <button onclick="delete_activity(' . $row['id'] . ', \'' . $row['description'] . '\');" class="btn btn-danger btn-sm" title="Excluir cadastro"><i class="fa fa-trash"></i></button>'
     ];
@@ -311,58 +312,6 @@ $weekdays = [
     </div>
 </div>
 
-<div id="modal_occurrence" class="modal fade" tabindex="-1" role="dialog">
-    <div class="modal-dialog modal-sm" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body pt-0">
-                <form id="form_occurrence" class="form" action="#" method="post" autocomplete="off">
-                    <?php $csrf->echoInputField(); ?>
-                    <input type="hidden" name="id" value="">
-                    <div class="row mb-4">
-                        <label class="text-center mb-3">Alguma ocorrência na atividade?</label>
-                        <div class="col text-center">
-                            <input type="radio" class="btn-check btn_save_occurrence" name="has_occurrence"
-                                   id="has_occurrence" autocomplete="off" value="0" onchange="save_occurrence();">
-                            <label class="btn btn-success" for="has_occurrence">Não</label>
-                        </div>
-                        <div class="col text-center">
-                            <input type="radio" class="btn-check btn_save_occurrence" name="has_occurrence"
-                                   id="not_has_occurrence" autocomplete="off" value="1" onchange="edit_occurrence();">
-                            <label class="btn btn-warning" for="not_has_occurrence">Sim</label>
-                        </div>
-                    </div>
-                    <div class="row occurrence">
-                        <div class="col text-center">
-                            <label for="occurrence2">Tipo de ocorrência</label>
-                            <select name="occurrence" id="occurrence2" class="form-select">
-                                <option value="Média">Ocorrência média</option>
-                                <option value="Grave">Ocorrência grave</option>
-                            </select>
-                            <span class="help-block text-danger"></span>
-                        </div>
-                    </div>
-                    <div class="row occurrence">
-                        <div class="col text-center">
-                            <label for="occurrence_details2">Detalhes da ocorrência</label>
-                            <textarea id="occurrence_details2" name="occurrence_details" class="form-control"
-                                      rows="3"></textarea>
-                            <span class="help-block text-danger"></span>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer text-center occurrence">
-                <button type="button" class="btn btn-success" id="btn_save_occurrence" onclick="save_occurrence();">
-                    Salvar ocorrência
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <div id="modal_useful_phones" class="modal fade" tabindex="-1" role="dialog">
     <div class="modal-dialog modal-sm" role="document">
         <div class="modal-content">
@@ -538,7 +487,7 @@ $weekdays = [
                     </div>
                     <hr style="border-width: 4px; color: <?= '#' . $color_front_end ?>; opacity: 1;">
                     <?php foreach ($medicalDiets as $k => $medicalDiet): ?>
-                        <div class="medical_diet_filter <?= lcfirst($medicalDiet['weekday']) ?> <?= lcfirst($medicalDiet['name']) ?>">
+                        <div class="medical_diet_filter <?= lcfirst($medicalDiet['weekday']) ?> <?= lcfirst(str_replace(' ', '_', $medicalDiet['name'])) ?>">
                             <div class="row">
                                 <div class="col-12">
                                     <label for="medical_diet_specifications_<?= $k ?>">Dieta</label>
@@ -590,6 +539,87 @@ $weekdays = [
                         </div>
                     <?php endforeach; ?>
                 </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal_details" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Orientações e detalhes da atividade</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form_details" class="form" action="#" method="post" autocomplete="off">
+                    <div class="row">
+                        <div class="col-12">
+                            <label for="details"></label>
+                            <textarea id="details" name="occurrence_details" class="form-control"
+                                      rows="5" readonly></textarea>
+                            <span class="help-block text-danger"></span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal_occurrence" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body pt-0">
+                <form id="form_occurrence" class="form" action="#" method="post" autocomplete="off">
+                    <?php $csrf->echoInputField(); ?>
+                    <input type="hidden" name="id" value="">
+                    <div class="row mb-4">
+                        <label class="text-center mb-3">Alguma ocorrência na atividade?</label>
+                        <div class="col text-center">
+                            <input type="radio" class="btn-check btn_save_occurrence" name="has_occurrence"
+                                   id="has_occurrence" autocomplete="off" value="0" onchange="save_occurrence();">
+                            <label class="btn btn-success" for="has_occurrence">Não</label>
+                        </div>
+                        <div class="col text-center">
+                            <input type="radio" class="btn-check btn_save_occurrence" name="has_occurrence"
+                                   id="not_has_occurrence" autocomplete="off" value="1" onchange="edit_occurrence();">
+                            <label class="btn btn-warning" for="not_has_occurrence">Sim</label>
+                        </div>
+                    </div>
+                    <div class="row occurrence">
+                        <div class="col text-center">
+                            <label for="occurrence2">Tipo de ocorrência</label>
+                            <select name="occurrence" id="occurrence2" class="form-select">
+                                <option value="Média">Ocorrência média</option>
+                                <option value="Grave">Ocorrência grave</option>
+                            </select>
+                            <span class="help-block text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row occurrence">
+                        <div class="col text-center">
+                            <label for="occurrence_details2">Detalhes da ocorrência</label>
+                            <textarea id="occurrence_details2" name="occurrence_details" class="form-control"
+                                      rows="3"></textarea>
+                            <span class="help-block text-danger"></span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer text-center occurrence">
+                <button type="button" class="btn btn-success" id="btn_save_occurrence" onclick="save_occurrence();">
+                    Salvar ocorrência
+                </button>
             </div>
         </div>
     </div>
@@ -713,7 +743,7 @@ $weekdays = [
             classNames.push('.' + diaDaSemana.value.toLowerCase());
         }
         if (refeicao.value !== '') {
-            classNames.push('.' + refeicao.value.toLowerCase());
+            classNames.push('.' + refeicao.value.toLowerCase().replaceAll(' ', '_'));
         }
         if (diaDaSemana.value === '' && refeicao.value === '') {
             $('.medical_diet_filter').css('display', 'block');
@@ -756,7 +786,7 @@ $weekdays = [
             },
             {
                 type: 'html',
-                className: 'text-center',
+                className: 'text-center text-nowrap',
                 orderable: false,
                 targets: 2
             },
@@ -770,6 +800,25 @@ $weekdays = [
             }
         ]
     });
+
+
+    function view_details(id, label) {
+        $.ajax({
+            url: '<?= APP_CUIDADOR_URL . 'Activity.php/editActivity' ?>',
+            type: 'GET',
+            data: {id: id},
+            beforeSend: () => {
+                $('#form_details')[0].reset();
+            },
+            success: function (json) {
+                fillForm('#form_details', json);
+                $('#modal_details').modal('show');
+            },
+            error: () => {
+                alert('Atividade de "' + label + '"não encontrada.');
+            }
+        });
+    }
 
 
     function check_occurrence(id, label) {

@@ -8,7 +8,7 @@
 
     var defaultOptions = {
         tagClass: function (item) {
-            return 'badge badge-secondary';
+            return 'badge text-bg-secondary';
         },
         focusClass: 'focus',
         itemValue: function (item) {

@@ -481,7 +481,7 @@ $workPlanDefaultActivities = [
                                                     <?php $csrf->echoInputField(); ?>
                                                     <input type="hidden" name="id" value="">
                                                     <input type="hidden" name="patient_id" value="<?= $patientId ?>">
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form1_contact_name">Nome do contato</label>
                                                             <input name="contact_name" id="form1_contact_name"
@@ -490,7 +490,7 @@ $workPlanDefaultActivities = [
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form1_type">Tipo</label>
                                                             <select name="type" id="form1_type" class="form-select">
@@ -505,7 +505,7 @@ $workPlanDefaultActivities = [
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form1_phone">Telefone fixo</label>
                                                             <input name="phone" id="form1_phone" type="text"
@@ -513,7 +513,7 @@ $workPlanDefaultActivities = [
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form1_cellphone">Telefone celular</label>
                                                             <input name="cellphone" id="form1_cellphone" type="text"
@@ -593,12 +593,12 @@ $workPlanDefaultActivities = [
                                                     <?php $csrf->echoInputField(); ?>
                                                     <input type="hidden" name="id" value="">
                                                     <input type="hidden" name="patient_id" value="<?= $patientId ?>">
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form2_description">Problema de saúde (descreva
                                                                 abaixo o problema de saúde)</label>
                                                             <textarea name="description" id="form2_description"
-                                                                      class="form-control" rows="3"></textarea>
+                                                                      class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
@@ -673,14 +673,14 @@ $workPlanDefaultActivities = [
                                                     <?php $csrf->echoInputField(); ?>
                                                     <input type="hidden" name="id" value="">
                                                     <input type="hidden" name="patient_id" value="<?= $patientId ?>">
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form3_description">Aspectos físicos (descreva
                                                                 abaixo aspectos físicos do(a) acompanhado(a)).
                                                                 Dificuldade quanto à locomoção, fala, visão, audição,
                                                                 saúde bucal, problemas de pele, sobrepeso...</label>
                                                             <textarea name="description" id="form3_description"
-                                                                      class="form-control" rows="3"></textarea>
+                                                                      class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
@@ -755,7 +755,7 @@ $workPlanDefaultActivities = [
                                                     <?php $csrf->echoInputField(); ?>
                                                     <input type="hidden" name="id" value="">
                                                     <input type="hidden" name="patient_id" value="<?= $patientId ?>">
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form4_description">Estado mental (descreva
                                                                 abaixo aspectos relacionados ao estado mental do(a)
@@ -763,7 +763,7 @@ $workPlanDefaultActivities = [
                                                                 Acompanhado: depressivo, agitado, falta de memória,
                                                                 baixa cognição, hiper agitado...</label>
                                                             <textarea name="description" id="form4_description"
-                                                                      class="form-control" rows="3"></textarea>
+                                                                      class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
@@ -824,12 +824,6 @@ $workPlanDefaultActivities = [
                                                         <label class="form-check-label"
                                                                for="toggle_vis_time">Horário</label>
                                                     </div>
-                                                    <!--<div class="form-check form-check-inline">
-                                                        <input class="form-check-input toggle-vis" type="checkbox"
-                                                               id="toggle_vis_time_day" value="3" checked>
-                                                        <label class="form-check-label"
-                                                               for="toggle_vis_time_day">Dia</label>
-                                                    </div>-->
                                                 </div>
                                                 <div class="col-auto">
                                                     <div class="form-check form-check-inline">
@@ -846,11 +840,6 @@ $workPlanDefaultActivities = [
                                                             <option value="Sábado">Sáb</option>
                                                         </select>
                                                     </div>
-                                                    <!--<div class="form-check form-check-inline">
-                                                        <label for="toggle_vis_indication">Indicação</label>
-                                                        <input id="toggle_vis_indication" type="text" class="form-control ml-2">
-                                                        <span class="help-block text-danger"></span>
-                                                    </div>-->
                                                 </div>
                                             </div>
                                             <table id="table_medicines" class="table table-striped table-sm"
@@ -884,7 +873,7 @@ $workPlanDefaultActivities = [
                                                     <?php $csrf->echoInputField(); ?>
                                                     <input type="hidden" name="id" value="">
                                                     <input type="hidden" name="patient_id" value="<?= $patientId ?>">
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form5_name">Medicamento</label>
                                                             <input name="name" id="form5_name"
@@ -893,7 +882,7 @@ $workPlanDefaultActivities = [
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form5_dosage">Dosagem</label>
                                                             <input name="dosage" id="form5_dosage" type="text"
@@ -901,7 +890,7 @@ $workPlanDefaultActivities = [
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form5_time">Horário</label>
                                                             <input name="time" id="form5_time" type="text"
@@ -909,7 +898,7 @@ $workPlanDefaultActivities = [
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form5_weekday">Dia</label>
                                                             <select name="weekday" id="form5_weekday"
@@ -926,16 +915,16 @@ $workPlanDefaultActivities = [
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form5_indication">Indicação (hipertensão,
                                                                 calmante, etc.)</label>
                                                             <textarea id="form5_indication" name="indication"
-                                                                      class="form-control" rows="3"></textarea>
+                                                                      class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form5_doctor">Médico(a)</label>
                                                             <input name="doctor" id="form5_doctor" type="text"
@@ -1028,7 +1017,7 @@ $workPlanDefaultActivities = [
                                                     <?php $csrf->echoInputField(); ?>
                                                     <input type="hidden" name="id" value="">
                                                     <input type="hidden" name="patient_id" value="<?= $patientId ?>">
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form6_name">Refeição</label>
                                                             <select name="name" id="form6_name" class="form-select">
@@ -1043,19 +1032,19 @@ $workPlanDefaultActivities = [
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form6_permitted">Permitidos</label>
                                                             <textarea id="form6_permitted" name="permitted"
-                                                                      class="form-control" rows="3"></textarea>
+                                                                      class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form6_not_permitted">Não permitidos</label>
                                                             <textarea id="form6_not_permitted" name="not_permitted"
-                                                                      class="form-control" rows="3"></textarea>
+                                                                      class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
@@ -1173,7 +1162,7 @@ $workPlanDefaultActivities = [
                                                     <?php $csrf->echoInputField(); ?>
                                                     <input type="hidden" name="id" value="">
                                                     <input type="hidden" name="patient_id" value="<?= $patientId ?>">
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form7_weekday">Dia</label>
                                                             <select name="weekday" id="form7_weekday"
@@ -1190,7 +1179,7 @@ $workPlanDefaultActivities = [
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form7_name">Refeição</label>
                                                             <select name="name" id="form7_name" class="form-select">
@@ -1205,12 +1194,12 @@ $workPlanDefaultActivities = [
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form7_specifications">Dieta médica
                                                                 especificada</label>
                                                             <textarea id="form7_specifications" name="specifications"
-                                                                      class="form-control" rows="3"></textarea>
+                                                                      class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
@@ -1305,17 +1294,17 @@ $workPlanDefaultActivities = [
                                                         </div>
                                                     </div>
                                                     <hr>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-6">
                                                             <label for="form8_description">Cuidado especial</label>
                                                             <textarea id="form8_description" name="description"
-                                                                      class="form-control" rows="3"></textarea>
+                                                                      class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                         <div class="col-6">
                                                             <label for="form8_orientation">Orientações</label>
                                                             <textarea id="form8_orientation" name="orientation"
-                                                                      class="form-control" rows="3"></textarea>
+                                                                      class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
@@ -1439,7 +1428,7 @@ $workPlanDefaultActivities = [
                                                     <?php $csrf->echoInputField(); ?>
                                                     <input type="hidden" name="id" value="">
                                                     <input type="hidden" name="patient_id" value="<?= $patientId ?>">
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form9_weekday">Dia</label>
                                                             <select name="weekday" id="form9_weekday"
@@ -1456,7 +1445,7 @@ $workPlanDefaultActivities = [
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form9_time">Horário</label>
                                                             <select name="time" id="form9_time" class="form-select">
@@ -1468,7 +1457,7 @@ $workPlanDefaultActivities = [
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form9_default_activity">Atividade padrão</label>
                                                             <select name="default_activity" id="form9_default_activity"
@@ -1481,21 +1470,20 @@ $workPlanDefaultActivities = [
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
-                                                            <label for="form9_activities">Atividade (exemplo:
-                                                                café da manhã, caminhada, banho de sol, banho, medição
-                                                                de pressão...)</label>
+                                                            <label for="form9_activities">Outra atividade diferente das
+                                                                padrões</label>
                                                             <textarea id="form9_activities" name="activities"
-                                                                      class="form-control" rows="3"></textarea>
+                                                                      class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                    <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form9_details">Detalhes da atividade</label>
                                                             <textarea id="form9_details" name="details"
-                                                                      class="form-control" rows="3"></textarea>
+                                                                      class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>
