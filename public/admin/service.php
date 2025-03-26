@@ -9,6 +9,7 @@ require_once('header.php');
 $statement = $pdo->prepare("SELECT * FROM tbl_service");
 $statement->execute();
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$status = ['Active' => 'Ativo', 'Inactive' => 'Inativo'];
 
 ?>
     <section class="content-header">
@@ -31,6 +32,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                 <th scope="col">SL</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Photo</th>
                                 <th scope="col">Name</th>
+                                <th scope="col">Status</th>
                                 <th scope="col">Category</th>
                                 <th scope="col" style="width: 100%;">Short Des</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Action</th>
@@ -50,6 +52,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                         <?php endif ?>
                                     </td>
                                     <td><?= $row['name'] ?></td>
+                                    <td class="text-center"><?= $status[$row['status']] ?? null ?></td>
                                     <td><?= $row['category'] ?></td>
                                     <td><?= $row['short_des'] ?></td>
                                     <td class="text-nowrap">

@@ -7,7 +7,7 @@ require_once('header.php');
  */
 
 $success_message = $error_message = '';
-$name = $category = $short_des = $des = '';
+$name = $category = $status = $short_des = $des = '';
 
 if (isset($_POST['form1'])) {
     $valid = 1;
@@ -59,8 +59,8 @@ if (isset($_POST['form1'])) {
         move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
 
 
-        $statement = $pdo->prepare("INSERT INTO tbl_service (name,category,short_des,des,photo) VALUES (?,?,?,?,?)");
-        $statement->execute([$_POST['name'], $_POST['category'], $_POST['short_des'], $_POST['des'], $final_name]);
+        $statement = $pdo->prepare("INSERT INTO tbl_service (name,category,status,short_des,des,photo) VALUES (?,?,?,?,?)");
+        $statement->execute([$_POST['name'], $_POST['category'], $_POST['status'], $_POST['short_des'], $_POST['des'], $final_name]);
 
         $success_message = 'Service is added successfully!';
 
@@ -125,6 +125,17 @@ if (isset($_POST['form1'])) {
                                         </option>
                                         <option value="Service"<?= $category == 'Service' ? ' selected' : ''; ?>>
                                             Service
+                                        </option>
+                                    </select>
+                                </div>
+                                <label for="status" class="col-2 col-md-auto control-label text-end"><strong>Status</strong></label>
+                                <div class="col-auto">
+                                    <select id="status" name="status" class="form-select">
+                                        <option value="Active"<?= $status == 'Active' ? ' selected' : '' ?>>
+                                            Ativo
+                                        </option>
+                                        <option value="Inactive"<?= $status == 'Inactive' ? ' selected' : '' ?>>
+                                            Inativo
                                         </option>
                                     </select>
                                 </div>

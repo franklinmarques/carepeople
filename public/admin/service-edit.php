@@ -43,8 +43,8 @@ if (isset($_POST['form1'])) {
     if ($valid == 1) {
 
         if ($path == '') {
-            $statement = $pdo->prepare("UPDATE tbl_service SET name=?, category=?, short_des=?, des=? WHERE id=?");
-            $statement->execute([$_POST['name'], $_POST['category'], $_POST['short_des'], $_POST['des'], $_REQUEST['id']]);
+            $statement = $pdo->prepare("UPDATE tbl_service SET name=?, category=?, status=?, short_des=?, des=? WHERE id=?");
+            $statement->execute([$_POST['name'], $_POST['category'],$_POST['status'], $_POST['short_des'], $_POST['des'], $_REQUEST['id']]);
         } else {
 
             unlink('../assets/uploads/' . $_POST['current_photo']);
@@ -52,8 +52,8 @@ if (isset($_POST['form1'])) {
             $final_name = 'service-' . $_REQUEST['id'] . '.' . $ext;
             move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
 
-            $statement = $pdo->prepare("UPDATE tbl_service SET name=?, category=?, short_des=?, des=?, photo=? WHERE id=?");
-            $statement->execute([$_POST['name'], $_POST['category'], $_POST['short_des'], $_POST['des'], $final_name, $_REQUEST['id']]);
+            $statement = $pdo->prepare("UPDATE tbl_service SET name=?, category=?, status=?, short_des=?, des=?, photo=? WHERE id=?");
+            $statement->execute([$_POST['name'], $_POST['category'],$_POST['status'], $_POST['short_des'], $_POST['des'], $final_name, $_REQUEST['id']]);
         }
 
         $success_message = 'Service is updated successfully!';
@@ -91,6 +91,7 @@ $statement->execute([$_REQUEST['id']]);
 $row = $statement->fetch(PDO::FETCH_ASSOC);
 $name = $row['name'] ?? '';
 $category = $row['category'] ?? '';
+$status = $row['status'] ?? '';
 $short_des = $row['short_des'] ?? '';
 $des = $row['des'] ?? '';
 $photo = $row['photo'] ?? '';
@@ -137,7 +138,7 @@ $photo = $row['photo'] ?? '';
                             <div class="form-group row">
                                 <label for="category" class="col-sm-2 control-label text-end"><strong>Category
                                         <span>*</span></strong></label>
-                                <div class="col-sm-3">
+                                <div class="col-auto">
                                     <select id="category" name="category" class="form-select">
                                         <option value="Affiliate"<?= $category == 'Affiliate' ? ' selected' : '' ?>>
                                             Affiliate
@@ -153,7 +154,19 @@ $photo = $row['photo'] ?? '';
                                         </option>
                                     </select>
                                 </div>
+                                <label for="status" class="col-2 col-md-auto control-label text-end"><strong>Status</strong></label>
+                                <div class="col-auto">
+                                    <select id="status" name="status" class="form-select">
+                                        <option value="Active"<?= $status == 'Active' ? ' selected' : '' ?>>
+                                            Ativo
+                                        </option>
+                                        <option value="Inactive"<?= $status == 'Inactive' ? ' selected' : '' ?>>
+                                            Inativo
+                                        </option>
+                                    </select>
+                                </div>
                             </div>
+
                             <div class="form-group row">
                                 <label for="short_des" class="col-sm-2 control-label text-end"><strong>Short
                                         Description <span>*</span></strong></label>
@@ -170,7 +183,8 @@ $photo = $row['photo'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row mb-2">
-                                <label for="" class="col-sm-2 control-label text-end"><strong>Existing Photo</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Existing
+                                        Photo</strong></label>
                                 <div class="col-sm-9" style="padding-top: 5px;">
                                     <?php if (is_file('../assets/uploads/' . $photo)) : ?>
                                         <img src="<?= BASE_URL . 'assets/uploads/' . $photo ?>" alt="Slider Photo"

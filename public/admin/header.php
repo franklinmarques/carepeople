@@ -214,10 +214,23 @@ $cur_page = substr($_SERVER["SCRIPT_NAME"], strrpos($_SERVER["SCRIPT_NAME"], "/"
                     </a>
                 </li>
 
-                <li class="treeview <?= in_array($cur_page, ['service-add.php', 'service.php', 'service-edit.php']) ? 'active' : '' ?>">
-                    <a href="service.php">
-                        <i class="fa fa-hand-o-right"></i> <span>Service/Product Section</span>
+                <li class="treeview <?= in_array($cur_page, ['service-add.php', 'service.php', 'service-edit.php', 'default-service.php', 'default-product.php']) ? 'active' : '' ?>">
+                    <a href="#">
+                        <i class="fa fa-hand-o-right"></i>
+                        <span>Service/Product Section</span>
+                        <span class="pull-right-container">
+								<i class="fa fa-angle-left pull-right"></i>
+							</span>
                     </a>
+                    <ul class="treeview-menu">
+                        <li><a href="service.php"><i class="fa fa-circle-o"></i> Services/Products</a></li>
+                        <li><a href="default-service-family.php"><i class="fa fa-circle-o"></i> Default Service Families</a>
+                        </li>
+                        <li><a href="default-service.php"><i class="fa fa-circle-o"></i> Default Services</a>
+                        </li>
+                        <li><a href="default-product.php"><i class="fa fa-circle-o"></i> Default Products</a>
+                        </li>
+                    </ul>
                 </li>
 
                 <li class="treeview <?= in_array($cur_page, ['partner-add.php', 'partner.php', 'partner-edit.php']) ? 'active' : '' ?>">
