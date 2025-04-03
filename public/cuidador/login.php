@@ -8,7 +8,18 @@ include('header.php');
  */
 ?>
 
-    <div class="flex justify-content-center align-items-center w-100 vh-100 pt-5">
+    <style>
+        #background {
+            background-image: url('<?= BASE_URL . 'images/Cuidador_de_idosos_3.jpg' ?>');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center top;
+            /*background-attachment: fixed;*/
+            background-color: rgba(0, 0, 0, 0.5);;
+        }
+    </style>
+
+    <div id="background" class="flex justify-content-center align-items-center w-100 vh-100 pt-5">
         <div class="card text-center rounded m-auto" style="width: 20rem;">
             <div class="card-header p-2">
                 <h4 class="color-theme">Agenda do cuidador</h4>

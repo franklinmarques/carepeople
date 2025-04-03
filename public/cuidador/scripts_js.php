@@ -9,6 +9,8 @@
 <script src="<?= BASE_URL ?>js/tagsinput.js"></script>
 <script src="<?= BASE_URL ?>js/flatpickr.js"></script>
 <script src="<?= BASE_URL ?>js/flatpickr_l10n_pt.js"></script>
+<script src="<?= BASE_URL ?>js/summernote.js"></script>
+<script src="<?= BASE_URL ?>js/quill.js"></script>
 
 
 <script>
@@ -56,6 +58,11 @@
     $(document).on('shown.bs.tab', () => {
         $.fn.dataTable.tables({visible: true, api: true}).columns.adjust();
     });
+
+    window.clearErrors = (form) => {
+        $(form).find('input, select, textarea').removeClass('is-invalid');
+        $(form).find('div.invalid-feedback').hide().html('');
+    };
 
     function fillForm(form, json) {
         $.each(json, (key, value) => {

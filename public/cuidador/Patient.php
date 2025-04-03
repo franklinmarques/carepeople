@@ -682,16 +682,26 @@ function saveWorkPlan(PDO $pdo): false|string
     $time = $_POST['time'] ?? null;
     $defaultActivity = $_POST['default_activity'] ?? null;
     $activities = $_POST['activities'] ?? null;
+    $details = $_POST['details'] ?? null;
 
     $response = [];
 
     if (strlen($time) > 100) {
         $response['time'] = 'A hora deve conter até 100 caracteres.';
     }
-    if (strlen($activities) == 0) {
-        $response['activities'] = 'A atividade é obrigatória.';
-    } elseif (strlen($activities) > 255) {
-        $response['activities'] = 'A atividade deve conter até 255 caracteres.';
+    if (strlen($defaultActivity) == 0 && strlen($activities) == 0) {
+        $response['default_activity'] = 'Atividade padrão é obrigatória se não possuir uma outra atividade.';
+        $response['activities'] = 'Outra atividade é obrigatória se não possuir a atividade padrão.';
+    } else {
+        if (strlen($defaultActivity) > 255) {
+            $response['default_activity'] = 'Atividade padrão deve conter até 255 caracteres.';
+        }
+        if (strlen($activities) > 65535) {
+            $response['activities'] = 'Outra atividade deve conter até 65535 caracteres.';
+        }
+    }
+    if (strlen($activities) > 65535) {
+        $response['details'] = 'Detalhes da atividade deve conter até 65535 caracteres.';
     }
 
     if ($response) {
@@ -704,6 +714,7 @@ function saveWorkPlan(PDO $pdo): false|string
         $time,
         $defaultActivity,
         $activities,
+        $details,
     ];
     $data = array_map(function ($value) {
         return strlen($value) == 0 ? null : $value;
@@ -711,11 +722,11 @@ function saveWorkPlan(PDO $pdo): false|string
 
     if (empty($id)) {
         $statement = $pdo->prepare("INSERT INTO tbl_patient_work_plans 
-                                    (patient_id,weekday,time,default_activity,activities,created_at,updated_at) 
-                                    VALUES (?,?,?,?,?,NOW(),NOW())");
+                                    (patient_id,weekday,time,default_activity,activities,details,created_at,updated_at) 
+                                    VALUES (?,?,?,?,?,?,NOW(),NOW())");
     } else {
         $data[] = $id;
-        $statement = $pdo->prepare("UPDATE tbl_patient_work_plans SET patient_id=?,weekday=?,time=?,default_activity=?,activities=?,updated_at=NOW() WHERE id=?");
+        $statement = $pdo->prepare("UPDATE tbl_patient_work_plans SET patient_id=?,weekday=?,time=?,default_activity=?,activities=?,details=?,updated_at=NOW() WHERE id=?");
     }
     $statement->execute($data);
 

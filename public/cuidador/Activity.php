@@ -40,11 +40,17 @@ switch ($function) {
     case 'showMedicine':
         echo showMedicine($pdo);
         break;
+    case 'listMedicines':
+        echo listMedicines($pdo);
+        break;
     case 'showFood':
         echo showFood($pdo);
         break;
     case 'showMedicalDiet':
         echo showMedicalDiet($pdo);
+        break;
+    case 'listMedicalDiets':
+        echo listMedicalDiets($pdo);
         break;
     case 'showSpecialCare':
         echo showSpecialCare($pdo);
@@ -101,10 +107,8 @@ function loadActivities($pdo): false|string
 {
     $statement = $pdo->prepare("SELECT id, patient_id, service_date FROM tbl_patient_service_dates WHERE id=?");
     $statement->execute([$_POST['service_date_id'] ?? '']);
-    $serviceDates = $statement->fetch(PDO::FETCH_ASSOC);
-    if (empty($serviceDates)) {
-        return json_encode(['status' => false, 'message' => 'Não foi possível carregar as atividades.']);
-    }
+    $serviceDate = $statement->fetch(PDO::FETCH_ASSOC);
+
     $weekdays = [
         'Domingo',
         'Segunda-feira',
@@ -114,34 +118,52 @@ function loadActivities($pdo): false|string
         'Sexta-feira',
         'Sábado',
     ];
-    $weekday = $weekdays[date('w', strtotime($serviceDates['service_date']))] ?? null;
-    $statement = $pdo->prepare("SELECT activities, time, details
+    if ($serviceDate) {
+        $weekName = $weekdays[date('w', strtotime($serviceDate['service_date']))] ?? null;
+    } else {
+        $weekName = $weekdays[date('w', $_POST['service_timestamp'])] ?? null;
+    }
+
+    $statement = $pdo->prepare("SELECT default_activity, activities, time, details
                                     FROM tbl_patient_work_plans
                                     WHERE patient_id=? AND weekday=?");
-    $statement->execute([$serviceDates['patient_id'], $weekday]);
+    $statement->execute([$serviceDate['patient_id'] ?? $_POST['patient_id'], $weekName]);
     $result = $statement->fetchAll(PDO::FETCH_ASSOC);
     if (empty($result)) {
         return json_encode(['status' => false, 'message' => 'Não há atividades a serem carregadas.']);
     }
+
+    if (empty($serviceDate)) {
+        $statement = $pdo->prepare("INSERT INTO tbl_patient_service_dates 
+                                    (patient_id,service_date,created_at,updated_at) 
+                                    VALUES (?,?,NOW(),NOW())");
+        $statement->execute([$_POST['patient_id'], date('Y-m-d', $_POST['service_timestamp'])]);
+        $serviceDateId = $pdo->lastInsertId();
+
+        $statement = $pdo->prepare("SELECT id, patient_id, service_date FROM tbl_patient_service_dates WHERE id=?");
+        $statement->execute([$serviceDateId]);
+        $serviceDate = $statement->fetch(PDO::FETCH_ASSOC);
+    }
+
     $status = 0;
     foreach ($result as $row) {
         $statement = $pdo->prepare("SELECT * FROM tbl_patient_activities
-                                    WHERE description=? AND time=?");
-        $statement->execute([$row['activities'], $row['time']]);
+                                    WHERE service_date_id=? AND (description=? OR time=?)");
+        $statement->execute([$serviceDate['id'], $row['activities'], $row['time']]);
         $result = $statement->fetch(PDO::FETCH_ASSOC);
         if ($result) {
             continue;
         }
         $status = 1;
         $statement = $pdo->prepare("INSERT INTO tbl_patient_activities 
-                                    (service_date_id,description,time,occurrence,occurrence_details,created_at,updated_at) 
-                                    VALUES (?,?,?,?,?,NOW(),NOW())");
-        $statement->execute([$serviceDates['id'], $row['activities'], $row['time'], 0, $row['details']]);
+                                    (service_date_id,time,description,details,created_at,updated_at) 
+                                    VALUES (?,?,?,?,NOW(),NOW())");
+        $statement->execute([$serviceDate['id'], $row['time'], $row['default_activity'] ?: $row['activities'], $row['details']]);
     }
     if (empty($status)) {
-        return json_encode(['status' => false, 'message' => 'Não há atividades a serem carregadas.']);
+        return json_encode(['status' => false, 'message' => 'As atividades já foram carregadas.']);
     }
-    return json_encode(['status' => true, 'message' => 'Atividades carregadas com sucesso.']);
+    return json_encode(['status' => true, 'message' => 'Novas atividades carregadas com sucesso.']);
 }
 
 function editAgenda($pdo): false|string
@@ -237,6 +259,54 @@ function saveAgenda2($pdo): false|string
     $statement = $pdo->prepare("UPDATE tbl_patients SET service_date=?,updated_at=NOW() WHERE id=?");
     $statement->execute([$serviceDate, $patientId]);
 
+
+    $statement = $pdo->prepare("SELECT id, patient_id, service_date FROM tbl_patient_service_dates WHERE patient_id=? AND service_date=?");
+    $statement->execute([$patientId, $serviceDate]);
+    $serviceDates = $statement->fetch(PDO::FETCH_ASSOC);
+
+    $weekdays = [
+        'Domingo',
+        'Segunda-feira',
+        'Terça-feira',
+        'Quarta-feira',
+        'Quinta-feira',
+        'Sexta-feira',
+        'Sábado',
+    ];
+    $weekName = $weekdays[date('w', strtotime($serviceDate))] ?? null;
+
+    $statement = $pdo->prepare("SELECT default_activity, activities, time, details
+                                    FROM tbl_patient_work_plans
+                                    WHERE patient_id=? AND weekday=?");
+    $statement->execute([$patientId, $weekName]);
+    $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+    if (empty($serviceDates)) {
+        $statement = $pdo->prepare("INSERT INTO tbl_patient_service_dates 
+                                    (patient_id,service_date,created_at,updated_at) 
+                                    VALUES (?,?,NOW(),NOW())");
+        $statement->execute([$patientId, $serviceDate]);
+        $serviceDateId = $pdo->lastInsertId();
+
+        $statement = $pdo->prepare("SELECT id, patient_id, service_date FROM tbl_patient_service_dates WHERE id=?");
+        $statement->execute([$serviceDateId]);
+        $serviceDates = $statement->fetch(PDO::FETCH_ASSOC);
+    }
+
+    foreach ($result as $row) {
+        $statement = $pdo->prepare("SELECT * FROM tbl_patient_activities
+                                    WHERE service_date_id=? AND (description=? OR time=?)");
+        $statement->execute([$serviceDates['id'], $row['activities'], $row['time']]);
+        $result = $statement->fetch(PDO::FETCH_ASSOC);
+        if ($result) {
+            continue;
+        }
+        $statement = $pdo->prepare("INSERT INTO tbl_patient_activities 
+                                    (service_date_id,time,description,details,created_at,updated_at) 
+                                    VALUES (?,?,?,?,NOW(),NOW())");
+        $statement->execute([$serviceDates['id'], $row['time'], $row['default_activity'] ?: $row['activities'], $row['details']]);
+    }
+
     return json_encode(['status' => true, 'message' => 'Agenda carregada com sucesso.']);
 }
 
@@ -256,6 +326,33 @@ function showMedicine($pdo): false|string
     return json_encode($result);
 }
 
+function listMedicines($pdo): false|string
+{
+    $statement = $pdo->prepare("SELECT a.* FROM tbl_patient_medicines a 
+                                   INNER JOIN tbl_patients b ON b.id = a.patient_id 
+                                   WHERE b.id = ? AND b.user_id = ? AND (a.weekday = ? OR a.weekday IS NULL OR CHAR_LENGTH('{$_POST['weekday']}') = 0)");
+    $statement->execute([$_POST['patient_id'], $_SESSION['user']['id'], $_POST['weekday']]);
+    $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+    $data = [];
+    foreach ($result as $row) {
+        $data[] = [
+            $row['name'],
+            $row['dosage'],
+            $row['time'],
+            $row['weekday'],
+            '<button onclick="edit_medicine(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-primary btn-sm" title="Editar medicamento"><i class="fa fa-pencil"></i></button>
+             <button onclick="delete_medicine(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-danger btn-sm" title="Excluir medicamento"><i class="fa fa-trash"></i></button>'
+        ];
+    }
+    return json_encode([
+        'draw' => $_POST['draw'],
+        'recordsTotal' => count($data),
+        'recordsFiltered' => count($data),
+        'data' => $data,
+    ]);
+}
+
 function showFood($pdo): false|string
 {
     $statement = $pdo->prepare("SELECT * FROM tbl_patient_foods WHERE patient_id=?");
@@ -270,6 +367,33 @@ function showMedicalDiet($pdo): false|string
     $statement->execute([$_GET['patient_id'] ?? null]);
     $result = $statement->fetch(PDO::FETCH_ASSOC);
     return json_encode($result);
+}
+
+function listMedicalDiets($pdo): false|string
+{
+    $statement = $pdo->prepare("SELECT a.* FROM tbl_patient_medical_diets a 
+                                   INNER JOIN tbl_patients b ON b.id = a.patient_id 
+                                   WHERE b.id = ? AND b.user_id = ? AND (a.name=? OR CHAR_LENGTH('{$_POST['name']}') = 0) AND
+                                          (a.weekday = ? OR a.weekday IS NULL OR CHAR_LENGTH('{$_POST['weekday']}') = 0)");
+    $statement->execute([$_POST['patient_id'], $_SESSION['user']['id'], $_POST['name'], $_POST['weekday']]);
+    $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+    $data = [];
+    foreach ($result as $row) {
+        $data[] = [
+            $row['name'],
+            $row['weekday'],
+            $row['specifications'],
+            '<button onclick="edit_medical_diet(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-primary btn-sm" title="Editar dieta médica"><i class="fa fa-pencil"></i></button>
+             <button onclick="delete_medical_diet(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-danger btn-sm" title="Excluir dieta médica"><i class="fa fa-trash"></i></button>'
+        ];
+    }
+    return json_encode([
+        'draw' => $_POST['draw'],
+        'recordsTotal' => count($data),
+        'recordsFiltered' => count($data),
+        'data' => $data,
+    ]);
 }
 
 function showSpecialCare($pdo): false|string
@@ -294,6 +418,7 @@ function saveActivity($pdo): false|string
     $serviceDateId = $_POST['service_date_id'] ?? '';
     $serviceDate = $_POST['service_date'] ?? '';
     $description = $_POST['description'] ?? '';
+    $details = $_POST['details'] ?? '';
     $time = $_POST['time'] ?? '';
     $occurrence = $_POST['occurrence'] ?? '';
     $occurrenceDetails = $_POST['occurrence_details'] ?? '';
@@ -325,8 +450,9 @@ function saveActivity($pdo): false|string
 
     $data = [
         $serviceDateId,
-        $description,
         $time,
+        $description,
+        $details,
         $occurrence,
         $occurrenceDetails
     ];
@@ -336,11 +462,11 @@ function saveActivity($pdo): false|string
 
     if (empty($id)) {
         $statement = $pdo->prepare("INSERT INTO tbl_patient_activities 
-                                    (service_date_id,description,time,occurrence,occurrence_details,created_at,updated_at) 
-                                    VALUES (?,?,?,?,?,NOW(),NOW())");
+                                    (service_date_id,time,description,details,occurrence,occurrence_details,created_at,updated_at) 
+                                    VALUES (?,?,?,?,?,?,NOW(),NOW())");
     } else {
         $data[] = $id;
-        $statement = $pdo->prepare("UPDATE tbl_patient_activities SET service_date_id=?,description=?,time=?,occurrence=?,occurrence_details=?,updated_at=NOW() WHERE id=?");
+        $statement = $pdo->prepare("UPDATE tbl_patient_activities SET service_date_id=?,time=?,description=?,details=?,occurrence=?,occurrence_details=?,updated_at=NOW() WHERE id=?");
     }
     $statement->execute($data);
 

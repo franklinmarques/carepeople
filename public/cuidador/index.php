@@ -34,7 +34,7 @@ foreach ($result as $row) {
 </style>
 
 <audio id="background_music">
-    <source src="<?= BASE_URL . 'assets/uploads/OrientacoesCuidador.mp3' ?>" type="audio/mpeg">
+    <source src="<?= BASE_URL . 'media/AgendaDoCuidador.mp3' ?>" type="audio/mpeg">
     Seu navegador não suporta o elemento de áudio.
 </audio>
 

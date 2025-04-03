@@ -13,7 +13,7 @@ $tab = $_GET['tab'] ?? '1';
 $weekdaySearch = $_GET['semana'] ?? '';
 
 $menuLabels = [
-    '1' => 'Dados do paciente',
+    '1' => 'Dados do acompanhado',
     '2' => 'Telefones úteis',
     '3' => 'Problemas de saúde',
     '4' => 'Estado físico',
@@ -162,10 +162,11 @@ foreach ($result['medical_diets'] as $row) {
 $specialCare = [];
 foreach ($result['special_care'] as $row) {
     $specialCare[] = [
+        $row['id'],
         $row['description'],
         $row['orientation'],
-        '<button onclick="edit_special_care(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-primary btn-sm" title="Editar cuidado especial"><i class="fa fa-pencil"></i></button>
-         <button onclick="delete_special_care(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-danger btn-sm" title="Excluir cuidado especial"><i class="fa fa-trash"></i></button>'
+        '<button onclick="edit_special_care(' . $row['id'] . ')" class="btn btn-primary btn-sm" title="Editar cuidado especial"><i class="fa fa-pencil"></i></button>
+         <button onclick="delete_special_care(' . $row['id'] . ')" class="btn btn-danger btn-sm" title="Excluir cuidado especial"><i class="fa fa-trash"></i></button>'
     ];
 }
 
@@ -235,12 +236,26 @@ $workPlanDefaultActivities = [
         a.list-group-item {
             padding: .5rem;
         }
+
+        h4.patient_name {
+            font-size: 1.25rem !important;
+        }
     }
 
 </style>
 
 <audio id="background_music">
-    <source src="<?= BASE_URL . 'assets/uploads/OrientacoesCuidador.mp3' ?>" type="audio/mpeg">
+    <source src="<?= BASE_URL . 'media/FichaDoAcompanhado.mp3' ?>" type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+</audio>
+
+<audio id="background_work_plan">
+    <source src="<?= BASE_URL . 'media/PlanoDeTrabalho.mp3' ?>" type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+</audio>
+
+<audio id="background_activity">
+    <source src="<?= BASE_URL . 'media/CadastroDeAtividade.mp3' ?>" type="audio/mpeg">
     Seu navegador não suporta o elemento de áudio.
 </audio>
 
@@ -249,11 +264,11 @@ $workPlanDefaultActivities = [
         <div class="row">
             <div class="col">
                 <?php if ($patientId): ?>
-                    <h4 class="color-theme font-weight-bold">
+                    <h4 class="patient_name color-theme font-weight-bold">
                         <span class="d-none d-md-inline">Cadastro de </span><?= $name ?>
                     </h4>
                 <?php else: ?>
-                    <h4 class="color-theme font-weight-bold">
+                    <h4 class="patient_name color-theme font-weight-bold">
                         Cadastro<span class="d-none d-md-inline"> de acompanhado</span>
                     </h4>
                 <?php endif; ?>
@@ -272,7 +287,7 @@ $workPlanDefaultActivities = [
             <div class="col-12 col-sm-3">
                 <div class="single-cv">
                     <div class="d-block d-md-none">
-                        <div class="row justify-content-around" style="font-size: 1.5rem;">
+                        <div class="row row-cols-2 justify-content-around" style="font-size: 1.5rem;">
                             <a id="btn_collapse_1" href="#list-tab" data-bs-toggle="collapse" role="button"
                                aria-expanded="false"
                                aria-controls="list-tab"><i class="fa fa-caret-down"></i></a>
@@ -445,7 +460,7 @@ $workPlanDefaultActivities = [
                                                        id="toggle_vis_phone" value="2" checked>
                                                 <label class="form-check-label" for="toggle_vis_phone">Fixo</label>
                                             </div>
-                                            <div class="form-check form-check-inline d-inline d-md-none">
+                                            <div class="form-check form-check-inline d-md-none">
                                                 <input class="form-check-input toggle-vis" type="checkbox"
                                                        id="toggle_vis_cellphone" value="3" checked>
                                                 <label class="form-check-label"
@@ -1026,7 +1041,7 @@ $workPlanDefaultActivities = [
                                                                 <option value="Lanche">Lanche</option>
                                                                 <option value="Almoço">Almoço</option>
                                                                 <option value="Lanche da tarde">Lanche da tarde</option>
-                                                                <option value="Janta">Janta</option>
+                                                                <option value="Jantar">Jantar</option>
                                                                 <option value="Ceia">Ceia</option>
                                                             </select>
                                                             <span class="help-block text-danger"></span>
@@ -1101,7 +1116,7 @@ $workPlanDefaultActivities = [
                                                             <div class="input-group-text">
                                                                 <label>
                                                                     <input class="form-check-input toggle-vis"
-                                                                           type="checkbox" value="1" checked>
+                                                                           type="checkbox" value="1">
                                                                 </label>
                                                             </div>
                                                         </div>
@@ -1123,12 +1138,12 @@ $workPlanDefaultActivities = [
                                                            for="toggle_vis_name">Refeição</label>
                                                     <select id="toggle_vis_name" class="form-select filter ml-2"
                                                             data-column="0">
-                                                        <option value="">selecione...</option>
+                                                        <option value="">Todas</option>
                                                         <option value="Café da manhã">Café da manhã</option>
                                                         <option value="Lanche">Lanche</option>
                                                         <option value="Almoço">Almoço</option>
                                                         <option value="Lanche da tarde">Lanche da tarde</option>
-                                                        <option value="Janta">Janta</option>
+                                                        <option value="Jantar">Jantar</option>
                                                         <option value="Ceia">Ceia</option>
                                                     </select>
                                                 </div>
@@ -1251,6 +1266,7 @@ $workPlanDefaultActivities = [
                                                    style="width: 100%;">
                                                 <thead>
                                                 <tr class="bg-theme">
+                                                    <th scope="col">#&emsp;</th>
                                                     <th scope="col" nowrap>Cuidados especiais</th>
                                                     <th scope="col">Orientações</th>
                                                     <th scope="col">Ações</th>
@@ -1328,10 +1344,15 @@ $workPlanDefaultActivities = [
                                  aria-labelledby="id_tab_10" tabindex="0">
                                 <div class="row justify-content-between">
                                     <div class="col">
-                                        <h4 class="color-theme font-weight-bold"><?= $menuLabels['10'] ?></h4>
-                                        <hr>
+                                        <h4 class="color-theme w-100 font-weight-bold"><?= $menuLabels['10'] ?></h4>
+                                    </div>
+                                    <div class="col-auto">
+                                        <button type="button" class="btn btn-sm btn-primary rounded-circle btnAudio"
+                                                style="width: 31px;" onclick="executarAudioPlanoDeTrabalho();">
+                                            <i class="fa fa-volume-up text-white"></i></button>
                                     </div>
                                 </div>
+                                <hr>
                                 <div class="row">
                                     <div class="col-12 col-md">
                                         <div class="row mb-3 justify-content-between align-items-start">
@@ -1417,7 +1438,7 @@ $workPlanDefaultActivities = [
                                                 <button type="button"
                                                         class="btn btn-sm btn-primary rounded-circle btnAudio"
                                                         style="width: 31px;"
-                                                        onclick="executarAudio();">
+                                                        onclick="executarAudioAtividade();">
                                                     <i class="fa fa-volume-up text-white"></i></button>
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                         aria-label="Close"></button>
@@ -1517,6 +1538,9 @@ $workPlanDefaultActivities = [
 
 
     $(document).ready(function () {
+
+        $('#toggle_vis_type, #toggle_vis_phone').prop('checked', window.innerWidth > 575);
+
         $('.table-responsive input.toggle-vis').on('change', function () {
             const values = $(this).val().split(',');
             const table_name = $(this).parents('.table-responsive').find('.table')[0].id;
@@ -1540,6 +1564,48 @@ $workPlanDefaultActivities = [
             table.columns(column).search(d => ['', d].includes(value)).draw();
         });
     });
+
+
+    function executarAudio() {
+        const background_music = document.getElementById('background_music');
+        if (background_music !== null) {
+            if (!background_music.paused) {
+                background_music.pause();
+                $('.btnAudio i').removeClass('fa-volume-off').addClass('fa-volume-up');
+            } else {
+                background_music.play();
+                $('.btnAudio i').removeClass('fa-volume-up').addClass('fa-volume-off');
+            }
+        }
+    }
+
+
+    function executarAudioPlanoDeTrabalho() {
+        const background_work_plan = document.getElementById('background_work_plan');
+        if (background_work_plan !== null) {
+            if (!background_work_plan.paused) {
+                background_work_plan.pause();
+                $('.btnAudioWorkPlan i').removeClass('fa-volume-off').addClass('fa-volume-up');
+            } else {
+                background_work_plan.play();
+                $('.btnAudioWorkPlan i').removeClass('fa-volume-up').addClass('fa-volume-off');
+            }
+        }
+    }
+
+
+    function executarAudioAtividade() {
+        const background_activity = document.getElementById('background_activity');
+        if (background_activity !== null) {
+            if (!background_activity.paused) {
+                background_activity.pause();
+                $('.btnAudioActivity i').removeClass('fa-volume-off').addClass('fa-volume-up');
+            } else {
+                background_activity.play();
+                $('.btnAudioActivity i').removeClass('fa-volume-up').addClass('fa-volume-off');
+            }
+        }
+    }
 
 
     function search_cities_personal_data() {
@@ -1596,11 +1662,16 @@ $workPlanDefaultActivities = [
         iDisplayLength: 50,
         lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
         searching: false,
+        paging: false,
         data: <?= json_encode($usefulPhones) ?>,
         columnDefs: [
             {
                 width: '25%',
                 targets: [0, 1, 2, 3]
+            },
+            {
+                visible: window.innerWidth > 575,
+                targets: [1, 2]
             },
             {
                 width: 'auto',
@@ -1613,6 +1684,7 @@ $workPlanDefaultActivities = [
 
     function add_useful_phones() {
         $('#form_useful_phones')[0].reset();
+        clearErrors('#form_useful_phones');
         $('#modal_useful_phones .modal-header h4').text('Adicionar telefones úteis');
         $('#modal_useful_phones').modal('show');
     }
@@ -1624,6 +1696,7 @@ $workPlanDefaultActivities = [
             data: {id: id},
             beforeSend: () => {
                 $('#form_useful_phones')[0].reset();
+                clearErrors('#form_useful_phones');
             },
             success: function (json) {
                 fillForm('#form_useful_phones', json);
@@ -1692,6 +1765,7 @@ $workPlanDefaultActivities = [
         iDisplayLength: 50,
         lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
         searching: false,
+        paging: false,
         data: <?= json_encode($healthProblems) ?>,
         columnDefs: [
             {
@@ -1709,6 +1783,7 @@ $workPlanDefaultActivities = [
 
     function add_health_problem() {
         $('#form_health_problem')[0].reset();
+        clearErrors('#form_health_problem');
         $('#modal_health_problem .modal-header h4').text('Adicionar problema de saúde');
         $('#modal_health_problem').modal('show');
     }
@@ -1720,6 +1795,7 @@ $workPlanDefaultActivities = [
             data: {id: id},
             beforeSend: () => {
                 $('#form_health_problem')[0].reset();
+                clearErrors('#form_health_problem');
             },
             success: function (json) {
                 fillForm('#form_health_problem', json);
@@ -1788,6 +1864,7 @@ $workPlanDefaultActivities = [
         iDisplayLength: 50,
         lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
         searching: false,
+        paging: false,
         data: <?= json_encode($physycalStates) ?>,
         columnDefs: [
             {
@@ -1805,6 +1882,7 @@ $workPlanDefaultActivities = [
 
     function add_physical_state() {
         $('#form_physical_state')[0].reset();
+        clearErrors('#form_physical_state');
         $('#modal_physical_state .modal-header h4').text('Adicionar estado físico');
         $('#modal_physical_state').modal('show');
     }
@@ -1816,6 +1894,7 @@ $workPlanDefaultActivities = [
             data: {id: id},
             beforeSend: () => {
                 $('#form_physical_state')[0].reset();
+                clearErrors('#form_physical_state');
             },
             success: function (json) {
                 fillForm('#form_physical_state', json);
@@ -1884,6 +1963,7 @@ $workPlanDefaultActivities = [
         iDisplayLength: 50,
         lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
         searching: false,
+        paging: false,
         data: <?= json_encode($mentalStates) ?>,
         columnDefs: [
             {
@@ -1901,6 +1981,7 @@ $workPlanDefaultActivities = [
 
     function add_mental_state() {
         $('#form_mental_state')[0].reset();
+        clearErrors('#form_mental_state');
         $('#modal_mental_state .modal-header h4').text('Adicionar estado mental');
         $('#modal_mental_state').modal('show');
     }
@@ -1912,6 +1993,7 @@ $workPlanDefaultActivities = [
             data: {id: id},
             beforeSend: () => {
                 $('#form_mental_state')[0].reset();
+                clearErrors('#form_mental_state');
             },
             success: function (json) {
                 fillForm('#form_mental_state', json);
@@ -1980,7 +2062,23 @@ $workPlanDefaultActivities = [
         iDisplayLength: 50,
         lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
         searching: false,
-        data: <?= json_encode($medicines) ?>,
+        paging: false,
+        processing: true,
+        serverSide: true,
+        ajax: {
+            url: '<?= APP_CUIDADOR_URL . 'Activity.php/listMedicines' ?>',
+            type: 'POST',
+            data: function (d) {
+                d.patient_id = '<?= $patientId ?>';
+                d.weekday = $('#toggle_vis_days').val();
+                return d;
+            },
+            // dataSrc: function (json) {
+            //     filtro.fillForm(json.dropdown);
+            //     return json.data;
+            // }
+        },
+        //data: <?php //= json_encode($medicines) ?>//,
         columnDefs: [
             {
                 width: '25%',
@@ -1989,6 +2087,10 @@ $workPlanDefaultActivities = [
             {
                 className: 'text-center',
                 targets: [2, 3]
+            },
+            {
+                visible: false,
+                targets: 3
             },
             {
                 width: 'auto',
@@ -2001,6 +2103,7 @@ $workPlanDefaultActivities = [
 
     function add_medicine() {
         $('#form_medicine')[0].reset();
+        clearErrors('#form_medicine');
         $('#modal_medicine .modal-header h4').text('Adicionar medicamento');
         $('#modal_medicine').modal('show');
     }
@@ -2012,6 +2115,7 @@ $workPlanDefaultActivities = [
             data: {id: id},
             beforeSend: () => {
                 $('#form_medicine')[0].reset();
+                clearErrors('#form_medicine');
             },
             success: function (json) {
                 fillForm('#form_medicine', json);
@@ -2080,6 +2184,7 @@ $workPlanDefaultActivities = [
         iDisplayLength: 50,
         lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
         searching: false,
+        paging: false,
         data: <?= json_encode($foods) ?>,
         columnDefs: [
             {
@@ -2101,6 +2206,7 @@ $workPlanDefaultActivities = [
 
     function add_food() {
         $('#form_food')[0].reset();
+        clearErrors('#form_food');
         $('#modal_food .modal-header h4').text('Adicionar alimentação');
         $('#modal_food').modal('show');
     }
@@ -2112,6 +2218,7 @@ $workPlanDefaultActivities = [
             data: {id: id},
             beforeSend: () => {
                 $('#form_food')[0].reset();
+                clearErrors('#form_food');
             },
             success: function (json) {
                 fillForm('#form_food', json);
@@ -2180,7 +2287,20 @@ $workPlanDefaultActivities = [
         iDisplayLength: 50,
         lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
         searching: false,
-        data: <?= json_encode($medicalDiets) ?>,
+        paging: false,
+        processing: true,
+        serverSide: true,
+        ajax: {
+            url: '<?= APP_CUIDADOR_URL . 'Activity.php/listMedicalDiets' ?>',
+            type: 'POST',
+            data: function (d) {
+                d.patient_id = '<?= $patientId ?>';
+                d.weekday = $('#toggle_vis_weekday').val();
+                d.name = $('#toggle_vis_name').val();
+                return d;
+            }
+        },
+        //data: <?php //= json_encode($medicalDiets) ?>//,
         columnDefs: [
             {
                 width: '50%',
@@ -2188,6 +2308,7 @@ $workPlanDefaultActivities = [
             },
             {
                 className: 'text-center text-nowrap',
+                visible: false,
                 targets: 1
             },
             {
@@ -2201,6 +2322,7 @@ $workPlanDefaultActivities = [
 
     function add_medical_diet() {
         $('#form_medical_diet')[0].reset();
+        clearErrors('#form_medical_diet');
         $('#modal_medical_diet .modal-header h4').text('Adicionar dieta médica');
         $('#modal_medical_diet').modal('show');
     }
@@ -2212,6 +2334,7 @@ $workPlanDefaultActivities = [
             data: {id: id},
             beforeSend: () => {
                 $('#form_medical_diet')[0].reset();
+                clearErrors('#form_medical_diet');
             },
             success: function (json) {
                 fillForm('#form_medical_diet', json);
@@ -2280,11 +2403,16 @@ $workPlanDefaultActivities = [
         iDisplayLength: 50,
         lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
         searching: false,
+        paging: false,
         data: <?= json_encode($specialCare) ?>,
         columnDefs: [
             {
+                className: 'text-end',
+                targets: 0
+            },
+            {
                 width: '50%',
-                targets: [0, 1]
+                targets: [1, 2]
             },
             {
                 width: 'auto',
@@ -2297,17 +2425,19 @@ $workPlanDefaultActivities = [
 
     function add_special_care() {
         $('#form_special_care')[0].reset();
+        clearErrors('#form_special_care');
         $('#modal_special_care .modal-header h4').text('Adicionar cuidado especial');
         $('#modal_special_care').modal('show');
     }
 
-    function edit_special_care(id, label) {
+    function edit_special_care(id) {
         $.ajax({
             url: '<?= APP_CUIDADOR_URL . 'Patient.php/editSpecialCare' ?>',
             type: 'GET',
             data: {id: id},
             beforeSend: () => {
                 $('#form_special_care')[0].reset();
+                clearErrors('#form_special_care');
             },
             success: function (json) {
                 fillForm('#form_special_care', json);
@@ -2315,7 +2445,7 @@ $workPlanDefaultActivities = [
                 $('#modal_special_care').modal('show');
             },
             error: () => {
-                alert('Cuidado especial "' + label + '"não encontrado.');
+                alert('Cuidado especial "#' + id + '"não encontrado.');
             }
         });
     }
@@ -2351,8 +2481,8 @@ $workPlanDefaultActivities = [
         });
     }
 
-    function delete_special_care(id, label) {
-        if (confirm('Deseja realmente excluir o cuidado especial "' + label + '"?')) {
+    function delete_special_care(id) {
+        if (confirm('Deseja realmente excluir o cuidado especial "#' + id + '"?')) {
             $.ajax({
                 url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteSpecialCare' ?>',
                 type: 'POST',
@@ -2363,7 +2493,7 @@ $workPlanDefaultActivities = [
                     }
                 },
                 error: () => {
-                    alert('Não foi possível excluir o cuidado especial "' + label + '"');
+                    alert('Não foi possível excluir o cuidado especial "#' + id + '"');
                 }
             });
         }
@@ -2386,6 +2516,7 @@ $workPlanDefaultActivities = [
         iDisplayLength: 50,
         lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
         searching: false,
+        paging: false,
         data: <?= json_encode($workPlans) ?>,
         columnDefs: [
             {
@@ -2411,6 +2542,7 @@ $workPlanDefaultActivities = [
 
     function add_work_plan() {
         $('#form_work_plan')[0].reset();
+        clearErrors('#form_work_plan');
         $('#modal_work_plan .modal-header h4').text('Adicionar atividade');
         $('#modal_work_plan').modal('show');
     }
@@ -2422,6 +2554,7 @@ $workPlanDefaultActivities = [
             data: {id: id},
             beforeSend: () => {
                 $('#form_work_plan')[0].reset();
+                clearErrors('#form_work_plan');
             },
             success: function (json) {
                 fillForm('#form_work_plan', json);

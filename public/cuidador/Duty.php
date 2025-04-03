@@ -79,7 +79,7 @@ function saveDuty($pdo): false|string
     $id = $_POST['id'] ?? '';
     $userId = $_SESSION['user']['id'];
     $type = $_POST['type'] ?? '';
-    $desiredProfessional = $_POST['desired_professional'] ?? '';
+//    $desiredProfessional = $_POST['desired_professional'] ?? '';
     $publicationDate = $_POST['publication_date'] ?? '';
     $keywords = $_POST['keywords'] ?? '';
     $contractorName = $_POST['contractor_name'] ?? '';
@@ -87,6 +87,7 @@ function saveDuty($pdo): false|string
     $status = $_POST['status'] ?? '';
     $stateId = $_POST['state_id'] ?? '';
     $cityId = $_POST['city_id'] ?? '';
+    $zipCode = str_replace('-', '', $_POST['zip_code'] ?? '');
     $workingDay = $_POST['working_day'] ?? '';
     $email = $_POST['email'] ?? '';
     $phone = $_POST['phone'] ?? '';
@@ -100,9 +101,9 @@ function saveDuty($pdo): false|string
     if (strlen($type) == 0) {
         $response['type'] = 'O anúncio é obrigatório.';
     }
-    if (strlen($desiredProfessional) == 0) {
-        $response['desired_professional'] = 'O(a) Profissional desejado(a) é obrigatório.';
-    }
+//    if (strlen($desiredProfessional) == 0) {
+//        $response['desired_professional'] = 'O(a) Profissional desejado(a) é obrigatório.';
+//    }
     if (strlen($publicationDate) == 0) {
         $response['publication_date'] = 'A Data de publicação é obrigatória.';
     }
@@ -123,7 +124,7 @@ function saveDuty($pdo): false|string
     $data = [
         $userId,
         $type,
-        $desiredProfessional,
+//        $desiredProfessional,
         $publicationDate,
         $keywords,
         $contractorName,
@@ -131,6 +132,7 @@ function saveDuty($pdo): false|string
         $status,
         $stateId,
         $cityId,
+        $zipCode,
         $workingDay,
         $email,
         $phone,
@@ -145,15 +147,15 @@ function saveDuty($pdo): false|string
 
     if (empty($id)) {
         $statement = $pdo->prepare("INSERT INTO tbl_caregiver_duties 
-                                    (user_id,type,desired_professional,publication_date,keywords,contractor_name,
-                                     contractor_type,status,state_id,city_id,working_day,email,phone,contact_people,
+                                    (user_id,type,publication_date,keywords,contractor_name,
+                                     contractor_type,status,state_id,city_id,zip_code,working_day,email,phone,contact_people,
                                      activities,experiences,text_description,created_at,updated_at) 
                                     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,NOW(),NOW())");
     } else {
         $data[] = $id;
-        $statement = $pdo->prepare("UPDATE tbl_caregiver_duties SET user_id=?,type=?,desired_professional=?,
+        $statement = $pdo->prepare("UPDATE tbl_caregiver_duties SET user_id=?,type=?,
                                      publication_date=?,keywords=?,contractor_name=?,contractor_type=?,status=?,
-                                     state_id=?,city_id=?,working_day=?,email=?,phone=?,contact_people=?,
+                                     state_id=?,city_id=?,zip_code=?,working_day=?,email=?,phone=?,contact_people=?,
                                      activities=?,experiences=?,text_description=?,updated_at=NOW() WHERE id=?");
     }
     $statement->execute($data);

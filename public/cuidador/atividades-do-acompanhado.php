@@ -29,7 +29,7 @@ $statement = $pdo->prepare('SELECT id FROM tbl_patient_service_dates WHERE patie
 $statement->execute([$patientId, date('Y-m-d', $serviceTimestamp)]);
 $result = $statement->fetch(PDO::FETCH_ASSOC);
 $serviceDateId = $result['id'] ?? null;
-
+//var_dump($statement->debugDumpParams());exit;
 
 $statement = $pdo->prepare("SELECT * FROM tbl_patient_useful_phones WHERE patient_id=?");
 $statement->execute([$patientId]);
@@ -59,8 +59,8 @@ $specialCares = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $statement = $pdo->prepare('SELECT a.*, b.service_date FROM tbl_patient_activities a 
                                    INNER JOIN tbl_patient_service_dates b ON b.id = a.service_date_id
-                                   WHERE b.patient_id = ? AND DAYOFWEEK(b.service_date)=?');
-$statement->execute([$patientId, date('w', $serviceTimestamp) + 1]);
+                                   WHERE b.patient_id = ? AND b.service_date=?');
+$statement->execute([$patientId, date('Y-m-d', $serviceTimestamp)]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $activities = [];
 foreach ($result as $row) {
@@ -126,7 +126,7 @@ $weekdays = [
 </style>
 
 <audio id="background_music">
-    <source src="<?= BASE_URL . 'assets/uploads/OrientacoesCuidador.mp3' ?>" type="audio/mpeg">
+    <source src="<?= BASE_URL . 'media/AgendaDiaADia.mp3' ?>" type="audio/mpeg">
     Seu navegador não suporta o elemento de áudio.
 </audio>
 
@@ -518,25 +518,25 @@ $weekdays = [
             <div class="modal-body">
                 <form id="form_special_care" class="form" action="#" method="post" autocomplete="off">
                     <?php foreach ($specialCares as $k => $specialCare): ?>
-                        <?php if ($k > 0): ?>
-                            <hr class="bg-theme">
-                        <?php endif; ?>
                         <div class="row">
                             <div class="col-12">
                                 <label for="special_care_description_<?= $k ?>" class="text-primary fw-bold">Fazer
                                     isso</label>
-                                <input name="description" id="special_care_description_<?= $k ?>" type="text"
-                                       class="form-control" value="<?= $specialCare['description'] ?>" readonly>
+                                <textarea name="description" id="special_care_description_<?= $k ?>" rows="8"
+                                          class="form-control" readonly><?= $specialCare['description'] ?></textarea>
                                 <span class="help-block text-danger"></span>
                             </div>
                             <div class="col-12">
                                 <label for="special_care_orientation_<?= $k ?>" class="text-primary fw-bold">Se
                                     acontecer isso</label>
-                                <input name="orientation" id="special_care_orientation_<?= $k ?>" type="text"
-                                       class="form-control" value="<?= $specialCare['orientation'] ?>" readonly>
+                                <textarea name="orientation" id="special_care_orientation_<?= $k ?>" rows="8"
+                                          class="form-control" readonly><?= $specialCare['orientation'] ?></textarea>
                                 <span class="help-block text-danger"></span>
                             </div>
                         </div>
+                        <?php if ($k > 0): ?>
+                            <hr style="border-width: 2px; color: <?= '#' . $color_front_end ?>; opacity: 1;">
+                        <?php endif; ?>
                     <?php endforeach; ?>
                 </form>
             </div>
@@ -547,18 +547,17 @@ $weekdays = [
 <div id="modal_details" class="modal fade" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <div class="modal-header">
-                <h4>Orientações e detalhes da atividade</h4>
+            <div class="modal-header pb-0">
+                <h4 class="color-theme fw-bolder">Orientações e detalhes da atividade</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                         aria-label="Close"></button>
             </div>
-            <div class="modal-body">
+            <div class="modal-body pt-0">
                 <form id="form_details" class="form" action="#" method="post" autocomplete="off">
                     <div class="row">
                         <div class="col-12">
                             <label for="details"></label>
-                            <textarea id="details" name="occurrence_details" class="form-control"
-                                      rows="5" readonly></textarea>
+                            <textarea id="details" name="details" class="form-control" rows="5" readonly></textarea>
                             <span class="help-block text-danger"></span>
                         </div>
                     </div>
@@ -646,6 +645,22 @@ $weekdays = [
                             <input name="time" id="time" type="text" class="form-control time">
                             <span class="help-block text-danger"></span>
                         </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <label for="description">Atividade</label>
+                            <textarea id="description" name="description" class="form-control" rows="3"></textarea>
+                            <span class="help-block text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <label for="details">Detalhes da atividade</label>
+                            <textarea id="details" name="details" class="form-control" rows="3"></textarea>
+                            <span class="help-block text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row">
                         <div class="col-auto">
                             <label for="occurrence">Ocorrência</label>
                             <select name="occurrence" id="occurrence" class="form-select">
@@ -654,13 +669,6 @@ $weekdays = [
                                 <option value="Média">Ocorrência média</option>
                                 <option value="Grave">Ocorrência grave</option>
                             </select>
-                            <span class="help-block text-danger"></span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-12">
-                            <label for="description">Atividade</label>
-                            <textarea id="description" name="description" class="form-control" rows="3"></textarea>
                             <span class="help-block text-danger"></span>
                         </div>
                     </div>
@@ -691,10 +699,11 @@ $weekdays = [
 <script>
 
     $(".flatpickr").flatpickr({
+        defaultDate: '<?= date('Y-m-d', $serviceTimestamp) ?>',
         altFormat: 'd/m/Y',
         dateFormat: 'Y-m-d',
         altInput: true,
-        static: true,
+        // static: true,
         locale: 'pt'
     });
 
@@ -719,10 +728,20 @@ $weekdays = [
             $('#form_medicines')[0].reset();
             $('#medicine_weekday').trigger('change');
         });
+
         const modalMedicalDiet = document.getElementById('modal_medical_diets')
         modalMedicalDiet.addEventListener('show.bs.modal', event => {
             $('#form_medical_diets')[0].reset();
             $('#medical_diet_weekday').trigger('change');
+        });
+
+        const modalSpecialCare = document.getElementById('modal_special_care')
+        modalSpecialCare.addEventListener('show.bs.modal', event => {
+            $('#form_special_care textarea').each(function () {
+                const height = $(this).css('height');
+                const iScrollHeight = $(this).prop('scrollHeight');
+                $(this).css('height', iScrollHeight);
+            });
         });
     });
 
@@ -809,6 +828,7 @@ $weekdays = [
             data: {id: id},
             beforeSend: () => {
                 $('#form_details')[0].reset();
+                clearErrors('#form_details');
             },
             success: function (json) {
                 fillForm('#form_details', json);
@@ -828,6 +848,7 @@ $weekdays = [
             data: {id: id},
             beforeSend: () => {
                 $('#form_occurrence')[0].reset();
+                clearErrors('#form_occurrence');
             },
             success: function (json) {
                 fillForm('#form_occurrence', json);
@@ -853,7 +874,7 @@ $weekdays = [
             },
             success: function (json) {
                 if (json.status) {
-                    alert(json.message);
+                    // alert(json.message);
                     $('#modal_occurrence').modal('hide');
                     location.reload();
                 } else {
@@ -877,6 +898,7 @@ $weekdays = [
 
     function load_agenda() {
         $('#form_agenda2')[0].reset();
+        clearErrors('#form_agenda2');
         $('#modal_agenda2').modal('show');
     }
 
@@ -885,7 +907,11 @@ $weekdays = [
         $.ajax({
             url: '<?= APP_CUIDADOR_URL . 'Activity.php/loadActivities' ?>',
             type: 'POST',
-            data: {service_date_id: '<?= $serviceDateId ?>'},
+            data: {
+                patient_id: '<?= $patientId ?>',
+                service_date_id: '<?= $serviceDateId ?>',
+                service_timestamp: '<?= $serviceTimestamp ?>'
+            },
             beforeSend: function () {
                 $('#btn_load_activities').prop('disabled', true);
             },
@@ -910,6 +936,7 @@ $weekdays = [
             data: {patient_id: <?= $patientId ?>},
             beforeSend: () => {
                 $('#form_agenda')[0].reset();
+                clearErrors('#form_agenda');
             },
             success: function (json) {
                 fillForm('#form_agenda', json);
@@ -1047,6 +1074,7 @@ $weekdays = [
 
     function add_activity() {
         $('#form_activity')[0].reset();
+        clearErrors('#form_activity');
         $('#id').val('');
         $('#modal_activity .modal-header h4').text('Adicionar atividade');
         $('#modal_activity').modal('show');
@@ -1059,6 +1087,7 @@ $weekdays = [
             data: {id: id},
             beforeSend: () => {
                 $('#form_activity')[0].reset();
+                clearErrors('#form_activity');
             },
             success: function (json) {
                 fillForm('#form_activity', json);
