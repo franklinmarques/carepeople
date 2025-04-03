@@ -10,6 +10,7 @@
     // 	autoplayHoverPause: true
     // });
 
+
     $('.donner-gallery').owlCarousel({
         loop: false,
         autoplay: true,
@@ -117,7 +118,7 @@
     $('.advertiser-carousel').owlCarousel({
         loop: true,
         autoplay: true,
-        dots:false,
+        dots: false,
         nav: false,
         autoplayTimeout: 2000,
         autoplayHoverPause: true,
@@ -135,7 +136,6 @@
             }
         }
     });
-
 
 
     $('.banner-carousel').owlCarousel({
