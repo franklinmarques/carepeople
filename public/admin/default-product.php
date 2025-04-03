@@ -30,7 +30,7 @@ if (isset($_POST['form1'])) {
                     if (!is_null($cell)) {
                         $value = $cell->getCalculatedValue();
                         if (!is_null($value) and strlen(trim($value)) > 0) {
-                            $products[] = trim($value);
+                            $products[] = str_replace(' ', '', trim($value));
                         }
                     }
                 }
@@ -43,9 +43,15 @@ if (isset($_POST['form1'])) {
         $existingProducts = array_column($result, 'name');
 
         $products = array_diff($products, $existingProducts);
+        $caseInsensitiveProducts = [];
+        foreach ($products as $k => $product) {
+            $caseInsensitiveProducts[$k] = str_replace(' ', '', trim(strtolower($product)));
+        }
+        $caseInsensitiveProducts = array_unique($caseInsensitiveProducts);
+        $products = array_values(array_intersect_key($products, $caseInsensitiveProducts));
 
         if ($products) {
-            $values = implode(', ', array_pad([], count($products), '(?,NOW(),NOW())'));
+            $values = implode(',', array_pad([], count($products), '(?,NOW(),NOW())'));
             $statement = $pdo->prepare("INSERT INTO tbl_default_products (name, created_at, updated_at) VALUES $values");
             $statement->execute($products);
 

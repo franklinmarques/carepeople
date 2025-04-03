@@ -32,7 +32,7 @@ if (isset($_POST['form1'])) {
                     if (!is_null($cell)) {
                         $value = $cell->getCalculatedValue();
                         if (!is_null($value) and strlen(trim($value)) > 0) {
-                            $rowService[] = trim($value);
+                            $rowService[] = str_replace(' ', '', trim($value));
                         }
                     }
                 }
