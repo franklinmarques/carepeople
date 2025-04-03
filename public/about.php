@@ -20,9 +20,9 @@ $tab_experience = 8;
 $tab_preference = 9;
 $tab_restriction = 10;
 
-
+$userId = $_SESSION['user']['id'] ?? null;
 $statement = $pdo->prepare("SELECT * FROM tbl_user WHERE id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$userId]);
 $user = $statement->fetch(PDO::FETCH_ASSOC);
 
 switch ($user['role'] ?? null) {
@@ -140,16 +140,16 @@ foreach ($months as $month => $monthName) {
 
 
 $statement = $pdo->prepare("SELECT a.*, b.city_name FROM tbl_user a LEFT JOIN tbl_cities b ON b.city_id = a.city_id WHERE a.id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$userId]);
 $user = $statement->fetch(PDO::FETCH_ASSOC);
 
 $statement = $pdo->prepare("SELECT a.* FROM tbl_curriculum_vitae a INNER JOIN tbl_user b ON b.id = a.user_id WHERE a.user_id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$userId]);
 $curriculumVitae = $statement->fetch(PDO::FETCH_ASSOC);
 
 
 $statement = $pdo->prepare("SELECT * FROM tbl_cv_professional_experience WHERE cv_user_id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$userId]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $professionalExperience = [];
 foreach ($result as $row) {
@@ -177,7 +177,7 @@ $statement = $pdo->prepare("SELECT a.*, b.state_code, c.city_name,
                                       LEFT JOIN tbl_states b ON b.state_id = a.state_id
                                       LEFT JOIN tbl_cities c ON c.city_id = a.city_id
                                       WHERE a.company_id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$userId]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $jobExchanges = [];
 foreach ($result as $row) {
@@ -208,7 +208,7 @@ $statusAcademicTraining = [
 ];
 
 $statement = $pdo->prepare("SELECT * FROM tbl_cv_academic_training WHERE cv_user_id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$userId]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $academicTraining = [];
 foreach ($result as $row) {
@@ -233,7 +233,7 @@ $levelLanguage = [
 ];
 
 $statement = $pdo->prepare("SELECT * FROM tbl_cv_languages WHERE cv_user_id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$userId]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $language = [];
 foreach ($result as $row) {
@@ -345,7 +345,7 @@ $sql = "SELECT a.*, b.name AS ka, c.name AS sp, d.photo, e.id AS requested,
         INNER JOIN tbl_user d ON d.id = a.company_id
         LEFT JOIN tbl_courses_knowledge_areas b ON b.id = a.knowledge_area_id 
         LEFT JOIN tbl_courses_specializations c ON c.id = a.specialization_id 
-        LEFT JOIN tbl_courses_potential_customers e ON e.course_id = a.id AND e.user_id = '{$_SESSION['user']['id']}'
+        LEFT JOIN tbl_courses_potential_customers e ON e.course_id = a.id AND e.user_id = '{$userId}'
         LEFT JOIN tbl_states f ON f.state_id = d.state_id
         LEFT JOIN tbl_cities g ON g.city_id = g.city_id
         WHERE a.keywords LIKE ? AND b.name=? 
@@ -370,7 +370,7 @@ $sql = "SELECT a.*, b.name AS ka, c.name AS sp, d.photo, e.id AS requested,
         INNER JOIN tbl_user d ON d.id = a.company_id
         LEFT JOIN tbl_courses_knowledge_areas b ON b.id = a.knowledge_area_id 
         LEFT JOIN tbl_courses_specializations c ON c.id = a.specialization_id 
-        LEFT JOIN tbl_courses_potential_customers e ON e.course_id = a.id AND e.user_id = '{$_SESSION['user']['id']}'
+        LEFT JOIN tbl_courses_potential_customers e ON e.course_id = a.id AND e.user_id = '$userId'
         LEFT JOIN tbl_states f ON f.state_id = d.state_id
         LEFT JOIN tbl_cities g ON g.city_id = g.city_id
         WHERE a.keywords LIKE ? AND b.name=? 
@@ -391,7 +391,7 @@ $courses2 = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $statement = $pdo->prepare("SELECT * FROM tbl_professional_services_provided 
                                   WHERE user_id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$userId]);
 $professionalServicesProvidedResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $professionalServicesProvided = [];
@@ -407,7 +407,7 @@ foreach ($professionalServicesProvidedResult as $professionalServiceProvidedResu
 $statement = $pdo->prepare("SELECT * FROM tbl_professional_courses 
                                   WHERE user_id=? 
                                   ORDER BY course ASC");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$userId]);
 $professionalCoursesResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $professionalCourses = [];
@@ -424,7 +424,7 @@ foreach ($professionalCoursesResult as $professionalCourseResult) {
 $statement = $pdo->prepare("SELECT * FROM tbl_professional_experiences 
                                   WHERE user_id=? 
                                   ORDER BY description ASC");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$userId]);
 $professionalExperiencesResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $professionalExperiences = [];
@@ -439,7 +439,7 @@ foreach ($professionalExperiencesResult as $professionalExperienceResult) {
 $statement = $pdo->prepare("SELECT * FROM tbl_professional_preferences 
                                   WHERE user_id=? 
                                   ORDER BY description ASC");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$userId]);
 $professionalPreferencesResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $professionalPreferences = [];
@@ -454,7 +454,7 @@ foreach ($professionalPreferencesResult as $professionalPreferenceResult) {
 $statement = $pdo->prepare("SELECT * FROM tbl_professional_restrictions 
                                   WHERE user_id=? 
                                   ORDER BY description ASC");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$userId]);
 $professionalRestrictionsResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $professionalRestrictions = [];
@@ -469,9 +469,9 @@ foreach ($professionalRestrictionsResult as $professionalRestrictionResult) {
 $statement = $pdo->prepare("SELECT a.id, a.name, b.service_id
                                   FROM tbl_service a 
                                   LEFT JOIN tbl_professional_services b ON b.service_id = a.id AND b.user_id = ?
-                                  WHERE a.category = 'Professional'
+                                  WHERE a.category = 'Professional' AND a.status = 'Active'
                                   ORDER BY a.name ASC");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$userId]);
 $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 
@@ -479,7 +479,7 @@ $statement = $pdo->prepare("SELECT a.id, a.description, b.id AS checked
                                             FROM tbl_specialties a 
                                     LEFT JOIN tbl_professional_specialties b ON b.specialty_id = a.id AND b.user_id = ?
                                     ORDER BY a.description ASC");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$userId]);
 $professionalSpecialties = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $statement = $pdo->prepare("SELECT investment_value, investment_value_company  FROM tbl_settings WHERE id=1");
@@ -496,7 +496,7 @@ if (strlen($result['investment_value_company']) > 0) {
 
 
 $statement = $pdo->prepare("SELECT * FROM tbl_professional_references WHERE user_id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$userId]);
 $references = $statement->fetch();
 
 ?>
@@ -745,6 +745,13 @@ $references = $statement->fetch();
                                                        name="name" value="<?= $_SESSION['user']['name'] ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
+                                            <div class="col-auto mb-3">
+                                                <label for="form_personal_data_id">Código do profissional</label>
+                                                <input type="text" id="form_personal_data_id" name="id"
+                                                       value="<?= $_SESSION['user']['id'] ?? '' ?>"
+                                                       class="form-control" readonly>
+                                                <span class="help-block text-danger"></span>
+                                            </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-6 mb-3">
@@ -971,7 +978,8 @@ $references = $statement->fetch();
                                         <div class="row justify-content-between">
                                             <div class="col mb-3">
                                                 <div class="form-check">
-                                                    <input name="edit_password" class="form-check-input" type="checkbox" value="1" id="edit_password_access">
+                                                    <input name="edit_password" class="form-check-input" type="checkbox"
+                                                           value="1" id="edit_password_access">
                                                     <label class="form-check-label" for="edit_password_access">
                                                         Editar senha
                                                     </label>
@@ -1517,7 +1525,7 @@ $references = $statement->fetch();
                                                         <?php $csrf->echoInputField(); ?>
                                                         <input type="hidden" name="exchange_id" value="">
                                                         <input type="hidden" name="company_id"
-                                                               value="<?= $_SESSION['user']['id'] ?? '' ?>">
+                                                               value="<?= $userId ?? '' ?>">
                                                         <div class="row">
                                                             <div class="col-12 col-md-7">
                                                                 <label for="form_job_exchange_requested_professional">Profissional
@@ -2374,7 +2382,7 @@ $references = $statement->fetch();
             $('#modal_job_exchange .modal-title').html('Adicionar plantão');
             $.ajax({
                 url: '<?= BASE_URL . 'Company.php/getUser' ?>',
-                data: {user_id: '<?= $_SESSION['user']['id'] ?>'},
+                data: {user_id: '<?= $userId ?>'},
                 success: function ({erro, name, state_id, cities, city_id}) {
                     if (erro) {
                         alert(erro);

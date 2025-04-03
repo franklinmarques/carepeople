@@ -390,7 +390,7 @@ $courses2 = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 
 $statement = $pdo->prepare("SELECT * FROM tbl_products 
-                                  WHERE category = 'Product' AND company_user_id=?");
+                                  WHERE category = 'Product' AND default_id IS NULL AND company_user_id=?");
 $statement->execute([$_SESSION['user']['id'] ?? null]);
 $companyProductsResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 
@@ -398,13 +398,13 @@ $companyProducts = [];
 foreach ($companyProductsResult as $companyProductResult) {
     $companyProducts[] = [
         $companyProductResult['name'],
-        '<button class="btn btn-info btn-sm" onclick="edit_company_product(' . $companyProductResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+        '<button class="btn btn-primary btn-sm" onclick="edit_company_product(' . $companyProductResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_company_product(' . $companyProductResult['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
     ];
 }
 
 $statement = $pdo->prepare("SELECT * FROM tbl_products 
-                                  WHERE category = 'Service' AND company_user_id=?");
+                                  WHERE category = 'Service' AND default_id IS NULL AND company_user_id=?");
 $statement->execute([$_SESSION['user']['id'] ?? null]);
 $companyServicesResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 
@@ -412,7 +412,7 @@ $companyServices = [];
 foreach ($companyServicesResult as $companyServiceResult) {
     $companyServices[] = [
         $companyServiceResult['name'],
-        '<button class="btn btn-info btn-sm" onclick="edit_company_service(' . $companyServiceResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+        '<button class="btn btn-primary btn-sm" onclick="edit_company_service(' . $companyServiceResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_company_service(' . $companyServiceResult['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
     ];
 }
@@ -430,7 +430,7 @@ foreach ($professionalCoursesResult as $professionalCourseResult) {
         $professionalCourseResult['course'],
         $professionalCourseResult['year'],
         $professionalCourseResult['status'],
-        '<button class="btn btn-info btn-sm" onclick="edit_professional_course(' . $professionalCourseResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+        '<button class="btn btn-primary btn-sm" onclick="edit_professional_course(' . $professionalCourseResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_professional_course(' . $professionalCourseResult['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
     ];
 }
@@ -448,6 +448,69 @@ if (strlen($result['investment_value_company']) > 0) {
     $investmentValueCompany = number_format($result['investment_value_company'], 2, ',', '.');
 }
 
+$statement = $pdo->prepare("SELECT a.id, a.name, b.id AS product_id FROM tbl_default_products a 
+                                   LEFT JOIN tbl_products b ON b.name = a.name AND b.company_user_id=?
+                                    ORDER BY a.id ASC");
+$statement->execute([$_SESSION['user']['id'] ?? null]);
+$defaultProductsResults = $statement->fetchAll(PDO::FETCH_ASSOC);
+$companyDefaultProducts = [];
+foreach ($defaultProductsResults as $dpr) {
+    $companyDefaultProducts[] = [
+        '<div>
+            <input class="form-check-input" type="checkbox" name="product_id[' . $dpr['id'] . ']" id="checkboxNoLabel_' . $dpr['id'] . '" value="' . $dpr['id'] . '" aria-label="..."' . ($dpr['product_id'] ? ' checked' : '') . '>
+         </div>',
+        '<label for="checkboxNoLabel_' . $dpr['id'] . '">' . $dpr['name'] . '</label>',
+    ];
+}
+
+
+$statement = $pdo->prepare("SELECT a.id, a.name, b.name AS family, c.id AS product_id 
+                                   FROM tbl_default_services a 
+                                   INNER JOIN tbl_default_service_families b ON b.id = a.family_id
+                                   LEFT JOIN tbl_products c ON c.name = a.name AND c.company_user_id=? AND c.category = 'Service'
+                                    ORDER BY a.name ASC");
+$statement->execute([$_SESSION['user']['id'] ?? null]);
+$defaultServicesResults = $statement->fetchAll(PDO::FETCH_ASSOC);
+$companyDefaultServices = [];
+foreach ($defaultServicesResults as $dpr) {
+    $companyDefaultServices[] = [
+        '<div>
+            <input class="form-check-input" type="checkbox" name="product_id[' . $dpr['id'] . ']" id="checkboxNoLabel2_' . $dpr['id'] . '" value="' . $dpr['id'] . '" aria-label="..."' . ($dpr['product_id'] ? ' checked' : '') . '>
+         </div>',
+        '<label for="checkboxNoLabel2_' . $dpr['id'] . '">' . $dpr['family'] . '</label>',
+        '<label for="checkboxNoLabel2_' . $dpr['id'] . '">' . $dpr['name'] . '</label>',
+    ];
+}
+
+$categoryName = ['Product Company' => 'produtos', 'Service Company' => 'serviços'];
+$categoryName = $categoryName[$_SESSION['user']['role']] ?? '';
+
+/*$inputFileName = __DIR__ . '/assets/Tabela_de_Produtos.xlsx';
+$spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($inputFileName);
+$sheet_count = $spreadsheet->getSheetCount();
+$companyProducts = [];
+for ($i = 0; $i < $sheet_count; $i++) {
+    $sheet = $spreadsheet->getSheet($i);
+    foreach ($sheet->getRowIterator(2) as $k => $row) {
+        $cellInterator = $row->getCellIterator();
+        $cellInterator->setIterateOnlyExistingCells(false);
+
+        //Linha
+        foreach ($cellInterator as $cell) {
+            if (!is_null($cell)) {
+                $value = $cell->getCalculatedValue();
+                if (!is_null($value)) {
+                    $companyProducts[] = [
+                        '<div>
+                          <input class="form-check-input" type="checkbox" id="checkboxNoLabel_' . $k . '" value="' . $k . '" aria-label="...">
+                        </div>',
+                        '<label for="checkboxNoLabel_' . $k . '">' . $value . '</label>',
+                    ];
+                }
+            }
+        }
+    }
+}*/
 ?>
 
     <style>
@@ -482,7 +545,7 @@ if (strlen($result['investment_value_company']) > 0) {
             padding: 5px;
         }
 
-        table.dataTable thead {
+        table.DataTable thead {
             background: <?= '#' . $color_front_end ?>;
             color: #fff;
         }
@@ -595,7 +658,7 @@ if (strlen($result['investment_value_company']) > 0) {
         <div class="container">
             <div class="row">
                 <div class="col">
-                    <h4>Área do fornecedor</h4>
+                    <h4>Área do fornecedor <?= $categoryName ? " ($categoryName)" : '' ?></h4>
                 </div>
                 <div class="col-auto align-self-start text-end mb-2">
                     <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"
@@ -611,7 +674,7 @@ if (strlen($result['investment_value_company']) > 0) {
             </div>
             <div class="row headline">
                 <div class="col">
-                    <h6>(Complete seu cadastro selecionando as opções 1 a 5 e preenchendo os campos)</h6>
+                    <h6>(Complete seu cadastro selecionando as opções 1 a 4 e preenchendo os campos)</h6>
                 </div>
             </div>
             <div class="row">
@@ -619,10 +682,12 @@ if (strlen($result['investment_value_company']) > 0) {
                     <div class="single-cv">
                         <div class="d-block d-md-none">
                             <div class="row justify-content-around" style="font-size: 1.5rem;">
-                                <a id="btn_collapse_1" href="#list-tab" data-bs-toggle="collapse" role="button"
-                                   aria-expanded="false" aria-controls="list-tab"><i class="fa fa-caret-down"></i></a>
-                                <a id="btn_collapse_2" href="#list-tab" data-bs-toggle="collapse" role="button"
-                                   aria-expanded="false" aria-controls="list-tab"><i class="fa fa-caret-up"></i></a>
+                                <a class="col" id="btn_collapse_1" href="#list-tab" data-bs-toggle="collapse"
+                                   role="button" aria-expanded="false" aria-controls="list-tab"><i
+                                            class="fa fa-caret-down"></i></a>
+                                <a class="col text-end" id="btn_collapse_2" href="#list-tab" data-bs-toggle="collapse"
+                                   role="button" aria-expanded="false" aria-controls="list-tab"><i
+                                            class="fa fa-caret-up"></i></a>
                             </div>
                         </div>
                         <div class="list-group collapse show list-group-flush" id="list-tab" role="tablist">
@@ -641,25 +706,28 @@ if (strlen($result['investment_value_company']) > 0) {
                                href="#tab_3" data-bs-toggle="list">
                                 3. Logo
                             </a>
-                            <a id="id_tab_4" role="tab" aria-controls="tab_4"
-                               class="list-group-item list-group-item-action<?= $tab === '4' ? ' active' : '' ?>"
-                               href="#tab_4" data-bs-toggle="list">
-                                4. Produtos
-                            </a>
-                            <a id="id_tab_5" role="tab" aria-controls="tab_5"
-                               class="list-group-item list-group-item-action<?= $tab === '5' ? ' active' : '' ?>"
-                               href="#tab_5" data-bs-toggle="list">
-                                5. Serviços
-                            </a>
+                            <?php if (($_SESSION['user']['role'] ?? '') == 'Product Company'): ?>
+                                <a id="id_tab_4" role="tab" aria-controls="tab_4"
+                                   class="list-group-item list-group-item-action<?= $tab === '4' ? ' active' : '' ?>"
+                                   href="#tab_4" data-bs-toggle="list">
+                                    4. Produtos
+                                </a>
+                            <?php elseif (($_SESSION['user']['role'] ?? '') == 'Service Company'): ?>
+                                <a id="id_tab_5" role="tab" aria-controls="tab_5"
+                                   class="list-group-item list-group-item-action<?= $tab === '5' ? ' active' : '' ?>"
+                                   href="#tab_5" data-bs-toggle="list">
+                                    4. Serviços
+                                </a>
+                            <?php endif; ?>
                             <a id="id_tab_7" aria-controls="tab_7"
                                class="list-group-item list-group-item-action"
                                href="<?= BASE_URL . 'privacy-policy.php?tab=1' ?>">
-                                6. <u>Central de plantões</u>
+                                5. <u>Central de plantões</u>
                             </a>
                             <a id="id_tab_8" aria-controls="tab_8"
                                class="list-group-item list-group-item-action"
                                href="<?= BASE_URL . 'central-vagas.php?tab=1' ?>">
-                                7. <u>Central de vagas</u>
+                                6. <u>Central de vagas</u>
                             </a>
                         </div>
                     </div>
@@ -677,10 +745,17 @@ if (strlen($result['investment_value_company']) > 0) {
                                     </div>
                                     <form action="#" id="form_personal_data" class="form-horizontal" autocomplete="off">
                                         <div class="row">
-                                            <div class="col">
+                                            <div class="col-12 col-md">
                                                 <label for="name">Nome</label>
                                                 <input type="text" id="name" class="form-control" name="name"
                                                        value="<?= $_SESSION['user']['name'] ?>">
+                                                <span class="help-block text-danger"></span>
+                                            </div>
+                                            <div class="col-12 col-md-auto mb-3">
+                                                <label for="form_id">Código do fornecedor</label>
+                                                <input type="text" id="form_id" name="id"
+                                                       value="<?= $_SESSION['user']['id'] ?? '' ?>"
+                                                       class="form-control" readonly>
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
@@ -882,135 +957,136 @@ if (strlen($result['investment_value_company']) > 0) {
 
                                 <div class="tab-pane<?= $tab === '4' ? ' show active' : '' ?>" id="tab_4"
                                      role="tabpanel" aria-labelledby="id_tab_4" tabindex="0">
-                                    <div class="row justify-content-between">
-                                        <div class="col">
-                                            <h6>Clique no botão "+ Produto" e informe a seus clientes os
-                                                produtos que sua empresa comercializa</h6>
+                                    <div class="col">
+                                        <h5>Cadastre os produtos que sua empresa presta (Genéricos e Específicos)</h5>
+                                    </div>
+                                    <ul class="nav nav-tabs nav-fill" id="myTabProducts" role="tablist">
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link active" id="default_product_tab"
+                                                    data-bs-toggle="tab" data-bs-target="#default_product_tab_pane"
+                                                    type="button" role="tab" aria-controls="default_product_tab_pane"
+                                                    aria-selected="true">Produtos genéricos
+                                            </button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="product_tab" data-bs-toggle="tab"
+                                                    data-bs-target="#product_tab_pane" type="button" role="tab"
+                                                    aria-controls="product_tab_pane" aria-selected="false">Produtos
+                                                específicos
+                                            </button>
+                                        </li>
+                                    </ul>
+                                    <br>
+                                    <div class="tab-content" id="myTabProductsContent">
+                                        <div class="tab-pane fade show active" id="default_product_tab_pane"
+                                             role="tabpanel" aria-labelledby="default_product_tab" tabindex="0">
+                                            <div class="row justify-content-end">
+                                                <div class="col-auto">
+                                                    <button type="button" class="btn btn-success"
+                                                            id="btn_save_company_default_products"
+                                                            onclick="save_company_default_products();">Salvar
+                                                    </button>
+                                                    <!--<button type="button" class="btn btn-outline-primary"
+                                                            onclick="add_company_product();">
+                                                                <span class="d-none d-sm-block">
+                                                                    <i class="fa fa-plus"></i> Produto</span>
+                                                        <span class="d-block d-sm-none"><i
+                                                                    class="fa fa-plus"></i></span>
+                                                    </button>-->
+                                                </div>
+                                            </div>
+                                            <form id="form_company_default_products" type="post">
+                                                <div class="table-responsive">
+                                                    <table id="table_company_default_products"
+                                                           class="table table-hover table-sm"
+                                                           style="width: 100%;">
+                                                        <thead>
+                                                        <tr>
+                                                            <th scope="col">#</th>
+                                                            <th scope="col">Produto</th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody></tbody>
+                                                    </table>
+                                                </div>
+                                            </form>
                                         </div>
-                                        <div class="col-auto">
-                                            <button type="button" class="btn btn-outline-primary"
-                                                    onclick="add_company_product();">
+                                        <div class="tab-pane fade" id="product_tab_pane" role="tabpanel"
+                                             aria-labelledby="product_tab" tabindex="0">
+                                            <div class="row justify-content-between">
+                                                <div class="col">
+                                                    <h6>Clique no botão "+ Produto" e informe a seus clientes os
+                                                        produtos que sua empresa comercializa</h6>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <button type="button" class="btn btn-outline-primary"
+                                                            onclick="add_company_product();">
                                                         <span class="d-none d-sm-block">
                                                             <i class="fa fa-plus"></i> Produto</span>
-                                                <span class="d-block d-sm-none"><i
-                                                            class="fa fa-plus"></i></span>
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div class="table-responsive">
-                                        <table id="table_company_products"
-                                               class="table table-striped table-sm"
-                                               style="width: 100%;">
-                                            <thead>
-                                            <tr>
-                                                <th scope="col">Produto</th>
-                                                <th scope="col">Ações</th>
-                                            </tr>
-                                            </thead>
-                                            <tbody></tbody>
-                                        </table>
-                                    </div>
-                                    <div id="modal_company_product" class="modal fade" tabindex="-1"
-                                         role="dialog">
-                                        <div class="modal-dialog modal-lg" role="document">
-                                            <div class="modal-content">
-                                                <div class="modal-header">
-                                                    <h4 class="modal-title">Produto</h4>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                            aria-label="Close"></button>
-                                                </div>
-                                                <div class="modal-body">
-                                                    <form id="form_company_product" enctype="multipart/form-data"
-                                                          class="form" action="#" method="post" autocomplete="off">
-                                                        <input type="hidden" name="id" value="">
-                                                        <input type="hidden" name="category" value="Product">
-                                                        <div class="col-12 col-md">
-                                                            <div class="row mb-2">
-                                                                <div class="col-12">
-                                                                    <label for="product_name">Nome <span
-                                                                                class="text-muted">(digite abaixo o nome do produto)</span></label>
-                                                                    <input type="text" name="name" id="product_name"
-                                                                           class="form-control" value="">
-                                                                    <span class="help-block text-danger"></span>
-                                                                </div>
-                                                            </div>
-                                                            <div class="row">
-                                                                <div class="col-12">
-                                                                    <label for="company_product_meta_keyword">Palavras-chave
-                                                                        <span class="text-muted">(digite no espaço
-                                                                        abaixo as palavras-chave que identificam o
-                                                                        produto e serão utilizadas pelos compradores
-                                                                        para localizar o produto e sua loja)</span></label>
-                                                                    <textarea id="company_product_meta_keyword"
-                                                                              type="text"
-                                                                              class="form-control tagsinput"
-                                                                              data-role="tagsinput"
-                                                                              name="meta_keyword"></textarea>
-                                                                    <span class="help-block text-danger"></span>
-                                                                </div>
-                                                            </div>
-                                                            <div class="row">
-                                                                <div class="col-12">
-                                                                    <label for="meta_description">Descrição</label>
-                                                                    <textarea name="meta_description"
-                                                                              id="meta_description"
-                                                                              class="form-control"
-                                                                              rows="3"></textarea>
-                                                                    <span class="help-block text-danger"></span>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <hr>
-                                                        <div class="row justify-content-end">
-                                                            <div class="col-12 col-md px-5">
-                                                                <div class="row">
-                                                                    <div class="col-12 col-md">
-                                                                        <div class="form-group">
-                                                                            <label for="product_photo"
-                                                                                   class="control-label">Foto
-                                                                                existente</label>
-                                                                            <div class="col">
-                                                                                <img src="assets/uploads/no-photo1.jpg"
-                                                                                     id="product_photo"
-                                                                                     class="existing-photo"
-                                                                                     style="height: 80px;" alt="">
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="form-group">
-                                                                            <div class="col">
-                                                                                <label for="" class="control-label">Alterar
-                                                                                    foto</label>
-                                                                                <input type="file" name="photo"
-                                                                                       accept="image/*">
-                                                                                <span class="help-block text-danger"></span>
-                                                                            </div>
-                                                                            <div class="col">
-                                                                                <button type="button"
-                                                                                        id="delete_product_photo"
-                                                                                        onclick="delete_company_product_photo(1);"
-                                                                                        class="btn btn-sm btn-danger pull-left"
-                                                                                        disabled>
-                                                                                    Excluir foto
-                                                                                </button>
-                                                                            </div>
-                                                                        </div>
-                                                                        <br>
-                                                                        <br>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-
-                                                        </div>
-                                                    </form>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-success"
-                                                            id="btn_save_company_product"
-                                                            onclick="save_company_product();">Salvar
+                                                        <span class="d-block d-sm-none"><i
+                                                                    class="fa fa-plus"></i></span>
                                                     </button>
-                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
-                                                        Cancelar
-                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table id="table_company_products"
+                                                       class="table table-striped table-sm"
+                                                       style="width: 100%;">
+                                                    <thead>
+                                                    <tr>
+                                                        <th scope="col">Produto</th>
+                                                        <th scope="col">Ações</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody></tbody>
+                                                </table>
+                                            </div>
+                                            <div id="modal_company_product" class="modal fade" tabindex="-1"
+                                                 role="dialog">
+                                                <div class="modal-dialog" role="document">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h4 class="modal-title">Produto</h4>
+                                                            <button type="button" class="btn-close"
+                                                                    data-bs-dismiss="modal"
+                                                                    aria-label="Close"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <form id="form_company_product"
+                                                                  class="form" action="#" method="post"
+                                                                  autocomplete="off">
+                                                                <input type="hidden" name="id" value="">
+                                                                <input type="hidden" name="category" value="Product">
+                                                                <div class="col-12 col-md">
+                                                                    <label for="product_name">Nome</label>
+                                                                    <input type="text" id="product_name" name="name"
+                                                                           class="form-control">
+                                                                    <span class="help-block text-danger"></span>
+                                                                    <!--                                                                    <ul class="list-group list-group-flush">-->
+                                                                    <?php /*foreach ($produtosImportados as $k => $produtoImportado): */ ?><!--
+                                                                    <li class="list-group-item">
+                                                                        <input class="form-check-input me-1"
+                                                                               type="checkbox" value="<?php /*= $k */ ?>"
+                                                                               id="firstCheckbox_<?php /*= $k */ ?>">
+                                                                        <label class="form-check-label"
+                                                                               for="firstCheckbox_<?php /*= $k */ ?>"><?php /*= $produtoImportado */ ?></label>
+                                                                    </li>
+                                                                --><?php /*endforeach; */ ?>
+                                                                    <!--                                                                    </ul>-->
+                                                                </div>
+                                                            </form>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-success"
+                                                                    id="btn_save_company_product"
+                                                                    onclick="save_company_product();">Salvar
+                                                            </button>
+                                                            <button type="button" class="btn btn-light"
+                                                                    data-bs-dismiss="modal">
+                                                                Cancelar
+                                                            </button>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -1019,37 +1095,99 @@ if (strlen($result['investment_value_company']) > 0) {
 
                                 <div class="tab-pane<?= $tab === '5' ? ' show active' : '' ?>" id="tab_5"
                                      role="tabpanel" aria-labelledby="id_tab_5" tabindex="0">
-                                    <div class="row justify-content-between">
-                                        <div class="col">
-                                            <h6>Clique no botão "+ Serviço" e informe a seus clientes os
-                                                produtos que sua empresa comercializa</h6>
+                                    <div class="col">
+                                        <h5>Cadastre os serviços que sua empresa presta (Genéricos e Específicos)</h5>
+                                    </div>
+                                    <ul class="nav nav-tabs nav-fill" id="myTabServices" role="tablist">
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link active" id="default_service_tab"
+                                                    data-bs-toggle="tab" data-bs-target="#default_service_tab_pane"
+                                                    type="button" role="tab" aria-controls="default_service_tab_pane"
+                                                    aria-selected="true">Serviços genéricos
+                                            </button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="service_tab" data-bs-toggle="tab"
+                                                    data-bs-target="#service_tab_pane" type="button" role="tab"
+                                                    aria-controls="service_tab_pane" aria-selected="false">Serviços
+                                                específicos
+                                            </button>
+                                        </li>
+                                    </ul>
+                                    <br>
+                                    <div class="tab-content" id="myTabServicesContent">
+                                        <div class="tab-pane fade show active" id="default_service_tab_pane"
+                                             role="tabpanel" aria-labelledby="default_service_tab" tabindex="0">
+                                            <div class="row justify-content-around">
+                                                <div class="col">
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input toggle-vis" type="checkbox"
+                                                               id="toggle_vis_family" value="1">
+                                                        <label class="form-check-label" for="toggle_vis_family">
+                                                            Exibir família
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <button type="button" class="btn btn-success"
+                                                            id="btn_save_company_default_services"
+                                                            onclick="save_company_default_services();">Salvar
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <form id="form_company_default_services" type="post">
+                                                <div class="table-responsive">
+                                                    <table id="table_company_default_services"
+                                                           class="table table-hover table-sm" style="width: 100%;">
+                                                        <thead>
+                                                        <tr>
+                                                            <th scope="col">#</th>
+                                                            <th scope="col">Família</th>
+                                                            <th scope="col">Serviço</th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody></tbody>
+                                                    </table>
+                                                </div>
+                                            </form>
                                         </div>
-                                        <div class="col-auto">
-                                            <button type="button" class="btn btn-outline-primary"
-                                                    onclick="add_company_service();">
+                                        <div class="tab-pane fade" id="service_tab_pane" role="tabpanel"
+                                             aria-labelledby="service_tab" tabindex="0">
+                                            <div class="row justify-content-between">
+                                                <div class="col">
+                                                    <h6>Clique no botão "+ Serviço" e informe a seus clientes os
+                                                        produtos que sua empresa comercializa</h6>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <button type="button" class="btn btn-outline-primary"
+                                                            onclick="add_company_service();">
                                                         <span class="d-none d-sm-block">
                                                             <i class="fa fa-plus"></i> Serviço</span>
-                                                <span class="d-block d-sm-none"><i
-                                                            class="fa fa-plus"></i></span>
-                                            </button>
+                                                        <span class="d-block d-sm-none"><i
+                                                                    class="fa fa-plus"></i></span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table id="table_company_services"
+                                                       class="table table-striped table-sm"
+                                                       style="width: 100%;">
+                                                    <thead>
+                                                    <tr>
+                                                        <th scope="col">Serviço</th>
+                                                        <th scope="col">Ações</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody></tbody>
+                                                </table>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="table-responsive">
-                                        <table id="table_company_services"
-                                               class="table table-striped table-sm"
-                                               style="width: 100%;">
-                                            <thead>
-                                            <tr>
-                                                <th scope="col">Serviço</th>
-                                                <th scope="col">Ações</th>
-                                            </tr>
-                                            </thead>
-                                            <tbody></tbody>
-                                        </table>
-                                    </div>
+
+
                                     <div id="modal_company_service" class="modal fade" tabindex="-1"
                                          role="dialog">
-                                        <div class="modal-dialog modal-lg" role="document">
+                                        <div class="modal-dialog" role="document">
                                             <div class="modal-content">
                                                 <div class="modal-header">
                                                     <h4 class="modal-title">Serviço</h4>
@@ -1057,72 +1195,23 @@ if (strlen($result['investment_value_company']) > 0) {
                                                             aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
-                                                    <form id="form_company_service" enctype="multipart/form-data"
-                                                          class="form" action="#" method="post" autocomplete="off">
+                                                    <form id="form_company_service" class="form" action="#"
+                                                          method="post" autocomplete="off">
                                                         <input type="hidden" name="id" value="">
                                                         <input type="hidden" name="category" value="Service">
-                                                        <div class="row justify-content-end">
-                                                            <div class="col-12 col-md">
-                                                                <div class="row">
-                                                                    <div class="col-12 col-md">
-                                                                        <div class="form-group">
-                                                                            <label for="" class="control-label">Foto
-                                                                                Existente</label>
-                                                                            <div class="col">
-                                                                                <img src="assets/uploads/<?= $user['photo'] ?: 'no-photo1.jpg' ?>"
-                                                                                     class="existing-photo"
-                                                                                     style="height: 80px;" alt="">
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="form-group">
-                                                                            <label for="" class="control-label">Alterar
-                                                                                foto</label>
-                                                                            <div class="col">
-                                                                                <input type="file" name="photo"
-                                                                                       accept="image/*">
-                                                                                <span class="help-block text-danger"></span>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-12">
-                                                                        <label for="service_name">Nome</label>
-                                                                        <input type="text" name="name" id="service_name"
-                                                                               class="form-control" value="">
-                                                                        <span class="help-block text-danger"></span>
-                                                                    </div>
-                                                                </div>
+                                                        <div class="row">
+                                                            <div class="col">
+                                                                <label for="service_family_name">Família</label>
+                                                                <input type="text" name="family_name" id="service_family_name" class="form-control" value="">
+                                                                <span class="help-block text-danger"></span>
                                                             </div>
-                                                            <div class="col-12 col-md">
-                                                                <div class="row">
-                                                                    <div class="col-12">
-                                                                        <label for="company_service_meta_title">Título</label>
-                                                                        <input type="text" name="meta_title"
-                                                                               id="company_service_meta_title"
-                                                                               class="form-control" value="">
-                                                                        <span class="help-block text-danger"></span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="row">
-                                                                    <div class="col-12">
-                                                                        <label for="company_service_meta_keyword">Palavras-chave</label>
-                                                                        <textarea id="company_service_meta_keyword"
-                                                                                  type="text"
-                                                                                  class="form-control tagsinput"
-                                                                                  data-role="tagsinput"
-                                                                                  name="meta_keyword"></textarea>
-                                                                        <span class="help-block text-danger"></span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="row">
-                                                                    <div class="col-12">
-                                                                        <label for="company_service_meta_description">Descrição</label>
-                                                                        <textarea name="meta_description"
-                                                                                  id="company_service_meta_description"
-                                                                                  class="form-control"
-                                                                                  rows="3"></textarea>
-                                                                        <span class="help-block text-danger"></span>
-                                                                    </div>
-                                                                </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col">
+                                                                <label for="service_name">Nome</label>
+                                                                <input type="text" name="name" id="service_name"
+                                                                       class="form-control" value="">
+                                                                <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
                                                     </form>
@@ -1807,7 +1896,18 @@ if (strlen($result['investment_value_company']) > 0) {
         });
 
 
-        const table_vacancy_job = $('#table_vacancy_job').dataTable({
+        $(document).ready(function () {
+            $('input.toggle-vis').on('change', function () {
+                const values = $(this).val().split(',');
+                values.forEach(value => {
+                    let column = table_company_default_services.column(value);
+                    column.visible(!column.visible());
+                });
+            });
+        });
+
+
+        const table_vacancy_job = $('#table_vacancy_job').DataTable({
             searching: false,
             data: <?= json_encode($professionalExperience) ?>,
             columnDefs: [
@@ -1853,7 +1953,7 @@ if (strlen($result['investment_value_company']) > 0) {
         });
 
 
-        const table_job_offer = $('#table_job_offer').dataTable({
+        const table_job_offer = $('#table_job_offer').DataTable({
             searching: false,
             data: <?= json_encode($academicTraining) ?>,
             columnDefs: [
@@ -1874,26 +1974,80 @@ if (strlen($result['investment_value_company']) > 0) {
         });
 
 
-        const table_company_products = $('#table_company_products').dataTable({
+        const table_company_default_products = $('#table_company_default_products').DataTable({
             info: false,
             searching: false,
+            paging: false,
             lengthChange: false,
-            data: <?= json_encode($companyProducts) ?>,
+            iDisplayLength: -1,
+            scrollCollapse: true,
+            scrollY: '400px',
+            data: <?= json_encode($companyDefaultProducts) ?>,
             columnDefs: [
                 {
-                    width: '100%',
-                    targets: [0]
+                    orderable: false,
+                    targets: 0
                 },
                 {
-                    className: 'text-center text-nowrap',
-                    orderable: false,
-                    targets: [-1]
+                    width: '100%',
+                    className: 'text-nowrap',
+                    targets: 1
                 }
             ]
         });
 
 
-        const table_company_services = $('#table_company_services').dataTable({
+        const table_company_products = $('#table_company_products').DataTable({
+            info: false,
+            searching: false,
+            paging: false,
+            lengthChange: false,
+            iDisplayLength: -1,
+            scrollCollapse: true,
+            scrollY: '400px',
+            data: <?= json_encode($companyProducts) ?>,
+            columnDefs: [
+                {
+                    width: '100%',
+                    targets: 0
+                },
+                {
+                    orderable: false,
+                    className: 'text-nowrap',
+                    targets: 1
+                }
+            ]
+        });
+
+
+        const table_company_default_services = $('#table_company_default_services').DataTable({
+            info: false,
+            searching: false,
+            paging: false,
+            lengthChange: false,
+            iDisplayLength: -1,
+            scrollCollapse: true,
+            scrollY: '400px',
+            data: <?= json_encode($companyDefaultServices) ?>,
+            columnDefs: [
+                {
+                    orderable: false,
+                    targets: 0
+                },
+                {
+                    visible: document.getElementById('toggle_vis_family').checked,
+                    targets: 1
+                },
+                {
+                    width: '50%',
+                    className: 'text-nowrap',
+                    targets: [1, 2]
+                }
+            ]
+        });
+
+
+        const table_company_services = $('#table_company_services').DataTable({
             info: false,
             searching: false,
             lengthChange: false,
@@ -1912,7 +2066,7 @@ if (strlen($result['investment_value_company']) > 0) {
         });
 
 
-        const table_company_courses = $('#table_company_courses').dataTable({
+        const table_company_courses = $('#table_company_courses').DataTable({
             info: false,
             searching: false,
             lengthChange: false,
@@ -1932,7 +2086,7 @@ if (strlen($result['investment_value_company']) > 0) {
 
 
         $(document).on('shown.bs.tab', function () {
-            $.fn.dataTable.tables({visible: true, api: true}).columns.adjust();
+            $.fn.DataTable.tables({visible: true, api: true}).columns.adjust();
         });
 
 
@@ -2113,14 +2267,52 @@ if (strlen($result['investment_value_company']) > 0) {
         }
 
 
+        function save_company_default_products() {
+            $.ajax({
+                url: '<?= BASE_URL . 'Company.php/saveDefaultProducts' ?>',
+                // data: new FormData($('#form_company_product')[0]),
+                data: $('#form_company_default_products').serialize(),
+                type: 'POST',
+                datatype: 'json',
+                // enctype: 'multipart/form-data',
+                // processData: false,
+                // contentType: false,
+                // cache: false,
+                beforeSend: function () {
+                    $('#form_company_default_products .form-group').removeClass('has-error');
+                    $('#form_company_default_products span.help-block').text('');
+                },
+                success: function (json) {
+                    if (json.status) {
+                        alert('Dados salvos com sucesso!');
+                        $('#modal_company_default_products').modal('hide');
+                        location.href = 'area-da-empresa.php?tab=<?= $tabProducts ?>';
+                    } else {
+                        $.each(json, function (key, value) {
+                            if (key === 'company_user_id') {
+                                alert(value);
+                            } else {
+                                $('#form_company_default_products [name="' + key + '"]').parent('.form-group').addClass('has-error');
+                                $('#form_company_default_products [name="' + key + '"] ~ span.help-block').text(value);
+                            }
+                        });
+                    }
+                }
+            });
+        }
+
+
         function save_company_product() {
             $.ajax({
                 url: '<?= BASE_URL . 'Company.php/saveProduct' ?>',
-                data: new FormData($('#form_company_product')[0]),
-                enctype: 'multipart/form-data',
-                processData: false,
-                contentType: false,
-                cache: false,
+                // data: new FormData($('#form_company_product')[0]),
+                data: $('#form_company_product').serialize(),
+                type: 'POST',
+                datatype: 'json',
+                // enctype: 'multipart/form-data',
+                // processData: false,
+                // contentType: false,
+                // cache: false,
                 beforeSend: function () {
                     $('#form_company_product .form-group').removeClass('has-error');
                     $('#form_company_product span.help-block').text('');
@@ -2222,14 +2414,51 @@ if (strlen($result['investment_value_company']) > 0) {
         }
 
 
+        function save_company_default_services() {
+            $.ajax({
+                url: '<?= BASE_URL . 'Company.php/saveDefaultServices' ?>',
+                // data: new FormData($('#form_company_default_service')[0]),
+                data: $('#form_company_default_services').serialize(),
+                type: 'POST',
+                datatype: 'json',
+                // enctype: 'multipart/form-data',
+                // processData: false,
+                // contentType: false,
+                // cache: false,
+                beforeSend: function () {
+                    $('#form_company_default_services .form-group').removeClass('has-error');
+                    $('#form_company_default_services span.help-block').text('');
+                },
+                success: function (json) {
+                    if (json.status) {
+                        alert('Dados salvos com sucesso!');
+                        location.href = 'area-da-empresa.php?tab=<?= $tabServices ?>';
+                    } else {
+                        $.each(json, function (key, value) {
+                            if (key === 'company_user_id') {
+                                alert(value);
+                            } else {
+                                $('#form_company_default_services [name="' + key + '"]').parent('.form-group').addClass('has-error');
+                                $('#form_company_default_services [name="' + key + '"] ~ span.help-block').text(value);
+                            }
+                        });
+                    }
+                }
+            });
+        }
+
+
         function save_company_service() {
             $.ajax({
                 url: '<?= BASE_URL . 'Company.php/saveService' ?>',
-                data: new FormData($('#form_company_service')[0]),
-                enctype: 'multipart/form-data',
-                processData: false,
-                contentType: false,
-                cache: false,
+                // data: new FormData($('#form_company_service')[0]),
+                data: $('#form_company_service').serialize(),
+                type: 'POST',
+                datatype: 'json',
+                // enctype: 'multipart/form-data',
+                // processData: false,
+                // contentType: false,
+                // cache: false,
                 beforeSend: function () {
                     $('#form_company_service .form-group').removeClass('has-error');
                     $('#form_company_service span.help-block').text('');

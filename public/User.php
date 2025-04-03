@@ -701,13 +701,13 @@ function savePhotoVideo($pdo)
         die;
     }
 
-    if (strlen($photo) > 0) {
+    if (strlen($photo ?? '') > 0) {
         $ext = pathinfo($photo, PATHINFO_EXTENSION);
         if (!in_array(strtolower($ext), ['jpg', 'png', 'jpeg', 'gif'])) {
             $response['photo'] = 'Você deve fazer o upload de arquivos jpg, jpeg, gif ou png.';
             $photo = null;
         } else {
-            $photo = basename($photo, '.' . $ext);
+            $photo = basename($photo);
         }
     } else {
         $statement = $pdo->prepare("SELECT photo FROM tbl_user WHERE id=?");
@@ -728,7 +728,7 @@ function savePhotoVideo($pdo)
             $response['video'] = 'Você deve fazer o upload de arquivos mp4, avi, mpeg, mpg,mov, wmv, flv, ogg.';
             $video = null;
         } else {
-            $video = basename($video, '.' . $ext);
+            $video = basename($video);
         }
     } else {
         $statement = $pdo->prepare("SELECT video FROM tbl_user WHERE id=?");

@@ -129,7 +129,7 @@ $sqlProfessionalServices = "SELECT a.user_id, c.name
                             LEFT JOIN tbl_service c ON c.id = a.service_id
                             WHERE 1";
 if ($idProfessionals) {
-    $sqlProfessionalServices .= " AND b.id IN ({$indexesProfessionals})";
+    $sqlProfessionalServices .= " AND b.id IN ($indexesProfessionals)";
 }
 $sqlProfessionalServices .= " GROUP BY a.id";
 $statement = $pdo->prepare($sqlProfessionalServices);
@@ -145,16 +145,16 @@ foreach ($rowsProfessionalServices as $rowProfessionalService) {
 $sqlProfessionalExperiences = "SELECT a.user_id, a.description
                                FROM tbl_professional_experiences a
                                LEFT JOIN tbl_user b ON b.id = a.user_id
-                               WHERE ?";
+                               WHERE 1";
 
-$whereProfessionalExperiences = [1];
+//$whereProfessionalExperiences = [1];
 if ($idProfessionals) {
-    $whereProfessionalExperiences = $whereProfessionalExperiences + $idProfessionals;
-    $sqlProfessionalExperiences .= " AND b.id IN ({$indexesProfessionals})";
+//    $whereProfessionalExperiences = array_merge($whereProfessionalExperiences, $idProfessionals);
+    $sqlProfessionalExperiences .= " AND b.id IN ($indexesProfessionals)";
 }
 $sqlProfessionalExperiences .= " GROUP BY a.id LIMIT 2";
 $statement = $pdo->prepare($sqlProfessionalExperiences);
-$statement->execute($whereProfessionalExperiences);
+$statement->execute();
 $rowsProfessionalExperiences = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $professionalExperiences = [];
@@ -421,10 +421,9 @@ $advertisers = $q->fetchAll();
             }
 
             /*.card_professional img,*/
-            .card_provider img {
-                max-width: 50%;
-            }
-
+            /*.card_provider img {
+                max-width: 80%;
+            }*/
             #modal_view_profile .modal-title,
             #modal_view_product .modal-title {
                 font-size: 1rem;
@@ -546,17 +545,25 @@ $advertisers = $q->fetchAll();
                         <div class="form-check form-check-inline">
                             <input class="form-check-input" type="radio" name="cat" id="search_professional"
                                    value="professional"<?= $cat == 'professional' ? ' checked' : '' ?>>
-                            <label class="form-check-label" for="search_professional">Contratar profissionais</label>
+                            <label class="form-check-label" for="search_professional"><span
+                                        class="d-none d-md-inline">Contratar profissionais</span>
+                                <span class="d-inline d-md-none">Profissionais</span>
+                            </label>
                         </div>
                         <div class="form-check form-check-inline">
                             <input class="form-check-input" type="radio" name="cat" id="search_product"
                                    value="product"<?= $cat == 'product' ? ' checked' : '' ?>>
-                            <label class="form-check-label" for="search_product">Comprar produtos</label>
+                            <label class="form-check-label" for="search_product">
+                                <span class="d-none d-md-inline">Comprar produtos</span>
+                                <span class="d-inline d-md-none">Produtos</span>
                         </div>
                         <div class="form-check form-check-inline">
                             <input class="form-check-input" type="radio" name="cat" id="search_service"
                                    value="service"<?= $cat == 'service' ? ' checked' : '' ?>>
-                            <label class="form-check-label" for="search_service">Contratar serviços</label>
+                            <label class="form-check-label" for="search_service">
+                                <span class="d-none d-md-inline">Contratar serviços</span>
+                                <span class="d-inline d-md-none">Serviços</span>
+                            </label>
                         </div>
                     </div>
                 </div>
@@ -847,7 +854,7 @@ $advertisers = $q->fetchAll();
                                                 <h5 class="d-block d-md-none card-title mb-1"><?= $availableProvider['company'] ?></h5>
                                                 <h4 class="d-none d-md-block card-title mb-1"><?= $availableProvider['company'] ?></h4>
                                             </div>
-                                            <div class="col-auto mx-1">
+                                            <div class="col-auto p-0">
                                                 <button class="btn btn-outline-primary btn-sm"
                                                         onclick="get_available_product_service(<?= $productId ?>)">
                                                     Produtos
@@ -865,15 +872,24 @@ $advertisers = $q->fetchAll();
                                     </div>
                                     <div class="card-body">
                                         <div class="row">
+                                            <div class="col-auto align-self-center">
+                                                <?php if (is_file('assets/uploads/' . $availableProvider['photo'])): ?>
+                                                    <img src="<?= BASE_URL . 'assets/uploads/' . $availableProvider['photo'] ?>"
+                                                         width="100" alt="<?= $availableProvider['photo'] ?>">
+                                                <?php else: ?>
+                                                    <img src="<?= BASE_URL . 'assets/uploads/no-photo.jpg' ?>"
+                                                         width="100" alt="No-photo">
+                                                <?php endif; ?>
+                                            </div>
                                             <div class="col">
-                                                <div class="row">
+                                                <!--<div class="row">
                                                     <div class="col-12">
                                                         <h5 class="card-title mb-0"
-                                                            style="color: <?= '#' . $color_front_end ?>;"><u>Produtos
+                                                            style="color: <?php /*= '#' . $color_front_end */ ?>;"><u>Produtos
                                                                 e serviços</u></h5>
-                                                        <p class="mb-2"><?= $availableProvider['name'] ?></p>
+                                                        <p class="mb-2"><?php /*= $availableProvider['name'] */ ?></p>
                                                     </div>
-                                                </div>
+                                                </div>-->
                                                 <div class="row">
                                                     <div class="col-12">
                                                         <?php if ($availableProvider['company_url']): ?>
@@ -975,7 +991,7 @@ $advertisers = $q->fetchAll();
                                                 <h5 class="d-block d-md-none card-title mb-1"><?= $availableService['company'] ?></h5>
                                                 <h4 class="d-none d-md-block card-title mb-1"><?= $availableService['company'] ?></h4>
                                             </div>
-                                            <div class="col-auto mx-1">
+                                            <div class="col-auto p-0">
                                                 <button class="btn btn-outline-primary btn-sm"
                                                         onclick="get_available_product_service(<?= $productId ?>)">
                                                     Produtos
@@ -993,15 +1009,24 @@ $advertisers = $q->fetchAll();
                                     </div>
                                     <div class="card-body">
                                         <div class="row">
+                                            <div class="col-auto align-self-center">
+                                                <?php if (is_file('assets/uploads/' . $availableService['photo'])): ?>
+                                                    <img src="<?= BASE_URL . 'assets/uploads/' . $availableService['photo'] ?>"
+                                                         width="100" alt="<?= $availableService['photo'] ?>">
+                                                <?php else: ?>
+                                                    <img src="<?= BASE_URL . 'assets/uploads/no-photo.jpg' ?>"
+                                                         width="100" alt="No-photo">
+                                                <?php endif; ?>
+                                            </div>
                                             <div class="col">
-                                                <div class="row">
+                                                <!--<div class="row">
                                                     <div class="col-12">
                                                         <h5 class="card-title mb-0"
-                                                            style="color: <?= '#' . $color_front_end ?>;"><u>Produtos
+                                                            style="color: <?php /*= '#' . $color_front_end */ ?>;"><u>Produtos
                                                                 e serviços</u></h5>
-                                                        <p class="mb-2"><?= $availableService['name'] ?></p>
+                                                        <p class="mb-2"><?php /*= $availableService['name'] */ ?></p>
                                                     </div>
-                                                </div>
+                                                </div>-->
                                                 <div class="row">
                                                     <div class="col-12">
                                                         <?php if ($availableService['company_url']): ?>
@@ -1566,7 +1591,7 @@ $advertisers = $q->fetchAll();
     </div>
 
     <div id="modal_view_product" class="modal" tabindex="-1">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header pb-1">
                     <h4 class="modal-title" style="font-weight: bold; color: <?= '#' . $color_front_end ?>;"><span
@@ -1575,29 +1600,29 @@ $advertisers = $q->fetchAll();
                 </div>
                 <div class="modal-body pt-0">
                     <div class="row">
-                        <div class="col align-self-end">Produtos</div>
+                        <div id="product_photo" class="col align-self-end">Produtos</div>
                         <div class="col text-end">
                             <button class="btn btn-outline-primary btn-sm" id="product_company_id"
                                     data-bs-toggle="tooltip" data-placement="bottom"
                                     title="Se deseja que o fornecedor te contate, acione este botão."
-                                    onclick="javascript:void(0);">
+                                    onclick="javascript::void(0);">
                                 Solicitar orçamento
                             </button>
                         </div>
                     </div>
                     <div class="row px-3 pb-3">
-                        <div class="col-12 col-md mt-3 p-0 border rounded-lg">
+                        <div class="col mt-3 p-0 border rounded-lg">
                             <nav class="nav flex-column nav-pills" id="product_list"
-                                 style="max-height: 768px; overflow-y: auto;">
+                                 style="max-height: 768px; overflow-y: scroll;">
                             </nav>
                         </div>
-                        <div class="col-12 col-md mt-3 p-0">
+                        <!--<div class="col-12 col-md mt-3 p-0">
                             <div class="tab-content" id="product_content">
                                 <div class="tab-pane show active" id="v-pills-home" role="tabpanel"
                                      aria-labelledby="v-pills-home-tab">
                                 </div>
                             </div>
-                        </div>
+                        </div>-->
                     </div>
 
                 </div>
@@ -1795,7 +1820,11 @@ $advertisers = $q->fetchAll();
                         disabled: json.company_id === null
                     });
                     $.each(json.products, function (i, product) {
-                        let nav = '<a href="#" class="nav-link' + (i === 0 ? ' active' : '') + '" id="v-pills-' + i + '-tab" data-bs-toggle="pill" data-bs-target="#v-pills-' + i + '" role="tab" aria-controls="v-pills-' + i + '" aria-selected="true">' + product.name + '</a>';
+                        let photo = '<img src="' + '<?= BASE_URL . 'assets/uploads/no-photo.jpg' ?>' + '" alt="No-photo">';
+                        if (json.photo) {
+                            photo = '<img src="' + '<?= BASE_URL . 'assets/uploads/' ?>' + json.photo + '" alt="' + json.photo + '">';
+                        }
+                        let nav = '<a href="#" class="nav-link' + (i === 0 ? ' active' : '') + ' border-bottom border-2" id="v-pills-' + i + '-tab" data-bs-toggle="pill" data-bs-target="#v-pills-' + i + '" role="tab" aria-controls="v-pills-' + i + '" aria-selected="true">' + product.name + '</a>';
                         let content = '<div class="tab-pane' + (i === 0 ? ' show active' : '') + '" id="v-pills-' + i + '" role="tabpanel" aria-labelledby="v-pills-' + i + '-tab">' +
                             '<div class="card rounded-lg"><div class="card-header text-center">' +
                             '<img src="<?= BASE_URL ?>assets/uploads/' + product.photo + '" class="card-img-top w-auto" alt="Sem imagem">' +
@@ -1804,6 +1833,7 @@ $advertisers = $q->fetchAll();
                             '</div>' +
                             '</div>' +
                             '</div>';
+                        $('#product_photo').html(photo);
                         $('#product_list').append(nav);
                         $('#product_content').append(content);
                     })

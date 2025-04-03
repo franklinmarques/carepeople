@@ -211,6 +211,8 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
     <link rel="stylesheet" href="<?= BASE_URL ?>css/datatables.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>css/jquery.zoom.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>css/tagsinput.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/flatpickr.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/summernote.css">
 
     <?php if ($cur_page == 'news.php'): ?>
         <meta property="og:title" content="<?= $og_title ?>">
@@ -528,6 +530,11 @@ foreach ($result as $row) {
     <div id="status" style="background-image: url(<?php /*echo BASE_URL; */ ?>img/preloader/preloader.gif)"></div>
 </div>-->
 <!--Preloader End-->
+
+<audio id="background_audio_cadastro">
+    <source src="<?= BASE_URL . 'media/Cadastro.mp3' ?>" type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+</audio>
 
 <!--Top-Header Start-->
 <div class="top-header">
@@ -999,7 +1006,7 @@ foreach ($result as $row) {
                             <label style="font-weight:bold; color: <?= '#' . $color_front_end ?>">Selecione o
                                 seu perfil:</label>
                         </div>
-                        <div class="col-12 col-sm-auto">
+                        <div class="col-12 col-sm">
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="user_type" id="role_professional"
                                        value="Professional" checked>
@@ -1014,15 +1021,18 @@ foreach ($result as $row) {
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="user_type" id="role_product_company"
                                        value="Product Company">
-                                <label class="form-check-label" for="role_product_company">Empresa fornecedora de
-                                    produtos</label>
+                                <label class="form-check-label" for="role_product_company">Fornecedor de produtos</label>
                             </div>
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="user_type" id="role_service_company"
                                        value="Service Company">
-                                <label class="form-check-label" for="role_service_company">Empresa fornecedora de
-                                    serviços</label>
+                                <label class="form-check-label" for="role_service_company">Fornecedor de serviços</label>
                             </div>
+                        </div>
+                        <div class="col-12 col-sm-auto">
+                            <button type="button" class="btn btn-primary rounded-circle ml-3 btnAudioCadastro" onclick="executarAudioCadastro();" style="width: 38px;">
+                                <i class="fa fa-volume-up text-white"></i>
+                            </button>
                         </div>
                     </div>
                     <hr>
@@ -1108,19 +1118,20 @@ foreach ($result as $row) {
                 <h4 class="modal-title">Aviso</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body">
+            <div class="modal-body pb-0">
                 <p>Para usar os serviços gratuitos do portal, é necessário cadastrar-se ou fazer login.</p>
-
-                <div class="row">
-                    <div class="col-12 col-md-6">
-                        <button id="aa" type="button" class="btn btn-primary btn-block" data-bs-dismiss="modal"
+            </div>
+            <div class="modal-footer pt-1">
+                <div class="row justify-content-center">
+                    <div class="col-auto mt-2">
+                        <button id="aa" type="button" class="btn btn-sm btn-primary btn-block" data-bs-dismiss="modal"
                                 data-bs-toggle="modal"
-                                data-bs-target="#modal_login" data-redirect="">Já sou cadastrado - Entrar
+                                data-bs-target="#modal_login" data-redirect="">Sou cadastrado - Entrar
                         </button>
                         <br>
                     </div>
-                    <div class="col-12 col-md-6">
-                        <button type="button" class="btn btn-primary btn-block" data-bs-dismiss="modal"
+                    <div class="col-auto mt-2">
+                        <button type="button" class="btn btn-sm btn-primary btn-block" data-bs-dismiss="modal"
                                 data-bs-toggle="modal"
                                 data-bs-target="#modal_register">Quero me cadastrar
                         </button>

@@ -32,6 +32,9 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
 <script src="<?= BASE_URL ?>js/wow.min.js"></script>
 <script src="<?= BASE_URL ?>js/custom.js"></script>
 <script src="<?= BASE_URL ?>js/jquery.zoom.min.js"></script>
+<script src="<?= BASE_URL ?>js/flatpickr.js"></script>
+<script src="<?= BASE_URL ?>js/flatpickr_l10n_pt.js"></script>
+<script src="<?= BASE_URL ?>js/summernote.js"></script>
 <script>
     $(function () {
         $('[data-bs-toggle="tooltip"]').tooltip({
@@ -154,6 +157,19 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
     $('#form_register_terms_and_conditions').on('change', function () {
         $('#btn_register').prop('disabled', this.checked === false);
     });
+
+    function executarAudioCadastro() {
+        const background_audio_cadastro = document.getElementById('background_audio_cadastro');
+        if (background_audio_cadastro !== null) {
+            if (!background_audio_cadastro.paused) {
+                background_audio_cadastro.pause();
+                $('.btnAudioCadastro i').removeClass('fa-volume-off').addClass('fa-volume-up');
+            } else {
+                background_audio_cadastro.play();
+                $('.btnAudioCadastro i').removeClass('fa-volume-up').addClass('fa-volume-off');
+            }
+        }
+    }
 
     if (sessionStorage.getItem('carepeople_register') === 'on') {
         go_to_login();

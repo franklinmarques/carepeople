@@ -100,6 +100,9 @@ switch ($function) {
     case 'editProduct':
         echo editProduct($pdo);
         break;
+    case 'saveDefaultProducts':
+        echo saveDefaultProducts($pdo);
+        break;
     case 'saveProduct':
         echo saveProduct($pdo);
         break;
@@ -111,6 +114,9 @@ switch ($function) {
         break;
     case 'editService':
         echo editService($pdo);
+        break;
+    case 'saveDefaultServices':
+        echo saveDefaultServices($pdo);
         break;
     case 'saveService':
         echo saveService($pdo);
@@ -1237,13 +1243,42 @@ function editProduct($pdo)
 
 //==========================================================================
 
+function saveDefaultProducts($pdo): false|string
+{
+    $companyUserId = $_SESSION['user']['id'];
+    $productIds = $_POST['product_id'] ?? [0];
+    $values = implode(', ', array_pad([], count($productIds), '?'));
+    $statement = $pdo->prepare("DELETE FROM tbl_products WHERE category = 'Service' AND default_id IS NOT NULL AND default_id NOT IN ($values) AND company_user_id=?");
+    $statement->execute(array_merge($productIds, [$companyUserId]));
+
+    $statement = $pdo->prepare("SELECT * FROM tbl_default_products WHERE id IN ($values) AND name NOT IN 
+                                (SELECT name FROM tbl_products WHERE category = 'Product' AND company_user_id = ?)");
+    $statement->execute(array_merge($productIds, [$companyUserId]));
+    $rows = $statement->fetchAll(PDO::FETCH_ASSOC);
+    if ($rows) {
+        $values = implode(', ', array_pad([], count($rows), "(?, ?, 'Product', ?)"));
+        $data = [];
+        foreach ($rows as $row) {
+            $data[] = $companyUserId;
+            $data[] = $row['name'];
+            $data[] = $row['id'];
+        }
+        $statement = $pdo->prepare("INSERT INTO tbl_products (company_user_id,name,category,default_id) VALUES $values");
+        $statement->execute($data);
+    }
+
+    return json_encode(['status' => true]);
+}
+
+//==========================================================================
+
 function saveProduct($pdo): false|string
 {
     $companyUserId = $_SESSION['user']['id'];
 
     $id = $_POST['id'] ?? null;
     $name = $_POST['name'] ?? null;
-    $category = $_POST['category'] ?? null;
+    $category = 'Product'; // $_POST['category'] ?? null;
     $photo = $_FILES['photo']['name'] ?? null;
     $photo2 = $_FILES['photo2']['name'] ?? null;
     $photo3 = $_FILES['photo3']['name'] ?? null;
@@ -1257,17 +1292,17 @@ function saveProduct($pdo): false|string
         $response['company_user_id'] = 'Usuário não logado.';
     }
 
-    if (strlen($name) == 0) {
+    if (strlen($name ?? '') == 0) {
         $response['name'] = 'O nome é obrigatório.';
     } elseif (strlen($name) > 255) {
         $response['name'] = 'O nome deve conter até 255 caracteres.';
     }
 
-    if (strlen($category) == 0) {
+    /*if (strlen($category) == 0) {
         $response['category'] = 'A categoria é obrigatória.';
     } elseif ($category !== 'Product') {
         $response['category'] = 'A categoria é inválida.';
-    }
+    }*/
 
     foreach (['photo' => $photo, 'photo2' => $photo2, 'photo3' => $photo3] as $field => $value) {
         if (strlen($value ?? '') > 0) {
@@ -1298,13 +1333,13 @@ function saveProduct($pdo): false|string
         $response['meta_title'] = 'O nome deve conter até 255 caracteres.';
     }
 
-    if (strlen($metaKeyword) == 0) {
+    if (strlen($metaKeyword ?? '') == 0) {
         $metaKeyword = null;
     } elseif (strlen($metaKeyword) > 65535) {
         $response['meta_keyword'] = 'O nome deve conter até 65535 caracteres.';
     }
 
-    if (strlen($metaDescription) == 0) {
+    if (strlen($metaDescription ?? '') == 0) {
         $metaDescription = null;
     } elseif (strlen($metaDescription) > 65535) {
         $response['meta_description'] = 'O nome deve conter até 65535 caracteres.';
@@ -1420,12 +1455,43 @@ function editService($pdo)
 
 //==========================================================================
 
+function saveDefaultServices($pdo): false|string
+{
+    $companyUserId = $_SESSION['user']['id'];
+    $productIds = $_POST['product_id'] ?? [0];
+    $values = implode(', ', array_pad([], count($productIds), '?'));
+    $statement = $pdo->prepare("DELETE FROM tbl_products WHERE category = 'Service' AND default_id IS NOT NULL AND default_id NOT IN ($values) AND company_user_id=?");
+    $statement->execute(array_merge($productIds, [$companyUserId]));
+
+    $statement = $pdo->prepare("SELECT * FROM tbl_default_services WHERE id IN ($values) AND name NOT IN 
+                                (SELECT name FROM tbl_products WHERE category = 'Service' AND company_user_id = ?)");
+    $statement->execute(array_merge($productIds, [$companyUserId]));
+    $rows = $statement->fetchAll(PDO::FETCH_ASSOC);
+    if ($rows) {
+        $values = implode(', ', array_pad([], count($rows), "(?, ?, 'Service', ?)"));
+        $data = [];
+        foreach ($rows as $row) {
+            $data[] = $companyUserId;
+            $data[] = $row['name'];
+            $data[] = 'Service';
+            $data[] = $row['id'];
+        }
+        $statement = $pdo->prepare("INSERT INTO tbl_products (company_user_id,name,category,default_id) VALUES $values");
+        $statement->execute($data);
+    }
+
+    return json_encode(['status' => true]);
+}
+
+//==========================================================================
+
 function saveService($pdo): false|string
 {
     $companyUserId = $_SESSION['user']['id'];
 
     $id = $_POST['id'] ?? null;
     $name = $_POST['name'] ?? null;
+    $familyName = $_POST['family_name'] ?? null;
     $category = $_POST['category'] ?? null;
     $photo = $_FILES['photo']['name'] ?? null;
     $metaTitle = $_POST['meta_title'] ?? null;
@@ -1438,19 +1504,25 @@ function saveService($pdo): false|string
         $response['company_user_id'] = 'Usuário não logado.';
     }
 
-    if (strlen($name) == 0) {
+    if (strlen($name ?? '') == 0) {
         $response['name'] = 'O nome é obrigatório.';
     } elseif (strlen($name) > 255) {
         $response['name'] = 'O nome deve conter até 255 caracteres.';
     }
 
-    if (strlen($category) == 0) {
+    if (strlen($familyName ?? '') == 0) {
+        $response['family_name'] = 'A família é obrigatória.';
+    } elseif (strlen($familyName) > 255) {
+        $response['family_name'] = 'A família deve conter até 255 caracteres.';
+    }
+
+    if (strlen($category ?? '') == 0) {
         $response['category'] = 'A categoria é obrigatória.';
     } elseif ($category !== 'Service') {
         $response['category'] = 'A categoria é inválida.';
     }
 
-    if (strlen($photo) > 0) {
+    if (strlen($photo ?? '') > 0) {
         $ext = pathinfo($photo, PATHINFO_EXTENSION);
         if (!in_array(strtolower($ext), ['jpg', 'png', 'jpeg', 'gif'])) {
             $response['media_photo'] = 'Você deve fazer o upload de arquivos jpg, jpeg, gif ou png.';
@@ -1471,19 +1543,19 @@ function saveService($pdo): false|string
         }
     }
 
-    if (strlen($metaTitle) == 0) {
+    if (strlen($metaTitle ?? '') == 0) {
         $metaTitle = null;
     } elseif (strlen($metaTitle) > 255) {
         $response['meta_title'] = 'O nome deve conter até 255 caracteres.';
     }
 
-    if (strlen($metaKeyword) == 0) {
+    if (strlen($metaKeyword ?? '') == 0) {
         $metaKeyword = null;
     } elseif (strlen($metaKeyword) > 65535) {
         $response['meta_keyword'] = 'O nome deve conter até 65535 caracteres.';
     }
 
-    if (strlen($metaDescription) == 0) {
+    if (strlen($metaDescription ?? '') == 0) {
         $metaDescription = null;
     } elseif (strlen($metaDescription) > 65535) {
         $response['meta_description'] = 'O nome deve conter até 65535 caracteres.';
@@ -1496,6 +1568,7 @@ function saveService($pdo): false|string
     $data = [
         $companyUserId,
         $name,
+        $familyName,
         $category,
         $photo,
         $metaTitle,
@@ -1505,9 +1578,9 @@ function saveService($pdo): false|string
 
     if ($id) {
         $data[] = $id;
-        $statement = $pdo->prepare("UPDATE tbl_products SET company_user_id=?,name=?,category=?,photo=?,meta_title=?,meta_keyword=?,meta_description=? WHERE id=?");
+        $statement = $pdo->prepare("UPDATE tbl_products SET company_user_id=?,name=?,family_name=?,category=?,photo=?,meta_title=?,meta_keyword=?,meta_description=? WHERE id=?");
     } else {
-        $statement = $pdo->prepare("INSERT INTO tbl_products (company_user_id,name,category,photo,meta_title,meta_keyword,meta_description) VALUES (?,?,?,?,?,?,?)");
+        $statement = $pdo->prepare("INSERT INTO tbl_products (company_user_id,name,family_name,category,photo,meta_title,meta_keyword,meta_description) VALUES (?,?,?,?,?,?,?,?)");
     }
     $statement->execute($data);
 

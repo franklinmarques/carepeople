@@ -323,7 +323,9 @@ function savePhotoVideo($pdo)
 
 function saveProfessionalServices($pdo)
 {
-    $userId = $_SESSION['user']['id'] ?? 0;
+    if (is_null($userId = $_SESSION['user']['id'] ?? null)) {
+        return json_encode(['status' => false]);
+    }
     $services = $_POST['service'] ?? [];
 
     $serviceStr = implode(',', array_pad([], count($services), '?'));
@@ -795,7 +797,7 @@ function getAvailableProfessional($pdo)
 
 function getAvailableProducts($pdo)
 {
-    $statement = $pdo->prepare("SELECT id AS company_id, name AS company, company_url FROM tbl_user WHERE id=?");
+    $statement = $pdo->prepare("SELECT id AS company_id, name AS company, company_url, photo FROM tbl_user WHERE id=?");
     $statement->execute([$_GET['id'] ?? null]);
     $data = $statement->fetch(PDO::FETCH_ASSOC);
     if (empty($data)) {
@@ -817,6 +819,7 @@ function getAvailableProducts($pdo)
                                 INNER JOIN tbl_user b ON b.id = a.company_user_id
                                 WHERE b.id = ?");
     $statement->execute([$_GET['id'] ?? null]);
+    $data['photo'] = is_file('assets/uploads/' . $data['photo']) ? $data['photo'] : null;
     $data['products'] = $statement->fetchAll(PDO::FETCH_ASSOC);
     /*if (empty($data)) {
         die('Fornecedor não encontrado.');
