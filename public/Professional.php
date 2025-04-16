@@ -5,6 +5,7 @@
  */
 
 use PHPMailer\PHPMailer\PHPMailer;
+use Twilio\Rest\Client;
 
 ob_start();
 include('admin/inc/config.php');
@@ -891,6 +892,7 @@ Obrigado por utilizar a CarePeople";
 
 function sendEmailToSupplier($pdo): string
 {
+
     // Looking to send emails in production? Check out our Email API/SMTP product!
     $phpMailer = new PHPMailer(true);
     $phpMailer->Mailer = $_ENV['MAIL_MAILER'];
@@ -928,7 +930,19 @@ function sendEmailToSupplier($pdo): string
         $message = "Caro {$_SESSION['user']['name']}\n
 Sua solicitação de contato foi enviada à {$supplier['name']}, em breve o mesmo entrará em contato com você.\n
 Obrigado por utilizar a CarePeople";
-        return json_encode(['status' => $status, 'message' => $status ? $message : $phpMailer->ErrorInfo]);
+
+        $twilioMessage = (new Client($_ENV['TWILIO_ACCOUNT_SID'], $_ENV['TWILIO_AUTH_TOKEN']))->messages
+            ->create("whatsapp:+{$_SESSION['user']['phone']}", // to
+                [
+                    "from" => "whatsapp:+{$_ENV['TWILIO_PHONE_NUMBER']}",
+                    "body" => $message
+                ]
+            );
+
+        if ($status) {
+            $status = is_null($twilioMessage->errorMessage);
+        }
+        return json_encode(['status' => $status, 'message' => $status ? $message : implode(chr(10), [$phpMailer->ErrorInfo, $twilioMessage->errorMessage])]);
     } catch (Exception $e) {
         return json_encode(['error' => $e->getMessage()]);
     }
