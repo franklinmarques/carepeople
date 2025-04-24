@@ -41,7 +41,7 @@ foreach ($result as $row) {
 <div class="container">
     <div class="row my-4">
         <div class="col">
-            <h4 class="color-theme font-weight-bold">Acompanhados</h4>
+            <h4 class="color-theme fw-bold">Acompanhados</h4>
         </div>
         <div class="col-auto">
             <button type="button" class="btn btn-sm btn-primary rounded-circle btnAudio" style="width: 31px;"
@@ -52,7 +52,6 @@ foreach ($result as $row) {
             </a>
         </div>
     </div>
-    <hr class="mb-4" style="border: 1px solid <?= '#' . $color_front_end ?>;">
     <div class="table-responsive">
         <table id="table_pacientes" class="table table-sm w-100">
             <thead>

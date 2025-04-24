@@ -143,8 +143,8 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             <thead class="thead-dark">
                             <tr>
                                 <th scope="col">ID</th>
-                                <th scope="col">Name</th>
-                                <th scope="col">Family</th>
+                                <th scope="col" data-searchable="true">Name</th>
+                                <th scope="col" data-searchable="true">Family</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Action</th>
                             </tr>
                             </thead>

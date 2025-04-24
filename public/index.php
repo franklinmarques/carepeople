@@ -817,7 +817,12 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                                                                          ; */
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                                                                               ; */
         font-size: 1.3rem;
     }
 
@@ -927,7 +932,12 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                                                                          ; */
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                                                                               ; */
         font-size: 1.2rem;
     }
 
@@ -1540,7 +1550,7 @@ $likeSearchProducts = implode(' OR ', $arrLikeSearchProducts);
 $q = $pdo->prepare("
                         SELECT s.default_name FROM (
                             SELECT name AS default_name FROM tbl_default_products
-                            UNION 
+                            UNION
                             SELECT a.name AS default_name
                             FROM tbl_products a
                             LEFT JOIN tbl_user b ON b.id = a.company_user_id AND (b.city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0 OR b.city_id IS NULL)
@@ -1558,20 +1568,33 @@ $res2 = $q->fetchAll();
                         AND (a.name LIKE '%$searchedService%' OR CHAR_LENGTH('$searchedService') = 0)
                         ORDER BY a.name ASC, a.id ASC
                     ");*/
+
+
+$statement = $pdo->prepare("SELECT name FROM tbl_default_service_families ORDER BY name ASC");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$families = array_column($result, 'name');
+
+if (strlen($fam) == 0) {
+    $fam = array_values($families)[0];
+}
+
 $arrLikeSearchServices = [];
 foreach (explode(' ', $searchedService) as $searchS) {
-    $arrLikeSearchServices[] = "a.name LIKE '%$searchS%'";
+    $arrLikeSearchServices[] = "s.default_name LIKE '%$searchS%'";
 }
 $likeSearchServices = implode(' OR ', $arrLikeSearchServices);
 $q = $pdo->prepare("
                         SELECT s.default_name FROM 
-                            (SELECT name AS default_name FROM tbl_default_services
-                            UNION 
-                            SELECT a.name AS default_name
+                            (SELECT a.name AS default_name, b.name AS family_name 
+                             FROM tbl_default_services a 
+                             INNER JOIN tbl_default_service_families b ON b.id = a.family_id
+                        UNION
+                            SELECT a.name AS default_name, a.family_name
                             FROM tbl_products a
                             LEFT JOIN tbl_user b ON b.id = a.company_user_id AND (b.city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0 OR b.city_id IS NULL)
-                            WHERE ($likeSearchServices OR CHAR_LENGTH('$searchedService') = 0) AND (a.name = '$fam' OR CHAR_LENGTH('$fam') = 0)  AND
-                                      a.category = 'Service' AND a.default_id IS NULL) s
+                            WHERE a.category = 'Service' AND a.default_id IS NULL) s
+                        WHERE ($likeSearchServices OR CHAR_LENGTH('$searchedService') = 0) AND (s.family_name = '$fam' OR CHAR_LENGTH('$fam') = 0)
                         ORDER BY s.default_name ASC
                     ");
 $q->execute();
@@ -1594,11 +1617,6 @@ foreach ($submenuPrivacy as $k => $submenu) {
     $submenu_index[2][] = $submenu;
 }
 
-$statement = $pdo->prepare("SELECT name FROM tbl_default_service_families");
-$statement->execute();
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-$families = array_column($result, 'name');
-
 ?>
 
 
@@ -1608,23 +1626,23 @@ $families = array_column($result, 'name');
               method="get">
             <div class="row">
                 <div class="col-12 col-md-6 offset-md-3">
-                    <div class="row justify-content-center mt-0 searchbox">
+                    <div class="row justify-content-between mt-0 searchbox">
                         <div class="col-4 pb-3 col-md text-center">
                             <input type="radio" class="btn-check category" name="cat" id="professionals"
-                                   value="professionals"<?= $cat == 'services' ? ' checked' : '' ?>>
-                            <label class="btn btn-sm border-0 btn-secondary text-light link_label bg-info rounded-pill px-2 py-1 m-1"
+                                   value="professionals"<?= $cat == 'professionals' ? ' checked' : '' ?>>
+                            <label class="btn btn-sm border-0 btn-outline-primary link_label rounded-pill px-4 py-1 m-1"
                                    for="professionals">Profissionais</label>
                         </div>
                         <div class="col-4 pb-3 col-md text-center">
                             <input type="radio" class="btn-check category" name="cat" id="products"
-                                   value="products"<?= $cat == 'services' ? ' checked' : '' ?>>
-                            <label class="btn btn-sm border-0 btn-secondary text-light link_label bg-info rounded-pill px-2 py-1 m-1"
+                                   value="products"<?= $cat == 'products' ? ' checked' : '' ?>>
+                            <label class="btn btn-sm border-0 btn-outline-primary link_label rounded-pill px-4 py-1 m-1"
                                    for="products">Produtos</label>
                         </div>
                         <div class="col-4 pb-3 col-md text-center">
                             <input type="radio" class="btn-check category" name="cat" id="services"
                                    value="services"<?= $cat == 'services' ? ' checked' : '' ?>>
-                            <label class="btn btn-sm border-0 btn-secondary text-light link_label bg-info rounded-pill px-2 py-1 m-1"
+                            <label class="btn btn-sm border-0 btn-outline-primary link_label rounded-pill px-4 py-1 m-1"
                                    for="services">Serviços</label>
                         </div>
                     </div>
@@ -1799,7 +1817,7 @@ $families = array_column($result, 'name');
                         </ul>
                         <div class="row justify-content-center">
                             <div class="col col-md-5">
-                                <div class="input-group input-group-sm mb-3">
+                                <div class="input-group mb-3 rounded">
                                     <input type="text" id="search_product" class="form-control"
                                            placeholder="Digite o tipo de produto" aria-label="Digite o tipo de produto"
                                            aria-describedby="btn_search_product" value="<?= $searchedProduct ?>">
@@ -1820,7 +1838,7 @@ $families = array_column($result, 'name');
                                         <div class="col col-md-8 offset-md-2">
                                             <div class="card border-secondary text-center" style="border-radius: 4px;">
                                                 <ul class="list-group list-group-flush"
-                                                    style="max-height: 282px; overflow-y: scroll;">
+                                                    style="max-height: 382px; overflow-y: scroll;">
                                                     <?php if ($rows[$k]): ?>
                                                         <?php foreach ($rows[$k] as $row):
                                                             if (isset($_SESSION['user'])) {
@@ -1859,86 +1877,62 @@ $families = array_column($result, 'name');
                 </div>
                 <div class="row">
                     <div class="col">
-                        <ul class="nav nav-pills justify-content-center mt-2 fw-bold">
+                        <ul class="nav nav-pills justify-content-center fw-bold">
                             <?php
                             $rows = [];
                             foreach ($letter_indexes as $k => $letter):
                                 $rows[$k] = array_filter($res3, function ($item) use ($letter) {
                                     return mb_strtoupper(substr($item['default_name'], 0, 1)) === mb_strtoupper($letter);
-//                                    $metaKeywords = explode(',', $item['default_name']);
-//                                    $initials = array_map(function ($metaKeyword) {
-//                                        return strtoupper(substr(trim($metaKeyword), 0, 1));
-//                                    }, $metaKeywords);
-//                                    return in_array($letter, $initials);
                                 });
                                 ?>
-                                <li class="nav-item">
-                                    <a class="nav_service nav-link<?= ($letter == $activeLetter ? ' active' : '') . ($rows[$k] ? ' text_strong' : ' text-muted') ?>"
-                                       id="nav_service_<?= $k ?>_tab" data-bs-toggle="pill"
-                                       data-bs-target="#pills_service_<?= $k ?>" type="button" role="tab"
-                                       aria-controls="pills_service_<?= $k ?>" aria-selected="true"><?= $letter ?></a>
-                                </li>
+                                <!--<li class="nav-item">
+                                    <a class="nav_service nav-link<?php /*= ($letter == $activeLetter ? ' active' : '') . ($rows[$k] ? ' text_strong' : ' text-muted') */
+                                ?>"
+                                       id="nav_service_<?php /*= $k */
+                                ?>_tab" data-bs-toggle="pill"
+                                       data-bs-target="#pills_service_<?php /*= $k */
+                                ?>" type="button" role="tab"
+                                       aria-controls="pills_service_<?php /*= $k */
+                                ?>" aria-selected="true"><?php /*= $letter */
+                                ?></a>
+                                </li>-->
                             <?php endforeach; ?>
                         </ul>
-                        <!--<div class="row">
-                            <div class="col col-md-6 offset-md-3 mb-2">
-                                <select id="search_family" class="form-select">
-                                    <option value=""<?php /*= empty($fam) ? ' selected' : '' */ ?>>Todas as famílias de
-                                        serviços
-                                    </option>
-                                    <?php /*foreach ($families as $family): */ ?>
-                                        <option value="<?php /*= $family */ ?>"<?php /*= $fam == $family ? ' selected' : '' */ ?>><?php /*= $family */ ?></option>
-                                    <?php /*endforeach; */ ?>
+                        <div class="row">
+                            <div class="col col-md-4 offset-md-4 mb-2">
+                                <label for="search_family"></label>
+                                <select id="search_family" class="form-select rounded">
+                                    <?php foreach ($families as $family): ?>
+                                        <option value="<?= $family ?>"<?= $fam == $family ? ' selected' : '' ?>><?= $family ?></option>
+                                    <?php endforeach; ?>
                                 </select>
                             </div>
-                        </div>-->
+                        </div>
                         <div class="row">
-                            <div class="col col-md-6 offset-md-3">
-                                <div class="input-group mb-3">
-                                    <input type="text" id="search_service" class="form-control"
-                                           placeholder="Digite o nome do serviço" aria-label="Digite o nome do serviço"
-                                           aria-describedby="btn_search_service" value="<?= $searchedService ?>">
-                                    <button class="btn btn-outline-secondary" type="button" id="btn_search_service">
-                                        Procurar
-                                    </button>
+                            <div class="col col-md-8 offset-md-2">
+                                <div class="card border-secondary text-center" style="border-radius: 4px;">
+                                    <ul class="list-group list-group-flush"
+                                        style="max-height: 382px; overflow-y: scroll;">
+                                        <?php if ($res3): ?>
+                                            <?php foreach ($res3 as $row):
+                                                if (isset($_SESSION['user'])) {
+                                                    $link = 'href="' . BASE_URL . 'contratar-cuidador.php?cat=service&serv=' . str_replace(' ', '+', $row['default_name']) . '"';
+                                                }
+                                                ?>
+                                                <li class="list-group-item"
+                                                    style="padding: .25rem 1.25rem;">
+                                                    <a class="text-primary fw-bold" <?= $link ?>><?= $row['default_name']; ?></a>
+                                                </li>
+                                            <?php endforeach; ?>
+                                        <?php else: ?>
+                                        <li class="list-group-item text-muted"
+                                            style="padding: .25rem 1.25rem;">
+                                            Nenhum serviço encontrado
+                                        </li>
+                                    </ul>
+                                    <?php endif; ?>
                                 </div>
                             </div>
-                        </div>
-                        <div class="tab-content mt-2 fw-bold">
-                            <?php
-                            $link = 'role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized" data-redirect="contratar-cuidador.php?cat=service" style="cursor: pointer;"';
-                            foreach ($letter_indexes as $k => $letter): ?>
-                                <div class="tab-pane<?= $letter == $activeLetter ? ' show active' : '' ?>"
-                                     id="pills_service_<?= $k ?>"
-                                     role="tabpanel" aria-labelledby="pills_service_<?= $k ?>_tab">
-                                    <div class="row">
-                                        <div class="col col-md-8 offset-md-2">
-                                            <div class="card border-secondary text-center" style="border-radius: 4px;">
-                                                <ul class="list-group list-group-flush"
-                                                    style="max-height: 282px; overflow-y: scroll;">
-                                                    <?php if ($rows[$k]): ?>
-                                                        <?php foreach ($rows[$k] as $row):
-                                                            if (isset($_SESSION['user'])) {
-                                                                $link = 'href="' . BASE_URL . 'contratar-cuidador.php?cat=service&serv=' . str_replace(' ', '+', $row['default_name']) . '"';
-                                                            }
-                                                            ?>
-                                                            <li class="list-group-item"
-                                                                style="padding: .25rem 1.25rem;">
-                                                                <a class="text-primary" <?= $link ?>><?= $row['default_name']; ?></a>
-                                                            </li>
-                                                        <?php endforeach; ?>
-                                                    <?php else: ?>
-                                                    <li class="list-group-item text-muted"
-                                                        style="padding: .25rem 1.25rem;">
-                                                        Nenhum serviço encontrado
-                                                    </li>
-                                                </ul>
-                                                <?php endif; ?>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            <?php endforeach; ?>
                         </div>
                     </div>
                 </div>
@@ -2446,30 +2440,35 @@ require_once('scripts_js.php');
         window.location.href = '<?= BASE_URL ?>' + (values ? '?' + values.join('&') : '');
     });
 
-    // $('#search_family').on('change', function () {
-    //     $('#btn_search_service').trigger('click');
-    // });
+    $('#search_family').on('change', function () {
+        searchValues();
+    });
 
 
     $('#btn_search_service').on('click', function () {
+        searchValues();
+    });
+
+    function searchValues() {
         const values = [];
         if (window.location.href.includes('cat=')) {
             values.push('cat=' + $('input.category:checked').val());
         }
-        const service = $('#search_service').val();
-        if (service.length > 0) {
-            values.push('service=' + service);
-        }
-        const letter = service.length > 0 ? service.charAt(0) : $('.nav_service.active').html();
-        if (letter.length > 0) {
-            values.push('letter=' + letter);
-        }
-        // const fam = $('#search_family').val();
-        // if (fam.length > 0) {
-        //     values.push('fam=' + fam);
+        // const service = $('#search_service').val();
+        // if (service.length > 0) {
+        //     values.push('service=' + service);
         // }
+        // const letter = service.length > 0 ? service.charAt(0) : $('.nav_service.active').html();
+        // const letter = $('.nav_service.active').html();
+        // if (letter.length > 0) {
+        //     values.push('letter=' + letter);
+        // }
+        const fam = $('#search_family').val();
+        if (fam.length > 0) {
+            values.push('fam=' + fam);
+        }
         window.location.href = '<?= BASE_URL ?>' + (values ? '?' + values.join('&') : '');
-    });
+    }
 
     $('#hire_professionals, #publicize_my_profile').on('change', function () {
         $('#select_professional').show();

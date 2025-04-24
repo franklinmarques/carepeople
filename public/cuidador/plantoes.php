@@ -244,11 +244,14 @@ $states = array_column($result, 'state_code', 'state_id');
         <source src="<?= BASE_URL . 'media/OrientacoesCuidador.mp3' ?>" type="audio/mpeg">
         Seu navegador não suporta o elemento de áudio.
     </audio>
+    <br>
 
     <div class="container">
-        <div class="row my-4">
-            <div class="col headline">
-                <h4 class="color-theme">Central de Plantões</h4>
+        <div class="row">
+            <div class="col">
+                <h4 class="patient_name color-theme fw-bold">
+                    Central de Plantões
+                </h4>
             </div>
             <div class="col-auto align-self-end text-end mb-2">
                 <button type="button" class="btn btn-sm btn-primary rounded-circle btnAudio" style="width: 31px;"
@@ -259,7 +262,7 @@ $states = array_column($result, 'state_code', 'state_id');
                 </a>
             </div>
         </div>
-        <hr class="mb-4" style="border: 1px solid <?= '#' . $color_front_end ?>;">
+        <br>
 
         <ul class="nav nav-tabs nav-fill" id="myTab" role="tablist">
             <li class="nav-item" role="presentation">
@@ -324,7 +327,7 @@ $states = array_column($result, 'state_code', 'state_id');
                         <div class="row">
                             <div class="col">
                                 <br>
-                                <button type="button" class="btn btn-primary" onclick="search_exchanges();">
+                                <button type="button" class="btn btn-primary" onclick="search_duties();">
                                     Procurar
                                 </button>
                             </div>
@@ -563,6 +566,19 @@ $states = array_column($result, 'state_code', 'state_id');
             });
         });
 
+        function executarAudio() {
+            const background_music = document.getElementById('background_music');
+            if (background_music !== null) {
+                if (!background_music.paused) {
+                    background_music.pause();
+                    $('.btnAudio i').removeClass('fa-volume-off').addClass('fa-volume-up');
+                } else {
+                    background_music.play();
+                    $('.btnAudio i').removeClass('fa-volume-up').addClass('fa-volume-off');
+                }
+            }
+        }
+
         // $('#form_duty [name="type"]').on('change', function () {
         //     change_type();
         // });
@@ -727,6 +743,14 @@ $states = array_column($result, 'state_code', 'state_id');
                     }
                 });
             }
+        }
+
+        function search_duties() {
+            let kw = $('#office').val();
+            let st = $('#st').val();
+            let ct = $('#ct').val();
+            let lc = $('#lc').val();
+            window.location.href = '<?= APP_CUIDADOR_URL ?>' + 'lista-de-plantoes.php?kw=' + kw + '&st=' + st + '&ct=' + ct + '&lc=' + lc + '&p=1';
         }
 
     </script>

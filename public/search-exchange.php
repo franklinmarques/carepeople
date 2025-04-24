@@ -52,20 +52,20 @@ $cities = array_column($locationUser, 'city_id') + [0];
 //--------------------------------------------------------------------
 
 $limit = $page - 1;
-$statement = $pdo->prepare("SELECT a.*, b.name AS company_name, c.state_code, d.city_name 
-                                     FROM tbl_job_exchanges a
-                                     LEFT JOIN tbl_user b ON b.id = a.company_id
+$statement = $pdo->prepare("SELECT a.*, b.name AS professional_name, c.state_code, d.city_name 
+                                     FROM tbl_caregiver_duties a
+                                     LEFT JOIN tbl_user b ON b.id = a.user_id
                                      LEFT JOIN tbl_states c ON c.state_id = b.state_id
                                      LEFT JOIN tbl_cities d ON d.city_id = b.city_id
                                      WHERE (b.state_id IN (?) OR b.city_id IN (?) OR b.neighborhood=?) OR 
                                            a.keywords LIKE ?                           
                                      ORDER BY a.publication_date DESC, 
-                                              a.requested_professional ASC
-                                     LIMIT {$limit}, 10");
+                                              a.desired_professional ASC
+                                     LIMIT $limit, 10");
 $statement->execute([implode(',', $states), implode(',', $cities), "%{$lc}%", "%{$kw}%"]);
-$exchanges = $statement->fetchAll(PDO::FETCH_ASSOC);
+$duties = $statement->fetchAll(PDO::FETCH_ASSOC);
 
-$resultPages = intdiv(count($exchanges), 10);
+$resultPages = intdiv(count($duties), 10);
 
 //--------------------------------------------------------------------
 
@@ -243,7 +243,7 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
                 </div>
 
                 <?php
-                if (empty($exchanges)):
+                if (empty($duties)):
                     ?>
                     <div class="col-md-12" style="color: red;font-size: 18px;">
                         Nenhum resultado foi encontrado.
@@ -279,54 +279,36 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
 
 
                                     <?php
-                                    foreach ($exchanges as $exchange) {
+                                    foreach ($duties as $duty) {
                                         ?>
                                         <div class="item">
                                             <div class="box">
                                                 <div class="left">
                                                     <div class="part">
-                                                        <span>Experiência requerida:</span>
-                                                        <h2><?= $exchange['requested_professional']; ?></h2>
+                                                        <span class="color-theme">Experiência requerida:</span>
+                                                        <?= nl2br($duty['text_description']); ?>
                                                     </div>
-                                                    <div class="part">
-                                                        <span>Atividade do plantão:</span>
-                                                        <?= nl2br($exchange['description_of_activities']); ?>
-                                                    </div>
-                                                    <div class="part">
-                                                        <span>Experiência requerida:</span>
-                                                        <?= nl2br($exchange['practical_experience_required']); ?>
-                                                    </div>
-                                                    <p>
-                                                        <?= nl2br($exchange['required_training']); ?>
-                                                    </p>
                                                 </div>
                                                 <div class="right">
 
-                                                    <?php if ($exchange['company_id'] != ''): ?>
+                                                    <?php if ($duty['user_id'] != ''): ?>
                                                         <div class="part">
-                                                            <span>Empresa:</span>
-                                                            <?= $exchange['company_name']; ?>
+                                                            <span class="color-theme">Nome do contato:</span>
+                                                            <?= $duty['professional_name']; ?>
                                                         </div>
                                                     <?php endif; ?>
 
-                                                    <?php if ($exchange['city_id'] or $exchange['state_id']): ?>
+                                                    <?php if ($duty['city_id'] or $duty['state_id']): ?>
                                                         <div class="part">
-                                                            <span>Localização:</span>
-                                                            <?= implode(' - ', [$exchange['city_name'], $exchange['state_code']]); ?>
+                                                            <span class="color-theme">Local do plantão:</span>
+                                                            <?= implode(' - ', [$duty['city_name'], $duty['state_code']]); ?>
                                                         </div>
                                                     <?php endif; ?>
 
-                                                    <?php if ($exchange['salary'] != ''): ?>
+                                                    <?php if ($duty['email'] != ''): ?>
                                                         <div class="part">
-                                                            <span>Salário:</span>
-                                                            <?= number_format($exchange['salary'], 2, ',', '.'); ?>
-                                                        </div>
-                                                    <?php endif; ?>
-
-                                                    <?php if ($exchange['contact_email'] != ''): ?>
-                                                        <div class="part">
-                                                            <span>E-mail:</span>
-                                                            <a href="mailto:<?= $exchange['contact_email']; ?>"><u><?= $exchange['contact_email']; ?></u></a>
+                                                            <span class="color-theme">E-mail:</span>
+                                                            <a href="mailto:<?= $duty['email']; ?>"><u><?= $duty['email']; ?></u></a>
                                                         </div>
                                                     <?php endif; ?>
 
@@ -335,21 +317,21 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
 
 
                                                     <div class="part">
-                                                        <span>Data de publicação:</span>
-                                                        <?= date('d/m/Y', strtotime($exchange['publication_date'])); ?>
+                                                        <span class="color-theme">Data de publicação:</span>
+                                                        <?= date('d/m/Y', strtotime($duty['publication_date'])); ?>
                                                     </div>
 
-                                                    <?php if ($exchange['contact_phone'] != ''): ?>
+                                                    <?php if ($duty['phone'] != ''): ?>
                                                         <div class="part">
-                                                            <span>Telefone:</span>
-                                                            <a href="tel:<?= $exchange['contact_phone']; ?>"><u><?= $exchange['contact_phone']; ?></u></a>
+                                                            <span class="color-theme">Telefone:</span>
+                                                            <a href="tel:<?= $duty['phone']; ?>"><u><?= $duty['phone']; ?></u></a>
                                                         </div>
                                                     <?php endif; ?>
 
-                                                    <?php if ($exchange['contact_name'] != ''): ?>
+                                                    <?php if ($duty['contact_people'] != ''): ?>
                                                         <div class="part">
-                                                            <span>Contato:</span>
-                                                            <?= $exchange['contact_name']; ?>
+                                                            <span class="color-theme">Contato:</span>
+                                                            <?= $duty['contact_people']; ?>
                                                         </div>
                                                     <?php endif; ?>
 

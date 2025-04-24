@@ -269,8 +269,8 @@ if (isset($_POST['form6'])) {
             $final_name_2 = null;
         }
 
-        $statement = $pdo->prepare("UPDATE tbl_settings SET meta_title_home=?, meta_keyword_home=?, meta_description_home=?,portal_mission=?, investment_value=?, investment_value_company=?,background_music=?,background_music_2=?  WHERE id=1");
-        $statement->execute([$_POST['meta_title_home'], $_POST['meta_keyword_home'], $_POST['meta_description_home'], $_POST['portal_mission'], $_POST['investment_value'], $_POST['investment_value_company'], $final_name, $final_name_2]);
+        $statement = $pdo->prepare("UPDATE tbl_settings SET meta_title_home=?, meta_keyword_home=?, meta_description_home=?,portal_mission=?, publication_days=?, investment_value=?, investment_value_company=?,background_music=?,background_music_2=?  WHERE id=1");
+        $statement->execute([$_POST['meta_title_home'], $_POST['meta_keyword_home'], $_POST['meta_description_home'], $_POST['portal_mission'], $_POST['publication_days'], $_POST['investment_value'], $_POST['investment_value_company'], $final_name, $final_name_2]);
 
         $success_message = 'Home Meta settings is updated successfully.';
     }
@@ -621,6 +621,14 @@ if (isset($_POST['form_search_result_page'])) {
     $success_message = 'Search Result Page settings is updated successfully.';
 }
 
+if (isset($_POST['form_clear_expired_duties'])) {
+    // updating the database
+    $statement = $pdo->prepare("DELETE FROM tbl_caregiver_duties WHERE tbl_caregiver_duties.publication_date < DATE_SUB(NOW(), INTERVAL (SELECT tbl_settings.publication_days FROM tbl_settings WHERE tbl_settings.id=1) DAY)");
+    $statement->execute();
+
+    $success_message = 'Home Page is updated successfully.';
+}
+
 $formDeletePhoto = [
     'form_delete_photo_logo',
     'form_delete_photo_logo_admin',
@@ -682,6 +690,7 @@ $meta_title_home = $row['meta_title_home'] ?? '';
 $meta_keyword_home = $row['meta_keyword_home'] ?? '';
 $meta_description_home = $row['meta_description_home'] ?? '';
 $portal_mission = $row['portal_mission'] ?? '';
+$publication_days = $row['publication_days'] ?? '';
 $investment_value = str_replace('.', ',', $row['investment_value']) ?? '';
 $investment_value_company = str_replace('.', ',', $row['investment_value_company']) ?? '';
 $background_music = $row['background_music'] ?? '';
@@ -825,7 +834,8 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                     </ul>
                     <div class="tab-content">
 
-                        <div class="tab-pane show active" id="tab_pane_1" role="tabpanel" aria-labelledby="tab_1" tabindex="0">
+                        <div class="tab-pane show active" id="tab_pane_1" role="tabpanel" aria-labelledby="tab_1"
+                             tabindex="0">
 
                             <h3 style="font-size: 18px;">Website Logo</h3>
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
@@ -1277,6 +1287,20 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
+                                            <label for="publication_days"
+                                                   class="col-sm-2 control-label text-end"><strong>Dias de
+                                                    publicação</strong></label>
+                                            <div class="col-sm-3">
+                                                <input type="text" class="form-control number" id="publication_days"
+                                                       name="publication_days" value="<?= $publication_days ?>">
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="submit" class="btn btn-sm btn-danger"
+                                                        name="form_clear_expired_duties">Limpar plantões vencidos
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
                                             <label for="investment_value"
                                                    class="col-sm-2 control-label text-end"><strong>Investment
                                                     value</strong></label>
@@ -1473,7 +1497,8 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="duration_third_photo" class="col-sm-2 control-label text-end"><strong>Duration
+                                            <label for="duration_third_photo"
+                                                   class="col-sm-2 control-label text-end"><strong>Duration
                                                     (milliseconds)</strong></label>
                                             <div class="col-sm-2" style="padding-top: 6px;">
                                                 <input type="text" class="form-control number" id="duration_third_photo"
@@ -1597,7 +1622,8 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="job_by_company_title" class="col-sm-2 control-label text-end"><strong>Title</strong></label>
+                                            <label for="job_by_company_title"
+                                                   class="col-sm-2 control-label text-end"><strong>Title</strong></label>
                                             <div class="col-sm-6">
                                                 <input type="text" id="job_by_company_title" name="job_by_company_title"
                                                        class="form-control" value="<?= $job_by_company_title ?>">
@@ -1907,7 +1933,8 @@ $top_bar_email = $row['top_bar_email'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="meta_title_search_result_page"
-                                                   class="col-sm-2 control-label text-end"><strong>Meta Title</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Meta
+                                                    Title</strong></label>
                                             <div class="col-sm-9">
                                                 <input type="text" id="meta_title_search_result_page"
                                                        name="meta_title_search_result_page" class="form-control"

@@ -101,8 +101,7 @@ $meta_title = 'APP Cuidador - CarePeople';
                 <div class="col">
                     <div class="top-header-left">
                         <a href="<?= APP_CUIDADOR_URL ?>plantoes" class="mx-1" style="color: #fff;"><u>Plantões</u></a>&emsp;
-                        <!--                        <a href="-->
-                        <?php //= APP_CUIDADOR_URL ?><!--vagas" style="color: #fff;"><u>Vagas</u></a>&emsp;-->
+                        <a href="<?= APP_CUIDADOR_URL ?>vagas" style="color: #fff;"><u>Vagas</u></a>&emsp;
                         <a href="<?= APP_CUIDADOR_URL ?>cursos" class="mx-1" style="color: #fff;"><u>Cursos</u></a>
                     </div>
                 </div>

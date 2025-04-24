@@ -264,11 +264,11 @@ $workPlanDefaultActivities = [
         <div class="row">
             <div class="col">
                 <?php if ($patientId): ?>
-                    <h4 class="patient_name color-theme font-weight-bold">
+                    <h4 class="patient_name color-theme fw-bold">
                         <span class="d-none d-md-inline">Cadastro de </span><?= $name ?>
                     </h4>
                 <?php else: ?>
-                    <h4 class="patient_name color-theme font-weight-bold">
+                    <h4 class="patient_name color-theme fw-bold">
                         Cadastro<span class="d-none d-md-inline"> de acompanhado</span>
                     </h4>
                 <?php endif; ?>
@@ -282,7 +282,7 @@ $workPlanDefaultActivities = [
                 </a>
             </div>
         </div>
-        <hr class="mt-4 mb-0 mb-md-4" style="border: 1px solid <?= '#' . $color_front_end ?>;">
+        <br>
         <div class="row">
             <div class="col-12 col-sm-3">
                 <div class="single-cv">

@@ -465,7 +465,7 @@ $states = array_column($result, 'state_code', 'state_id');
         margin-top: 0;
         margin-bottom: 20px;
         font-weight: 600;
-        border-bottom: 1px solid<?= '#' . $color_front_end ?>;
+        /*border-bottom: 1px solid*/<?php //= '#' . $color_front_end ?>/*;*/
     }
 
     .single-cv {

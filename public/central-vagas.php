@@ -588,7 +588,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                 <h4>Central de Vagas</h4>
             </div>
 
-            <ul class="nav nav-tabs nav-justified" id="myTab" role="tablist">
+            <!--<ul class="nav nav-tabs nav-justified" id="myTab" role="tablist">
                 <li class="nav-item" role="presentation">
                     <a class="nav-link active" id="search_service-tab" data-bs-toggle="tab" href="#search_service"
                        role="tab" aria-controls="search_service" aria-selected="true">
@@ -604,9 +604,10 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                     </a>
                 </li>
             </ul>
-            <br>
+            <br>-->
 
-            <div class="tab-content" id="myTabContent">
+<!--            <div class="tab-content" id="myTabContent">-->
+            <br>
 
                 <div class="tab-pane fade show active" id="search_service" role="tabpanel"
                      aria-labelledby="search_service-tab" tabindex="0">
@@ -663,7 +664,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                     </div>
                 </div>
 
-                <div class="tab-pane fade" id="service" role="tabpanel" aria-labelledby="service-tab" tabindex="0">
+                <!--<div class="tab-pane fade" id="service" role="tabpanel" aria-labelledby="service-tab" tabindex="0">
 
                     <div class="row">
                         <div class="col text-end">
@@ -699,10 +700,10 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                                 <div class="modal-body">
                                     <form id="form_job_exchange" class="form" action="#"
                                           method="post" autocomplete="off">
-                                        <?php $csrf->echoInputField(); ?>
+                                        <?php /*$csrf->echoInputField(); */?>
                                         <input type="hidden" name="exchange_id" value="">
                                         <input type="hidden" name="company_id"
-                                               value="<?= $_SESSION['user']['id'] ?? '' ?>">
+                                               value="<?php /*= $_SESSION['user']['id'] ?? '' */?>">
                                         <div class="row">
                                             <div class="col-12 col-md-7">
                                                 <label for="requested_professional">Profissional desejado *</label>
@@ -761,9 +762,9 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                                                 <select name="state_id" id="state_id" class="form-select"
                                                         onchange="search_job_exchange_cities();">
                                                     <option value="">selecione...</option>
-                                                    <?php foreach ($states as $stateId => $stateCode): ?>
-                                                        <option value="<?= $stateId ?>"<?= $stateId == '35' ? ' selected' : '' ?>><?= $stateCode ?></option>
-                                                    <?php endforeach; ?>
+                                                    <?php /*foreach ($states as $stateId => $stateCode): */?>
+                                                        <option value="<?php /*= $stateId */?>"<?php /*= $stateId == '35' ? ' selected' : '' */?>><?php /*= $stateCode */?></option>
+                                                    <?php /*endforeach; */?>
                                                 </select>
                                                 <span class="help-block text-danger"></span>
                                             </div>
@@ -771,9 +772,9 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                                                 <label for="city_id">Cidade</label>
                                                 <select name="city_id" id="city_id" class="form-select">
                                                     <option value="">selecione...</option>
-                                                    <?php foreach ($cities as $cityId => $cityName): ?>
-                                                        <option value="<?= $cityId ?>"><?= $cityName ?></option>
-                                                    <?php endforeach; ?>
+                                                    <?php /*foreach ($cities as $cityId => $cityName): */?>
+                                                        <option value="<?php /*= $cityId */?>"><?php /*= $cityName */?></option>
+                                                    <?php /*endforeach; */?>
                                                 </select>
                                                 <span class="help-block text-danger"></span>
                                             </div>
@@ -845,7 +846,7 @@ $hasSegmentCourse = $statement->rowCount() > 0;
 
                 </div>
 
-            </div>
+            </div>-->
 
 
         </div>

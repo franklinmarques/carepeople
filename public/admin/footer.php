@@ -414,7 +414,7 @@
             items[24].style.display = 'block';
         }
     }
-    
+
 
     $('#edit_password_profile').on('change', function (e) {
         if (e.target.checked) {

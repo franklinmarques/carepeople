@@ -133,7 +133,7 @@ $weekdays = [
 <div class="container">
     <div class="row mt-4 mb-1">
         <div class="col">
-            <h4 class="color-theme font-weight-bold"><?= $patient['name'] ?></h4>
+            <h4 class="color-theme fw-bold"><?= $patient['name'] ?></h4>
         </div>
         <div class="col-auto">
             <button type="button" class="btn btn-sm btn-primary rounded-circle btnAudio" style="width: 31px;"
