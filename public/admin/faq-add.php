@@ -13,12 +13,12 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['faq_title'])) {
         $valid = 0;
-        $error_message .= "FAQ Title can not be empty<br>";
+        $error_message .= "O título da FAQ não pode estar vazio<br>";
     }
 
     if (empty($_POST['faq_content'])) {
         $valid = 0;
-        $error_message .= "FAQ Content can not be empty<br>";
+        $error_message .= "O conteúdo da FAQ não pode estar vazio<br>";
     }
 
     if ($valid == 1) {
@@ -27,7 +27,7 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("INSERT INTO tbl_faq (faq_title,faq_content,faq_category_id) VALUES (?,?,?)");
         $statement->execute([$_POST['faq_title'], $_POST['faq_content'], $_POST['faq_category_id']]);
 
-        $success_message = 'FAQ is added successfully.';
+        $success_message = 'FAQ adicionada com sucesso.';
     }
 }
 
@@ -39,10 +39,10 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Add FAQ</h1>
+            <h1>Adicionar FAQ</h1>
         </div>
         <div class="content-header-right">
-            <a href="faq.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="faq.php" class="btn btn-primary btn-sm">Ver todas</a>
         </div>
     </section>
 
@@ -68,25 +68,25 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="faq_title" class="col-sm-3 control-label text-end"><strong>FAQ Title
+                                <label for="faq_title" class="col-sm-3 control-label text-end"><strong>Titulo da FAQ
                                         <span>*</span></strong></label>
                                 <div class="col-sm-8">
                                     <input type="text" class="form-control" id="faq_title" name="faq_title">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="editor1" class="col-sm-3 control-label text-end"><strong>FAQ Content
+                                <label for="editor1" class="col-sm-3 control-label text-end"><strong>Conteúdo da FAQ
                                         <span>*</span></strong></label>
                                 <div class="col-sm-8">
                                     <textarea class="form-control" name="faq_content" id="editor1"></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="faq_category_id" class="col-sm-3 control-label text-end"><strong>Select
-                                        FAQ Category <span>*</span></strong></label>
+                                <label for="faq_category_id" class="col-sm-3 control-label text-end"><strong>Categoria
+                                        da FAQ <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <select class="form-select select2" id="faq_category_id" name="faq_category_id">
-                                        <option value="">Select a faq category</option>
+                                        <option value="">Selecione...</option>
                                         <?php foreach ($result as $row) : ?>
                                             <option value="<?= $row['faq_category_id'] ?>"><?= $row['faq_category_name'] ?></option>
                                         <?php endforeach; ?>
@@ -96,7 +96,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             <div class="form-group row">
                                 <label for="" class="col-sm-3 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

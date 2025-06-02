@@ -13,17 +13,17 @@ if (isset($_POST['form1'])) {
 
     if (empty($familyId = trim($_POST['family_id']))) {
         $valid = 0;
-        $error_message .= "Default Service Family can not be empty<br>";
+        $error_message .= "A família de serviços padrão não pode estar vazia<br>";
     }
 
     if (empty($name = trim($_POST['name']))) {
         $valid = 0;
-        $error_message .= "Default Service Name can not be empty<br>";
+        $error_message .= "O nome do serviço padrão não pode estar vazio<br>";
     }
 
     if (strlen($name) > 255) {
         $valid = 0;
-        $error_message .= "Default Service Name cannot exceed 255 characters<br>";
+        $error_message .= "O nome do serviço padrão não pode exceder 255 caracteres<br>";
     }
 
     $statement = $pdo->prepare("SELECT count(*) FROM tbl_default_services WHERE name=? AND id!=?");
@@ -31,7 +31,7 @@ if (isset($_POST['form1'])) {
     $result = $statement->fetchColumn();
     if ($result) {
         $valid = 0;
-        $error_message .= "Default Service Name already exists<br>";
+        $error_message .= "O nome do serviço padrão já existe<br>";
     }
 
     if ($valid == 1) {
@@ -40,7 +40,7 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("UPDATE tbl_default_services SET name=?, family_id=? WHERE id=?");
         $statement->execute([$name, $familyId, $_REQUEST['id']]);
 
-        $success_message = 'Default Service is updated successfully.';
+        $success_message = 'O serviço padrão foi atualizado com sucesso.';
     }
 }
 
@@ -70,10 +70,10 @@ $families = array_column($result, 'name', 'id');
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Edit Default Service</h1>
+            <h1>Editar serviço padrão</h1>
         </div>
         <div class="content-header-right">
-            <a href="default-service.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="default-service.php" class="btn btn-primary btn-sm">Ver todos</a>
         </div>
     </section>
 
@@ -99,9 +99,9 @@ $families = array_column($result, 'name', 'id');
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="family_id" class="col-sm-3 control-label text-end"><strong>Default Service
-                                        Family *</strong></label>
-                                <div class="col-sm-4">
+                                <label for="family_id" class="col-sm-3 control-label text-end"><strong>Família de
+                                        serviços padrão *</strong></label>
+                                <div class="col-sm-auto">
                                     <select id="family_id" name="family_id" class="form-select">
                                         <option value="">selecione...</option>
                                         <?php foreach ($families as $id => $value): ?>
@@ -111,16 +111,18 @@ $families = array_column($result, 'name', 'id');
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="name" class="col-sm-3 control-label text-end"><strong>Default Service Name
+                                <label for="name" class="col-sm-3 control-label text-end"><strong>Nome do serviço padrão
                                         <span>*</span></strong></label>
-                                <div class="col-sm-4">
-                                    <input type="text" class="form-control" id="name" name="name" value="<?= $name ?>">
+                                <div class="col-sm-8">
+                                    <textarea class="form-control" id="name" name="name"
+                                              rows="3"><?= $name ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label for="" class="col-sm-3 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Update</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Atualizar
+                                    </button>
                                 </div>
                             </div>
 
@@ -139,15 +141,15 @@ $families = array_column($result, 'name', 'id');
         <div class="modal-dialog modal-sm">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
+                    <h4 class="modal-title" id="myModalLabel">Confirmação de Exclusão</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    Are you sure want to delete this item?
+                    Tem certeza de que deseja excluir este item?
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
-                    <a class="btn btn-danger btn-ok">Delete</a>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancelar</button>
+                    <a class="btn btn-danger btn-ok">Excluir</a>
                 </div>
             </div>
         </div>

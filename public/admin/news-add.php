@@ -13,7 +13,7 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['news_title'])) {
         $valid = 0;
-        $error_message .= 'News title can not be empty<br>';
+        $error_message .= 'O título da notícia não pode estar vazio<br>';
     } else {
         // Duplicate Checking
         $statement = $pdo->prepare("SELECT * FROM tbl_news WHERE news_title=?");
@@ -21,23 +21,23 @@ if (isset($_POST['form1'])) {
         $total = $statement->rowCount();
         if ($total) {
             $valid = 0;
-            $error_message .= "News title already exists<br>";
+            $error_message .= "O título da notícia já existe<br>";
         }
     }
 
     if (empty($_POST['news_content'])) {
         $valid = 0;
-        $error_message .= 'News content can not be empty<br>';
+        $error_message .= 'O conteúdo das notícias não pode estar vazio<br>';
     }
 
     if (empty($_POST['news_date'])) {
         $valid = 0;
-        $error_message .= 'News publish date can not be empty<br>';
+        $error_message .= 'A data de publicação da notícia não pode estar vazia<br>';
     }
 
     if (empty($_POST['category_id'])) {
         $valid = 0;
-        $error_message .= 'You must have to select a category<br>';
+        $error_message .= 'Você deve selecionar uma categoria<br>';
     }
 
     if ($_POST['publisher'] == '') {
@@ -54,7 +54,7 @@ if (isset($_POST['form1'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     }
 
@@ -84,7 +84,7 @@ if (isset($_POST['form1'])) {
             $statement->execute([$_POST['news_title'], $_POST['news_content'], $_POST['news_date'], $_POST['media_type'], $final_name, $videoUrl, $_POST['category_id'], $publisher, 0, $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description']]);
         }
 
-        $success_message = 'News is added successfully!';
+        $success_message = 'Notícia adicionada com sucesso!';
     }
 }
 
@@ -95,10 +95,10 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Add News</h1>
+            <h1>Adicionar notícia</h1>
         </div>
         <div class="content-header-right">
-            <a href="news.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="news.php" class="btn btn-primary btn-sm">Ver todas</a>
         </div>
     </section>
 
@@ -123,64 +123,62 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="news_title" class="col-sm-2 control-label text-end"><strong>News Title
-                                        <span>*</span></strong></label>
+                                <label for="news_title" class="col-sm-2 control-label text-end"><strong>Título da
+                                        notícia <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" class="form-control" id="news_title" name="news_title"
-                                           placeholder="Example: News Headline">
+                                           placeholder="Exemplo: Título da notícia">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="editor1" class="col-sm-2 control-label text-end"><strong>News Content
+                                <label for="editor1" class="col-sm-2 control-label text-end"><strong>Conteúdo da notícia
                                         <span>*</span></strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" name="news_content" id="editor1"></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="datepicker" class="col-sm-2 control-label text-end"><strong>News Publish
-                                        Date <span>*</span></strong></label>
+                                <label for="datepicker" class="col-sm-2 control-label text-end"><strong>Data de
+                                        publicação da notícia <span>*</span></strong></label>
                                 <div class="col-sm-2">
                                     <input type="text" class="form-control" name="news_date" id="datepicker"
-                                           value="<?= date('d-m-Y') ?>">(Format: dd-mm-yyyy)
+                                           value="<?= date('d-m-Y') ?>">(Formato: dd-mm-yyyy)
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-end"><strong>Type Used
-                                        <span>*</span></strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Tipo usado <span>*</span></strong></label>
                                 <div class="col-sm-2">
                                     <div class="form-check form-check-inline">
                                         <input class="form-check-input" type="radio" name="media_type"
                                                id="media_type_image" value="Image" checked>
-                                        <label class="form-check-label" for="media_type_image">Image</label>
+                                        <label class="form-check-label" for="media_type_image">Imagem</label>
                                     </div>
                                     <div class="form-check form-check-inline">
                                         <input class="form-check-input" type="radio" name="media_type"
                                                id="media_type_video" value="Video">
-                                        <label class="form-check-label" for="media_type_video">Video</label>
+                                        <label class="form-check-label" for="media_type_video">Vídeo</label>
                                     </div>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-end"><strong>Featured Photo</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Foto em destaque</strong></label>
                                 <div class="col-sm-6" style="padding-top: 6px;">
                                     <input type="file" name="photo">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="video_url" class="col-sm-2 control-label text-end"><strong>Video URL
+                                <label for="video_url" class="col-sm-2 control-label text-end"><strong>URL do vídeo
                                         (YouTube)</strong></label>
                                 <div class="col-sm-6" style="padding-top: 6px;">
                                     <input type="text" id="video_url" name="video_url" class="form-control" value="">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="category_id" class="col-sm-2 control-label text-end"><strong>Select
-                                        Category
+                                <label for="category_id" class="col-sm-2 control-label text-end"><strong>Categoria
                                         <span>*</span></strong></label>
                                 <div class="col-sm-3">
                                     <select class="form-select select2" id="category_id" name="category_id">
-                                        <option value="">Select a category</option>
+                                        <option value="">Selecione uma categoria</option>
                                         <?php foreach ($result as $row): ?>
                                             <option value="<?= $row['category_id']; ?>"><?= $row['category_name']; ?></option>
                                         <?php endforeach; ?>
@@ -189,31 +187,30 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             </div>
                             <div class="form-group row">
                                 <label for="publisher"
-                                       class="col-sm-2 control-label text-end"><strong>Publisher</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>Editor(a)</strong></label>
                                 <div class="col-sm-6">
-                                    <input type="text" class="form-control" id="publisher" name="publisher"> (If you
-                                    keep this blank,
-                                    logged user will be treated as the publisher)
+                                    <input type="text" class="form-control" id="publisher" name="publisher"> (Se você
+                                    deixar este campo em branco, o usuário logado será tratado como o editor)
                                 </div>
                             </div>
-                            <h3 class="seo-info">SEO Information</h3>
+                            <h3 class="seo-info">Informações de SEO</h3>
                             <div class="form-group row">
                                 <label for="meta_title" class="col-sm-2 control-label text-end"><strong>Meta
-                                        Title</strong></label>
+                                        título</strong></label>
                                 <div class="col-sm-9">
                                     <input type="text" class="form-control" id="meta_title" name="meta_title">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label for="meta_keyword" class="col-sm-2 control-label text-end"><strong>Meta
-                                        Keywords</strong></label>
+                                        palavras-chave</strong></label>
                                 <div class="col-sm-9">
                                     <input type="text" class="form-control" id="meta_keyword" name="meta_keyword">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label for="meta_description" class="col-sm-2 control-label text-end"><strong>Meta
-                                        Description</strong></label>
+                                        descrição</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="meta_description" name="meta_description"
                                               style="height: 200px;"></textarea>
@@ -222,7 +219,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

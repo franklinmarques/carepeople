@@ -13,12 +13,12 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['name'])) {
         $valid = 0;
-        $error_message .= "Deficiency Name can not be empty<br>";
+        $error_message .= "O nome da deficiência não pode estar vazio<br>";
     }
 
     if (strlen($_POST['name']) > 255) {
         $valid = 0;
-        $error_message .= "Deficiency Name cannot exceed 255 characters<br>";
+        $error_message .= "O nome da deficiência não pode exceder 255 caracteres<br>";
     }
 
     if ($valid == 1) {
@@ -27,7 +27,7 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("UPDATE tbl_deficiency SET name=? WHERE id=?");
         $statement->execute([$_POST['name'], $_REQUEST['id']]);
 
-        $success_message = 'Deficiency is updated successfully.';
+        $success_message = 'Deficiência atualizada com sucesso.';
     }
 }
 
@@ -51,10 +51,10 @@ $name = $row['name'] ?? '';
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Edit Deficiency</h1>
+            <h1>Editar deficiência</h1>
         </div>
         <div class="content-header-right">
-            <a href="deficiency.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="deficiency.php" class="btn btn-primary btn-sm">Ver todas</a>
         </div>
     </section>
 
@@ -81,7 +81,7 @@ $name = $row['name'] ?? '';
                         <div class="box-body">
 
                             <div class="form-group row">
-                                <label for="name" class="col-sm-2 control-label text-end"><strong>Deficiency Name
+                                <label for="name" class="col-sm-2 control-label text-end"><strong>Nome da Deficiência
                                         <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="name" name="name" value="<?= $name ?>">
@@ -90,7 +90,8 @@ $name = $row['name'] ?? '';
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Update</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Atualizar
+                                    </button>
                                 </div>
                             </div>
 
@@ -109,15 +110,15 @@ $name = $row['name'] ?? '';
         <div class="modal-dialog modal-sm">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
+                    <h4 class="modal-title" id="myModalLabel">Confirmação de Exclusão</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    Are you sure want to delete this item?
+                    Tem certeza de que deseja excluir este item?
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
-                    <a class="btn btn-danger btn-ok">Delete</a>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancelar</button>
+                    <a class="btn btn-danger btn-ok">Excluir</a>
                 </div>
             </div>
         </div>

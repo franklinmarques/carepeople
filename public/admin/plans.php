@@ -50,11 +50,11 @@ if (isset($_POST['form1'])) {
         }
 
         $pdo->commit();
-        $success_message = 'Plans are updated successfully.';
+        $success_message = 'Os planos foram salvos com sucesso.';
 
     } catch (Exception $e) {
         $pdo->rollBack();
-        $error_message = 'Plans can not be updated';
+        $error_message = 'Os planos não podem ser salvos';
     }
 }
 
@@ -180,7 +180,7 @@ $titles = [
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Update
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar
                                     </button>
                                 </div>
                             </div>

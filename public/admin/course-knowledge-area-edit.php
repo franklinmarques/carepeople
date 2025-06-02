@@ -13,7 +13,7 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['name'])) {
         $valid = 0;
-        $error_message .= "Course Knowledge Area Name can not be empty<br>";
+        $error_message .= "O nome da área de conhecimento do curso não pode estar vaziobr>";
     } else {
         // Duplicate checking
         // current name that is in the database
@@ -30,7 +30,7 @@ if (isset($_POST['form1'])) {
         $total = $statement->rowCount();
         if ($total) {
             $valid = 0;
-            $error_message .= 'Course Knowledge Area Name already exists<br>';
+            $error_message .= 'O nome da área de conhecimento do curso já existe<br>';
         }
     }
 
@@ -40,7 +40,7 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("UPDATE tbl_courses_knowledge_areas SET name=? WHERE id=?");
         $statement->execute([$_POST['name'], $_REQUEST['id']]);
 
-        $success_message = 'Course Knowledge Area is updated successfully.';
+        $success_message = 'A Área de Conhecimento do Curso foi atualizada com sucesso.';
     }
 }
 
@@ -63,10 +63,10 @@ $name = $row['name'] ?? '';
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Edit Course Knowledge Area</h1>
+            <h1>Editar área de conhecimento do curso</h1>
         </div>
         <div class="content-header-right">
-            <a href="course-knowledge-area.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="course-knowledge-area.php" class="btn btn-primary btn-sm">Ver todas</a>
         </div>
     </section>
 
@@ -92,18 +92,18 @@ $name = $row['name'] ?? '';
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-3 control-label text-end"><strong>Course Knowledge
-                                        Area Name
-                                        <span>*</span></strong></label>
+                                <label for="name" class="col-sm-4 control-label text-end"><strong>Nome da área de
+                                        conhecimento do curso <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="name" name="name" value="<?= $name ?>"
                                            autocomplete="off">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-3 control-label"></label>
+                                <label for="" class="col-sm-4 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Update</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Atualizar
+                                    </button>
                                 </div>
                             </div>
                         </div>

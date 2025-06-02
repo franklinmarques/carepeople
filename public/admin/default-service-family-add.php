@@ -13,28 +13,28 @@ if (isset($_POST['form1'])) {
 
     if (empty($name = trim($_POST['name']))) {
         $valid = 0;
-        $error_message .= "Default Service Family Name can not be empty<br>";
+        $error_message .= "O nome da família de serviço padrão não pode estar vazio<br>";
     }
 
     if (strlen($name) > 255) {
         $valid = 0;
-        $error_message .= "Default Service Family Name cannot exceed 255 characters<br>";
+        $error_message .= "O nome da família de serviço padrão não pode exceder 255 caracteres<br>";
     }
 
-    $statement = $pdo->prepare("SELECT count(*) FROM tbl_default_service_familiess WHERE name=?");
+    $statement = $pdo->prepare("SELECT count(*) FROM tbl_default_service_families WHERE name=?");
     $statement->execute([$name]);
     $result = $statement->fetchColumn();
     if ($result) {
         $valid = 0;
-        $error_message .= "Default Service Family Name already exists<br>";
+        $error_message .= "O nome da família de serviço padrão já existe<br>";
     }
 
     if ($valid == 1) {
         // Saving data into the main table tbl_deficiency
-        $statement = $pdo->prepare("INSERT INTO tbl_default_service_familiess (name) VALUES (?)");
+        $statement = $pdo->prepare("INSERT INTO tbl_default_service_families (name) VALUES (?)");
         $statement->execute([$name]);
 
-        $success_message = 'Default Service Family is added successfully.';
+        $success_message = 'Família de serviços padrão adicionada com sucesso.';
     }
 }
 
@@ -42,10 +42,10 @@ if (isset($_POST['form1'])) {
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Add Default Service Family</h1>
+            <h1>Adicionar família de serviços padrão</h1>
         </div>
         <div class="content-header-right">
-            <a href="default-service.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="default-service-family.php" class="btn btn-primary btn-sm">Ver todas</a>
         </div>
     </section>
 
@@ -72,9 +72,8 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-3 control-label text-end"><strong>Default Service Family
-                                        Name
-                                        *</strong></label>
+                                <label for="name" class="col-sm-3 control-label text-end"><strong>Nome da família de
+                                        serviço padrão *</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="name" name="name">
                                 </div>
@@ -82,7 +81,7 @@ if (isset($_POST['form1'])) {
                             <div class="form-group row">
                                 <label for="" class="col-sm-3 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

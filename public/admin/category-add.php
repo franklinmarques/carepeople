@@ -13,7 +13,7 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['category_name'])) {
         $valid = 0;
-        $error_message .= "Category Name can not be empty<br>";
+        $error_message .= "O nome da categoria não pode estar vazio<br>";
     } else {
         // Duplicate Category checking
         $statement = $pdo->prepare("SELECT * FROM tbl_category WHERE category_name=?");
@@ -21,7 +21,7 @@ if (isset($_POST['form1'])) {
         $total = $statement->rowCount();
         if ($total) {
             $valid = 0;
-            $error_message .= "Category Name already exists<br>";
+            $error_message .= "O nome da categoria já existe<br>";
         }
     }
 
@@ -40,17 +40,17 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("INSERT INTO tbl_category (category_name,meta_title,meta_keyword,meta_description) VALUES (?,?,?,?)");
         $statement->execute([$_POST['category_name'], $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description']]);
 
-        $success_message = 'Category is added successfully.';
+        $success_message = 'A categoria foi adicionada com sucesso.';
     }
 }
 ?>
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Add Category</h1>
+            <h1>Adicionar categoria</h1>
         </div>
         <div class="content-header-right">
-            <a href="category.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="category.php" class="btn btn-primary btn-sm">Ver todas</a>
         </div>
     </section>
 
@@ -76,25 +76,25 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="category_name" class="col-sm-2 control-label text-end"><strong>Category
-                                        Name
+                                <label for="category_name" class="col-sm-2 control-label text-end"><strong>Nome da
+                                        categoria
                                         <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="category_name" name="category_name"
-                                           placeholder="Example: Health Tips">
+                                           placeholder="Exemplo: Dicas de saúde">
                                 </div>
                             </div>
-                            <h3 class="seo-info">SEO Information</h3>
+                            <h3 class="seo-info">Informações de SEO</h3>
                             <div class="form-group row">
                                 <label for="meta_title" class="col-sm-2 control-label text-end"><strong>Meta
-                                        Title</strong></label>
+                                        título</strong></label>
                                 <div class="col-sm-9">
                                     <input type="text" class="form-control" id="meta_title" name="meta_title">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label for="meta_keyword" class="col-sm-2 control-label text-end"><strong>Meta
-                                        Keywords</strong></label>
+                                        palavras-chave</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="meta_keyword" name="meta_keyword"
                                               style="height: 100px;"></textarea>
@@ -102,7 +102,7 @@ if (isset($_POST['form1'])) {
                             </div>
                             <div class="form-group row">
                                 <label for="meta_description" class="col-sm-2 control-label text-end"><strong>Meta
-                                        Description</strong></label>
+                                        descrição</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="meta_description" name="meta_description"
                                               style="height: 100px;"></textarea>
@@ -111,7 +111,7 @@ if (isset($_POST['form1'])) {
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

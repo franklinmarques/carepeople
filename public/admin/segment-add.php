@@ -13,29 +13,29 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['segment_name'])) {
         $valid = 0;
-        $error_message .= "Segment Name can not be empty<br>";
+        $error_message .= "O nome do segmento não pode estar vazio<br>";
     }
 
     if (strlen($_POST['segment_name']) > 255) {
         $valid = 0;
-        $error_message .= "Segment Name cannot exceed 255 characters<br>";
+        $error_message .= "O nome do segmento não pode exceder 255 caracteres<br>";
     }
 
     if ($valid == 1) {
         // Saving data into the main table tbl_segments
         $statement = $pdo->prepare("INSERT INTO tbl_segments (segment_name) VALUES (?)");
         $statement->execute([$_POST['segment_name']]);
-        $success_message = 'Segment is added successfully.';
+        $success_message = 'Segmento adicionado com sucesso.';
     }
 }
 
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Add Segment</h1>
+            <h1>Adicionar segmento</h1>
         </div>
         <div class="content-header-right">
-            <a href="segment.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="segment.php" class="btn btn-primary btn-sm">Ver todos</a>
         </div>
     </section>
 
@@ -61,7 +61,7 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group">
-                                <label for="segment_name" class="col-sm-2 control-label">Segment Name *</label>
+                                <label for="segment_name" class="col-sm-2 control-label">Nome do segmento *</label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="segment_name" name="segment_name">
                                 </div>
@@ -69,7 +69,7 @@ if (isset($_POST['form1'])) {
                             <div class="form-group">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

@@ -13,7 +13,7 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['offer_category_name'])) {
         $valid = 0;
-        $error_message .= "Offer Category Name can not be empty<br>";
+        $error_message .= "O nome da categoria da oferta não pode estar vazio<br>";
     } else {
         // Duplicate checking
         // current name that is in the database
@@ -29,7 +29,7 @@ if (isset($_POST['form1'])) {
         $total = $statement->rowCount();
         if ($total) {
             $valid = 0;
-            $error_message .= 'Offer Category Name already exists<br>';
+            $error_message .= 'O nome da categoria de oferta já existe<br>';
         }
     }
 
@@ -38,7 +38,7 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("UPDATE tbl_offer_category SET offer_category_name=? WHERE offer_category_id=?");
         $statement->execute([$_POST['offer_category_name'], $_REQUEST['id']]);
 
-        $success_message = 'Offer Category is updated successfully.';
+        $success_message = 'Categoria de oferta atualizada com sucesso.';
     }
 }
 
@@ -61,10 +61,10 @@ $offer_category_name = $row['offer_category_name'] ?? '';
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Edit Offer Category</h1>
+            <h1>Editar categoria de oferta</h1>
         </div>
         <div class="content-header-right">
-            <a href="offer-category.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="offer-category.php" class="btn btn-primary btn-sm">Ver todas</a>
         </div>
     </section>
 
@@ -89,8 +89,8 @@ $offer_category_name = $row['offer_category_name'] ?? '';
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="offer_category_name" class="col-sm-3 control-label text-end"><strong>Offer
-                                        Category Name <span>*</span></strong></label>
+                                <label for="offer_category_name" class="col-sm-3 control-label text-end"><strong>Nome da
+                                        categoria da oferta <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="offer_category_name"
                                            name="offer_category_name" value="<?= $offer_category_name ?>"
@@ -100,7 +100,8 @@ $offer_category_name = $row['offer_category_name'] ?? '';
                             <div class="form-group row">
                                 <label for="" class="col-sm-3 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Update</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Atualizar
+                                    </button>
                                 </div>
                             </div>
                         </div>

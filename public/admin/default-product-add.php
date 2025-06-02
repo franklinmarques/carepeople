@@ -13,12 +13,12 @@ if (isset($_POST['form1'])) {
 
     if (empty($name = trim($_POST['name']))) {
         $valid = 0;
-        $error_message .= "Default Product Name can not be empty<br>";
+        $error_message .= "O nome do produto padrão não pode estar vazio<br>";
     }
 
     if (strlen($name) > 255) {
         $valid = 0;
-        $error_message .= "Default Product Name cannot exceed 255 characters<br>";
+        $error_message .= "O nome do produto padrão não pode exceder 255 caracteres<br>";
     }
 
     $statement = $pdo->prepare("SELECT count(*) FROM tbl_default_products WHERE name=?");
@@ -26,7 +26,7 @@ if (isset($_POST['form1'])) {
     $result = $statement->fetchColumn();
     if ($result) {
         $valid = 0;
-        $error_message .= "Default Product Name already exists<br>";
+        $error_message .= "O nome do produto padrão já existe<br>";
     }
 
     if ($valid == 1) {
@@ -34,17 +34,17 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("INSERT INTO tbl_default_products (name) VALUES (?)");
         $statement->execute([$name]);
 
-        $success_message = 'Default Product is added successfully.';
+        $success_message = 'Produto padrão adicionado com sucesso.';
     }
 }
 ?>
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Add Default Product</h1>
+            <h1>Adicionar produto padrão</h1>
         </div>
         <div class="content-header-right">
-            <a href="default-product.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="default-product.php" class="btn btn-primary btn-sm">Ver todos</a>
         </div>
     </section>
 
@@ -71,16 +71,16 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-3 control-label text-end"><strong>Default Product Name
+                                <label for="name" class="col-sm-3 control-label text-end"><strong>Nome do produto padrão
                                         *</strong></label>
-                                <div class="col-sm-4">
-                                    <input type="text" class="form-control" id="name" name="name">
+                                <div class="col-sm-8">
+                                    <textarea class="form-control" id="name" name="name" rows="3"></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label for="" class="col-sm-3 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

@@ -22,7 +22,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>View Professional's Curriculum Vitae</h1>
+            <h1>Ver Curriculum Vitae do Profissional</h1>
         </div>
     </section>
 
@@ -38,15 +38,15 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             <thead class="thead-dark">
                             <tr>
                                 <th scope="col">SL</th>
-                                <th scope="col">Full Name</th>
+                                <th scope="col">Nome completo</th>
                                 <th scope="col">CPF</th>
-                                <th scope="col">Birthday</th>
-                                <th scope="col">Gender</th>
-                                <th scope="col">Deficiency</th>
-                                <th scope="col">Phone</th>
+                                <th scope="col">Data de nascimento</th>
+                                <th scope="col">Gênero</th>
+                                <th scope="col">Deficiência</th>
+                                <th scope="col">Telefone</th>
                                 <th scope="col">E-mail</th>
-                                <th scope="col">Photo</th>
-                                <th scope="col" data-searchable="false" data-orderable="false">Action</th>
+                                <th scope="col">Foto</th>
+                                <th scope="col" data-searchable="false" data-orderable="false">Ação</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -65,7 +65,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                         <div class="btn-block">
                                             <a href="#" class="btn btn-danger btn-sm"
                                                data-href="curriculum-vitae-delete.php?id=<?= $row['user_id'] ?>"
-                                               data-bs-toggle="modal" data-bs-target="#confirm-delete">Delete</a>
+                                               data-bs-toggle="modal" data-bs-target="#confirm-delete">Excluir</a>
                                         </div>
                                     </td>
                                 </tr>
@@ -86,16 +86,16 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
+                    <h4 class="modal-title" id="myModalLabel">Confirmação de Exclusão</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    Are you sure want to delete this item?<br>
-                    Be Careful! All the news under this category will be deleted too.
+                    Tem certeza de que deseja excluir este item?<br>
+                    Cuidado! Todas as notícias desta categoria também serão excluídas.
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
-                    <a class="btn btn-danger btn-ok">Delete</a>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancelar</button>
+                    <a class="btn btn-danger btn-ok">Excluir</a>
                 </div>
             </div>
         </div>

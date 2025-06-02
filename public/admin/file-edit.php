@@ -13,7 +13,7 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['file_title'])) {
         $valid = 0;
-        $error_message .= "File title can not be empty<br>";
+        $error_message .= "O título do arquivo não pode estar vazio<br>";
     }
 
     $path = $_FILES['file']['name'];
@@ -25,7 +25,7 @@ if (isset($_POST['form1'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'pdf' && $ext != 'doc' && $ext != 'docx' && $ext != 'ppt' && $ext != 'pptx' && $ext != 'xls' && $ext != 'xlsx' && $ext != 'zip' && $ext != 'rar') {
             $valid = 0;
-            $error_message .= 'Only these files are allowed: jpg, jpeg, gif, png, pdf, doc, docx, ppt, pptx, xls, xlsx, zip, rar<br>';
+            $error_message .= 'Somente estes arquivos são permitidos: jpg, jpeg, gif, png, pdf, doc, docx, ppt, pptx, xls, xlsx, zip, rar<br>';
         }
     }
 
@@ -46,7 +46,7 @@ if (isset($_POST['form1'])) {
             $statement->execute([$_POST['file_name'], $final_name, $_REQUEST['id']]);
         }
 
-        $success_message = 'File is updated successfully.';
+        $success_message = 'O arquivo foi atualizado com sucesso.';
     }
 }
 
@@ -71,10 +71,10 @@ $file_name = $row['file_name'] ?? '';
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Edit File</h1>
+            <h1>Editar arquivo</h1>
         </div>
         <div class="content-header-right">
-            <a href="file.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="file.php" class="btn btn-primary btn-sm">Ver todos</a>
         </div>
     </section>
 
@@ -100,16 +100,15 @@ $file_name = $row['file_name'] ?? '';
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="file_title" class="col-sm-2 control-label text-end"><strong>File Title
-                                        <span>*</span></strong></label>
+                                <label for="file_title" class="col-sm-3 control-label text-end"><strong>Título do
+                                        arquivo <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="file_title" name="file_title"
                                            value="<?= $file_title ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-end"><strong>Existing
-                                        File</strong></label>
+                                <label for="" class="col-sm-3 control-label text-end"><strong>Arquivo Existente</strong></label>
                                 <div class="col-sm-6" style="padding-top: 6px;">
                                     <?php $fn = explode('.', $file_name);
                                     if (in_array($fn[1], ['jpg', 'jpeg', 'png', 'gif'])): ?>
@@ -120,16 +119,16 @@ $file_name = $row['file_name'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-end"><strong>Upload New File
+                                <label for="" class="col-sm-3 control-label text-end"><strong>Carregar novo arquivo
                                         <span>*</span></strong></label>
                                 <div class="col-sm-4" style="padding-top: 6px;">
                                     <input type="file" name="file">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label"></label>
+                                <label for="" class="col-sm-3 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

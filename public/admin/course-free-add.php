@@ -27,7 +27,7 @@ if (isset($_POST['form1'])) {
     $statement = $pdo->prepare("INSERT INTO tbl_courses (company_id,knowledge_area_id,specialization_id,type,keywords,course_load,email,description,educational_institution,price,website) VALUES (?,?,?,?,?,?,?,?,?,?,?)");
     $statement->execute($data);
 
-    $success_message = 'Course is added successfully.';
+    $success_message = 'Curso adicionado com sucesso.';
 }
 
 $statement = $pdo->prepare("SELECT * FROM tbl_courses_knowledge_areas ORDER BY name ASC");
@@ -39,10 +39,10 @@ $coursesKnowledgeAreasList = array_column($result, 'name', 'id');
 
 <section class="content-header">
     <div class="content-header-left">
-        <h1>Add Course</h1>
+        <h1>Adicionar curso</h1>
     </div>
     <div class="content-header-right">
-        <a href="course-free.php" class="btn btn-primary btn-sm">View All</a>
+        <a href="course-free.php" class="btn btn-primary btn-sm">Ver todos</a>
     </div>
 </section>
 
@@ -122,7 +122,7 @@ $coursesKnowledgeAreasList = array_column($result, 'name', 'id');
                         </div>
                         <div class="form-group row">
                             <label for="email" class="col-sm-3 control-label text-end">
-                                <strong>Email</strong>
+                                <strong>E-mail</strong>
                             </label>
                             <div class="col-sm-4">
                                 <input type="text" id="email" name="email" class="form-control">
@@ -160,7 +160,7 @@ $coursesKnowledgeAreasList = array_column($result, 'name', 'id');
                         <div class="form-group row">
                             <label for="" class="col-sm-3 control-label"></label>
                             <div class="col-sm-6">
-                                <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                             </div>
                         </div>
                     </div>

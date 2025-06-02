@@ -13,10 +13,10 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>View Testimonials</h1>
+            <h1>Ver depoimentos</h1>
         </div>
         <div class="content-header-right">
-            <a href="testimonial-add.php" class="btn btn-primary btn-sm">Add Testimonial</a>
+            <a href="testimonial-add.php" class="btn btn-primary btn-sm">Adicionar depoimento</a>
         </div>
     </section>
 
@@ -29,12 +29,12 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             <thead class="thead-dark">
                             <tr>
                                 <th scope="col" style="width: 30%;">SL</th>
-                                <th scope="col" data-searchable="false" data-orderable="false">Photo</th>
-                                <th scope="col">Name</th>
-                                <th scope="col">Designation</th>
-                                <th scope="col">Company</th>
-                                <th scope="col" style="width: 70%;">Comment</th>
-                                <th scope="col" data-searchable="false" data-orderable="false">Action</th>
+                                <th scope="col" data-searchable="false" data-orderable="false">Foto</th>
+                                <th scope="col">Nome</th>
+                                <th scope="col">Designação</th>
+                                <th scope="col">Empresa</th>
+                                <th scope="col" style="width: 70%;">Comentário</th>
+                                <th scope="col" data-searchable="false" data-orderable="false">Ações</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -50,10 +50,10 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                     <td><?= $row['comment'] ?></td>
                                     <td class="text-nowrap">
                                         <a href="testimonial-edit.php?id=<?= $row['id'] ?>"
-                                           class="btn btn-primary btn-sm">Edit</a>
+                                           class="btn btn-primary btn-sm">Editar</a>
                                         <a href="#" class="btn btn-danger btn-sm"
                                            data-href="testimonial-delete.php?id=<?= $row['id'] ?>"
-                                           data-bs-toggle="modal" data-bs-target="#confirm-delete">Delete</a>
+                                           data-bs-toggle="modal" data-bs-target="#confirm-delete">Excluir</a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -72,15 +72,15 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
         <div class="modal-dialog modal-sm">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
+                    <h4 class="modal-title" id="myModalLabel">Confirmação de Exclusão</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <p>Are you sure want to delete this item?</p>
+                    <p>Tem certeza de que deseja excluir este item?</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
-                    <a class="btn btn-danger btn-ok">Delete</a>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancelar</button>
+                    <a class="btn btn-danger btn-ok">Excluir</a>
                 </div>
             </div>
         </div>

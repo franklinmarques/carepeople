@@ -13,7 +13,7 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['name'])) {
         $valid = 0;
-        $error_message .= 'Name can not be empty<br>';
+        $error_message .= 'O nome não pode estar vazio<br>';
     }
 
     $path = $_FILES['photo']['name'];
@@ -25,11 +25,11 @@ if (isset($_POST['form1'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     } else {
         $valid = 0;
-        $error_message .= 'You must have to select a photo<br>';
+        $error_message .= 'Você deve selecionar uma foto<br>';
     }
 
     if ($valid == 1) {
@@ -68,7 +68,7 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("INSERT INTO tbl_partner (name,url,type,state_id,city_id,photo,is_standard,is_active) VALUES (?,?,?,?,?,?,?)");
         $statement->execute([$_POST['name'], $_POST['url'], $type, $stateId, $cityId, $final_name, $isStandard, $_POST['is_active'] ?? 0]);
 
-        $success_message = 'Partner is added successfully!';
+        $success_message = 'Parceiro adicionado com sucesso!';
 
         unset($_POST['name']);
         unset($_POST['url']);
@@ -83,10 +83,10 @@ $states = array_column($result, 'state_code', 'state_id');
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Add Partner</h1>
+            <h1>Adicionar parceiro</h1>
         </div>
         <div class="content-header-right">
-            <a href="partner.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="partner.php" class="btn btn-primary btn-sm">Ver todos</a>
         </div>
     </section>
 
@@ -112,7 +112,7 @@ $states = array_column($result, 'state_code', 'state_id');
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-2 control-label text-end"><strong>Name
+                                <label for="name" class="col-sm-2 control-label text-end"><strong>Nome
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="name" name="name"
@@ -127,33 +127,33 @@ $states = array_column($result, 'state_code', 'state_id');
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="type" class="col-2 control-label text-end"><strong>Type</strong></label>
+                                <label for="type" class="col-2 control-label text-end"><strong>Tipo</strong></label>
                                 <div class="col-sm-3">
                                     <select id="type" name="type" class="form-select">
-                                        <option value="">None</option>
+                                        <option value="">Nenhum</option>
                                         <option value="1">Parceiro</option>
-                                        <option value="2">Anunciante Pág. Home</option>
-                                        <option value="3">Anunciante Pág. Pesquisa</option>
+                                        <option value="2">Anunciante Página Inicial</option>
+                                        <option value="3">Anunciante Página de Pesquisa</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label for="state_id"
-                                       class="col-sm-2 control-label text-end"><strong>State</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>Estado</strong></label>
                                 <div class="col-sm-2">
                                     <select id="state_id" name="state_id" class="form-select"
                                             onchange="change_cities();">
-                                        <option value="">None</option>
+                                        <option value="">Nenhum</option>
                                         <?php foreach ($states as $stateId => $stateCode): ?>
                                             <option value="<?= $stateId ?>"><?= $stateCode ?></option>
                                         <?php endforeach; ?>
                                     </select>
                                 </div>
                                 <label for="city_id"
-                                       class="col-1 control-label text-end"><strong>City</strong></label>
+                                       class="col-1 control-label text-end"><strong>Cidade</strong></label>
                                 <div class="col-sm-4">
                                     <select id="city_id" name="city_id" class="form-select">
-                                        <option value="">None</option>
+                                        <option value="">Nenhum</option>
                                     </select>
                                 </div>
                             </div>
@@ -162,7 +162,7 @@ $states = array_column($result, 'state_code', 'state_id');
                                     <input class="form-check-input" type="checkbox" value="1" name="is_standard"
                                            id="is_standard">
                                     <label class="form-check-label" for="is_standard">
-                                        Standard Partner
+                                        Parceiro padrão
                                     </label>
                                 </div>
                                 <div class="form-check col">
@@ -174,16 +174,16 @@ $states = array_column($result, 'state_code', 'state_id');
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-end"><strong>Photo
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Foto
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6" style="padding-top: 5px">
-                                    <input type="file" name="photo">(Only jpg, jpeg, gif and png are allowed)
+                                    <input type="file" name="photo">(Somente jpg, jpeg, gif e png são permitidos)
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

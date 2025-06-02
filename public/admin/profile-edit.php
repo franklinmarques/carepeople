@@ -14,11 +14,11 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['email'])) {
         $valid = 0;
-        $error_message .= 'Email address can not be empty<br>';
+        $error_message .= 'O endereço de e-mail não pode estar vazio<br>';
     } else {
         if (filter_var($_POST['email'], FILTER_VALIDATE_EMAIL) === false) {
             $valid = 0;
-            $error_message .= 'Email address must be valid<br>';
+            $error_message .= 'O endereço de e-mail deve ser válido<br>';
         }
     }
 
@@ -30,7 +30,7 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("UPDATE tbl_user SET email=? WHERE id=?");
         $statement->execute([$_POST['email'], $_SESSION['user']['id']]);
 
-        $success_message = 'Email is updated successfully.';
+        $success_message = 'O e-mail do usuário foi atualizado com sucesso.';
     }
 }
 
@@ -46,11 +46,11 @@ if (isset($_POST['form2'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'JPG' && $ext != 'PNG' && $ext != 'JPEG' && $ext != 'GIF') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     } else {
         $valid = 0;
-        $error_message .= 'You must have to select a photo<br>';
+        $error_message .= 'Você deve selecionar uma foto<br>';
     }
 
     if ($valid == 1) {
@@ -67,7 +67,7 @@ if (isset($_POST['form2'])) {
         $statement = $pdo->prepare("UPDATE tbl_user SET photo=? WHERE id=?");
         $statement->execute([$final_name, $_SESSION['user']['id']]);
 
-        $success_message = 'User Photo is updated successfully.';
+        $success_message = 'A foto do usuário foi atualizada com sucesso.';
 
     }
 }
@@ -77,13 +77,13 @@ if (isset($_POST['form3'])) {
 
     if (empty($_POST['password']) || empty($_POST['re_password'])) {
         $valid = 0;
-        $error_message .= "Password can not be empty<br>";
+        $error_message .= "A senha não pode estar vazia<br>";
     }
 
     if (!empty($_POST['password']) && !empty($_POST['re_password'])) {
         if ($_POST['password'] != $_POST['re_password']) {
             $valid = 0;
-            $error_message .= "Passwords do not match<br>";
+            $error_message .= "As senhas não correspondem<br>";
         }
     }
 
@@ -96,14 +96,14 @@ if (isset($_POST['form3'])) {
         $statement = $pdo->prepare("UPDATE tbl_user SET password=? WHERE id=?");
         $statement->execute([$password, $_SESSION['user']['id']]);
 
-        $success_message = 'User Password is updated successfully.';
+        $success_message = 'A senha do usuário foi atualizada com sucesso.';
     }
 }
 
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Edit Profile</h1>
+            <h1>Edição de Perfil</h1>
         </div>
     </section>
 
@@ -128,19 +128,16 @@ if (isset($_POST['form3'])) {
                     <ul class="nav nav-tabs">
                         <li class="nav-item">
                             <button class="nav-link active" id="tab_1" data-bs-toggle="tab" data-bs-target="#tab_pane_1"
-                                    type="button" role="tab" aria-controls="tab_pane_1" aria-selected="true">Update
-                                Email
+                                    type="button" role="tab" aria-controls="tab_pane_1" aria-selected="true">E-mail
                             </button>
                         </li>
                         <li class="nav-item">
                             <button class="nav-link" id="tab_2" data-bs-toggle="tab" data-bs-target="#tab_pane_2"
-                                    type="button" role="tab" aria-controls="tab_pane_2" aria-selected="false">Update
-                                Photo
+                                    type="button" role="tab" aria-controls="tab_pane_2" aria-selected="false">Foto
                             </button>
                         <li class="nav-item">
                             <button class="nav-link" id="tab_3" data-bs-toggle="tab" data-bs-target="#tab_pane_3"
-                                    type="button" role="tab" aria-controls="tab_pane_3" aria-selected="false">Update
-                                Password
+                                    type="button" role="tab" aria-controls="tab_pane_3" aria-selected="false">Senha
                             </button>
                         </li>
                     </ul>
@@ -153,8 +150,8 @@ if (isset($_POST['form3'])) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="email" class="col-sm-2 control-label text-end"><strong>Email
-                                                    Address <span>*</span></strong></label>
+                                            <label for="email" class="col-sm-2 control-label text-end"><strong>Endereço
+                                                    de e-mail <span>*</span></strong></label>
                                             <div class="col-sm-4">
                                                 <input type="email" class="form-control" id="email" name="email"
                                                        value="<?= $_SESSION['user']['email'] ?>">
@@ -164,7 +161,7 @@ if (isset($_POST['form3'])) {
                                             <label for="" class="col-sm-2 control-label"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left" name="form1">
-                                                    Update Information
+                                                    Atualizar e-mail
                                                 </button>
                                             </div>
                                         </div>
@@ -178,8 +175,8 @@ if (isset($_POST['form3'])) {
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-end"><strong>Existing
-                                                    Photo</strong></label>
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Foto
+                                                    existente</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $_SESSION['user']['photo'])): ?>
                                                     <img src="<?= BASE_URL . 'assets/uploads/' . $_SESSION['user']['photo'] ?>"
@@ -191,8 +188,8 @@ if (isset($_POST['form3'])) {
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-end"><strong>New
-                                                    Photo</strong></label>
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Nova
+                                                    foto</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="photo">
                                             </div>
@@ -201,7 +198,7 @@ if (isset($_POST['form3'])) {
                                             <label for="" class="col-sm-2 control-label"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left" name="form2">
-                                                    Update Photo
+                                                    Atualizar foto
                                                 </button>
                                             </div>
                                         </div>
@@ -216,15 +213,15 @@ if (isset($_POST['form3'])) {
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="password"
-                                                   class="col-sm-2 control-label text-end"><strong>Password</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Senha</strong></label>
                                             <div class="col-sm-4">
                                                 <input type="password" class="form-control" id="password"
                                                        name="password">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="re_password" class="col-sm-2 control-label text-end"><strong>Retype
-                                                    Password</strong></label>
+                                            <label for="re_password" class="col-sm-2 control-label text-end"><strong>Digite
+                                                    novamente a senha</strong></label>
                                             <div class="col-sm-4">
                                                 <input type="password" class="form-control" id="re_password"
                                                        name="re_password">
@@ -234,7 +231,7 @@ if (isset($_POST['form3'])) {
                                             <label for="" class="col-sm-2 control-label"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left" name="form3">
-                                                    Update Password
+                                                    Atualizar senha
                                                 </button>
                                             </div>
                                         </div>

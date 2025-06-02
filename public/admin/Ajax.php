@@ -1,18 +1,25 @@
 <?php
 
+use App\Services\Container;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
 ob_start();
-include("inc/config.php");
-include("inc/functions.php");
-include("inc/CSRF_Protect.php");
+
+include('../../bootstrap.php');
+//include("inc/config.php");
+//include("inc/functions.php");
+//include("inc/CSRF_Protect.php");
 
 /**
  * @var PDO $pdo
  */
 
-CSRF_Protect::setSession();
+$container = new Container();
+$pdo = $container->get('pdo');
+$csrf = $container->get('csrf');
+$csrf::setSession();
+//CSRF_Protect::setSession();
 
 $function = str_replace('/', '', $_SERVER['PATH_INFO']);
 
@@ -51,7 +58,7 @@ function searchCities($pdo): false|string
     $result = $statement->fetchAll();
 
     $selectedCity = in_array($city, array_column($result, 'city_id')) ? $city : '';
-    $cities = '<option value=""' . (empty($selectedCity) ? ' selected' : '') . '>None</option>';
+    $cities = '<option value=""' . (empty($selectedCity) ? ' selected' : '') . '>Nenhum</option>';
 
     foreach ($result as $row) {
         $selected = ($selectedCity == $row['city_id'] ? ' selected' : '');
@@ -90,7 +97,7 @@ function searchAdvCompanies($pdo): false|string
     $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 
     $selectedCity = in_array($city, array_column($result, 'city_id')) ? $city : '';
-    $cities = '<option value=""' . (empty($selectedCity) ? ' selected' : '') . '>None</option>';
+    $cities = '<option value=""' . (empty($selectedCity) ? ' selected' : '') . '>Nenhum</option>';
 
     foreach ($result as $row) {
         $selected = ($selectedCity == $row['city_id'] ? ' selected' : '');
@@ -105,7 +112,7 @@ function searchAdvCompanies($pdo): false|string
     $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 
     $selectedCompany = in_array($company, array_column($result, 'id')) ? $company : '';
-    $companies = '<option value=""' . (empty($selectedCompany) ? ' selected' : '') . '>None</option>';
+    $companies = '<option value=""' . (empty($selectedCompany) ? ' selected' : '') . '>Nenhum</option>';
 
     foreach ($result as $row) {
         $selected = ($selectedCompany == $row['id'] ? ' selected' : '');

@@ -13,10 +13,10 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>View Segments</h1>
+            <h1>Ver segmentos</h1>
         </div>
         <div class="content-header-right">
-            <a href="segment-add.php" class="btn btn-primary btn-sm">Add New</a>
+            <a href="segment-add.php" class="btn btn-primary btn-sm">Adicionar novo</a>
         </div>
     </section>
 
@@ -32,8 +32,8 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             <thead class="thead-dark">
                             <tr>
                                 <th scope="col">SL</th>
-                                <th scope="col" style="width: 100%;">Segment Name</th>
-                                <th scope="col" data-searchable="false" data-orderable="false">Action</th>
+                                <th scope="col" style="width: 100%;">Nome do segmento</th>
+                                <th scope="col" data-searchable="false" data-orderable="false">Ações</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -43,10 +43,10 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                     <td><?= $row['segment_name'] ?></td>
                                     <td class="text-nowrap">
                                         <a href="segment-edit.php?id=<?= $row['segment_id'] ?>"
-                                           class="btn btn-primary btn-sm">Edit</a>
+                                           class="btn btn-primary btn-sm">Editar</a>
                                         <a href="#" class="btn btn-danger btn-sm"
                                            data-href="segment-delete.php?id=<?= $row['segment_id'] ?>"
-                                           data-bs-toggle="modal" data-bs-target="#confirm-delete">Delete</a>
+                                           data-bs-toggle="modal" data-bs-target="#confirm-delete">Excluir</a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -65,16 +65,16 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
+                    <h4 class="modal-title" id="myModalLabel">Confirmação de Exclusão</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    Are you sure want to delete this item?<br>
-                    Be Careful! All the news under this category will be deleted too.
+                    Tem certeza de que deseja excluir este item?<br>
+                    Cuidado! Todas as notícias desta categoria também serão excluídas.
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
-                    <a class="btn btn-danger btn-ok">Delete</a>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancelar</button>
+                    <a class="btn btn-danger btn-ok">Excluir</a>
                 </div>
             </div>
         </div>

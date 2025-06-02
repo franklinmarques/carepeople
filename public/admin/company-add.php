@@ -14,7 +14,7 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['company_name'])) {
         $valid = 0;
-        $error_message .= 'Company name can not be empty<br>';
+        $error_message .= 'O nome da empresa não pode estar vazio<br>';
     }
 
     $path = $_FILES['photo']['name'];
@@ -25,11 +25,11 @@ if (isset($_POST['form1'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'JPG' && $ext != 'PNG' && $ext != 'JPEG' && $ext != 'GIF') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png photo<br>';
+            $error_message .= 'Você deve fazer upload de uma foto jpg, jpeg, gif ou png<br>';
         }
     } else {
         $valid = 0;
-        $error_message .= 'You must have to select a photo<br>';
+        $error_message .= 'Você deve selecionar uma foto<br>';
     }
 
 
@@ -49,17 +49,17 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("INSERT INTO tbl_company (company_name,company_logo) VALUES (?,?)");
         $statement->execute([$_POST['company_name'], $final_name]);
 
-        $success_message = 'Company is added successfully!';
+        $success_message = 'Empresa adicionada com sucesso!';
     }
 }
 ?>
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Add Company</h1>
+            <h1>Adicionar empresa</h1>
         </div>
         <div class="content-header-right">
-            <a href="company.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="company.php" class="btn btn-primary btn-sm">Ver todas</a>
         </div>
     </section>
 
@@ -85,14 +85,15 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="company_name" class="col-sm-2 control-label text-end"><strong>Company Name
+                                <label for="company_name" class="col-sm-2 control-label text-end"><strong>Nome da
+                                        empresa
                                         *</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="company_name" name="company_name">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-end"><strong>Company Logo *</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Logo da empresa *</strong></label>
                                 <div class="col-sm-6" style="padding-top: 6px;">
                                     <input type="file" name="photo">
                                 </div>
@@ -100,7 +101,7 @@ if (isset($_POST['form1'])) {
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

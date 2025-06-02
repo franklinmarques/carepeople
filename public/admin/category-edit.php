@@ -13,7 +13,7 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['category_name'])) {
         $valid = 0;
-        $error_message .= "Category Name can not be empty<br>";
+        $error_message .= "O nome da categoria não pode estar vazio<br>";
     } else {
         // Duplicate Category checking
         // current category name that is in the database
@@ -30,7 +30,7 @@ if (isset($_POST['form1'])) {
         $total = $statement->rowCount();
         if ($total) {
             $valid = 0;
-            $error_message .= 'Category name already exists<br>';
+            $error_message .= 'O nome da categoria já existe<br>';
         }
     }
 
@@ -40,7 +40,7 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("UPDATE tbl_category SET category_name=?, meta_title=?, meta_keyword=?, meta_description=? WHERE category_id=?");
         $statement->execute([$_POST['category_name'], $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description'], $_REQUEST['id']]);
 
-        $success_message = 'Category is updated successfully.';
+        $success_message = 'A categoria foi atualizada com sucesso.';
     }
 }
 
@@ -67,10 +67,10 @@ $meta_description = $row['meta_description'] ?? '';
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Edit Category</h1>
+            <h1>Editar Categoria</h1>
         </div>
         <div class="content-header-right">
-            <a href="category.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="category.php" class="btn btn-primary btn-sm">Ver todas</a>
         </div>
     </section>
 
@@ -97,17 +97,17 @@ $meta_description = $row['meta_description'] ?? '';
 
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="category_name" class="col-sm-2 control-label text-end"><strong>Category
-                                        Name <span>*</span></strong></label>
+                                <label for="category_name" class="col-sm-2 control-label text-end"><strong>Nome da
+                                        categoria <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="category_name" name="category_name"
                                            value="<?= $category_name ?>">
                                 </div>
                             </div>
-                            <h3 class="seo-info">SEO Information</h3>
+                            <h3 class="seo-info">Informações de SEO</h3>
                             <div class="form-group row">
                                 <label for="meta_title" class="col-sm-2 control-label text-end"><strong>Meta
-                                        Title</strong></label>
+                                        título</strong></label>
                                 <div class="col-sm-9">
                                     <input type="text" class="form-control" id="meta_title" name="meta_title"
                                            value="<?= $meta_title ?>">
@@ -115,7 +115,7 @@ $meta_description = $row['meta_description'] ?? '';
                             </div>
                             <div class="form-group row">
                                 <label for="meta_keyword" class="col-sm-2 control-label text-end"><strong>Meta
-                                        Keywords</strong></label>
+                                        palavras-chave</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="meta_keyword" name="meta_keyword"
                                               style="height: 100px;"><?= $meta_keyword ?></textarea>
@@ -123,7 +123,7 @@ $meta_description = $row['meta_description'] ?? '';
                             </div>
                             <div class="form-group row">
                                 <label for="meta_description" class="col-sm-2 control-label text-end"><strong>Meta
-                                        Description</strong></label>
+                                        descrição</strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="meta_description" name="meta_description"
                                               style="height: 100px;"><?= $meta_description ?></textarea>
@@ -132,7 +132,8 @@ $meta_description = $row['meta_description'] ?? '';
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Update</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Atualizar
+                                    </button>
                                 </div>
                             </div>
 
@@ -152,15 +153,15 @@ $meta_description = $row['meta_description'] ?? '';
         <div class="modal-dialog modal-sm">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
+                    <h4 class="modal-title" id="myModalLabel">Excluir confirmação</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    Are you sure want to delete this item?
+                    Tem certeza de que deseja excluir este item?
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
-                    <a class="btn btn-danger btn-ok">Delete</a>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancelar</button>
+                    <a class="btn btn-danger btn-ok">Excluir</a>
                 </div>
             </div>
         </div>

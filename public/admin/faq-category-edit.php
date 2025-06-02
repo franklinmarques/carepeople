@@ -13,7 +13,7 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['faq_category_name'])) {
         $valid = 0;
-        $error_message .= "FAQ Category Name can not be empty<br>";
+        $error_message .= "O nome da categoria de FAQ não pode estar vazio<br>";
     } else {
         // Duplicate checking
         // current name that is in the database
@@ -27,7 +27,7 @@ if (isset($_POST['form1'])) {
         $total = $statement->rowCount();
         if ($total) {
             $valid = 0;
-            $error_message .= 'FAQ Category Name already exists<br>';
+            $error_message .= 'O nome da categoria de FAQ já existe<br>';
         }
     }
 
@@ -37,7 +37,7 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("UPDATE tbl_faq_category SET faq_category_name=? WHERE faq_category_id=?");
         $statement->execute([$_POST['faq_category_name'], $_REQUEST['id']]);
 
-        $success_message = 'FAQ Category is updated successfully.';
+        $success_message = 'A categoria de FAQ foi atualizada com sucesso.';
     }
 }
 
@@ -61,10 +61,10 @@ $faq_category_name = $row['faq_category_name'] ?? '';
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Edit FAQ Category</h1>
+            <h1>Editar categoria de FAQ</h1>
         </div>
         <div class="content-header-right">
-            <a href="faq-category.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="faq-category.php" class="btn btn-primary btn-sm">Ver todas</a>
         </div>
     </section>
 
@@ -89,8 +89,8 @@ $faq_category_name = $row['faq_category_name'] ?? '';
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="faq_category_name" class="col-sm-3 control-label text-end"><strong>FAQ
-                                        Category Name <span>*</span></strong></label>
+                                <label for="faq_category_name" class="col-sm-3 control-label text-end"><strong>Nome da
+                                        categoria de FAQ <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="faq_category_name"
                                            name="faq_category_name" value="<?= $faq_category_name ?>"
@@ -100,7 +100,8 @@ $faq_category_name = $row['faq_category_name'] ?? '';
                             <div class="form-group row">
                                 <label for="" class="col-sm-3 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Update</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Atualizar
+                                    </button>
                                 </div>
                             </div>
                         </div>

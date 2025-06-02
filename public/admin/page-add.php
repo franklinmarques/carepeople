@@ -13,7 +13,7 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['page_name'])) {
         $valid = 0;
-        $error_message .= "Page Name can not be empty<br>";
+        $error_message .= "O nome da página não pode estar vazio<br>";
     } else {
         // Duplicate Page checking
         $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_name=?");
@@ -21,7 +21,7 @@ if (isset($_POST['form1'])) {
         $total = $statement->rowCount();
         if ($total) {
             $valid = 0;
-            $error_message .= "Page Name already exists<br>";
+            $error_message .= "O nome da página já existe<br>";
         }
     }
 
@@ -34,11 +34,11 @@ if (isset($_POST['form1'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file for banner<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png para o banner<br>';
         }
     } else {
         $valid = 0;
-        $error_message .= 'You must have to select a photo for banner<br>';
+        $error_message .= 'Você deve selecionar uma foto para o banner<br>';
     }
 
     if ($valid == 1) {
@@ -58,17 +58,17 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("INSERT INTO tbl_page (page_name,page_content,page_layout,banner,status,meta_title,meta_keyword,meta_description) VALUES (?,?,?,?,?,?,?,?)");
         $statement->execute([$_POST['page_name'], $_POST['page_content'], $_POST['page_layout'], $final_name, $_POST['status'], $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description']]);
 
-        $success_message = 'Page is added successfully.';
+        $success_message = 'Página adicionada com sucesso.';
     }
 }
 ?>
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Add Page</h1>
+            <h1>Adicionar página</h1>
         </div>
         <div class="content-header-right">
-            <a href="page.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="page.php" class="btn btn-primary btn-sm">Ver todas</a>
         </div>
     </section>
 
@@ -169,7 +169,7 @@ if (isset($_POST['form1'])) {
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

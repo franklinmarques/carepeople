@@ -1,5 +1,7 @@
 <?php
 
+use PhpOffice\PhpSpreadsheet\IOFactory;
+
 require_once('header.php');
 
 /**
@@ -12,11 +14,11 @@ if (isset($_POST['form1'])) {
     $valid = 1;
     if (empty($inputFileName = ($_FILES['file']['tmp_name'] ?? null))) {
         $valid = 0;
-        $error_message .= 'The file input can not be empty<br>';
+        $error_message .= 'O arquivo de entrada não pode estar vazio<br>';
     }
 
     if ($valid == 1) {
-        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($inputFileName);
+        $spreadsheet = IOFactory::load($inputFileName);
         $sheet_count = $spreadsheet->getSheetCount();
         $products = [];
         for ($i = 0; $i < $sheet_count; $i++) {
@@ -55,9 +57,9 @@ if (isset($_POST['form1'])) {
             $statement = $pdo->prepare("INSERT INTO tbl_default_products (name, created_at, updated_at) VALUES $values");
             $statement->execute($products);
 
-            $success_message = count($products) . ' Default Products is added successfully!';
+            $success_message = count($products) . ' Produtos Padrão adicionados com sucesso!';
         } else {
-            $error_message = 'All Default Products have already been added';
+            $error_message = 'Todos os produtos padrão já foram adicionados';
         }
 
         unset($_POST['name']);
@@ -71,10 +73,10 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>View Default Products</h1>
+            <h1>Ver produtos padrão</h1>
         </div>
         <div class="content-header-right">
-            <a href="service-add.php" class="btn btn-primary btn-sm">Add Default Product</a>
+            <a href="default-product-add.php" class="btn btn-primary btn-sm">Adicionar produto padrão</a>
         </div>
     </section>
 
@@ -114,9 +116,9 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                         <table id="example1" class="table table-bordered table-striped table-sm">
                             <thead class="thead-dark">
                             <tr>
-                                <th scope="col">ID</th>
-                                <th scope="col" data-searchable="true">Name</th>
-                                <th scope="col" data-searchable="false" data-orderable="false">Action</th>
+                                <th scope="col">SL</th>
+                                <th scope="col" data-searchable="true">Nome</th>
+                                <th scope="col" data-searchable="false" data-orderable="false">Ações</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -126,10 +128,10 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                     <td><?= $row['name'] ?></td>
                                     <td class="text-nowrap">
                                         <a href="default-product-edit.php?id=<?= $row['id'] ?>"
-                                           class="btn btn-primary btn-sm">Edit</a>
+                                           class="btn btn-primary btn-sm">Editar</a>
                                         <a href="#" class="btn btn-danger btn-sm"
                                            data-href="default-product-delete.php?id=<?= $row['id'] ?>"
-                                           data-bs-toggle="modal" data-bs-target="#confirm-delete">Delete</a>
+                                           data-bs-toggle="modal" data-bs-target="#confirm-delete">Excluir</a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -149,15 +151,15 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
         <div class="modal-dialog modal-sm">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
+                    <h4 class="modal-title" id="myModalLabel">Confirmação de Exclusão</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <p>Are you sure want to delete this item?</p>
+                    <p>Tem certeza de que deseja excluir este item?</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
-                    <a class="btn btn-danger btn-ok">Delete</a>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancelar</button>
+                    <a class="btn btn-danger btn-ok">Excluir</a>
                 </div>
             </div>
         </div>

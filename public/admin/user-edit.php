@@ -23,6 +23,13 @@ $months = [
     '12' => 'Dezembro',
 ];
 
+$roleNames = [
+    'Professional' => 'Profissional',
+    'Contractor' => 'Contratante',
+    'Product Company' => 'Fornecedor de Produtos',
+    'Service Company' => 'Fornecedor de Serviços',
+];
+
 if (isset($_POST['form_profile'])) {
     $name = $_POST['name'] ?? null;
     $role = $_POST['role'] ?? null;
@@ -34,17 +41,17 @@ if (isset($_POST['form_profile'])) {
 
     if (strlen($name ?? '') == 0) {
         $valid = 0;
-        $error_message .= "Name can not be empty<br>";
+        $error_message .= "O nome não pode estar vazio<br>";
     } elseif (strlen($name ?? '') > 255) {
         $valid = 0;
-        $error_message .= "Name must contain up to 255 characters<br>";
+        $error_message .= "O nome deve conter até 255 caracteres<br>";
     }
 
     if (strlen($photo ?? '') > 0) {
         $ext = pathinfo($photo, PATHINFO_EXTENSION);
-        if (in_array(strtolower($ext), ['jpg', 'png', 'jpeg', 'gif']) == false) {
+        if (!in_array(strtolower($ext), ['jpg', 'png', 'jpeg', 'gif'])) {
             $valid = 0;
-            $error_message .= "You must upload jpg, jpeg, gif or png files<br>";
+            $error_message .= "Você deve enviar arquivos jpg, jpeg, gif ou png<br>";
             $photo = null;
         } else {
             $photo = basename($photo, '.' . $ext);
@@ -59,14 +66,14 @@ if (isset($_POST['form_profile'])) {
     if (!empty($_FILES['photo']['tmp_name']) and $photo) {
         if (@move_uploaded_file($_FILES['photo']['tmp_name'], 'assets/uploads/' . $photo) === false) {
             $valid = 0;
-            $error_message .= "Error saving image<br>";
+            $error_message .= "Erro ao salvar a imagem<br>";
         }
     }
 
     if ($valid == 1) {
         $statement = $pdo->prepare("UPDATE tbl_user SET name=?, role=?, plan=?, status=?, photo=? WHERE id=?");
         $statement->execute([$name, $role, $plan, $status, $photo, $_REQUEST['id']]);
-        $success_message = 'User profile is updated successfully.';
+        $success_message = 'O perfil do usuário foi atualizado com sucesso.';
     }
 }
 
@@ -83,7 +90,6 @@ if (isset($_POST['form_info'])) {
     $cnpj = $_POST['cnpj'] ?? null;
     $rg = $_POST['rg'] ?? null;
     $office = $_POST['office'] ?? null;
-    $cnpj = $_POST['cnpj'] ?? null;
     $stateId = $_POST['state_id'] ?? null;
     $cityId = $_POST['city_id'] ?? null;
     $companyName = $_POST['company_name'] ?? null;
@@ -107,7 +113,7 @@ if (isset($_POST['form_info'])) {
 
     if (strlen($phone ?? '') > 50) {
         $valid = 0;
-        $error_message .= "Phone must contain up to 50 characters<br>";
+        $error_message .= "O telefone deve conter até 50 caracteres<br>";
     }
 
     if ($valid == 1) {
@@ -137,7 +143,7 @@ if (isset($_POST['form_info'])) {
 
         $statement = $pdo->prepare("UPDATE tbl_user SET zip_code=?, phone=?, cpf=?, rg=?, office=?, cnpj=?, company_name=?, segment_id=?, deficiency_id=?, company_url=?, contact_name=?, product_categories=?, contact_role=?, contact_remuneration=?, state_id=?, city_id=? WHERE id=?");
         $statement->execute($data);
-        $success_message = 'User Info is updated successfully.';
+        $success_message = 'As informações do usuário foram atualizadas com sucesso.';
     }
 }
 
@@ -151,43 +157,43 @@ if (isset($_POST['form_account'])) {
 
     if (strlen($email ?? '') == 0) {
         $valid = 0;
-        $error_message .= "E-mail can not be empty<br>";
+        $error_message .= "O e-mail não pode estar vazio<br>";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $valid = 0;
-        $error_message .= "E-mail is invalid<br>";
+        $error_message .= "E-mail inválido<br>";
     } elseif (strlen($email ?? '') > 255) {
         $valid = 0;
-        $error_message .= "E-mail must contain up to 255 characters<br>";
+        $error_message .= "O e-mail deve conter até 255 caracteres<br>";
     } else {
         $statement = $pdo->prepare("SELECT * FROM tbl_user WHERE email=? AND id<>?");
         $statement->execute([$email, $_REQUEST['id']]);
         $count = $statement->rowCount();
         if ($count > 0) {
             $valid = 0;
-            $error_message .= "E-mail is already in use<br>";
+            $error_message .= "O e-mail já está em uso<br>";
         }
     }
 
     if ($password !== false) {
         if (strlen($password ?? '') == 0) {
             $valid = 0;
-            $error_message .= "Password can not be empty<br>";
+            $error_message .= "A senha não pode estar vazia<br>";
         } elseif (strlen($password ?? '') > 255) {
             $valid = 0;
-            $error_message .= "Password must contain up to 255 characters<br>";
+            $error_message .= "A senha deve conter até 255 caracteres<br>";
         }
     }
 
     if ($confirmPassword !== false) {
         if (strlen($confirmPassword ?? '') == 0) {
             $valid = 0;
-            $error_message .= "Password confirmation can not be empty<br>";
+            $error_message .= "A confirmação da senha não pode estar vazia<br>";
         } elseif (strlen($confirmPassword ?? '') > 255) {
             $valid = 0;
-            $error_message .= "Password confirmation must contain up to 255 characters<br>";
+            $error_message .= "A confirmação da senha deve conter até 255 caracteres<br>";
         } elseif ($confirmPassword !== $password) {
             $valid = 0;
-            $error_message .= "Password confirmation must match the password field<br>";
+            $error_message .= "A confirmação da senha deve corresponder ao campo de senha<br>";
         }
     }
 
@@ -200,7 +206,7 @@ if (isset($_POST['form_account'])) {
             $statement->execute([$email, $receiveOffersByEmail, $_REQUEST['id']]);
         }
 
-        $success_message = 'User Account is updated successfully.';
+        $success_message = 'Conta de usuário atualizada com sucesso.';
     }
 }
 
@@ -215,7 +221,7 @@ if (isset($_POST['form_services'])) {
     $statement = $pdo->prepare("UPDATE tbl_user SET enable_offers=?, enable_inserts=?, enable_sponsored=?, enable_banners=?, enable_professionals=?, enable_courses=? WHERE id=?");
     $statement->execute([$offers, $inserts, $sponsored, $banners, $candidates, $courses, $_REQUEST['id']]);
 
-    $success_message = 'User Account is updated successfully.';
+    $success_message = 'Conta de usuário atualizada com sucesso.';
 }
 
 if (isset($_POST['form_plans'])) {
@@ -265,9 +271,9 @@ if (isset($_POST['form_plans'])) {
                                                  total_views_plan_10=?, total_views_plan_11=?, total_views_plan_12=? 
                                              WHERE user_id=?");
         $statement->execute($data);
-        $success_message = 'User Plans is updated successfully.';
+        $success_message = 'Os Planos de Usuário foram atualizados com sucesso.';
     } catch (Exception $e) {
-        $error_message = 'User Plans cannot be updated.';
+        $error_message = 'Os Planos de Usuário não podem ser atualizados.';
     }
 }
 
@@ -320,10 +326,10 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Edit <?= $user['name'] ?? 'User' ?></h1>
+            <h1>Editar <?= $user['name'] ?? 'User' ?></h1>
         </div>
         <div class="content-header-right">
-            <a href="user.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="user.php" class="btn btn-primary btn-sm">Ver todos</a>
         </div>
     </section>
 
@@ -354,22 +360,22 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                     <ul class="nav nav-tabs">
                         <li class="nav-item">
                             <button class="nav-link active" id="tab_1" data-bs-toggle="tab" data-bs-target="#tab_pane_1"
-                                    type="button" role="tab" aria-controls="tab_pane_1" aria-selected="true">Profile
+                                    type="button" role="tab" aria-controls="tab_pane_1" aria-selected="true">Perfil
                             </button>
                         </li>
                         <li class="nav-item">
                             <button class="nav-link" id="tab_2" data-bs-toggle="tab" data-bs-target="#tab_pane_2"
-                                    type="button" role="tab" aria-controls="tab_pane_2" aria-selected="false">Register
+                                    type="button" role="tab" aria-controls="tab_pane_2" aria-selected="false">Registro
                             </button>
                         </li>
                         <li class="nav-item">
                             <button class="nav-link" id="tab_3" data-bs-toggle="tab" data-bs-target="#tab_pane_3"
-                                    type="button" role="tab" aria-controls="tab_pane_3" aria-selected="false">Access
+                                    type="button" role="tab" aria-controls="tab_pane_3" aria-selected="false">Acesso
                             </button>
                         </li>
                         <li class="nav-item">
                             <button class="nav-link" id="tab_4" data-bs-toggle="tab" data-bs-target="#tab_pane_4"
-                                    type="button" role="tab" aria-controls="tab_pane_4" aria-selected="false">Services
+                                    type="button" role="tab" aria-controls="tab_pane_4" aria-selected="false">Serviços
                             </button>
                         </li>
                         <li class="nav-item">
@@ -397,8 +403,8 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-2 control-label text-end"><strong>Existing
-                                                    Photo</strong></label>
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Foto
+                                                    existente</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <?php if (is_file('../assets/uploads/' . $user['photo'])) : ?>
                                                     <img src="../assets/uploads/<?= $user['photo'] ?>"
@@ -413,20 +419,20 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                             <div class="col offset-2">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
                                                         name="form_delete_photo_logo" <?= strlen($user['photo'] ?? '') > 0 ? '' : 'disabled' ?>>
-                                                    Delete existing photo
+                                                    Excluir foto existente
                                                 </button>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="" class="col-sm-2 control-label text-end"><strong>New
-                                                    Photo</strong></label>
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Nova
+                                                    foto</strong></label>
                                             <div class="col-sm-6" style="padding-top: 6px;">
                                                 <input type="file" name="photo">
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <label for="name"
-                                                   class="col-sm-2 control-label text-end"><strong>Name </strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Nome </strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" id="name" name="name"
                                                        value="<?= $user['name'] ?>">
@@ -434,33 +440,33 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                         </div>
                                         <div class="form-group row">
                                             <label for="role"
-                                                   class="col-sm-2 control-label text-end"><strong>Role </strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Papel </strong></label>
                                             <div class="col-sm-2">
                                                 <select id="role" name="role" class="form-select">
                                                     <option value="Admin" <?= $user['role'] == 'Admin' ? 'selected' : '' ?>>
-                                                        Admin
+                                                        Administador(a)
                                                     </option>
                                                     <option value="Affiliate" <?= $user['role'] == 'Affiliate' ? 'selected' : '' ?>>
-                                                        Affiliate
+                                                        Afiliado(a)
                                                     </option>
                                                     <option value="Contractor" <?= $user['role'] == 'Contractor' ? 'selected' : '' ?>>
-                                                        Contractor
+                                                        Contratante
                                                     </option>
                                                     <option value="Professional" <?= $user['role'] == 'Professional' ? 'selected' : '' ?>>
-                                                        Professional
+                                                        Profissional
                                                     </option>
                                                     <option value="Product Company" <?= $user['role'] == 'Product Company' ? 'selected' : '' ?>>
-                                                        Product Company
+                                                        Fornecedor(a) de Produtos
                                                     </option>
                                                     <option value="Service Company" <?= $user['role'] == 'Service Company' ? 'selected' : '' ?>>
-                                                        Service Company
+                                                        Fornecedor(a) de Serviços
                                                     </option>
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <label for="plan"
-                                                   class="col-sm-2 control-label text-end"><strong>Plan </strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Plano </strong></label>
                                             <div class="col-sm-1">
                                                 <select id="plan" name="plan" class="form-select">
                                                     <?php for ($i = 0; $i <= 3; $i++): ?>
@@ -477,10 +483,10 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                             <div class="col-sm-2">
                                                 <select id="status" name="status" class="form-select">
                                                     <option value="Active" <?= $user['status'] == 'Active' ? 'selected' : '' ?>>
-                                                        Active
+                                                        Ativo
                                                     </option>
                                                     <option value="inactive" <?= $user['status'] == 'Inactive' ? 'selected' : '' ?>>
-                                                        Inactive
+                                                        Inativo
                                                     </option>
                                                 </select>
                                             </div>
@@ -489,7 +495,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                             <label for="" class="col-sm-2 control-label text-end"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left"
-                                                        name="form_profile">Update
+                                                        name="form_profile">Atualizar
                                                 </button>
                                             </div>
                                         </div>
@@ -532,12 +538,13 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="state_id" class="col-sm-2 control-label text-end"><strong>State </strong></label>
+                                            <label for="state_id"
+                                                   class="col-sm-2 control-label text-end"><strong>Estado </strong></label>
                                             <div class="col-sm-6">
                                                 <select name="state_id" id="state_id" class="form-select"
                                                         onchange="change_state();">
                                                     <option value="" <?= empty($user['state_id']) ? 'selected' : '' ?>>
-                                                        none
+                                                        nenhum
                                                     </option>
                                                     <?php foreach ($states as $state): ?>
                                                         <option value="<?= $state['state_id'] ?>" <?= $state['state_id'] == $user['state_id'] ? 'selected' : '' ?>><?= $state['state_name'] ?></option>
@@ -547,12 +554,12 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                         </div>
                                         <div class="form-group row">
                                             <label for="city_id"
-                                                   class="col-sm-2 control-label text-end"><strong>City </strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Cidade </strong></label>
                                             <div class="col-sm-6">
                                                 <select name="city_id" id="city_id" class="form-select"
                                                         onchange="change_city();">
                                                     <option value="" <?= empty($user['city_id']) ? 'selected' : '' ?>>
-                                                        none
+                                                        nenhuma
                                                     </option>
                                                     <?php foreach ($cities as $city): ?>
                                                         <option value="<?= $city['city_id'] ?>" <?= $city['city_id'] == $user['city_id'] ? 'selected' : '' ?>><?= $city['city_name'] ?></option>
@@ -561,7 +568,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="neighborhood" class="col-sm-2 control-label text-end"><strong>Neighborhood </strong></label>
+                                            <label for="neighborhood" class="col-sm-2 control-label text-end"><strong>Bairro </strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" id="neighborhood"
                                                        name="neighborhood" value="<?= $user['neighborhood'] ?>">
@@ -581,18 +588,18 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                         </div>
                                         <div class="form-group row">
                                             <label for="phone"
-                                                   class="col-sm-2 control-label text-end"><strong>Phone </strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Telefone </strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" id="phone" name="phone"
                                                        value="<?= $user['phone'] ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="segment_id" class="col-sm-2 control-label text-end"><strong>Segment </strong></label>
+                                            <label for="segment_id" class="col-sm-2 control-label text-end"><strong>Segmento </strong></label>
                                             <div class="col-sm-6">
                                                 <select id="segment_id" name="segment_id" class="form-select">
                                                     <option value="" <?= empty($user['segment_id']) ? 'selected' : '' ?>>
-                                                        none
+                                                        nenhum
                                                     </option>
                                                     <?php foreach ($segments as $segment): ?>
                                                         <option value="<?= $segment['segment_id'] ?>"<?= $segment['segment_id'] == $user['segment_id'] ? ' selected' : '' ?>><?= $segment['segment_name'] ?></option>
@@ -602,11 +609,11 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                         </div>
                                         <div class="form-group row">
                                             <label for="deficiency_id"
-                                                   class="col-sm-2 control-label text-end"><strong>Deficiency </strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Deficiência </strong></label>
                                             <div class="col-sm-6">
                                                 <select id="deficiency_id" name="deficiency_id" class="form-select">
                                                     <option value="" <?= empty($user['deficiency_id']) ? 'selected' : '' ?>>
-                                                        none
+                                                        nenhuma
                                                     </option>
                                                     <?php foreach ($deficiencies as $deficiency): ?>
                                                         <option value="<?= $deficiency['id'] ?>"<?= $deficiency['id'] == $user['deficiency_id'] ? ' selected' : '' ?>><?= $deficiency['name'] ?></option>
@@ -615,16 +622,16 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="company_name" class="col-sm-2 control-label text-end"><strong>Company
-                                                    name</strong></label>
+                                            <label for="company_name" class="col-sm-2 control-label text-end"><strong>Nome
+                                                    da empresa</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" id="company_name"
                                                        name="company_name" value="<?= $user['company_name'] ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="company_url" class="col-sm-2 control-label text-end"><strong>Company
-                                                    URL</strong></label>
+                                            <label for="company_url" class="col-sm-2 control-label text-end"><strong>URL
+                                                    da empresa</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" id="company_url"
                                                        name="company_url" value="<?= $user['company_url'] ?>">
@@ -632,31 +639,33 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                         </div>
                                         <div class="form-group row">
                                             <label for="office"
-                                                   class="col-sm-2 control-label text-end"><strong>Office</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Local de
+                                                    trabalho</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" id="office" name="office"
                                                        value="<?= $user['office'] ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="contact_name" class="col-sm-2 control-label text-end"><strong>Office
-                                                    contact</strong></label>
+                                            <label for="contact_name" class="col-sm-2 control-label text-end"><strong>Contato
+                                                    do local de trabalho</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" id="contact_name"
                                                        name="contact_name" value="<?= $user['contact_name'] ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="contact_role" class="col-sm-2 control-label text-end"><strong>Office/position
-                                                    (last company)</strong></label>
+                                            <label for="contact_role" class="col-sm-2 control-label text-end"><strong>Cargo/posição
+                                                    (última empresa)</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" id="contact_role"
                                                        name="contact_role" value="<?= $user['contact_role'] ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="contact_remuneration" class="col-sm-2 control-label text-end"><strong>Total
-                                                    remuneration (last company)</strong></label>
+                                            <label for="contact_remuneration"
+                                                   class="col-sm-2 control-label text-end"><strong>Remuneração total
+                                                    (última empresa)</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" id="contact_remuneration"
                                                        name="contact_remuneration"
@@ -665,8 +674,8 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                         </div>
                                         <div class="form-group row">
                                             <label for="product_categories"
-                                                   class="col-sm-2 control-label text-end"><strong>Product
-                                                    categories</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Categorias de
+                                                    produtos</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" id="product_categories"
                                                        name="product_categories"
@@ -678,7 +687,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left"
                                                         name="form_info">
-                                                    Update
+                                                    Atualizar
                                                 </button>
                                             </div>
                                         </div>
@@ -700,7 +709,8 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="password" class="col-sm-2 control-label text-end"><strong>Password</strong></label>
+                                            <label for="password"
+                                                   class="col-sm-2 control-label text-end"><strong>Senha</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control password_profile" type="password"
                                                        id="password" name="password" value="" disabled="">
@@ -708,8 +718,8 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                         </div>
                                         <div class="form-group row">
                                             <label for="confirm_password"
-                                                   class="col-sm-2 control-label text-end"><strong>Confirm
-                                                    Password</strong></label>
+                                                   class="col-sm-2 control-label text-end"><strong>Confirme sua
+                                                    senha</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control password_profile" type="password"
                                                        id="confirm_password" name="confirm_password" value=""
@@ -722,7 +732,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                                     <label>
                                                         <input type="checkbox" id="edit_password_profile"
                                                                name="edit_password">
-                                                        Edit new password <span class="help-block text-danger"></span>
+                                                        Editar nova senha <span class="help-block text-danger"></span>
                                                     </label>
                                                 </div>
                                             </div>
@@ -734,7 +744,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                                         <input type="checkbox" id="receive_offers_by_email"
                                                                name="receive_offers_by_email"
                                                                value="1"<?= $user['receive_offers_by_email'] ? ' checked' : '' ?>>
-                                                        Receive new offers by e-mail <span
+                                                        Receber novas ofertas por e-mail <span
                                                                 class="help-block text-danger"></span>
                                                     </label>
                                                 </div>
@@ -745,7 +755,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                             <label for="" class="col-sm-2 control-label"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left"
-                                                        name="form_account">Update
+                                                        name="form_account">Atualizar
                                                 </button>
                                             </div>
                                         </div>
@@ -764,7 +774,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                                     <label>
                                                         <input type="checkbox" id="enable_offers" name="enable_offers"
                                                                value="1"<?= $user['enable_offers'] ? ' checked' : '' ?>>
-                                                        Enable offers <span class="help-block text-danger"></span>
+                                                        Habilitar ofertas <span class="help-block text-danger"></span>
                                                     </label>
                                                 </div>
                                             </div>
@@ -775,7 +785,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                                     <label>
                                                         <input type="checkbox" id="enable_inserts" name="enable_inserts"
                                                                value="1"<?= $user['enable_inserts'] ? ' checked' : '' ?>>
-                                                        Enable inserts <span class="help-block text-danger"></span>
+                                                        Habilitar inserções <span class="help-block text-danger"></span>
                                                     </label>
                                                 </div>
                                             </div>
@@ -787,7 +797,8 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                                         <input type="checkbox" id="enable_sponsored"
                                                                name="enable_sponsored"
                                                                value="1"<?= $user['enable_sponsored'] ? ' checked' : '' ?>>
-                                                        Enable sponsored <span class="help-block text-danger"></span>
+                                                        Habilitar patrocinados <span
+                                                                class="help-block text-danger"></span>
                                                     </label>
                                                 </div>
                                             </div>
@@ -798,7 +809,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                                     <label>
                                                         <input type="checkbox" id="enable_banners" name="enable_banners"
                                                                value="1"<?= $user['enable_banners'] ? ' checked' : ''; ?>>
-                                                        Enable banners <span class="help-block text-danger"></span>
+                                                        Habilitar banners <span class="help-block text-danger"></span>
                                                     </label>
                                                 </div>
                                             </div>
@@ -810,7 +821,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                                         <input type="checkbox" id="enable_professionals"
                                                                name="enable_professionals"
                                                                value="1"<?= $user['enable_professionals'] ? ' checked' : ''; ?>>
-                                                        Enable professionals <span
+                                                        Habilitar profissionais <span
                                                                 class="help-block text-danger"></span>
                                                     </label>
                                                 </div>
@@ -822,7 +833,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                                     <label>
                                                         <input type="checkbox" id="enable_courses" name="enable_courses"
                                                                value="1"<?= $user['enable_courses'] ? ' checked' : ''; ?>>
-                                                        Enable courses <span class="help-block text-danger"></span>
+                                                        Habilitar cursos <span class="help-block text-danger"></span>
                                                     </label>
                                                 </div>
                                             </div>
@@ -832,7 +843,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                             <label for="" class="col-sm-2 control-label"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left"
-                                                        name="form_services">Update
+                                                        name="form_services">Atualizar
                                                 </button>
                                             </div>
                                         </div>
@@ -1132,7 +1143,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                             <label for="" class="col-sm-2 control-label"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left"
-                                                        name="form_plans">Update
+                                                        name="form_plans">Atualizar
                                                 </button>
                                             </div>
                                         </div>
@@ -1176,23 +1187,31 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                                 <?php
                                                 $statement = $pdo->prepare('SELECT * FROM tbl_plan_management WHERE user_id=? ORDER BY created_at DESC');
                                                 $statement->execute([$_REQUEST['id']]);
-                                                $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                                                foreach ($result as $i => $row): ?>
-                                                    <tr>
-                                                        <th scope="row" class="text-end"><?= $i + 1 ?></th>
-                                                        <td class="text-center">
-                                                            <i class="<?= $row['is_active'] ? 'fa fa-check text-success' : 'fa fa-times text-danger' ?>"></i>
-                                                        </td>
-                                                        <td><?= $row['created_at'] ? date('d/m/Y H:i', strtotime($row['created_at'])) : null ?></td>
-                                                        <td><?= $row['deleted_at'] ? date('d/m/Y H:i', strtotime($row['deleted_at'])) : null ?></td>
-                                                        <td><?= $row['expiration_day'] ?></td>
-                                                        <td><?= number_format($row['total_value_per_month'], 2, ',', '.') ?></td>
+                                                $plansManagement = $statement->fetchAll(PDO::FETCH_ASSOC);
+                                                if ($plansManagement):
+                                                    foreach ($plansManagement as $i => $row): ?>
+                                                        <tr>
+                                                            <th scope="row" class="text-end"><?= $i + 1 ?></th>
+                                                            <td class="text-center">
+                                                                <i class="<?= $row['is_active'] ? 'fa fa-check text-success' : 'fa fa-times text-danger' ?>"></i>
+                                                            </td>
+                                                            <td><?= $row['created_at'] ? date('d/m/Y H:i', strtotime($row['created_at'])) : null ?></td>
+                                                            <td><?= $row['deleted_at'] ? date('d/m/Y H:i', strtotime($row['deleted_at'])) : null ?></td>
+                                                            <td><?= $row['expiration_day'] ?></td>
+                                                            <td><?= number_format($row['total_value_per_month'], 2, ',', '.') ?></td>
 
-                                                        <?php foreach ($plans as $plan): ?>
-                                                            <td><?= $row['plan_' . $plan['plan_id']] ? number_format($plan['plan_value'], 2, ',', '.') : null ?></td>
-                                                        <?php endforeach; ?>
+                                                            <?php foreach ($plans as $plan): ?>
+                                                                <td><?= $row['plan_' . $plan['plan_id']] ? number_format($plan['plan_value'], 2, ',', '.') : null ?></td>
+                                                            <?php endforeach; ?>
+                                                        </tr>
+                                                    <?php endforeach; ?>
+                                                <?php else: ?>
+                                                    <tr>
+                                                        <td colspan="<?= count($plans) + 6 ?>"
+                                                            class="text-center text-muted">Nenhum registro encontrado
+                                                        </td>
                                                     </tr>
-                                                <?php endforeach; ?>
+                                                <?php endif; ?>
                                                 </tbody>
                                             </table>
                                         </div>
@@ -1226,28 +1245,36 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                                 <?php
                                                 $statement = $pdo->prepare('SELECT * FROM tbl_payments WHERE user_id=? ORDER BY created_at DESC');
                                                 $statement->execute([$_REQUEST['id']]);
-                                                $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-                                                foreach ($result as $i => $row): ?>
+                                                $payments = $statement->fetchAll(PDO::FETCH_ASSOC);
+                                                if ($payments):
+                                                    foreach ($payments as $i => $payment): ?>
+                                                        <tr>
+                                                            <th scope="row" class="text-end"><?= $i + 1 ?></th>
+                                                            <td><?= $payment['issue_month'] . '/' . $payment['issue_year'] ?></td>
+                                                            <td><?= number_format($payment['generated_value'], 2, ',', '.') ?></td>
+                                                            <td class="text-center"><?= date('d/m/Y', strtotime($payment['created_at'])) ?></td>
+                                                            <td class="text-center"><?= date('d/m/Y', strtotime($payment['due_date'])) ?></td>
+                                                            <td class="text-center"><?= date('d/m/Y', strtotime($payment['payday'])) ?></td>
+                                                            <td class="text-center">
+                                                                <i class="<?= $payment['billet_sent'] ? 'fa fa-check text-success' : 'fa fa-times text-danger' ?>">
+                                                            </td>
+                                                            <td class="text-nowrap">
+                                                                <div class="btn-block">
+                                                                    <button onclick="send_billet_by_email(<?= $payment['id'] ?>)"
+                                                                            class="btn btn-success btn-sm btnSendBilletByEmail">
+                                                                        <i class="fa fa-email"></i> Enviar por e-mail
+                                                                    </button>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    <?php endforeach; ?>
+                                                <?php else: ?>
                                                     <tr>
-                                                        <th scope="row" class="text-end"><?= $i + 1 ?></th>
-                                                        <td><?= $row['issue_month'] . '/' . $row['issue_year'] ?></td>
-                                                        <td><?= number_format($row['generated_value'], 2, ',', '.') ?></td>
-                                                        <td class="text-center"><?= date('d/m/Y', strtotime($row['created_at'])) ?></td>
-                                                        <td class="text-center"><?= date('d/m/Y', strtotime($row['due_date'])) ?></td>
-                                                        <td class="text-center"><?= date('d/m/Y', strtotime($row['payday'])) ?></td>
-                                                        <td class="text-center">
-                                                            <i class="<?= $row['billet_sent'] ? 'fa fa-check text-success' : 'fa fa-times text-danger' ?>">
-                                                        </td>
-                                                        <td class="text-nowrap">
-                                                            <div class="btn-block">
-                                                                <button onclick="send_billet_by_email(<?= $row['id'] ?>)"
-                                                                        class="btn btn-success btn-sm btnSendBilletByEmail">
-                                                                    <i class="fa fa-email"></i> Enviar por e-mail
-                                                                </button>
-                                                            </div>
+                                                        <td colspan="8" class="text-center text-muted">Nenhum registro
+                                                            encontrado
                                                         </td>
                                                     </tr>
-                                                <?php endforeach; ?>
+                                                <?php endif; ?>
                                                 </tbody>
                                             </table>
                                         </div>

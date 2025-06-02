@@ -12,7 +12,7 @@ if (isset($_POST['form_about'])) {
     $valid = 1;
     if (empty($_POST['page_name'])) {
         $valid = 0;
-        $error_message .= 'Page Name can not be empty<br>';
+        $error_message .= 'O nome da página não pode estar vazio<br>';
     }
     $path = $_FILES['photo']['name'];
     $path_tmp = $_FILES['photo']['tmp_name'];
@@ -21,7 +21,7 @@ if (isset($_POST['form_about'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'JPG' && $ext != 'PNG' && $ext != 'JPEG' && $ext != 'GIF') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     }
 
@@ -67,7 +67,7 @@ if (isset($_POST['form_about'])) {
             }
         }
 
-        $success_message = 'Data is updated successfully.';
+        $success_message = 'Dados atualizados com sucesso.';
     }
 }
 
@@ -76,7 +76,7 @@ if (isset($_POST['form_faq'])) {
     $valid = 1;
     if (empty($_POST['page_name'])) {
         $valid = 0;
-        $error_message .= 'Page Name can not be empty<br>';
+        $error_message .= 'O nome da página não pode estar vazio<br>';
     }
     $path = $_FILES['photo']['name'];
     $path_tmp = $_FILES['photo']['tmp_name'];
@@ -85,7 +85,7 @@ if (isset($_POST['form_faq'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'JPG' && $ext != 'PNG' && $ext != 'JPEG' && $ext != 'GIF') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     }
 
@@ -113,7 +113,7 @@ if (isset($_POST['form_faq'])) {
             $statement = $pdo->prepare("UPDATE tbl_page SET page_name=?,status=?,meta_title=?,meta_keyword=?,meta_description=? WHERE page_id=3");
             $statement->execute([$_POST['page_name'], $_POST['status'], $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description']]);
         }
-        $success_message = 'Data is updated successfully.';
+        $success_message = 'Dados atualizados com sucesso.';
     }
 }
 
@@ -122,7 +122,7 @@ if (isset($_POST['form_blog'])) {
     $valid = 1;
     if (empty($_POST['page_name'])) {
         $valid = 0;
-        $error_message .= 'Page Name can not be empty<br>';
+        $error_message .= 'O nome da página não pode estar vazio<br>';
     }
     $path = $_FILES['photo']['name'];
     $path_tmp = $_FILES['photo']['tmp_name'];
@@ -131,7 +131,7 @@ if (isset($_POST['form_blog'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'JPG' && $ext != 'PNG' && $ext != 'JPEG' && $ext != 'GIF') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     }
 
@@ -159,7 +159,7 @@ if (isset($_POST['form_blog'])) {
             $statement = $pdo->prepare("UPDATE tbl_page SET page_name=?,status=?,meta_title=?,meta_keyword=?,meta_description=? WHERE page_id=4");
             $statement->execute([$_POST['page_name'], $_POST['status'], $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description']]);
         }
-        $success_message = 'Data is updated successfully.';
+        $success_message = 'Dados atualizados com sucesso.';
     }
 }
 
@@ -168,7 +168,7 @@ if (isset($_POST['form_testimonial'])) {
     $valid = 1;
     if (empty($_POST['page_name'])) {
         $valid = 0;
-        $error_message .= 'Page Name can not be empty<br>';
+        $error_message .= 'O nome da página não pode estar vazio<br>';
     }
     $path = $_FILES['photo']['name'];
     $path_tmp = $_FILES['photo']['tmp_name'];
@@ -177,7 +177,7 @@ if (isset($_POST['form_testimonial'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'JPG' && $ext != 'PNG' && $ext != 'JPEG' && $ext != 'GIF') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     }
 
@@ -205,7 +205,7 @@ if (isset($_POST['form_testimonial'])) {
             $statement = $pdo->prepare("UPDATE tbl_page SET page_name=?,status=?,meta_title=?,meta_keyword=?,meta_description=? WHERE page_id=5");
             $statement->execute([$_POST['page_name'], $_POST['status'], $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description']]);
         }
-        $success_message = 'Data is updated successfully.';
+        $success_message = 'Dados atualizados com sucesso.';
     }
 }
 
@@ -214,7 +214,7 @@ if (isset($_POST['form_contact'])) {
     $valid = 1;
     if (empty($_POST['page_name'])) {
         $valid = 0;
-        $error_message .= 'Page Name can not be empty<br>';
+        $error_message .= 'O nome da página não pode estar vazio<br>';
     }
     $path = $_FILES['photo']['name'];
     $path_tmp = $_FILES['photo']['tmp_name'];
@@ -223,7 +223,7 @@ if (isset($_POST['form_contact'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'JPG' && $ext != 'PNG' && $ext != 'JPEG' && $ext != 'GIF') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     }
 
@@ -251,7 +251,7 @@ if (isset($_POST['form_contact'])) {
             $statement = $pdo->prepare("UPDATE tbl_page SET page_name=?,status=?,meta_title=?,meta_keyword=?,meta_description=? WHERE page_id=2");
             $statement->execute([$_POST['page_name'], $_POST['status'], $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description']]);
         }
-        $success_message = 'Data is updated successfully.';
+        $success_message = 'Dados atualizados com sucesso.';
     }
 }
 
@@ -260,7 +260,7 @@ if (isset($_POST['form_term'])) {
     $valid = 1;
     if (empty($_POST['page_name'])) {
         $valid = 0;
-        $error_message .= 'Page Name can not be empty<br>';
+        $error_message .= 'O nome da página não pode estar vazio<br>';
     }
     $path = $_FILES['photo']['name'];
     $path_tmp = $_FILES['photo']['tmp_name'];
@@ -269,7 +269,7 @@ if (isset($_POST['form_term'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'JPG' && $ext != 'PNG' && $ext != 'JPEG' && $ext != 'GIF') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     }
 
@@ -297,7 +297,7 @@ if (isset($_POST['form_term'])) {
             $statement = $pdo->prepare("UPDATE tbl_page SET page_name=?,page_content=?,status=?,meta_title=?,meta_keyword=?,meta_description=? WHERE page_id=7");
             $statement->execute([$_POST['page_name'], $_POST['page_content'], $_POST['status'], $_POST['meta_title'], $_POST['meta_keyword'], $_POST['meta_description']]);
         }
-        $success_message = 'Data is updated successfully.';
+        $success_message = 'Dados atualizados com sucesso.';
     }
 }
 
@@ -305,7 +305,7 @@ if (isset($_POST['form_privacy'])) {
     $valid = 1;
     if (empty($_POST['page_name'])) {
         $valid = 0;
-        $error_message .= 'Page Name can not be empty<br>';
+        $error_message .= 'O nome da página não pode estar vazio<br>';
     }
     $path = $_FILES['photo']['name'];
     $path_tmp = $_FILES['photo']['tmp_name'];
@@ -314,7 +314,7 @@ if (isset($_POST['form_privacy'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'JPG' && $ext != 'PNG' && $ext != 'JPEG' && $ext != 'GIF') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     }
 
@@ -360,7 +360,7 @@ if (isset($_POST['form_privacy'])) {
             }
         }
 
-        $success_message = 'Data is updated successfully.';
+        $success_message = 'Dados atualizados com sucesso.';
     }
 }
 
@@ -368,7 +368,7 @@ if (isset($_POST['form_disclaimer'])) {
     $valid = 1;
     if (empty($_POST['page_name'])) {
         $valid = 0;
-        $error_message .= 'Page Name can not be empty<br>';
+        $error_message .= 'O nome da página não pode estar vazio<br>';
     }
     $path = $_FILES['photo']['name'];
     $path_tmp = $_FILES['photo']['tmp_name'];
@@ -377,7 +377,7 @@ if (isset($_POST['form_disclaimer'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'JPG' && $ext != 'PNG' && $ext != 'JPEG' && $ext != 'GIF') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     }
 
@@ -423,7 +423,7 @@ if (isset($_POST['form_disclaimer'])) {
             }
         }
 
-        $success_message = 'Data is updated successfully.';
+        $success_message = 'Dados atualizados com sucesso.';
     }
 }
 
@@ -431,7 +431,7 @@ if (isset($_POST['form_plan'])) {
     $valid = 1;
     if (empty($_POST['page_name'])) {
         $valid = 0;
-        $error_message .= 'Page Name can not be empty<br>';
+        $error_message .= 'O nome da página não pode estar vazio<br>';
     }
     $path = $_FILES['photo']['name'];
     $path_tmp = $_FILES['photo']['tmp_name'];
@@ -440,7 +440,7 @@ if (isset($_POST['form_plan'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'JPG' && $ext != 'PNG' && $ext != 'JPEG' && $ext != 'GIF') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     }
 
@@ -486,7 +486,7 @@ if (isset($_POST['form_plan'])) {
             }
         }
 
-        $success_message = 'Data is updated successfully.';
+        $success_message = 'Dados atualizados com sucesso.';
     }
 }
 
@@ -494,7 +494,7 @@ if (isset($_POST['form_extra'])) {
     $valid = 1;
     if (empty($_POST['page_name'])) {
         $valid = 0;
-        $error_message .= 'Page Name can not be empty<br>';
+        $error_message .= 'O nome da página não pode estar vazio<br>';
     }
     $path = $_FILES['photo']['name'];
     $path_tmp = $_FILES['photo']['tmp_name'];
@@ -503,7 +503,7 @@ if (isset($_POST['form_extra'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'JPG' && $ext != 'PNG' && $ext != 'JPEG' && $ext != 'GIF') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     }
 
@@ -549,7 +549,7 @@ if (isset($_POST['form_extra'])) {
             }
         }
 
-        $success_message = 'Data is updated successfully.';
+        $success_message = 'Dados atualizados com sucesso.';
     }
 }
 
@@ -577,7 +577,7 @@ foreach ($ids as $id) {
     $statement = $pdo->prepare("UPDATE tbl_page SET banner=null WHERE page_id=?");
     $statement->execute([$id]);
 
-    $success_message = 'Data is updated successfully.';
+    $success_message = 'Dados atualizados com sucesso.';
 }
 
 
@@ -765,7 +765,7 @@ $status_extra = $row['status'] ?? '';
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Page Settings</h1>
+            <h1>Configurações de página</h1>
         </div>
     </section>
 
@@ -819,27 +819,30 @@ $status_extra = $row['status'] ?? '';
                         </li>
                         <li class="nav-item">
                             <button class="nav-link" id="tab_5" data-bs-toggle="tab" data-bs-target="#tab_pane_5"
-                                    type="button" role="tab" aria-controls="tab_pane_5" aria-selected="false">Contact Us
+                                    type="button" role="tab" aria-controls="tab_pane_5" aria-selected="false">
+                                Contate-nos
                             </button>
                         </li>
                         <li class="nav-item">
                             <button class="nav-link" id="tab_6" data-bs-toggle="tab" data-bs-target="#tab_pane_6"
-                                    type="button" role="tab" aria-controls="tab_pane_6" aria-selected="false">Terms
+                                    type="button" role="tab" aria-controls="tab_pane_6" aria-selected="false">Termos
                             </button>
                         </li>
                         <li class="nav-item">
                             <button class="nav-link" id="tab_7" data-bs-toggle="tab" data-bs-target="#tab_pane_7"
-                                    type="button" role="tab" aria-controls="tab_pane_7" aria-selected="false">Privacy
+                                    type="button" role="tab" aria-controls="tab_pane_7" aria-selected="false">
+                                Privacidade
                             </button>
                         </li>
                         <li class="nav-item">
                             <button class="nav-link" id="tab_8" data-bs-toggle="tab" data-bs-target="#tab_pane_8"
-                                    type="button" role="tab" aria-controls="tab_pane_8" aria-selected="false">Disclaimer
+                                    type="button" role="tab" aria-controls="tab_pane_8" aria-selected="false">Isenção de
+                                responsabilidade
                             </button>
                         </li>
                         <li class="nav-item">
                             <button class="nav-link" id="tab_9" data-bs-toggle="tab" data-bs-target="#tab_pane_9"
-                                    type="button" role="tab" aria-controls="tab_pane_9" aria-selected="false">Plans
+                                    type="button" role="tab" aria-controls="tab_pane_9" aria-selected="false">Planos
                             </button>
                         </li>
                         <li class="nav-item">
@@ -857,7 +860,7 @@ $status_extra = $row['status'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="page_name_about"
-                                                   class="col-sm-3 control-label text-end"><strong>Page Name
+                                                   class="col-sm-3 control-label text-end"><strong>Nome da página
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
@@ -865,8 +868,8 @@ $status_extra = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
-                                                    Banner</strong></label>
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Banner
+                                                    Existente</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_about ?>"
                                                      alt="" style="height: 100px; max-width: 80%;">
@@ -876,7 +879,7 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col offset-3">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
                                                         name="form_delete_photo_about"<?= strlen($banner_about) > 0 ? '' : ' disabled' ?>>
-                                                    Delete existing banner
+                                                    Excluir Banner Existente
                                                 </button>
                                             </div>
                                         </div>
@@ -889,7 +892,7 @@ $status_extra = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_about"
-                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Título</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_about" value="<?= $meta_title_about ?>">
@@ -898,7 +901,7 @@ $status_extra = $row['status'] ?? '';
                                         <div class="form-group row">
                                             <label for="meta_keyword_about"
                                                    class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Keyword</strong></label>
+                                                    Palavra-chave</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
                                                           id="meta_keyword_about"
@@ -906,9 +909,8 @@ $status_extra = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_description_about"
-                                                   class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Description</strong></label>
+                                            <label for="meta_description_about" class="col-sm-3 control-label text-end"><strong>Meta
+                                                    Descrição</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
                                                           id="meta_description_about"
@@ -920,10 +922,10 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col-sm-2">
                                                 <select name="status" id="status_about" class="form-select">
                                                     <option value="Active"<?= $status_about == 'Active' ? ' selected' : '' ?>>
-                                                        Active
+                                                        Ativo
                                                     </option>
                                                     <option value="Inactive"<?= $status_about == 'Inactive' ? ' selected' : '' ?>>
-                                                        Inactive
+                                                        Inativo
                                                     </option>
                                                 </select>
                                             </div>
@@ -933,7 +935,7 @@ $status_extra = $row['status'] ?? '';
                                             <label for="" class="col-sm-3 control-label"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left"
-                                                        name="form_about">Update
+                                                        name="form_about">Atualizar
                                                 </button>
                                             </div>
                                         </div>
@@ -948,7 +950,7 @@ $status_extra = $row['status'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="page_name_faq"
-                                                   class="col-sm-3 control-label text-end"><strong>Page Name
+                                                   class="col-sm-3 control-label text-end"><strong>Nome da página
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" id="page_name_faq"
@@ -956,8 +958,8 @@ $status_extra = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
-                                                    Banner</strong></label>
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Banner
+                                                    Existente</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_faq ?>"
                                                      alt="" style="height: 100px; max-width: 80%;">
@@ -967,7 +969,7 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col offset-3">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
                                                         name="form_delete_photo_faq"<?= strlen($banner_faq) > 0 ? '' : ' disabled' ?>>
-                                                    Delete existing banner
+                                                    Excluir Banner Existente
                                                 </button>
                                             </div>
                                         </div>
@@ -980,7 +982,7 @@ $status_extra = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_faq"
-                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Título</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_faq" value="<?= $meta_title_faq ?>">
@@ -989,15 +991,16 @@ $status_extra = $row['status'] ?? '';
                                         <div class="form-group row">
                                             <label for="meta_keyword_faq"
                                                    class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Keyword</strong></label>
+                                                    Palavra-chave</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword" id="meta_keyword_faq"
                                                           style="height: 100px;"><?= $meta_keyword_faq ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_description_faq" class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Description</strong></label>
+                                            <label for="meta_description_faq"
+                                                   class="col-sm-3 control-label text-end"><strong>Meta
+                                                    Descrição</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
                                                           id="meta_description_faq"
@@ -1009,10 +1012,10 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col-sm-2">
                                                 <select name="status" id="status_faq" class="form-select">
                                                     <option value="Active"<?= $status_faq == 'Active' ? ' selected' : '' ?>>
-                                                        Active
+                                                        Ativo
                                                     </option>
                                                     <option value="Inactive"<?= $status_faq == 'Inactive' ? ' selected' : '' ?>>
-                                                        Inactive
+                                                        Inativo
                                                     </option>
                                                 </select>
                                             </div>
@@ -1021,7 +1024,7 @@ $status_extra = $row['status'] ?? '';
                                             <label for="" class="col-sm-3 control-label"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left" name="form_faq">
-                                                    Update
+                                                    Atualizar
                                                 </button>
                                             </div>
                                         </div>
@@ -1036,7 +1039,7 @@ $status_extra = $row['status'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="page_name_blog"
-                                                   class="col-sm-3 control-label text-end"><strong>Page Name
+                                                   class="col-sm-3 control-label text-end"><strong>Nome da página
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
@@ -1044,8 +1047,8 @@ $status_extra = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
-                                                    Banner</strong></label>
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Banner
+                                                    Existente</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_blog ?>"
                                                      alt="" style="height: 100px; max-width: 80%;">
@@ -1055,7 +1058,7 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col offset-3">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
                                                         name="form_delete_photo_blog"<?= strlen($banner_blog) > 0 ? '' : ' disabled' ?>>
-                                                    Delete existing banner
+                                                    Excluir Banner Existente
                                                 </button>
                                             </div>
                                         </div>
@@ -1068,7 +1071,7 @@ $status_extra = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_blog"
-                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Título</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_blog" value="<?= $meta_title_blog ?>">
@@ -1077,7 +1080,7 @@ $status_extra = $row['status'] ?? '';
                                         <div class="form-group row">
                                             <label for="meta_keyword_blog"
                                                    class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Keyword</strong></label>
+                                                    Palavra-chave</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
                                                           id="meta_keyword_blog"
@@ -1087,7 +1090,7 @@ $status_extra = $row['status'] ?? '';
                                         <div class="form-group row">
                                             <label for="meta_description_blog"
                                                    class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Description</strong></label>
+                                                    Descrição</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
                                                           id="meta_description_blog"
@@ -1099,10 +1102,10 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col-sm-2">
                                                 <select name="status" id="status_blog" class="form-select">
                                                     <option value="Active"<?= $status_blog == 'Active' ? ' selected' : '' ?>>
-                                                        Active
+                                                        Ativo
                                                     </option>
                                                     <option value="Inactive"<?= $status_blog == 'Inactive' ? ' selected' : '' ?>>
-                                                        Inactive
+                                                        Inativo
                                                     </option>
                                                 </select>
                                             </div>
@@ -1111,7 +1114,7 @@ $status_extra = $row['status'] ?? '';
                                             <label for="" class="col-sm-3 control-label"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left"
-                                                        name="form_blog">Update
+                                                        name="form_blog">Atualizar
                                                 </button>
                                             </div>
                                         </div>
@@ -1126,7 +1129,7 @@ $status_extra = $row['status'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="page_name_testimonial"
-                                                   class="col-sm-3 control-label text-end"><strong>Page Name
+                                                   class="col-sm-3 control-label text-end"><strong>Nome da página
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
@@ -1134,8 +1137,8 @@ $status_extra = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
-                                                    Banner</strong></label>
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Banner
+                                                    Existente</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_testimonial ?>"
                                                      alt="" style="height: 100px; max-width: 80%;">
@@ -1145,7 +1148,7 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col offset-3">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
                                                         name="form_delete_photo_testimonial"<?= strlen($banner_testimonial) > 0 ? '' : ' disabled' ?>>
-                                                    Delete existing banner
+                                                    Excluir Banner Existente
                                                 </button>
                                             </div>
                                         </div>
@@ -1158,7 +1161,7 @@ $status_extra = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_testimonial"
-                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Título</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_testimonial"
@@ -1168,7 +1171,7 @@ $status_extra = $row['status'] ?? '';
                                         <div class="form-group row">
                                             <label for="meta_keyword_testimonial"
                                                    class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Keyword</strong></label>
+                                                    Palavra-chave</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
                                                           id="meta_keyword_testimonial"
@@ -1178,7 +1181,7 @@ $status_extra = $row['status'] ?? '';
                                         <div class="form-group row">
                                             <label for="meta_description_testimonial"
                                                    class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Description</strong></label>
+                                                    Descrição</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
                                                           id="meta_description_testimonial"
@@ -1191,10 +1194,10 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col-sm-2">
                                                 <select name="status" id="status_testimonial" class="form-select">
                                                     <option value="Active"<?= $status_testimonial == 'Active' ? ' selected' : '' ?>>
-                                                        Active
+                                                        Ativo
                                                     </option>
                                                     <option value="Inactive"<?= $status_testimonial == 'Inactive' ? ' selected' : '' ?>>
-                                                        Inactive
+                                                        Inativo
                                                     </option>
                                                 </select>
                                             </div>
@@ -1203,7 +1206,7 @@ $status_extra = $row['status'] ?? '';
                                             <label for="" class="col-sm-3 control-label"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left"
-                                                        name="form_testimonial">Update
+                                                        name="form_testimonial">Atualizar
                                                 </button>
                                             </div>
                                         </div>
@@ -1218,7 +1221,7 @@ $status_extra = $row['status'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="page_name_contact"
-                                                   class="col-sm-3 control-label text-end"><strong>Page Name
+                                                   class="col-sm-3 control-label text-end"><strong>Nome da página
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
@@ -1226,8 +1229,8 @@ $status_extra = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
-                                                    Banner</strong></label>
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Banner
+                                                    Existente</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_contact ?>"
                                                      alt="" style="height: 100px; max-width: 80%;">
@@ -1237,7 +1240,7 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col offset-3">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
                                                         name="form_delete_photo_contact"<?= strlen($banner_contact) > 0 ? '' : ' disabled' ?>>
-                                                    Delete existing banner
+                                                    Excluir Banner Existente
                                                 </button>
                                             </div>
                                         </div>
@@ -1250,15 +1253,16 @@ $status_extra = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_contact"
-                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Título</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_contact" value="<?= $meta_title_contact ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_keyword_contact" class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Keyword</strong></label>
+                                            <label for="meta_keyword_contact"
+                                                   class="col-sm-3 control-label text-end"><strong>Meta
+                                                    Palavra-chave</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
                                                           id="meta_keyword_contact"
@@ -1268,7 +1272,7 @@ $status_extra = $row['status'] ?? '';
                                         <div class="form-group row">
                                             <label for="meta_description_contact"
                                                    class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Description</strong></label>
+                                                    Descrição</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
                                                           id="meta_description_contact"
@@ -1281,10 +1285,10 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col-sm-2">
                                                 <select name="status" id="status_contact" class="form-select">
                                                     <option value="Active"<?= $status_contact == 'Active' ? ' selected' : '' ?>>
-                                                        Active
+                                                        Ativo
                                                     </option>
                                                     <option value="Inactive"<?= $status_contact == 'Inactive' ? ' selected' : '' ?>>
-                                                        Inactive
+                                                        Inativo
                                                     </option>
                                                 </select>
                                             </div>
@@ -1293,7 +1297,7 @@ $status_extra = $row['status'] ?? '';
                                             <label for="" class="col-sm-3 control-label"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left"
-                                                        name="form_contact">Update
+                                                        name="form_contact">Atualizar
                                                 </button>
                                             </div>
                                         </div>
@@ -1308,7 +1312,7 @@ $status_extra = $row['status'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="page_name_term"
-                                                   class="col-sm-3 control-label text-end"><strong>Page Name
+                                                   class="col-sm-3 control-label text-end"><strong>Nome da página
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
@@ -1316,16 +1320,16 @@ $status_extra = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="editor2" class="col-sm-3 control-label text-end"><strong>Page
-                                                    Content *</strong></label>
+                                            <label for="editor2" class="col-sm-3 control-label text-end"><strong>Conteúdo
+                                                    da página *</strong></label>
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" name="page_content"
                                                           id="editor2"><?= $page_content_term ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
-                                                    Banner</strong></label>
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Banner
+                                                    Existente</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_term ?>"
                                                      alt="" style="height: 100px; max-width: 80%;">
@@ -1335,7 +1339,7 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col offset-3">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
                                                         name="form_delete_photo_therm"<?= strlen($banner_term) > 0 ? '' : ' disabled' ?>>
-                                                    Delete existing banner
+                                                    Excluir Banner Existente
                                                 </button>
                                             </div>
                                         </div>
@@ -1348,7 +1352,7 @@ $status_extra = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_term"
-                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Título</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_term" value="<?= $meta_title_term ?>">
@@ -1357,7 +1361,7 @@ $status_extra = $row['status'] ?? '';
                                         <div class="form-group row">
                                             <label for="meta_keyword_term"
                                                    class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Keyword</strong></label>
+                                                    Palavra-chave</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
                                                           id="meta_keyword_term"
@@ -1367,7 +1371,7 @@ $status_extra = $row['status'] ?? '';
                                         <div class="form-group row">
                                             <label for="meta_description_term"
                                                    class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Description</strong></label>
+                                                    Descrição</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
                                                           id="meta_description_term"
@@ -1380,10 +1384,10 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col-sm-2">
                                                 <select name="status" id="status_term" class="form-select">
                                                     <option value="Active"<?= $status_term == 'Active' ? ' selected' : '' ?>>
-                                                        Active
+                                                        Ativo
                                                     </option>
                                                     <option value="Inactive"<?= $status_term == 'Inactive' ? ' selected' : '' ?>>
-                                                        Inactive
+                                                        Inativo
                                                     </option>
                                                 </select>
                                             </div>
@@ -1392,7 +1396,7 @@ $status_extra = $row['status'] ?? '';
                                             <label for="" class="col-sm-3 control-label"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left"
-                                                        name="form_term">Update
+                                                        name="form_term">Atualizar
                                                 </button>
                                             </div>
                                         </div>
@@ -1407,7 +1411,7 @@ $status_extra = $row['status'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="page_name_privacy"
-                                                   class="col-sm-3 control-label text-end"><strong>Page Name
+                                                   class="col-sm-3 control-label text-end"><strong>Nome da página
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
@@ -1415,16 +1419,16 @@ $status_extra = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="editor3" class="col-sm-3 control-label text-end"><strong>Page
-                                                    Content *</strong></label>
+                                            <label for="editor3" class="col-sm-3 control-label text-end"><strong>Conteúdo
+                                                    da página *</strong></label>
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" name="page_content"
                                                           id="editor3"><?= $page_content_privacy ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
-                                                    Banner</strong></label>
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Banner
+                                                    Existente</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_privacy ?>"
                                                      alt="" style="height: 100px; max-width: 80%;">
@@ -1434,7 +1438,7 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col offset-3">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
                                                         name="form_delete_photo_privacy" <?= strlen($banner_privacy) > 0 ? '' : 'disabled' ?>>
-                                                    Delete existing banner
+                                                    Excluir Banner Existente
                                                 </button>
                                             </div>
                                         </div>
@@ -1447,15 +1451,16 @@ $status_extra = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_privacy"
-                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Título</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_privacy" value="<?= $meta_title_privacy ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="meta_keyword_privacy" class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Keyword</strong></label>
+                                            <label for="meta_keyword_privacy"
+                                                   class="col-sm-3 control-label text-end"><strong>Meta
+                                                    Palavra-chave</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
                                                           id="meta_keyword_privacy"
@@ -1465,7 +1470,7 @@ $status_extra = $row['status'] ?? '';
                                         <div class="form-group row">
                                             <label for="meta_description_privacy"
                                                    class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Description</strong></label>
+                                                    Descrição</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
                                                           id="meta_description_privacy"
@@ -1478,10 +1483,10 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col-sm-2">
                                                 <select name="status" id="status_privacy" class="form-select">
                                                     <option value="Active"<?= $status_privacy == 'Active' ? ' selected' : '' ?>>
-                                                        Active
+                                                        Ativo
                                                     </option>
                                                     <option value="Inactive"<?= $status_privacy == 'Inactive' ? ' selected' : '' ?>>
-                                                        Inactive
+                                                        Inativo
                                                     </option>
                                                 </select>
                                             </div>
@@ -1496,7 +1501,7 @@ $status_extra = $row['status'] ?? '';
                                                        value="<?= $menu_id_privacy[$submenu_privacy] ?? '' ?>">
                                                 <div class="form-group row">
                                                     <label for="menu_name_privacy_<?= $submenu_privacy ?>"
-                                                           class="col-sm-3 control-label text-end"><strong>Name
+                                                           class="col-sm-3 control-label text-end"><strong>Nome do
                                                             submenu <?= $submenu_privacy ?></strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
@@ -1519,7 +1524,7 @@ $status_extra = $row['status'] ?? '';
                                                                    id="menu_access_privacy[<?= $submenu_privacy ?>]" <?= $menu_access_privacy[$submenu_privacy] ?? '' ?>>
                                                             <label class="form-check-label"
                                                                    for="menu_access_privacy[<?= $submenu_privacy ?>]">
-                                                                Private access
+                                                                Acesso privado
                                                             </label>
                                                         </div>
                                                     </div>
@@ -1531,7 +1536,7 @@ $status_extra = $row['status'] ?? '';
                                             <label for="" class="col-sm-3 control-label"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left"
-                                                        name="form_privacy">Update
+                                                        name="form_privacy">Atualizar
                                                 </button>
                                             </div>
                                         </div>
@@ -1545,24 +1550,25 @@ $status_extra = $row['status'] ?? '';
                                 <div class="box box-info">
                                     <div class="box-body">
                                         <div class="form-group row">
-                                            <label for="page_name_disclaimer" class="col-sm-3 control-label text-end"><strong>Page
-                                                    Name *</strong></label>
+                                            <label for="page_name_disclaimer"
+                                                   class="col-sm-3 control-label text-end"><strong>Nome da página
+                                                    *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
                                                        id="page_name_disclaimer" value="<?= $page_name_disclaimer ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="editor4" class="col-sm-3 control-label text-end"><strong>Page
-                                                    Content *</strong></label>
+                                            <label for="editor4" class="col-sm-3 control-label text-end"><strong>Conteúdo
+                                                    da página *</strong></label>
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" name="page_content"
                                                           id="editor4"><?= $page_content_disclaimer ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
-                                                    Banner</strong></label>
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Banner
+                                                    Existente</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_disclaimer ?>"
                                                      alt="" style="height: 100px; max-width: 80%;">
@@ -1572,7 +1578,7 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col offset-3">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
                                                         name="form_delete_photo_disclaimer" <?= strlen($banner_disclaimer) > 0 ? '' : 'disabled' ?>>
-                                                    Delete existing banner
+                                                    Excluir Banner Existente
                                                 </button>
                                             </div>
                                         </div>
@@ -1585,7 +1591,7 @@ $status_extra = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_disclaimer"
-                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Título</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_disclaimer" value="<?= $meta_title_disclaimer ?>">
@@ -1594,7 +1600,7 @@ $status_extra = $row['status'] ?? '';
                                         <div class="form-group row">
                                             <label for="meta_keyword_disclaimer"
                                                    class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Keyword</strong></label>
+                                                    Palavra-chave</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
                                                           id="meta_keyword_disclaimer"
@@ -1604,7 +1610,7 @@ $status_extra = $row['status'] ?? '';
                                         <div class="form-group row">
                                             <label for="meta_description_disclaimer"
                                                    class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Description</strong></label>
+                                                    Descrição</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
                                                           id="meta_description_disclaimer"
@@ -1617,10 +1623,10 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col-sm-2">
                                                 <select name="status" id="status_disclaimer" class="form-select">
                                                     <option value="Active"<?= $status_disclaimer == 'Active' ? ' selected' : '' ?>>
-                                                        Active
+                                                        Ativo
                                                     </option>
                                                     <option value="Inactive"<?= $status_disclaimer == 'Inactive' ? ' selected' : '' ?>>
-                                                        Inactive
+                                                        Inativo
                                                     </option>
                                                 </select>
                                             </div>
@@ -1636,7 +1642,7 @@ $status_extra = $row['status'] ?? '';
                                                        value="<?= $menu_id_disclaimer[$submenu_disclaimer] ?? '' ?>">
                                                 <div class="form-group row">
                                                     <label for="menu_name_disclaimer_<?= $submenu_disclaimer ?>"
-                                                           class="col-sm-3 control-label text-end"><strong>Name
+                                                           class="col-sm-3 control-label text-end"><strong>Nome do
                                                             submenu <?= $submenu_disclaimer ?></strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
@@ -1659,7 +1665,7 @@ $status_extra = $row['status'] ?? '';
                                                                    id="menu_access_disclaimer[<?= $submenu_disclaimer ?>]" <?= $menu_access_disclaimer[$submenu_disclaimer] ?? '' ?>>
                                                             <label class="form-check-label"
                                                                    for="menu_access_disclaimer[<?= $submenu_disclaimer ?>]">
-                                                                Private access
+                                                                Acesso privado
                                                             </label>
                                                         </div>
                                                     </div>
@@ -1671,7 +1677,7 @@ $status_extra = $row['status'] ?? '';
                                             <label for="" class="col-sm-3 control-label"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left"
-                                                        name="form_disclaimer">Update
+                                                        name="form_disclaimer">Atualizar
                                                 </button>
                                             </div>
                                         </div>
@@ -1686,7 +1692,7 @@ $status_extra = $row['status'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="page_name_plan"
-                                                   class="col-sm-3 control-label text-end"><strong>Page Name
+                                                   class="col-sm-3 control-label text-end"><strong>Nome da página
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
@@ -1694,16 +1700,16 @@ $status_extra = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="editor4" class="col-sm-3 control-label text-end"><strong>Page
-                                                    Content *</strong></label>
+                                            <label for="editor4" class="col-sm-3 control-label text-end"><strong>Conteúdo
+                                                    da página *</strong></label>
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" name="page_content"
                                                           id="editor4"><?= $page_content_plan ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
-                                                    Banner</strong></label>
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Banner
+                                                    Existente</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_plan ?>"
                                                      alt="" style="height: 100px; max-width: 80%;">
@@ -1713,7 +1719,7 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col offset-3">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
                                                         name="form_delete_photo_plan" <?= strlen($banner_plan) > 0 ? '' : 'disabled' ?>>
-                                                    Delete existing banner
+                                                    Excluir Banner Existente
                                                 </button>
                                             </div>
                                         </div>
@@ -1726,7 +1732,7 @@ $status_extra = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_plan"
-                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Título</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_plan" value="<?= $meta_title_plan ?>">
@@ -1735,7 +1741,7 @@ $status_extra = $row['status'] ?? '';
                                         <div class="form-group row">
                                             <label for="meta_keyword_plan"
                                                    class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Keyword</strong></label>
+                                                    Palavra-chave</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
                                                           id="meta_keyword_plan"
@@ -1745,7 +1751,7 @@ $status_extra = $row['status'] ?? '';
                                         <div class="form-group row">
                                             <label for="meta_description_plan"
                                                    class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Description</strong></label>
+                                                    Descrição</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
                                                           id="meta_description_plan"
@@ -1757,10 +1763,10 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col-sm-2">
                                                 <select name="status" id="status_plan" class="form-select">
                                                     <option value="Active"<?= $status_plan == 'Active' ? ' selected' : '' ?>>
-                                                        Active
+                                                        Ativo
                                                     </option>
                                                     <option value="Inactive"<?= $status_plan == 'Inactive' ? ' selected' : '' ?>>
-                                                        Inactive
+                                                        Inativo
                                                     </option>
                                                 </select>
                                             </div>
@@ -1775,7 +1781,7 @@ $status_extra = $row['status'] ?? '';
                                                        value="<?= $menu_id_plan[$submenu_plan] ?? '' ?>">
                                                 <div class="form-group row">
                                                     <label for="menu_name_plan_<?= $submenu_plan ?>"
-                                                           class="col-sm-3 control-label text-end"><strong>Name
+                                                           class="col-sm-3 control-label text-end"><strong>Nome do
                                                             submenu <?= $submenu_plan ?></strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
@@ -1798,7 +1804,7 @@ $status_extra = $row['status'] ?? '';
                                                                    id="menu_access_plan[<?= $submenu_plan ?>]" <?= $menu_access_plan[$submenu_plan] ?? '' ?>>
                                                             <label class="form-check-label"
                                                                    for="menu_access_plan[<?= $submenu_plan ?>]">
-                                                                Private access
+                                                                Acesso privado
                                                             </label>
                                                         </div>
                                                     </div>
@@ -1810,7 +1816,7 @@ $status_extra = $row['status'] ?? '';
                                             <label for="" class="col-sm-3 control-label"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left"
-                                                        name="form_plan">Update
+                                                        name="form_plan">Atualizar
                                                 </button>
                                             </div>
                                         </div>
@@ -1825,7 +1831,7 @@ $status_extra = $row['status'] ?? '';
                                     <div class="box-body">
                                         <div class="form-group row">
                                             <label for="page_name_extra"
-                                                   class="col-sm-3 control-label text-end"><strong>Page Name
+                                                   class="col-sm-3 control-label text-end"><strong>Nome da página
                                                     *</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="page_name"
@@ -1833,16 +1839,16 @@ $status_extra = $row['status'] ?? '';
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="editor4" class="col-sm-3 control-label text-end"><strong>Page
-                                                    Content *</strong></label>
+                                            <label for="editor4" class="col-sm-3 control-label text-end"><strong>Conteúdo
+                                                    da página *</strong></label>
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" name="page_content"
                                                           id="editor4"><?= $page_content_extra ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row mb-2">
-                                            <label for="" class="col-sm-3 control-label text-end"><strong>Existing
-                                                    Banner</strong></label>
+                                            <label for="" class="col-sm-3 control-label text-end"><strong>Banner
+                                                    Existente</strong></label>
                                             <div class="col-sm-8">
                                                 <img src="<?= BASE_URL . 'assets/uploads/' . $banner_extra ?>"
                                                      alt="" style="height: 100px; max-width: 80%;">
@@ -1852,7 +1858,7 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col offset-3">
                                                 <button type="submit" class="btn btn-sm btn-danger pull-left"
                                                         name="form_delete_photo_extra" <?= strlen($banner_extra) > 0 ? '' : 'disabled' ?>>
-                                                    Delete existing banner
+                                                    Excluir Banner Existente
                                                 </button>
                                             </div>
                                         </div>
@@ -1865,7 +1871,7 @@ $status_extra = $row['status'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="meta_title_extra"
-                                                   class="col-sm-3 control-label text-end"><strong>Meta Title</strong></label>
+                                                   class="col-sm-3 control-label text-end"><strong>Meta Título</strong></label>
                                             <div class="col-sm-6">
                                                 <input class="form-control" type="text" name="meta_title"
                                                        id="meta_title_extra" value="<?= $meta_title_extra ?>">
@@ -1874,7 +1880,7 @@ $status_extra = $row['status'] ?? '';
                                         <div class="form-group row">
                                             <label for="meta_keyword_extra"
                                                    class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Keyword</strong></label>
+                                                    Palavra-chave</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_keyword"
                                                           id="meta_keyword_extra"
@@ -1884,7 +1890,7 @@ $status_extra = $row['status'] ?? '';
                                         <div class="form-group row">
                                             <label for="meta_description_extra"
                                                    class="col-sm-3 control-label text-end"><strong>Meta
-                                                    Description</strong></label>
+                                                    Descrição</strong></label>
                                             <div class="col-sm-6">
                                                 <textarea class="form-control" name="meta_description"
                                                           id="meta_description_extra"
@@ -1896,10 +1902,10 @@ $status_extra = $row['status'] ?? '';
                                             <div class="col-sm-2">
                                                 <select name="status" id="status_extra" class="form-select">
                                                     <option value="Active"<?= $status_extra == 'Active' ? ' selected' : '' ?>>
-                                                        Active
+                                                        Ativo
                                                     </option>
                                                     <option value="Inactive"<?= $status_extra == 'Inactive' ? ' selected' : '' ?>>
-                                                        Inactive
+                                                        Inativo
                                                     </option>
                                                 </select>
                                             </div>
@@ -1914,7 +1920,7 @@ $status_extra = $row['status'] ?? '';
                                                        value="<?= $menu_id_extra[$submenu_extra] ?? '' ?>">
                                                 <div class="form-group row">
                                                     <label for="menu_name_extra_<?= $submenu_extra ?>"
-                                                           class="col-sm-3 control-label text-end"><strong>Name
+                                                           class="col-sm-3 control-label text-end"><strong>Nome do
                                                             submenu <?= $submenu_extra ?></strong></label>
                                                     <div class="col-sm-3">
                                                         <input class="form-control" type="text"
@@ -1937,7 +1943,7 @@ $status_extra = $row['status'] ?? '';
                                                                    id="menu_access_extra[<?= $submenu_extra ?>]" <?= $menu_access_extra[$submenu_extra] ?? '' ?>>
                                                             <label class="form-check-label"
                                                                    for="menu_access_extra[<?= $submenu_extra ?>]">
-                                                                Private access
+                                                                Acesso privado
                                                             </label>
                                                         </div>
                                                     </div>
@@ -1949,7 +1955,7 @@ $status_extra = $row['status'] ?? '';
                                             <label for="" class="col-sm-3 control-label"></label>
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left"
-                                                        name="form_extra">Update
+                                                        name="form_extra">Atualizar
                                                 </button>
                                             </div>
                                         </div>

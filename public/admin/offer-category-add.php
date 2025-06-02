@@ -13,7 +13,7 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['offer_category_name'])) {
         $valid = 0;
-        $error_message .= "Offer Category Name can not be empty<br>";
+        $error_message .= "O nome da categoria da oferta não pode estar vazio<br>";
     } else {
         // Duplicate Category checking
         $statement = $pdo->prepare("SELECT * FROM tbl_offer_category WHERE offer_category_name=?");
@@ -21,7 +21,7 @@ if (isset($_POST['form1'])) {
         $total = $statement->rowCount();
         if ($total) {
             $valid = 0;
-            $error_message .= "Offer Category Name already exists<br>";
+            $error_message .= "O nome da categoria de oferta já existe<br>";
         }
     }
 
@@ -30,17 +30,17 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("INSERT INTO tbl_offer_category (offer_category_name) VALUES (?)");
         $statement->execute([$_POST['offer_category_name']]);
 
-        $success_message = 'Offer Category is added successfully.';
+        $success_message = 'Categoria de oferta adicionada com sucesso.';
     }
 }
 
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Add Offer Category</h1>
+            <h1>Adicionar categoria de oferta</h1>
         </div>
         <div class="content-header-right">
-            <a href="offer-category.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="offer-category.php" class="btn btn-primary btn-sm">Ver todas</a>
         </div>
     </section>
 
@@ -66,8 +66,8 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="offer_category_name" class="col-sm-3 control-label text-end"><strong>Offer
-                                        Category Name <span>*</span></strong></label>
+                                <label for="offer_category_name" class="col-sm-3 control-label text-end"><strong>Nome da
+                                        categoria da oferta <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="offer_category_name"
                                            name="offer_category_name" autocomplete="off">
@@ -76,7 +76,7 @@ if (isset($_POST['form1'])) {
                             <div class="form-group row">
                                 <label for="" class="col-sm-3 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

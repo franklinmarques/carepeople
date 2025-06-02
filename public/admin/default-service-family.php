@@ -13,10 +13,11 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>View Default Service Families</h1>
+            <h1>Ver família de serviços padrão</h1>
         </div>
         <div class="content-header-right">
-            <a href="default-service-family-add.php" class="btn btn-primary btn-sm">Add Default Service Families</a>
+            <a href="default-service-family-add.php" class="btn btn-primary btn-sm">Adicionar famílias de serviços
+                padrão</a>
         </div>
     </section>
 
@@ -29,9 +30,9 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                         <table id="example1" class="table table-bordered table-striped table-sm">
                             <thead class="thead-dark">
                             <tr>
-                                <th scope="col">ID</th>
-                                <th scope="col" class="w-100">Name</th>
-                                <th scope="col" data-searchable="false" data-orderable="false">Action</th>
+                                <th scope="col">SL</th>
+                                <th scope="col" class="w-100">Nome</th>
+                                <th scope="col" data-searchable="false" data-orderable="false">Ações</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -41,10 +42,10 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                     <td><?= $row['name'] ?></td>
                                     <td class="text-nowrap">
                                         <a href="default-service-family-edit.php?id=<?= $row['id'] ?>"
-                                           class="btn btn-primary btn-sm">Edit</a>
+                                           class="btn btn-primary btn-sm">Editar</a>
                                         <a href="#" class="btn btn-danger btn-sm"
                                            data-href="default-service-family-delete.php?id=<?= $row['id'] ?>"
-                                           data-bs-toggle="modal" data-bs-target="#confirm-delete">Delete</a>
+                                           data-bs-toggle="modal" data-bs-target="#confirm-delete">Excluir</a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -64,15 +65,16 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
         <div class="modal-dialog modal-sm">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
+                    <h4 class="modal-title" id="myModalLabel">Confirmação de Exclusão</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <p>Are you sure want to delete this item?</p>
+                    <p>Tem certeza de que deseja excluir este item?</p>
+                    Cuidado! Todos os serviços padrão que contém este item também serão excluídos.
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
-                    <a class="btn btn-danger btn-ok">Delete</a>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancelar</button>
+                    <a class="btn btn-danger btn-ok">Excluir</a>
                 </div>
             </div>
         </div>

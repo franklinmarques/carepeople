@@ -1,9 +1,16 @@
 <?php
 
+use App\Services\Container;
+
 ob_start();
-include('inc/config.php');
-include('inc/CSRF_Protect.php');
-CSRF_Protect::setSession();
+include('../../bootstrap.php');
+//include('inc/config.php');
+//include('inc/CSRF_Protect.php');
+//CSRF_Protect::setSession();
+$container = new Container();
+$pdo = $container->get('pdo');
+$csrf = $container->get('csrf');
+$csrf::setSession();
 
 /**
  * @var PDO $pdo
@@ -31,11 +38,11 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['new_password']) || empty($_POST['re_password'])) {
         $valid = 0;
-        $error_message .= 'Please enter new and retype passwords.\\n';
+        $error_message .= 'Por favor, digite novas senhas e digite-as novamente.\\n';
     } else {
         if ($_POST['new_password'] != $_POST['re_password']) {
             $valid = 0;
-            $error_message .= 'Passwords do not match.\\n';
+            $error_message .= 'As senhas não coincidem.\\n';
         }
     }
 
@@ -61,7 +68,7 @@ $login_bg = $row['login_bg'] ?? '';
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Reset Password</title>
+    <title>Redefinir senha</title>
 
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
 
@@ -75,7 +82,7 @@ $login_bg = $row['login_bg'] ?? '';
     <link rel="stylesheet" href="css/AdminLTE.min.css">
     <link rel="stylesheet" href="css/_all-skins.min.css">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
     <style>
 
         .login-page {
@@ -101,7 +108,7 @@ $login_bg = $row['login_bg'] ?? '';
         <b><img src="../assets/uploads/<?= $logo_admin ?>" alt="" style="max-width: 100%;"></b>
     </div>
     <div class="login-box-body">
-        <h4 class="login-box-msg">Reset Password</h4>
+        <h4 class="login-box-msg">Redefinir senha</h4>
 
         <?php if ($error_message): ?>
             <div class="error"><?= $error_message ?></div>
@@ -114,19 +121,19 @@ $login_bg = $row['login_bg'] ?? '';
         <form action="" method="post">
             <div class="form-group has-feedback">
                 <label for="new_password"></label>
-                <input class="form-control" placeholder="New Password" id="new_password" name="new_password"
+                <input class="form-control" placeholder="Nova Senha" id="new_password" name="new_password"
                        type="password" autocomplete="off" autofocus>
             </div>
             <div class="form-group has-feedback">
                 <label for="re_password"></label>
-                <input class="form-control" placeholder="Retype Password" id="re_password" name="re_password"
+                <input class="form-control" placeholder="Digite novamente a senha" id="re_password" name="re_password"
                        type="password" autocomplete="off" autofocus>
             </div>
             <div class="row">
                 <div class="col-xs-8" style="padding-top: 7px;"></div>
                 <div class="col-xs-4">
                     <input type="submit" class="btn btn-primary btn-block btn-flat login-button" name="form1"
-                           value="Submit">
+                           value="Enviar">
                 </div>
             </div>
         </form>

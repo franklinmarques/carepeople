@@ -1,9 +1,18 @@
 <?php
 
+use App\Services\Container;
+
 ob_start();
-include('inc/config.php');
-include('inc/CSRF_Protect.php');
-CSRF_Protect::setSession();
+
+include('../../bootstrap.php');
+//include('inc/config.php');
+//include('inc/CSRF_Protect.php');
+//CSRF_Protect::setSession();
+$container = new Container();
+$pdo = $container->get('pdo');
+
+$csrf = $container->get('csrf');
+$csrf::setSession();
 
 /**
  * @var PDO $pdo
@@ -15,16 +24,16 @@ if (isset($_POST['form1'])) {
 
     if (strlen(trim($_POST['email'])) > 0) {
         if (!filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
-            $error_message .= 'Email Address has an invalid format<br>';
+            $error_message .= 'O endereço de e-mail tem um formato inválido<br>';
         }
         if (strlen(trim($_POST['password'])) == 0) {
-            $error_message .= 'Password can not be empty<br>';
+            $error_message .= 'A senha não pode ficar vazia<br>';
         }
     } else {
         if (strlen(trim($_POST['password'])) > 0) {
-            $error_message = 'Email can not be empty<br>';
+            $error_message = 'O e-mail não pode ficar vazio<br>';
         } else {
-            $error_message = 'Email and Password can not be empty<br>';
+            $error_message = 'E-mail e senha não podem estar vazios<br>';
         }
     }
     if (empty($error_message)) {
@@ -35,20 +44,20 @@ if (isset($_POST['form1'])) {
         $row_password = null;
         $isAdmin = true;
         if ($total == 0) {
-            $error_message .= 'Credentials do not match an admin user<br>';
+            $error_message .= 'As credenciais não correspondem a um usuário administrador<br>';
         } else {
             $row_password = $row['password'];
             $isAdmin = $row['role'] == 'Admin';
 
             if (!password_verify($_POST['password'], $row_password) or !$isAdmin) {
-                $error_message .= 'Credentials do not match an admin user<br>';
+                $error_message .= 'As credenciais não correspondem a um usuário administrador<br>';
             } else {
-                if (!isset($_SESSION)) {
+                if (session_status() !== PHP_SESSION_ACTIVE) {
                     session_name('carepeople-uuid');
                     session_start();
                 }
                 $_SESSION['user'] = $row;
-                CSRF_Protect::setCookie(isset($_POST['remember_me']) ? strtotime('+1 month') : 0);
+                $csrf::setCookie(isset($_POST['remember_me']) ? strtotime('+1 month') : 0);
                 header("location: index.php");
             }
         }
@@ -82,7 +91,7 @@ $login_bg = $row['login_bg'] ?? '';
     <link rel="stylesheet" href="css/AdminLTE.min.css">
     <link rel="stylesheet" href="css/_all-skins.min.css">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
     <style>
 
         .login-page {
@@ -117,21 +126,20 @@ $login_bg = $row['login_bg'] ?? '';
         <form action="" method="post">
             <div class="form-group has-feedback">
                 <label for="email"></label>
-                <input class="form-control" placeholder="Email address" id="email" name="email" type="email"
+                <input class="form-control" placeholder="Endereço de e-mail" id="email" name="email" type="email"
                        autocomplete="off" autofocus>
             </div>
             <div class="form-group has-feedback">
                 <label for="password"></label>
-                <input class="form-control" placeholder="Password" id="password" name="password" type="password"
+                <input class="form-control" placeholder="Senha" id="password" name="password" type="password"
                        autocomplete="off" value="">
             </div>
-            <div class="form-group has-feedback form-check">
+            <div class="form-group has-feedback form-check py-2">
                 <input class="form-check-input" type="checkbox" id="remember_me" name="remember_me" autocomplete="off">
-                <label class="form-check-label" for="remember_me">Remember me</label>
+                <label class="form-check-label" for="remember_me">Lembrar-me</label>
             </div>
             <div class="row">
-                <div class="col-8" style="padding-top: 7px;"><a href="forget-password.php" style="color: red;">Forget
-                        Password?</a></div>
+                <div class="col-8 pt-1"><a href="forget-password.php" style="color: red;">Esqueci a senha?</a></div>
                 <div class="col-4">
                     <input type="submit" class="btn btn-primary btn-block btn-flat login-button" name="form1"
                            value="Log In">

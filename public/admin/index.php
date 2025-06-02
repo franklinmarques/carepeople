@@ -45,7 +45,7 @@ $total_faq = $statement->rowCount();
 ?>
 
     <section class="content-header">
-        <h1>Dashboard</h1>
+        <h1>Painel</h1>
     </section>
 
     <section class="content">
@@ -55,7 +55,7 @@ $total_faq = $statement->rowCount();
                 <div class="info-box">
                     <span class="info-box-icon bg-aqua"><i class="fa fa-hand-o-right"></i></span>
                     <div class="info-box-content">
-                        <span class="info-box-text">Total Company</span>
+                        <span class="info-box-text">Total de empresas</span>
                         <span class="info-box-number"><?= $total_company ?></span>
                     </div>
                 </div>
@@ -64,7 +64,7 @@ $total_faq = $statement->rowCount();
                 <div class="info-box">
                     <span class="info-box-icon bg-aqua"><i class="fa fa-hand-o-right"></i></span>
                     <div class="info-box-content">
-                        <span class="info-box-text">Total Job Categories</span>
+                        <span class="info-box-text">Total de categorias de trabalho</span>
                         <span class="info-box-number"><?= $total_job_category ?></span>
                     </div>
                 </div>
@@ -74,7 +74,7 @@ $total_faq = $statement->rowCount();
                 <div class="info-box">
                     <span class="info-box-icon bg-aqua"><i class="fa fa-hand-o-right"></i></span>
                     <div class="info-box-content">
-                        <span class="info-box-text">Total Subscribers</span>
+                        <span class="info-box-text">Total de assinantes</span>
                         <span class="info-box-number"><?= $total_subscriber ?></span>
                     </div>
                 </div>
@@ -85,7 +85,7 @@ $total_faq = $statement->rowCount();
                 <div class="info-box">
                     <span class="info-box-icon bg-green"><i class="fa fa-hand-o-right"></i></span>
                     <div class="info-box-content">
-                        <span class="info-box-text">Total News Categories</span>
+                        <span class="info-box-text">Total de categorias de notícias</span>
                         <span class="info-box-number"><?= $total_category ?></span>
                     </div>
                 </div>
@@ -96,7 +96,7 @@ $total_faq = $statement->rowCount();
                 <div class="info-box">
                     <span class="info-box-icon bg-green"><i class="fa fa-hand-o-right"></i></span>
                     <div class="info-box-content">
-                        <span class="info-box-text">Total News</span>
+                        <span class="info-box-text">Total de notícias</span>
                         <span class="info-box-number"><?= $total_news ?></span>
                     </div>
                 </div>
@@ -107,7 +107,7 @@ $total_faq = $statement->rowCount();
                 <div class="info-box">
                     <span class="info-box-icon bg-green"><i class="fa fa-hand-o-right"></i></span>
                     <div class="info-box-content">
-                        <span class="info-box-text">Total Testimonials</span>
+                        <span class="info-box-text">Total de depoimentos</span>
                         <span class="info-box-number"><?= $total_testimonial ?></span>
                     </div>
                 </div>
@@ -117,7 +117,7 @@ $total_faq = $statement->rowCount();
                 <div class="info-box">
                     <span class="info-box-icon bg-red"><i class="fa fa-hand-o-right"></i></span>
                     <div class="info-box-content">
-                        <span class="info-box-text">Total Services</span>
+                        <span class="info-box-text">Total de serviços</span>
                         <span class="info-box-number"><?= $total_service ?></span>
                     </div>
                 </div>
@@ -127,7 +127,7 @@ $total_faq = $statement->rowCount();
                 <div class="info-box">
                     <span class="info-box-icon bg-red"><i class="fa fa-hand-o-right"></i></span>
                     <div class="info-box-content">
-                        <span class="info-box-text">Total Partners</span>
+                        <span class="info-box-text">Total de parceiros</span>
                         <span class="info-box-number"><?= $total_partner ?></span>
                     </div>
                 </div>
@@ -137,7 +137,7 @@ $total_faq = $statement->rowCount();
                 <div class="info-box">
                     <span class="info-box-icon bg-red"><i class="fa fa-hand-o-right"></i></span>
                     <div class="info-box-content">
-                        <span class="info-box-text">Total FAQs</span>
+                        <span class="info-box-text">Total de FAQs</span>
                         <span class="info-box-number"><?= $total_faq ?></span>
                     </div>
                 </div>

@@ -16,10 +16,10 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>View Partners</h1>
+            <h1>Ver parceiros</h1>
         </div>
         <div class="content-header-right">
-            <a href="partner-add.php" class="btn btn-primary btn-sm">Add Partner</a>
+            <a href="partner-add.php" class="btn btn-primary btn-sm">Adicionar parceiro</a>
         </div>
     </section>
 
@@ -33,13 +33,13 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             <tr>
                                 <th scope="col">SL</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Photo</th>
-                                <th scope="col" style="width: 25%;">Name</th>
-                                <th scope="col" style="width: 25%;">State</th>
-                                <th scope="col" style="width: 25%;">City</th>
+                                <th scope="col" style="width: 25%;">Nome</th>
+                                <th scope="col" style="width: 25%;">Estado</th>
+                                <th scope="col" style="width: 25%;">Cidade</th>
                                 <th scope="col" style="width: 25%;">URL</th>
-                                <th scope="col">Standard</th>
-                                <th scope="col">Active</th>
-                                <th scope="col" data-searchable="false" data-orderable="false">Action</th>
+                                <th scope="col">Padrão?</th>
+                                <th scope="col">Ativo?</th>
+                                <th scope="col" data-searchable="false" data-orderable="false">Ações</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -58,10 +58,10 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                     <td class="text-center"><?= $row['is_active'] ? '<i class="fa fa-check text-success" style="font-size: 2em;"></i>' : '' ?></td>
                                     <td class="text-nowrap">
                                         <a href="partner-edit.php?id=<?= $row['id'] ?>"
-                                           class="btn btn-primary btn-sm">Edit</a>
+                                           class="btn btn-primary btn-sm">Editar</a>
                                         <a href="#" class="btn btn-danger btn-sm"
                                            data-href="partner-delete.php?id=<?= $row['id'] ?>"
-                                           data-bs-toggle="modal" data-bs-target="#confirm-delete">Delete</a>
+                                           data-bs-toggle="modal" data-bs-target="#confirm-delete">Excluir</a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -79,15 +79,15 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
         <div class="modal-dialog modal-sm">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
+                    <h4 class="modal-title" id="myModalLabel">Confirmação de Exclusão</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <p>Are you sure want to delete this item?</p>
+                    <p>Tem certeza de que deseja excluir este item?</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
-                    <a class="btn btn-danger btn-ok">Delete</a>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancelar</button>
+                    <a class="btn btn-danger btn-ok">Excluir</a>
                 </div>
             </div>
         </div>

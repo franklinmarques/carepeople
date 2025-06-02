@@ -15,17 +15,17 @@ if (isset($_POST['form1'])) {
 
     if (empty($name = $_POST['name'])) {
         $valid = 0;
-        $error_message .= 'Name can not be empty<br>';
+        $error_message .= 'O nome não pode estar vazio<br>';
     }
 
     if (empty($short_des = $_POST['short_des'])) {
         $valid = 0;
-        $error_message .= 'Short Description can not be empty<br>';
+        $error_message .= 'Descrição curta não pode estar vazia<br>';
     }
 
     if (empty($des = $_POST['des'])) {
         $valid = 0;
-        $error_message .= 'Description can not be empty<br>';
+        $error_message .= 'A descrição não pode estar vazia<br>';
     }
 
     $path = $_FILES['photo']['name'];
@@ -37,11 +37,11 @@ if (isset($_POST['form1'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'JPG' && $ext != 'PNG' && $ext != 'JPEG' && $ext != 'GIF') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     } else {
         $valid = 0;
-        $error_message .= 'You must have to select a photo<br>';
+        $error_message .= 'Você deve selecionar uma foto<br>';
     }
 
     if ($valid == 1) {
@@ -59,24 +59,29 @@ if (isset($_POST['form1'])) {
         move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
 
 
-        $statement = $pdo->prepare("INSERT INTO tbl_service (name,category,status,short_des,des,photo) VALUES (?,?,?,?,?)");
-        $statement->execute([$_POST['name'], $_POST['category'], $_POST['status'], $_POST['short_des'], $_POST['des'], $final_name]);
+        $statement = $pdo->prepare("INSERT INTO tbl_service (name,category,family_id,status,short_des,des,photo) VALUES (?,?,?,?,?,?)");
+        $statement->execute([$_POST['name'], $_POST['category'], $_POST['family_id'], $_POST['status'], $_POST['short_des'], $_POST['des'], $final_name]);
 
-        $success_message = 'Service is added successfully!';
+        $success_message = 'Profissional adicionado com sucesso!';
 
         unset($_POST['name']);
         unset($_POST['short_des']);
         unset($_POST['des']);
     }
 }
+
+$statement = $pdo->prepare("SELECT * FROM tbl_default_service_families ORDER BY name ASC");
+$statement->execute();
+$services = $statement->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Add Service</h1>
+            <h1>Adicionar profissional de produto/serviço</h1>
         </div>
         <div class="content-header-right">
-            <a href="service.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="service.php" class="btn btn-primary btn-sm">Ver todos</a>
         </div>
     </section>
 
@@ -102,7 +107,7 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-2 control-label text-end"><strong>Name
+                                <label for="name" class="col-sm-2 control-label text-end"><strong>Nome
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="name" name="name"
@@ -110,25 +115,38 @@ if (isset($_POST['form1'])) {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="category" class="col-sm-2 control-label text-end"><strong>Category
+                                <label for="family_id"
+                                       class="col-sm-2 control-label text-end"><strong>Família</strong></label>
+                                <div class="col-sm-auto">
+                                    <select id="family_id" name="family_id" class="form-select">
+                                        <option value="">Nenhum</option>
+                                        <?php foreach ($services as $service): ?>
+                                            <option value="<?= $service['id'] ?>"><?= $service['name'] ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label for="category" class="col-sm-2 control-label text-end"><strong>Categoria
                                         <span>*</span></strong></label>
-                                <div class="col-sm-3">
+                                <div class="col-sm-auto">
                                     <select id="category" name="category" class="form-select">
                                         <option value="Affiliate"<?= $category == 'Affiliate' ? ' selected' : ''; ?>>
-                                            Affiliate
+                                            Afiliado
                                         </option>
                                         <option value="Product"<?= $category == 'Product' ? ' selected' : ''; ?>>
-                                            Product
+                                            Produto
                                         </option>
                                         <option value="Professional"<?= $category == 'Professional' ? ' selected' : ''; ?>>
-                                            Professional
+                                            Profissional
                                         </option>
                                         <option value="Service"<?= $category == 'Service' ? ' selected' : ''; ?>>
-                                            Service
+                                            Serviço
                                         </option>
                                     </select>
                                 </div>
-                                <label for="status" class="col-2 col-md-auto control-label text-end"><strong>Status</strong></label>
+                                <label for="status"
+                                       class="col-2 col-md-auto control-label text-end"><strong>Status</strong></label>
                                 <div class="col-auto">
                                     <select id="status" name="status" class="form-select">
                                         <option value="Active"<?= $status == 'Active' ? ' selected' : '' ?>>
@@ -141,31 +159,31 @@ if (isset($_POST['form1'])) {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="short_des" class="col-sm-2 control-label text-end"><strong>Short
-                                        Description <span>*</span></strong></label>
+                                <label for="short_des" class="col-sm-2 control-label text-end"><strong>Descrição curta
+                                        <span>*</span></strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="short_des" name="short_des"
                                               style="height: 120px;"><?= $short_des ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="editor1" class="col-sm-2 control-label text-end"><strong>Description
+                                <label for="editor1" class="col-sm-2 control-label text-end"><strong>Descrição
                                         <span>*</span></strong></label>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" name="des" id="editor1"><?= $des ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-end"><strong>Photo
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Foto
                                         <span>*</span></strong></label>
                                 <div class="col-sm-9" style="padding-top: 5px;">
-                                    <input type="file" name="photo">(Only jpg, jpeg, gif and png are allowed)
+                                    <input type="file" name="photo">(Somente jpg, jpeg, gif e png são permitidos)
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

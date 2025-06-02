@@ -13,11 +13,11 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Subscriber</h1>
+            <h1>Assinante</h1>
         </div>
         <div class="content-header-right">
-            <a href="subscriber-remove.php" class="btn btn-primary btn-sm">Remove Pending Subscribers</a>
-            <a href="subscriber-csv.php" class="btn btn-primary btn-sm">Export as CSV</a>
+            <a href="subscriber-remove.php" class="btn btn-primary btn-sm">Remover assinantes pendentes</a>
+            <a href="subscriber-csv.php" class="btn btn-primary btn-sm">Exportar como CSV</a>
         </div>
     </section>
 
@@ -30,8 +30,8 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             <thead class="thead-dark">
                             <tr>
                                 <th scope="col">SL</th>
-                                <th scope="col" style="width: 100%;">Subscriber Email</th>
-                                <th scope="col" data-searchable="false" data-orderable="false">Action</th>
+                                <th scope="col" style="width: 100%;">E-mail do assinante</th>
+                                <th scope="col" data-searchable="false" data-orderable="false">Ação</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -42,7 +42,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                     <td>
                                         <a href="#" class="btn btn-danger btn-sm"
                                            data-href="subscriber-delete.php?id=<?= $row['subs_id'] ?>"
-                                           data-bs-toggle="modal" data-bs-target="#confirm-delete">Delete</a>
+                                           data-bs-toggle="modal" data-bs-target="#confirm-delete">Excluir</a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -62,15 +62,15 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
         <div class="modal-dialog modal-sm">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
+                    <h4 class="modal-title" id="myModalLabel">Confirmação de Exclusão</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    Are you sure want to delete this item?
+                    Tem certeza de que deseja excluir este item?
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
-                    <a class="btn btn-danger btn-ok">Delete</a>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancelar</button>
+                    <a class="btn btn-danger btn-ok">Excluir</a>
                 </div>
             </div>
         </div>

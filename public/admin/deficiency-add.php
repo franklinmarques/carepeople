@@ -13,12 +13,12 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['name'])) {
         $valid = 0;
-        $error_message .= "Deficiency Name can not be empty<br>";
+        $error_message .= "O nome da deficiência não pode estar vazio<br>";
     }
 
     if (strlen($_POST['name']) > 255) {
         $valid = 0;
-        $error_message .= "Deficiency Name cannot exceed 255 characters<br>";
+        $error_message .= "O nome da deficiência não pode exceder 255 caracteres<br>";
     }
 
     if ($valid == 1) {
@@ -26,17 +26,17 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("INSERT INTO tbl_deficiency (name) VALUES (?)");
         $statement->execute([$_POST['name']]);
 
-        $success_message = 'Deficiency is added successfully.';
+        $success_message = 'Deficiência adicionada com sucesso.';
     }
 }
 ?>
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Add Deficiency</h1>
+            <h1>Adicionar deficiência</h1>
         </div>
         <div class="content-header-right">
-            <a href="deficiency.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="deficiency.php" class="btn btn-primary btn-sm">Ver todas</a>
         </div>
     </section>
 
@@ -63,7 +63,7 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-2 control-label text-end"><strong>Deficiency Name
+                                <label for="name" class="col-sm-2 control-label text-end"><strong>Nome da Deficiência
                                         *</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="name" name="name">
@@ -72,7 +72,7 @@ if (isset($_POST['form1'])) {
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

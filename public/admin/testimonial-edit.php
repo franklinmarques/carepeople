@@ -14,17 +14,17 @@ if (isset($_POST['form1'])) {
 
     if (empty($name = $_POST['name'])) {
         $valid = 0;
-        $error_message .= 'Name can not be empty<br>';
+        $error_message .= 'O nome não pode estar vazio<br>';
     }
 
     if (empty($designation = $_POST['designation'])) {
         $valid = 0;
-        $error_message .= 'Designation can not be empty<br>';
+        $error_message .= 'A designação não pode estar vazia<br>';
     }
 
     if (empty($company = $_POST['company'])) {
         $valid = 0;
-        $error_message .= 'Company Name can not be empty<br>';
+        $error_message .= 'O nome da empresa não pode estar vazio<br>';
     }
 
 
@@ -37,13 +37,13 @@ if (isset($_POST['form1'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     }
 
     if (empty($comment = $_POST['comment'])) {
         $valid = 0;
-        $error_message .= 'Comment can not be empty<br>';
+        $error_message .= 'O comentário não pode estar vazio<br>';
     }
 
     if ($valid == 1) {
@@ -62,7 +62,7 @@ if (isset($_POST['form1'])) {
             $statement->execute([$_POST['name'], $_POST['designation'], $_POST['company'], $final_name, $_POST['comment'], $_REQUEST['id']]);
         }
 
-        $success_message = 'Testimonial is updated successfully!';
+        $success_message = 'Depoimento atualizado com sucesso!';
     }
 } elseif (isset($_POST['form_delete_photo'])) {
     $currentPhoto = $_POST['current_photo'];
@@ -74,7 +74,7 @@ if (isset($_POST['form1'])) {
         unlink('../assets/uploads/' . $currentPhoto);
     }
 
-    $success_message = 'Testimonial is updated successfully!';
+    $success_message = 'Depoimento atualizado com sucesso!';
 }
 
 if (!isset($_REQUEST['id'])) {
@@ -104,10 +104,10 @@ $comment = $row['comment'] ?? '';
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Edit Testimonial</h1>
+            <h1>Editar depoimento</h1>
         </div>
         <div class="content-header-right">
-            <a href="testimonial.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="testimonial.php" class="btn btn-primary btn-sm">Ver todos</a>
         </div>
     </section>
 
@@ -133,7 +133,7 @@ $comment = $row['comment'] ?? '';
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-2 control-label text-end"><strong>Name
+                                <label for="name" class="col-sm-2 control-label text-end"><strong>Nome
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="name" name="name"
@@ -141,7 +141,7 @@ $comment = $row['comment'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="designation" class="col-sm-2 control-label text-end"><strong>Designation
+                                <label for="designation" class="col-sm-2 control-label text-end"><strong>Designação
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="designation"
@@ -149,7 +149,7 @@ $comment = $row['comment'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="company" class="col-sm-2 control-label text-end"><strong>Company
+                                <label for="company" class="col-sm-2 control-label text-end"><strong>Empresa
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="company"
@@ -157,13 +157,14 @@ $comment = $row['comment'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row mb-2">
-                                <label for="" class="col-sm-2 control-label text-end"><strong>Existing Photo</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Foto
+                                        existente</strong></label>
                                 <div class="col-sm-9" style="padding-top: 5px">
                                     <?php if (is_file('../assets/uploads/' . $photo)) : ?>
-                                        <img src="<?= BASE_URL . 'assets/uploads/' . $photo ?>" alt="Slider Photo"
+                                        <img src="<?= BASE_URL . 'assets/uploads/' . $photo ?>" alt="Foto"
                                              style="width: 180px;">
                                     <?php else: ?>
-                                        <img src="<?= BASE_URL . 'assets/uploads/no-photo.jpg' ?>" alt="Slider Photo"
+                                        <img src="<?= BASE_URL . 'assets/uploads/no-photo.jpg' ?>" alt="Foto"
                                              style="width: 180px;">
                                     <?php endif; ?>
                                 </div>
@@ -172,18 +173,18 @@ $comment = $row['comment'] ?? '';
                                 <div class="col offset-2">
                                     <button type="submit" class="btn btn-sm btn-danger pull-left"
                                             name="form_delete_photo"<?= strlen($photo) > 0 ? '' : ' disabled'; ?>>
-                                        Delete existing photo
+                                        Excluir foto existente
                                     </button>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-end"><strong>Photo</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Foto</strong></label>
                                 <div class="col-sm-6" style="padding-top: 5px">
-                                    <input type="file" name="photo">(Only jpg, jpeg, gif and png are allowed)
+                                    <input type="file" name="photo">(Somente jpg, jpeg, gif e png são permitidos)
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="comment" class="col-sm-2 control-label text-end"><strong>Comment
+                                <label for="comment" class="col-sm-2 control-label text-end"><strong>Comentário
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <textarea class="form-control" id="comment" name="comment"
@@ -193,7 +194,7 @@ $comment = $row['comment'] ?? '';
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

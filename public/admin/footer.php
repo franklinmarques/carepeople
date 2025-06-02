@@ -107,6 +107,11 @@
             radioClass: 'iradio_flat-green'
         });
 
+        $.extend(true, $.fn.dataTable.defaults, {
+            'language': {
+                'url': '<?= ADMIN_URL . 'js/datatables_lang_pt-br.json' ?>'
+            }
+        });
 
         $("#example1").DataTable();
         $('#example2').DataTable({

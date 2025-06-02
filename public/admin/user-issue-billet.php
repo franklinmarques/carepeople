@@ -132,7 +132,7 @@ if (isset($_POST['form1']) or isset($_POST['form2'])) {
             <h1>Emitir boleto</h1>
         </div>
         <div class="content-header-right">
-            <a href="user.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="user.php" class="btn btn-primary btn-sm">Ver todos</a>
         </div>
     </section>
 

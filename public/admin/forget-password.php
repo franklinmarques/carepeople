@@ -1,9 +1,16 @@
 <?php
 
+use App\Services\Container;
+
 ob_start();
-include('inc/config.php');
-include('inc/CSRF_Protect.php');
-CSRF_Protect::setSession();
+include('../../bootstrap.php');
+//include('inc/config.php');
+//include('inc/CSRF_Protect.php');
+//CSRF_Protect::setSession();
+$container = new Container();
+$pdo = $container->get('pdo');
+$csrf = $container->get('csrf');
+$csrf::setSession();
 
 /**
  * @var PDO $pdo
@@ -17,18 +24,18 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['email'])) {
         $valid = 0;
-        $error_message .= "Email can not be empty.<br>";
+        $error_message .= "O e-mail não pode estar vazio.<br>";
     } else {
         if (filter_var($_POST['email'], FILTER_VALIDATE_EMAIL) === false) {
             $valid = 0;
-            $error_message .= 'Email address must be valid.<br>';
+            $error_message .= 'O endereço de e-mail deve ser válido.<br>';
         } else {
             $statement = $pdo->prepare("SELECT * FROM tbl_user WHERE email=?");
             $statement->execute([$_POST['email']]);
             $total = $statement->rowCount();
             if (!$total) {
                 $valid = 0;
-                $error_message .= 'You email address is not found in our system.<br>';
+                $error_message .= 'Seu endereço de e-mail não foi encontrado em nosso sistema.<br>';
             }
         }
     }
@@ -47,10 +54,10 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("UPDATE tbl_user SET token=? WHERE email=?");
         $statement->execute([$token, $_POST['email']]);
 
-        $message = '<p>To reset your password, please <a href="' . BASE_URL . 'admin/reset-password.php?email=' . $_POST['email'] . '&token=' . $token . '">click here</a> and enter a new password';
+        $message = '<p>Para redefinir sua senha, <a href="' . BASE_URL . 'admin/reset-password.php?email=' . $_POST['email'] . '&token=' . $token . '">clique aqui</a> e digite uma nova senha';
 
         $to = $_POST['email'];
-        $subject = "PASSWORD RESET REQUEST FOR WEBSITE";
+        $subject = "PEDIDO DE REDEFINIÇÃO DE SENHA PARA SITE";
         $headers = 'From: ' . $receive_email . "\r\n" .
             'Reply-To: ' . $receive_email . "\r\n" .
             "X-Mailer: PHP/" . phpversion() . "\r\n" .
@@ -59,7 +66,7 @@ if (isset($_POST['form1'])) {
 
         mail($to, $subject, $message, $headers);
 
-        $success_message = 'An email is sent to your email address. Please follow instruction in there.';
+        $success_message = 'Um e-mail será enviado para o seu endereço de e-mail. Siga as instruções nele contidas.';
     }
 }
 
@@ -76,7 +83,7 @@ $login_bg = $row['login_bg'] ?? '';
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Forget Password</title>
+    <title>Esqueci a senha</title>
 
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
 
@@ -89,7 +96,7 @@ $login_bg = $row['login_bg'] ?? '';
     <link rel="stylesheet" href="css/dataTables.bootstrap.css">
     <link rel="stylesheet" href="css/AdminLTE.min.css">
     <link rel="stylesheet" href="css/_all-skins.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
     <style>
 
         .login-page {
@@ -115,7 +122,7 @@ $login_bg = $row['login_bg'] ?? '';
         <b><img src="../assets/uploads/<?= $logo_admin ?>" alt="" style="max-width: 100%;"></b>
     </div>
     <div class="login-box-body">
-        <h4 class="login-box-msg">Reset Password</h4>
+        <h4 class="login-box-msg">Redefinir senha</h4>
 
         <?php if ($error_message): ?>
             <div class="error"><?= $error_message ?></div>
@@ -128,16 +135,17 @@ $login_bg = $row['login_bg'] ?? '';
         <form action="" method="post">
             <div class="form-group has-feedback">
                 <label>
-                    <input class="form-control" placeholder="Email address" name="email" type="email" autocomplete="off"
-                           autofocus>
+                    <input class="form-control" placeholder="Endereço de e-mail" name="email" type="email"
+                           autocomplete="off" autofocus>
                 </label>
             </div>
             <div class="row">
-                <div class="col-8" style="padding-top: 7px;"><a href="login.php" style="color: red;">back to login
-                        page</a></div>
+                <div class="col-8" style="padding-top: 7px;">
+                    <a href="login.php" style="color: red;">Voltar à página de login</a>
+                </div>
                 <div class="col-4">
                     <input type="submit" class="btn btn-primary btn-block btn-flat login-button" name="form1"
-                           value="Submit">
+                           value="Enviar">
                 </div>
             </div>
         </form>

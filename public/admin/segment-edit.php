@@ -13,19 +13,19 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['segment_name'])) {
         $valid = 0;
-        $error_message .= "Segment Name can not be empty<br>";
+        $error_message .= "O nome do segmento não pode estar vazio<br>";
     }
 
     if (strlen($_POST['segment_name']) > 255) {
         $valid = 0;
-        $error_message .= "Segment Name cannot exceed 255 characters<br>";
+        $error_message .= "O nome do segmento não pode exceder 255 caracteres<br>";
     }
 
     if ($valid == 1) {
         // updating into the database
         $statement = $pdo->prepare("UPDATE tbl_segments SET segment_name=? WHERE segment_id=?");
         $statement->execute([$_POST['segment_name'], $_REQUEST['id']]);
-        $success_message = 'Segment is updated successfully.';
+        $success_message = 'Segmento atualizado com sucesso.';
     }
 }
 
@@ -48,10 +48,10 @@ $segment_name = $row['segment_name'] ?? '';
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Edit Segment</h1>
+            <h1>Editar segmento</h1>
         </div>
         <div class="content-header-right">
-            <a href="segment.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="segment.php" class="btn btn-primary btn-sm">Ver todos</a>
         </div>
     </section>
 
@@ -78,7 +78,7 @@ $segment_name = $row['segment_name'] ?? '';
 
                         <div class="box-body">
                             <div class="form-group">
-                                <label for="segment_name" class="col-sm-2 control-label">Segment Name
+                                <label for="segment_name" class="col-sm-2 control-label">Nome do segmento
                                     <span>*</span></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="segment_name" name="segment_name"
@@ -88,7 +88,8 @@ $segment_name = $row['segment_name'] ?? '';
                             <div class="form-group">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Update</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Atualizar
+                                    </button>
                                 </div>
                             </div>
 
@@ -107,15 +108,15 @@ $segment_name = $row['segment_name'] ?? '';
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
+                    <h4 class="modal-title" id="myModalLabel">Confirmação de Exclusão</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    Are you sure want to delete this item?
+                    Tem certeza de que deseja excluir este item?
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
-                    <a class="btn btn-danger btn-ok">Delete</a>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancelar</button>
+                    <a class="btn btn-danger btn-ok">Excluir</a>
                 </div>
             </div>
         </div>

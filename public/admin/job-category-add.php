@@ -13,12 +13,12 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['category_name'])) {
         $valid = 0;
-        $error_message .= "Category Name can not be empty<br>";
+        $error_message .= "O nome da categoria não pode estar vazio<br>";
     }
 
     if (empty($_POST['category_icon'])) {
         $valid = 0;
-        $error_message .= "Category Icon can not be empty<br>";
+        $error_message .= "O ícone da categoria não pode estar vazio<br>";
     }
 
     if ($valid == 1) {
@@ -26,17 +26,17 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("INSERT INTO tbl_job_category (category_name,category_icon) VALUES (?,?)");
         $statement->execute([$_POST['category_name'], $_POST['category_icon']]);
 
-        $success_message = 'Job Category is added successfully.';
+        $success_message = 'Categoria de trabalho adicionada com sucesso.';
     }
 }
 
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Add Job Category</h1>
+            <h1>Adicionar categoria de trabalho</h1>
         </div>
         <div class="content-header-right">
-            <a href="job-category.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="job-category.php" class="btn btn-primary btn-sm">Ver todas</a>
         </div>
     </section>
 
@@ -62,25 +62,25 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="category_name" class="col-sm-2 control-label text-end"><strong>Category
-                                        Name *</strong></label>
+                                <label for="category_name" class="col-sm-2 control-label text-end"><strong>Nome da
+                                        categoria *</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="category_name" name="category_name">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="category_icon" class="col-sm-2 control-label text-end"><strong>Category
-                                        Icon *</strong></label>
+                                <label for="category_icon" class="col-sm-2 control-label text-end"><strong>Ícone de
+                                        categoria *</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="category_icon" name="category_icon">
-                                    (Enter Font Awesome Icon Code here)<br>Ref: <a
+                                    (Insira o código do ícone Font Awesome aqui)<br>Ref: <a
                                             href="https://fontawesome.com/v4.7.0/icons/" target="_blank">https://fontawesome.com/v4.7.0/icons/</a>
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

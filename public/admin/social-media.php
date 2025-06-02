@@ -20,9 +20,6 @@ if (isset($_POST['form1'])) {
     $statement->execute([$_POST['linkedin'], 'LinkedIn']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
-    $statement->execute([$_POST['googleplus'], 'Google Plus']);
-
-    $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
     $statement->execute([$_POST['pinterest'], 'Pinterest']);
 
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
@@ -58,7 +55,7 @@ if (isset($_POST['form1'])) {
     $statement = $pdo->prepare("UPDATE tbl_social SET social_url=? WHERE social_name=?");
     $statement->execute([$_POST['digg'], 'Digg']);
 
-    $success_message = 'Social Media URLs are updated successfully.';
+    $success_message = 'URLs de mídia social foram salvas com sucesso.';
 }
 
 $statement = $pdo->prepare("SELECT * FROM tbl_social");
@@ -67,7 +64,6 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $facebook = '';
 $twitter = '';
 $linkedin = '';
-$googleplus = '';
 $pinterest = '';
 $youtube = '';
 $instagram = '';
@@ -89,9 +85,6 @@ foreach ($result as $row) {
     }
     if ($row['social_name'] == 'LinkedIn') {
         $linkedin = $row['social_url'];
-    }
-    if ($row['social_name'] == 'Google Plus') {
-        $googleplus = $row['social_url'];
     }
     if ($row['social_name'] == 'Pinterest') {
         $pinterest = $row['social_url'];
@@ -134,7 +127,7 @@ foreach ($result as $row) {
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Social Media</h1>
+            <h1>Mídias Sociais</h1>
         </div>
     </section>
 
@@ -144,8 +137,8 @@ foreach ($result as $row) {
                 <form class="form-horizontal" action="" method="post">
                     <div class="box box-info">
                         <div class="box-body">
-                            <p style="padding-bottom: 20px;">If you do not want to show a social media in your front end
-                                page, just leave the input field blank.</p>
+                            <p style="padding-bottom: 20px;">Se você não quiser mostrar uma mídia social na sua página
+                                inicial, basta deixar o campo de entrada em branco.</p>
 
                             <div class="form-group row">
                                 <label for="facebook"
@@ -156,7 +149,7 @@ foreach ($result as $row) {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="twitter" class="col-sm-2 control-label text-end"><strong>Twitter</strong></label>
+                                <label for="twitter" class="col-sm-2 control-label text-end"><strong>X</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="twitter" name="twitter"
                                            value="<?= $twitter ?>">
@@ -171,14 +164,6 @@ foreach ($result as $row) {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="googleplus" class="col-sm-2 control-label text-end"><strong>Google
-                                        Plus</strong></label>
-                                <div class="col-sm-4">
-                                    <input type="text" class="form-control" id="googleplus" name="googleplus"
-                                           value="<?= $googleplus ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row">
                                 <label for="pinterest"
                                        class="col-sm-2 control-label text-end"><strong>Pinterest</strong></label>
                                 <div class="col-sm-4">
@@ -187,7 +172,8 @@ foreach ($result as $row) {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="youtube" class="col-sm-2 control-label text-end"><strong>YouTube</strong></label>
+                                <label for="youtube"
+                                       class="col-sm-2 control-label text-end"><strong>YouTube</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="youtube" name="youtube"
                                            value="<?= $youtube ?>">
@@ -275,7 +261,7 @@ foreach ($result as $row) {
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label text-end"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

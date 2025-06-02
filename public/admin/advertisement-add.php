@@ -9,11 +9,16 @@ require_once('header.php');
 $success_message = $error_message = '';
 
 $locations = [
-    'Home Page (Below What We Do)' => 'Home Page (Below What We Do)',
-    'Home Page (Below Company Section)' => 'Home Page (Below Super Offers Section)',
-    'Home Page (Below Category Section)' => 'Home Page (Below Vacancies by Category Section)',
-    'Search Page (Top of Page)' => 'Search Page (Top of Page)',
-    'Search Page (Bottom of Page)' => 'Search Page (Bottom of Page)'
+    'Home Page (Below What We Do)' => 'Página inicial (abaixo do que fazemos)',
+    'Home Page (Below Company Section)' => 'Página inicial (abaixo da seção Super Ofertas)',
+    'Home Page (Below Category Section)' => 'Página inicial (abaixo da seção Vagas por categoria)',
+    'Search Page (Top of Page)' => 'Página de pesquisa (topo da página)',
+    'Search Page (Bottom of Page)' => 'Página de pesquisa (parte inferior da página)',
+//    'Home Page (Below What We Do)' => 'Home Page (Below What We Do)',
+//    'Home Page (Below Company Section)' => 'Home Page (Below Super Offers Section)',
+//    'Home Page (Below Category Section)' => 'Home Page (Below Vacancies by Category Section)',
+//    'Search Page (Top of Page)' => 'Search Page (Top of Page)',
+//    'Search Page (Bottom of Page)' => 'Search Page (Bottom of Page)'
 ];
 
 if (isset($_POST['form1'])) {
@@ -27,13 +32,13 @@ if (isset($_POST['form1'])) {
             $file_name = basename($path, '.' . $ext);
             if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif') {
                 $valid = 0;
-                $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+                $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
             }
         }
     } else {
         if (empty($_POST['adv_adsense_code'])) {
             $valid = 0;
-            $error_message .= 'You must have to give an adsense code<br>';
+            $error_message .= 'Você deve fornecer um código do AdSense<br>';
         }
     }
 
@@ -71,7 +76,7 @@ if (isset($_POST['form1'])) {
             }
         }
 
-        $success_message = 'Advertisement is added successfully.';
+        $success_message = 'Anúncio adicionado com sucesso.';
     }
 }
 
@@ -83,10 +88,10 @@ $states = $statement->fetchAll();
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Add Advertisement</h1>
+            <h1>Adicionar anúncio</h1>
         </div>
         <div class="content-header-right">
-            <a href="advertisement.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="advertisement.php" class="btn btn-primary btn-sm">Ver todos</a>
         </div>
     </section>
 
@@ -113,7 +118,7 @@ $states = $statement->fetchAll();
                         <div class="box-body">
                             <div class="form-group row">
                                 <label for="adv_location"
-                                       class="col-sm-3 control-label text-end"><strong>Location</strong></label>
+                                       class="col-sm-3 control-label text-end"><strong>Localização</strong></label>
                                 <div class="col-sm-6" style="width: auto;">
                                     <select id="adv_location" name="adv_location" class="form-select">
                                         <?php foreach ($locations as $location => $locationName): ?>
@@ -124,48 +129,47 @@ $states = $statement->fetchAll();
                             </div>
                             <div class="form-group row">
                                 <label for="adv_type"
-                                       class="col-sm-3 control-label text-end"><strong>Type</strong></label>
+                                       class="col-sm-3 control-label text-end"><strong>Tipo</strong></label>
                                 <div class="col-sm-6" style="width: auto;">
                                     <select id="adv_type" name="adv_type" class="form-select"
                                             onchange="funcTab4(this)">
-                                        <option value="Image Advertisement">Image Advertisement</option>
-                                        <option value="Adsense Code">Adsense Code</option>
+                                        <option value="Image Advertisement">Anúncio de imagem</option>
+                                        <option value="Adsense Code">Código Adsense</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label for="state_id"
-                                       class="col-sm-3 control-label text-end"><strong>State</strong></label>
+                                       class="col-sm-3 control-label text-end"><strong>Estado</strong></label>
                                 <div class="col-sm-2">
                                     <select id="state_id" name="state_id" class="form-select"
                                             onchange="change_adv_companies()">
-                                        <option value="">None</option>
+                                        <option value="">Nenhum</option>
                                         <?php foreach ($states as $state): ?>
                                             <option value="<?= $state['state_id'] ?>"><?= $state['state_code'] ?></option>
                                         <?php endforeach; ?>
                                     </select>
                                 </div>
                                 <label for="city_id"
-                                       class="col-sm-1 control-label text-end"><strong>City</strong></label>
+                                       class="col-sm-1 control-label text-end"><strong>Cidade</strong></label>
                                 <div class="col-sm-5">
                                     <select id="city_id" name="city_id" class="form-select"
                                             onchange="change_adv_companies()">
-                                        <option value="">None</option>
+                                        <option value="">Nenhuma</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="company_id" class="col-sm-3 control-label text-end"><strong>Advertiser
-                                        Company</strong></label>
+                                <label for="company_id" class="col-sm-3 control-label text-end"><strong>Empresa anunciante</strong></label>
                                 <div class="col-sm-6">
                                     <select id="company_id" name="company_id" class="form-select">
-                                        <option value="">None</option>
+                                        <option value="">Nenhum</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label class="col-sm-3 control-label text-end"><strong>New Photo<br><span
-                                                style="font-size: 12px; font-weight: normal;">(Recommended Width: 1170 pixels and Height: any size)</span></strong></label>
+                                <label class="col-sm-3 control-label text-end"><strong>Nova foto<br><span
+                                                style="font-size: 12px; font-weight: normal;">(Largura recomendada: 1170 píxeis; Altura: qualquer tamanho)</span></strong></label>
                                 <div class="col-sm-5" style="padding-top: 5px;">
                                     <input type="file" name="photo">
                                 </div>
@@ -178,8 +182,7 @@ $states = $statement->fetchAll();
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="adv_adsense_code" class="col-sm-3 control-label text-end"><strong>Adsense
-                                        Code</strong></label>
+                                <label for="adv_adsense_code" class="col-sm-3 control-label text-end"><strong>Códogo Adsense</strong></label>
                                 <div class="col-sm-8">
                                         <textarea id="adv_adsense_code" name="adv_adsense_code" class="form-control"
                                                   cols="30" rows="10" style="height: 280px;"></textarea>
@@ -190,15 +193,15 @@ $states = $statement->fetchAll();
                                        class="col-sm-3 control-label text-end"><strong>Status</strong></label>
                                 <div class="col-sm-2">
                                     <select id="adv_status" name="adv_status" class="form-select">
-                                        <option value="Active">Active</option>
-                                        <option value="Inactive">Inactive</option>
+                                        <option value="Active">Ativo</option>
+                                        <option value="Inactive">Inativo</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label for="" class="col-sm-3 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

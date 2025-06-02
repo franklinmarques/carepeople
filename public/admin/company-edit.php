@@ -14,7 +14,7 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['company_name'])) {
         $valid = 0;
-        $error_message .= 'Company name can not be empty<br>';
+        $error_message .= 'O nome da empresa não pode estar vazio<br>';
     }
 
     $path = $_FILES['photo']['name'];
@@ -27,7 +27,7 @@ if (isset($_POST['form1'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'JPG' && $ext != 'PNG' && $ext != 'JPEG' && $ext != 'GIF') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png photo<br>';
+            $error_message .= 'Você deve fazer upload de uma foto jpg, jpeg, gif ou png<br>';
         }
     }
 
@@ -51,7 +51,7 @@ if (isset($_POST['form1'])) {
             $statement->execute([$_POST['company_name'], $final_name, $_REQUEST['id']]);
         }
 
-        $success_message = 'Company Information is updated successfully!';
+        $success_message = 'As informações da empresa foram atualizadas com sucesso!';
     }
 } elseif (isset($_POST['form_delete_photo'])) {
     $previousPhoto = $_POST['previous_photo'];
@@ -63,7 +63,7 @@ if (isset($_POST['form1'])) {
         unlink('../assets/uploads/' . $previousPhoto);
     }
 
-    $success_message = 'Company Information is updated successfully!';
+    $success_message = 'As informações da empresa foram atualizadas com sucesso!';
 }
 
 if (!isset($_REQUEST['id'])) {
@@ -90,10 +90,10 @@ $company_logo = $row['company_logo'] ?? '';
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Edit Company</h1>
+            <h1>Editar empresa</h1>
         </div>
         <div class="content-header-right">
-            <a href="company.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="company.php" class="btn btn-primary btn-sm">Ver todas</a>
         </div>
     </section>
 
@@ -118,7 +118,8 @@ $company_logo = $row['company_logo'] ?? '';
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="company_name" class="col-sm-2 control-label text-end"><strong>Company Name
+                                <label for="company_name" class="col-sm-2 control-label text-end"><strong>Nome da
+                                        empresa
                                         <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="company_name" name="company_name"
@@ -126,8 +127,8 @@ $company_logo = $row['company_logo'] ?? '';
                                 </div>
                             </div>
                             <div class="form-group row mb-2">
-                                <label for="" class="col-sm-2 control-label text-end"><strong>Existing
-                                        Logo</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Logo
+                                        existente</strong></label>
                                 <div class="col-sm-6" style="padding-top: 6px;">
                                     <?php if ($company_logo == ''): ?>
                                         <img src="../assets/uploads/no-photo1.jpg" alt="" style="width: 200px;">
@@ -142,13 +143,13 @@ $company_logo = $row['company_logo'] ?? '';
                                 <div class="col offset-2">
                                     <button type="submit" class="btn btn-sm btn-danger pull-left"
                                             name="form_delete_photo"<?= strlen($company_logo) > 0 ? '' : ' disabled'; ?>>
-                                        Delete existing photo
+                                        Excluir foto existente
                                     </button>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-end"><strong>Change Featured
-                                        Photo</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Alterar foto em
+                                        destaque</strong></label>
                                 <div class="col-sm-6" style="padding-top: 6px;">
                                     <input type="file" name="photo">
                                 </div>
@@ -156,7 +157,8 @@ $company_logo = $row['company_logo'] ?? '';
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Update</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Atualizar
+                                    </button>
                                 </div>
                             </div>
                         </div>

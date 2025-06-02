@@ -13,7 +13,7 @@ if (isset($_POST['form1'])) {
 
     if (empty($_POST['name'])) {
         $valid = 0;
-        $error_message .= 'Name can not be empty<br>';
+        $error_message .= 'O nome não pode estar vazio<br>';
     }
 
     $path = $_FILES['photo']['name'];
@@ -25,7 +25,7 @@ if (isset($_POST['form1'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     }
 
@@ -62,7 +62,7 @@ if (isset($_POST['form1'])) {
             $statement->execute([$_POST['name'], $_POST['url'], $type, $stateId, $cityId, $final_name, $isStandard, $_POST['is_active'] ?? 0, $_REQUEST['id']]);
         }
 
-        $success_message = 'Partner is updated successfully!';
+        $success_message = 'Parceiro atualizado com sucesso!';
     }
 
 //    header('Location: ' . $_SERVER['HTTP_REFERER']);
@@ -78,7 +78,7 @@ if (isset($_POST['form1'])) {
         }
     }
 
-    $success_message = 'Partner is updated successfully!';
+    $success_message = 'Parceiro atualizado com sucesso!';
 }
 
 if (!isset($_REQUEST['id'])) {
@@ -106,7 +106,7 @@ $stateId = $row['state_id'] ?? '';
 $cityId = $row['city_id'] ?? '';
 $photo = $row['photo'] ?? '';
 $isStandard = $row['is_standard'] ?? '';
-$types = ['1' => 'Parceiro', '2' => 'Anunciante Pág. Home', '3' => 'Anunciante Pág. Pesquisa'];
+$types = ['1' => 'Parceiro', '2' => 'Anunciante Página Inicial', '3' => 'Anunciante Página de Pesquisa'];
 $isActive = $row['is_active'] ?? '';
 
 $statement = $pdo->prepare("SELECT * FROM tbl_states ORDER BY state_code ASC");
@@ -125,10 +125,10 @@ $cities = $statement->fetchAll();
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Edit Partner</h1>
+            <h1>Editar parceiro</h1>
         </div>
         <div class="content-header-right">
-            <a href="partner.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="partner.php" class="btn btn-primary btn-sm">Ver todos</a>
         </div>
     </section>
 
@@ -154,7 +154,7 @@ $cities = $statement->fetchAll();
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-2 control-label text-end"><strong>Name
+                                <label for="name" class="col-sm-2 control-label text-end"><strong>Nome
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="name" name="name"
@@ -169,10 +169,10 @@ $cities = $statement->fetchAll();
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="type" class="col-2 control-label text-end"><strong>Type</strong></label>
+                                <label for="type" class="col-2 control-label text-end"><strong>Tipo</strong></label>
                                 <div class="col-sm-3">
                                     <select id="type" name="type" class="form-select">
-                                        <option value=""<?= $cityId === '' ? ' selected' : '' ?>>None</option>
+                                        <option value=""<?= $cityId === '' ? ' selected' : '' ?>>Nenhum</option>
                                         <?php foreach ($types as $typeValue => $typeName): ?>
                                             <option value="<?= $typeValue ?>"<?= $typeValue == $type ? ' selected' : '' ?>><?= $typeName ?></option>
                                         <?php endforeach; ?>
@@ -181,21 +181,21 @@ $cities = $statement->fetchAll();
                             </div>
                             <div class="form-group row">
                                 <label for="state_id"
-                                       class="col-sm-2 control-label text-end"><strong>State</strong></label>
+                                       class="col-sm-2 control-label text-end"><strong>Estado</strong></label>
                                 <div class="col-sm-2">
                                     <select id="state_id" name="state_id" class="form-select"
                                             onchange="change_cities();">
-                                        <option value=""<?= $stateId === '' ? ' selected' : '' ?>>None</option>
+                                        <option value=""<?= $stateId === '' ? ' selected' : '' ?>>Nenhum</option>
                                         <?php foreach ($states as $row): ?>
                                             <option value="<?= $row['state_id'] ?>"<?= $row['state_id'] == $stateId ? ' selected' : '' ?>><?= $row['state_code'] ?></option>
                                         <?php endforeach; ?>
                                     </select>
                                 </div>
                                 <label for="city_id"
-                                       class="col-1 control-label text-end"><strong>City</strong></label>
+                                       class="col-1 control-label text-end"><strong>Cidade</strong></label>
                                 <div class="col-sm-4">
                                     <select id="city_id" name="city_id" class="form-select">
-                                        <option value=""<?= $cityId === '' ? ' selected' : '' ?>>None</option>
+                                        <option value=""<?= $cityId === '' ? ' selected' : '' ?>>Nenhum</option>
                                         <?php foreach ($cities as $row): ?>
                                             <option value="<?= $row['city_id'] ?>"<?= $row['city_id'] == $cityId ? ' selected' : '' ?>><?= $row['city_name'] ?></option>
                                         <?php endforeach; ?>
@@ -207,7 +207,7 @@ $cities = $statement->fetchAll();
                                     <input class="form-check-input" type="checkbox" value="1" name="is_standard"
                                            id="is_standard" <?= strlen($isStandard ?? '') > 0 ? 'checked' : ''; ?>>
                                     <label class="form-check-label" for="is_standard">
-                                        Standard Partner
+                                        Parceiro padrão
                                     </label>
                                 </div>
                                 <div class="form-check col">
@@ -219,7 +219,7 @@ $cities = $statement->fetchAll();
                                 </div>
                             </div>
                             <div class="form-group row mb-2">
-                                <label for="" class="col-sm-2 control-label text-end"><strong>Existing Photo</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Foto existente</strong></label>
                                 <div class="col-sm-7" style="padding-top: 5px">
                                     <img id="current_photo" src="<?= BASE_URL . 'assets/uploads/' . $photo ?>"
                                          alt="Slider Photo" style="width: 180px;">
@@ -229,20 +229,20 @@ $cities = $statement->fetchAll();
                                 <div class="col offset-2">
                                     <button type="submit" class="btn btn-sm btn-danger pull-left"
                                             name="form_delete_photo" <?= strlen($photo) > 0 ? '' : 'disabled' ?>>
-                                        Delete existing photo
+                                        Excluir foto existente
                                     </button>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-end"><strong>Photo</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Foto</strong></label>
                                 <div class="col-sm-6" style="padding-top: 5px">
-                                    <input type="file" name="photo">(Only jpg, jpeg, gif and png are allowed)
+                                    <input type="file" name="photo">(Somente jpg, jpeg, gif e png são permitidos)
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

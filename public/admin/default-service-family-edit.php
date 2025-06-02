@@ -13,20 +13,20 @@ if (isset($_POST['form1'])) {
 
     if (empty($name = trim($_POST['name']))) {
         $valid = 0;
-        $error_message .= "Default Service Family Name can not be empty<br>";
+        $error_message .= "O nome da família de serviço padrão não pode estar vazio<br>";
     }
 
     if (strlen($name) > 255) {
         $valid = 0;
-        $error_message .= "Default Service Family Name cannot exceed 255 characters<br>";
+        $error_message .= "O nome da família de serviço padrão não pode exceder 255 caracteres<br>";
     }
 
-    $statement = $pdo->prepare("SELECT count(*) FROM tbl_default_service_familiess WHERE name=? AND id!=?");
+    $statement = $pdo->prepare("SELECT count(*) FROM tbl_default_service_families WHERE name=? AND id!=?");
     $statement->execute([$name, $_REQUEST['id']]);
     $result = $statement->fetchColumn();
     if ($result) {
         $valid = 0;
-        $error_message .= "Default Service Family Name already exists<br>";
+        $error_message .= "O nome da família de serviço padrão já existe<br>";
     }
 
     if ($valid == 1) {
@@ -35,7 +35,7 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("UPDATE tbl_default_service_families SET name=? WHERE id=?");
         $statement->execute([$name, $_REQUEST['id']]);
 
-        $success_message = 'Default Service Family is updated successfully.';
+        $success_message = 'A família de serviços padrão foi atualizada com sucesso.';
     }
 }
 
@@ -59,10 +59,10 @@ $name = $row['name'] ?? '';
 
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Edit Default Service Family</h1>
+            <h1>Editar família de serviços padrão</h1>
         </div>
         <div class="content-header-right">
-            <a href="default-service-family.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="default-service-family.php" class="btn btn-primary btn-sm">Ver todas</a>
         </div>
     </section>
 
@@ -88,9 +88,8 @@ $name = $row['name'] ?? '';
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-3 control-label text-end"><strong>Default Service Family
-                                        Name
-                                        <span>*</span></strong></label>
+                                <label for="name" class="col-sm-3 control-label text-end"><strong>Nome da família de
+                                        serviço padrão <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="name" name="name" value="<?= $name ?>">
                                 </div>
@@ -98,7 +97,8 @@ $name = $row['name'] ?? '';
                             <div class="form-group row">
                                 <label for="" class="col-sm-3 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Update</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Atualizar
+                                    </button>
                                 </div>
                             </div>
 

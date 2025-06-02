@@ -1,9 +1,16 @@
 <?php
 
+use App\Services\Container;
+
 ob_start();
-include("inc/config.php");
-include("inc/CSRF_Protect.php");
-CSRF_Protect::setSession();
+include('../../bootstrap.php');
+//include("inc/config.php");
+//include("inc/CSRF_Protect.php");
+//CSRF_Protect::setSession();
+$container = new Container();
+$pdo = $container->get('pdo');
+$csrf = $container->get('csrf');
+$csrf::setSession();
 
 /**
  * @var PDO $pdo
@@ -24,7 +31,7 @@ $login_bg = $row['login_bg'] ?? '';
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Reset Password Success</title>
+    <title>Sucesso na redefinição de senha</title>
 
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
 
@@ -38,7 +45,7 @@ $login_bg = $row['login_bg'] ?? '';
     <link rel="stylesheet" href="css/AdminLTE.min.css">
     <link rel="stylesheet" href="css/_all-skins.min.css">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
     <?php
 
     ?>
@@ -67,7 +74,7 @@ $login_bg = $row['login_bg'] ?? '';
         <b><img src="../assets/uploads/<?= $logo_admin ?>" alt="" style="max-width: 100%;"></b>
     </div>
     <div class="login-box-body">
-        <h4 class="login-box-msg">Reset Password Success</h4>
+        <h4 class="login-box-msg">Sucesso na redefinição de senha</h4>
 
         <?php if ($error_message): ?>
             <div class="error"><?= $error_message ?></div>
@@ -78,8 +85,8 @@ $login_bg = $row['login_bg'] ?? '';
         <?php endif; ?>
 
         <p class="login-box-msg" style="text-align: left;">
-            Password is reset successfully. You can now log in. <br><br>
-            <a href="login.php" style="text-decoration: underline; color: green;">back to login page
+            A senha foi redefinida com sucesso. Agora você pode fazer login.<br><br>
+            <a href="login.php" style="text-decoration: underline; color: green;">Voltar à página de login</a>
         </p>
     </div>
 </div>

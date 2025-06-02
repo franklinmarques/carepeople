@@ -14,17 +14,17 @@ if (isset($_POST['form1'])) {
 
     if (empty($name = $_POST['name'])) {
         $valid = 0;
-        $error_message .= 'Name can not be empty<br>';
+        $error_message .= 'O nome não pode estar vazio<br>';
     }
 
     if (empty($designation = $_POST['designation'])) {
         $valid = 0;
-        $error_message .= 'Designation can not be empty<br>';
+        $error_message .= 'A designação não pode estar vazia<br>';
     }
 
     if (empty($company = $_POST['company'])) {
         $valid = 0;
-        $error_message .= 'Company Name can not be empty<br>';
+        $error_message .= 'O nome da empresa não pode estar vazio<br>';
     }
 
     $path = $_FILES['photo']['name'];
@@ -36,7 +36,7 @@ if (isset($_POST['form1'])) {
         $file_name = basename($path, '.' . $ext);
         if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif') {
             $valid = 0;
-            $error_message .= 'You must have to upload jpg, jpeg, gif or png file<br>';
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
         }
     } else {
         $valid = 0;
@@ -45,7 +45,7 @@ if (isset($_POST['form1'])) {
 
     if (empty($comment = $_POST['comment'])) {
         $valid = 0;
-        $error_message .= 'Comment can not be empty<br>';
+        $error_message .= 'O comentário não pode estar vazio<br>';
     }
 
     if ($valid == 1) {
@@ -64,7 +64,7 @@ if (isset($_POST['form1'])) {
         $statement = $pdo->prepare("INSERT INTO tbl_testimonial (name,designation,company,photo,comment) VALUES (?,?,?,?,?)");
         $statement->execute([$_POST['name'], $_POST['designation'], $_POST['company'], $final_name, $_POST['comment']]);
 
-        $success_message = 'Testimonial is added successfully!';
+        $success_message = 'Depoimento adicionado com sucesso!';
 
         unset($_POST['name']);
         unset($_POST['designation']);
@@ -76,10 +76,10 @@ if (isset($_POST['form1'])) {
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>Add Testimonial</h1>
+            <h1>Adicionar depoimento</h1>
         </div>
         <div class="content-header-right">
-            <a href="testimonial.php" class="btn btn-primary btn-sm">View All</a>
+            <a href="testimonial.php" class="btn btn-primary btn-sm">Ver todos</a>
         </div>
     </section>
 
@@ -104,14 +104,15 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-2 control-label text-end"><strong>Name <span>*</span></strong></label>
+                                <label for="name" class="col-sm-2 control-label text-end"><strong>Nome
+                                        <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="name" name="name"
                                            value="<?= $name ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="designation" class="col-sm-2 control-label text-end"><strong>Designation
+                                <label for="designation" class="col-sm-2 control-label text-end"><strong>Designação
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="designation"
@@ -119,7 +120,7 @@ if (isset($_POST['form1'])) {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="company" class="col-sm-2 control-label text-end"><strong>Company
+                                <label for="company" class="col-sm-2 control-label text-end"><strong>Empresa
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <input type="text" autocomplete="off" class="form-control" id="company"
@@ -127,14 +128,14 @@ if (isset($_POST['form1'])) {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="" class="col-sm-2 control-label text-end"><strong>Photo
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Foto
                                         <span>*</span></strong></label>
                                 <div class="col-sm-9" style="padding-top: 5px">
-                                    <input type="file" name="photo">(Only jpg, jpeg, gif and png are allowed)
+                                    <input type="file" name="photo">(Somente jpg, jpeg, gif e png são permitidos)
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="comment" class="col-sm-2 control-label text-end"><strong>Comment
+                                <label for="comment" class="col-sm-2 control-label text-end"><strong>Comentário
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
                                     <textarea class="form-control" id="comment" name="comment"
@@ -144,7 +145,7 @@ if (isset($_POST['form1'])) {
                             <div class="form-group row">
                                 <label for="" class="col-sm-2 control-label"></label>
                                 <div class="col-sm-6">
-                                    <button type="submit" class="btn btn-success pull-left" name="form1">Submit</button>
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Salvar</button>
                                 </div>
                             </div>
                         </div>

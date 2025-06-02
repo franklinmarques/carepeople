@@ -35,6 +35,15 @@ $statement = $pdo->prepare("SELECT role FROM tbl_user
 $statement->execute([$uf, $lc]);
 $result = $statement->fetchAll();
 $roles = array_column($result, 'role', 'role');
+$roleNames = [
+    'Admin' => 'Administador(a)',
+    'Affiliate' => 'Afiliado(a)',
+    'Contractor' => 'Contratante',
+    'Professional' => 'Profissional',
+    'Product Company' => 'Fornecedor(a) de Produtos',
+    'Service Company' => 'Fornecedor(a) de Serviços',
+];
+$status = ['Active' => 'Ativo', 'Inactive' => 'Inativo'];
 
 $sql = "SELECT a.*, d.city_name,
                IF(a.created_at > 0, DATE_FORMAT(a.created_at, '%d/%m/%Y %H:%i:%s'), NULL) AS create_date, 
@@ -59,7 +68,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 ?>
     <section class="content-header">
         <div class="content-header-left">
-            <h1>View Users</h1>
+            <h1>Ver usuários</h1>
         </div>
     </section>
 
@@ -73,32 +82,32 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                         <form id="search_user" class="form" action="#" method="post" autocomplete="off">
                             <div class="form-group row">
                                 <label for="state_id"
-                                       class="col-sm-1 control-label text-end"><strong>State</strong></label>
+                                       class="col-sm-1 control-label text-end"><strong>Estado</strong></label>
                                 <div class="col-sm-2">
                                     <select id="state_id" class="form-select" onchange="filter_user();">
-                                        <option value=""<?= strlen($uf) == 0 ? ' selected' : '' ?>>All</option>
+                                        <option value=""<?= strlen($uf) == 0 ? ' selected' : '' ?>>Todos</option>
                                         <?php foreach ($states as $stateId => $stateCode): ?>
                                             <option value="<?= $stateId ?>"<?= $stateId == $uf ? ' selected' : '' ?>><?= $stateCode ?></option>
                                         <?php endforeach; ?>
                                     </select>
                                 </div>
                                 <label for="city_id"
-                                       class="col-sm-1 control-label text-end"><strong>City</strong></label>
+                                       class="col-sm-1 control-label text-end"><strong>Cidade</strong></label>
                                 <div class="col-sm-4">
                                     <select id="city_id" class="form-select" onchange="filter_user();">
-                                        <option value=""<?= strlen($lc) == 0 ? ' selected' : '' ?>>All</option>
+                                        <option value=""<?= strlen($lc) == 0 ? ' selected' : '' ?>>Todas</option>
                                         <?php foreach ($cities as $cityId => $cityName): ?>
                                             <option value="<?= $cityId ?>"<?= $cityId == $lc ? ' selected' : '' ?>><?= $cityName ?></option>
                                         <?php endforeach; ?>
                                     </select>
                                 </div>
                                 <label for="role"
-                                       class="col-sm-1 control-label text-end"><strong>Role</strong></label>
+                                       class="col-sm-1 control-label text-end"><strong>Papel</strong></label>
                                 <div class="col-sm-2">
                                     <select id="role" class="form-select" onchange="filter_user();">
-                                        <option value=""<?= strlen($rl) == 0 ? ' selected' : '' ?>>All</option>
+                                        <option value=""<?= strlen($rl) == 0 ? ' selected' : '' ?>>Todos</option>
                                         <?php foreach ($roles as $role): ?>
-                                            <option value="<?= $role ?>"<?= $role == $rl ? ' selected' : '' ?>><?= $role ?></option>
+                                            <option value="<?= $role ?>"<?= $role == $rl ? ' selected' : '' ?>><?= $roleNames[$role] ?? $role ?></option>
                                         <?php endforeach; ?>
                                     </select>
                                 </div>
@@ -111,7 +120,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             <thead class="thead-dark">
                             <tr>
                                 <th scope="col">SL</th>
-                                <th scope="col">Função</th>
+                                <th scope="col">Papel</th>
                                 <th scope="col">Status</th>
                                 <th scope="col">Nome</th>
                                 <th scope="col">E-mail</th>
@@ -120,15 +129,15 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                 <th scope="col">Segmento</th>
                                 <th scope="col">Valor mensal</th>
                                 <th scope="col">Criado em</th>
-                                <th scope="col" data-searchable="false" data-orderable="false">Ação</th>
+                                <th scope="col" data-searchable="false" data-orderable="false">Ações</th>
                             </tr>
                             </thead>
                             <tbody>
                             <?php foreach ($result as $i => $row): ?>
                                 <tr>
                                     <th scope="row" class="text-end"><?= $i + 1 ?></th>
-                                    <td><?= $row['role'] ?></td>
-                                    <td><?= $row['status'] ?></td>
+                                    <td><?= $roleNames[$row['role']] ?? $row['role'] ?></td>
+                                    <td><?= $status[$row['status']] ?? $row['status'] ?></td>
                                     <td><?= $row['name'] ?></td>
                                     <td><?= $row['email'] ?></td>
                                     <td><?= $row['city_name'] ?></td>
@@ -138,19 +147,19 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                     <td><?= $row['create_date'] ?></td>
                                     <td class="text-nowrap">
                                         <div class="btn-block">
-                                            <a href="user-edit.php?id=<?= $row['id'] ?>" class="btn btn-primary btn-sm">Edit</a>
+                                            <a href="user-edit.php?id=<?= $row['id'] ?>" class="btn btn-primary btn-sm">Editar</a>
                                             <a href="user-issue-billet.php?id=<?= $row['id'] ?>"
                                                class="btn btn-primary btn-sm">Boleto</a>
                                             <?php if ($row['status'] == 'Active') : ?>
                                                 <a href="user-edit.php?id=<?= $row['id'] ?>"
-                                                   class="btn btn-warning btn-sm">Deactivate</a>
+                                                   class="btn btn-warning btn-sm">Desativar</a>
                                             <?php else: ?>
                                                 <a href="user-edit.php?id=<?= $row['id'] ?>"
-                                                   class="btn btn-success btn-sm">Activate</a>
+                                                   class="btn btn-success btn-sm">Ativar</a>
                                             <?php endif; ?>
                                             <a href="#" class="btn btn-danger btn-sm"
                                                data-href="user-delete.php?id=<?= $row['id'] ?>" data-bs-toggle="modal"
-                                               data-bs-target="#confirm-delete">Delete</a>
+                                               data-bs-target="#confirm-delete">Excluir</a>
                                         </div>
                                     </td>
                                 </tr>
@@ -170,16 +179,16 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Delete Confirmation</h4>
+                    <h4 class="modal-title" id="myModalLabel">Confirmação de Exclusão</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    Are you sure want to delete this item?<br>
-                    Be Careful! All the news under this category will be deleted too.
+                    Tem certeza de que deseja excluir este item?<br>
+                    Cuidado! Todas as notícias desta categoria também serão excluídas.
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
-                    <a class="btn btn-danger btn-ok">Delete</a>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancelar</button>
+                    <a class="btn btn-danger btn-ok">Excluir</a>
                 </div>
             </div>
         </div>
