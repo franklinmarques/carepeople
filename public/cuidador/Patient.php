@@ -5,10 +5,17 @@
  * @var PDO $pdo
  */
 
+use App\Services\Container;
+
 ob_start();
-include('../admin/inc/config.php');
-include('../admin/inc/CSRF_Protect.php');
-CSRF_Protect::setSession();
+include('../../bootstrap.php');
+//include('../admin/inc/config.php');
+//include('../admin/inc/CSRF_Protect.php');
+//CSRF_Protect::setSession();
+$container = new Container();
+$pdo = $container->get('pdo');
+$csrf = $container->get('csrf');
+$csrf::setSession();
 
 if (empty($_SESSION['user']['id'])) {
     die;

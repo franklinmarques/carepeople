@@ -1,14 +1,21 @@
 <?php
 
+use App\Services\Container;
+
 ob_start();
-include('../admin/inc/config.php');
-include('../admin/inc/functions.php');
-include('../admin/inc/CSRF_Protect.php');
+include('../../bootstrap.php');
+//include('../admin/inc/config.php');
+//include('../admin/inc/functions.php');
+//include('../admin/inc/CSRF_Protect.php');
 
 /**
  * @var PDO $pdo
  */
-$csrf = new CSRF_Protect();
+$container = new Container();
+$pdo = $container->get('pdo');
+$csrf = $container->get('csrf');
+$csrf::setSession();
+//$csrf = new CSRF_Protect();
 
 $guestRoutes = [
     '/cuidador/login',
@@ -16,6 +23,7 @@ $guestRoutes = [
     '/cuidador/esqueci-minha-senha',
     '/cuidador/esqueci-minha-senha.php',
 ];
+
 if (!isset($_SESSION['user']) and !in_array($_SERVER['REQUEST_URI'], $guestRoutes)) {
     header('location: ' . APP_CUIDADOR_URL . 'login.php');
     exit;

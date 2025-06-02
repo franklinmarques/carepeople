@@ -366,7 +366,7 @@ $workPlanDefaultActivities = [
                                         </div>
                                         <div class="col-12 col-md mb-3">
                                             <label for="phone">Telefone/WhatsApp</label>
-                                            <input type="text" id="phone" class="form-control" name="phone"
+                                            <input type="text" id="phone" class="form-control phone" name="phone"
                                                    value="<?= $phone ?>">
                                             <span class="help-block text-danger"></span>
                                         </div>
@@ -532,7 +532,7 @@ $workPlanDefaultActivities = [
                                                         <div class="col-12">
                                                             <label for="form1_cellphone">Telefone celular</label>
                                                             <input name="cellphone" id="form1_cellphone" type="text"
-                                                                   class="form-control">
+                                                                   class="form-control phone">
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                     </div>

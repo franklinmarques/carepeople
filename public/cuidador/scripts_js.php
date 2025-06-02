@@ -24,6 +24,7 @@
     $('.rg').inputmask({mask: '999999999', greedy: false});
     $('.cnpj').inputmask({mask: '99.999.999/9999-99', greedy: false});
     $('.zip_code').inputmask({mask: '99999999', clearIncomplete: false});
+    $('.phone').inputmask({mask: '99999999999', greedy: false, clearIncomplete: false});
 
     $('.tagsinput').tagsinput({
         trimValue: true
