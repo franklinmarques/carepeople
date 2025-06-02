@@ -1,0 +1,33 @@
+<?php
+
+use App\Services\ContainerBuilder;
+use App\Services\CSRF_Protect;
+use App\Services\Request;
+use App\Services\Session;
+
+ini_set('error_reporting', E_ALL);
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: *');
+header('Access-Control-Allow-Headers: *');
+header('Access-Control-Allow-Credentials: true');
+header('Access-Control-Max-Age: 86400');
+setlocale(LC_TIME, 'pt_BR.UTF-8');
+date_default_timezone_set('America/Sao_Paulo');
+
+define('BASE_URL', $_ENV['APP_URL'] ?? 'https://www.carepeople.com.br/');
+const ADMIN_URL = BASE_URL . 'admin' . '/';
+const APP_CUIDADOR_URL = BASE_URL . 'cuidador' . '/';
+
+$dbhost = $_ENV['BD_HOST'] ?? '192.185.176.95';
+$dbname = $_ENV['BD_NAME'] ?? 'abcbr304_carepeople';
+$dbuser = $_ENV['BD_USER'] ?? 'abcbr304_jobsfre';
+$dbpass = $_ENV['BD_PASS'] ?? 'g6P7ygy3C9uberab@314';
+
+$config = [
+    'pdo' => [PDO::class => ["mysql:host=$dbhost;dbname=$dbname;charset=utf8", $dbuser, $dbpass]],
+    'request' => Request::class,
+    'session' => Session::class,
+    'csrf' => CSRF_Protect::class,
+];
+
+ContainerBuilder::build($config);
