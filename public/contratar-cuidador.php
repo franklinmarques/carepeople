@@ -1114,7 +1114,7 @@ $advertisers = $q->fetchAll();
     </div>
 
     <div id="modal_view_profile" class="modal" tabindex="-1">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header pb-0">
                     <h4 class="modal-title w-100" style="font-weight: bold; color: <?= '#' . $color_front_end ?>;"><span
@@ -1122,7 +1122,7 @@ $advertisers = $q->fetchAll();
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="d-none d-md-block">
+                    <div class="d-none">
                         <div class="row">
                             <div class="col-auto">
                                 <div class="nav flex-column nav-pills" id="myTab" role="tablist"
@@ -1174,7 +1174,8 @@ $advertisers = $q->fetchAll();
                                 </div>
                             </div>
                             <div class="col">
-                                <div class="tab-content border" id="myTabContent" style="height: 400px;">
+                                <div class="tab-content border" id="myTabContent"
+                                     style="height: 400px; overflow-y: auto;">
                                     <div class="tab-pane fade show active" id="nav_photo" role="tabpanel"
                                          aria-labelledby="nav_photo_tab" tabindex="0">
                                         <div class="row">
@@ -1347,11 +1348,11 @@ $advertisers = $q->fetchAll();
                         </div>
                     </div>
 
-                    <div class="d-block d-md-none">
+                    <div class="d-block">
                         <div class="row">
                             <div class="col">
                                 <div class="row row-cols-1">
-                                    <div class="col-12 mt-3">
+                                    <div class="col-12 col-md-5 mt-3">
                                         <div class="card h-100 mb-3 bg-transparent border-0 align-items-center">
                                             <img src="assets/uploads/no-photo.jpg"
                                                  class="card-img rounded-circle border img-fluid"
@@ -1359,7 +1360,7 @@ $advertisers = $q->fetchAll();
                                                  style="width: 10rem; height: 10rem; object-fit: cover; border-color: #17435E !important;">
                                         </div>
                                     </div>
-                                    <div class="col-12 mb-3">
+                                    <div class="col-12 col-md mb-3">
                                         <div class="card h-100 rounded mb-3">
                                             <div class="card-body">
                                                 <h5 class="card-title">Dados pessoais</h5>
@@ -1789,11 +1790,11 @@ $advertisers = $q->fetchAll();
                 type: 'POST',
                 data: {id: id},
                 datatype: 'json',
-                success: function ({status, message}) {
+                success: function ({status, error}) {
                     if (status) {
-                        alert(message);
+                        alert('Solicitação enviada com sucesso!');
                     } else {
-                        alert(message ? message : 'O e-mail não pôde ser enviado.');
+                        alert(error ? error : 'A solicitação não pôde ser enviada.');
                     }
                 },
                 error: function () {

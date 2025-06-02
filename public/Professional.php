@@ -4,14 +4,19 @@
  * @var PDO $pdo
  */
 
+use App\Services\Container;
 use PHPMailer\PHPMailer\PHPMailer;
-use Twilio\Rest\Client;
 
 ob_start();
-include('admin/inc/config.php');
-include('admin/inc/CSRF_Protect.php');
-CSRF_Protect::setSession();
+include('../bootstrap.php');
+//include('admin/inc/config.php');
+//include('admin/inc/CSRF_Protect.php');
+//CSRF_Protect::setSession();
 
+$container = new Container();
+$pdo = $container->get('pdo');
+$csrf = $container->get('csrf');
+$csrf::setSession();
 
 $function = str_replace('/', '', $_SERVER['PATH_INFO']);
 
@@ -576,6 +581,49 @@ function saveProfessionalSpecialties($pdo): false|string
         return (json_encode($response));
     }
 
+    $statement = $pdo->prepare("SELECT * FROM tbl_specialties WHERE id IN (?)");
+    $statement->execute([implode(', ', $specialtyIds ?: [0])]);
+    $specialties = $statement->fetchAll(PDO::FETCH_ASSOC);
+    $specialtyNames = array_column($specialties, 'description', 'id');
+
+    $statement = $pdo->prepare("SELECT * FROM tbl_professional_experiences WHERE user_id=? AND specialty_id IS NOT NULL");
+    $statement->execute([$_POST['id'] ?? null]);
+    $oldData = $statement->fetchAll(PDO::FETCH_ASSOC);
+    $oldSpecialtyIds = array_column($oldData, 'specialty_id');
+    $newSpecialtyIds = array_diff($specialtyIds, $oldSpecialtyIds);
+
+    $data = [];
+    foreach ($newSpecialtyIds as $newSpecialtyId) {
+        array_push($data, $userId, $specialtyNames[$newSpecialtyId], $newSpecialtyId);
+    }
+    if ($data) {
+        $values = implode(', ', array_fill(0, count($newSpecialtyIds), '(?,?,?,NOW())'));
+        $statement = $pdo->prepare("INSERT INTO tbl_professional_experiences (user_id, description, specialty_id, created_at) VALUES $values");
+        $statement->execute($data);
+    }
+
+//    if ($oldValues = array_diff($oldSpecialtyIds, $specialtyIds)) {
+//        $where = implode(',', array_fill(0, count($oldSpecialtyIds), '?'));
+//        array_unshift($oldValues, $userId);
+//        $statement = $pdo->prepare("DELETE FROM tbl_professional_experiences WHERE user_id=? AND specialty_id IN ($where)");
+//        $statement->execute($oldValues);
+//    }
+
+    return json_encode(['status' => true]);
+}
+
+function saveProfessionalSpecialties_old($pdo): false|string
+{
+    $userId = $_SESSION['user']['id'] ?? null;
+    $specialtyIds = $_POST['specialty_id'] ?? [];
+    $response = [];
+    if (strlen($userId) == 0) {
+        $response['user_id'] = 'Profissional não encontrado.';
+    }
+    if ($response) {
+        return (json_encode($response));
+    }
+
     $statement = $pdo->prepare("SELECT * FROM tbl_professional_specialties WHERE user_id=?");
     $statement->execute([$_POST['id'] ?? null]);
     $oldData = $statement->fetchAll(PDO::FETCH_ASSOC);
@@ -841,6 +889,88 @@ function getAvailableProducts($pdo)
 
 function sendEmailToProfessional($pdo): string
 {
+    $statement = $pdo->prepare("SELECT * FROM tbl_user WHERE id=?");
+    $statement->execute([$_POST['id'] ?? null]);
+    $user = $statement->fetch(PDO::FETCH_ASSOC);
+
+    $statement = $pdo->prepare("SELECT contact_request_message, contact_request_image FROM tbl_settings WHERE id=1");
+    $statement->execute();
+    $settings = $statement->fetch(PDO::FETCH_ASSOC);
+    if ($user['phone'] && $settings['contact_request_message']) {
+        $curl = curl_init();
+        $dirname = $_SERVER['DOCUMENT_ROOT'] . '/assets/uploads/' . $settings['contact_request_image'];
+        $phone = '55' . $user['phone'];
+
+        if (is_file($dirname) or true) {
+            $settings['contact_request_message'] .= "\n
+                \nNome: " . $_SESSION['user']['name'] .
+                "\nE-mail: " . $_SESSION['user']['email'] .
+                "\nTelefone (WhatsApp): " . $_SESSION['user']['phone'];
+            $filename = pathinfo($dirname, PATHINFO_BASENAME);
+            $mimeType = mime_content_type($dirname);
+//            var_dump([$dirname, $mimeType, $filename, $settings['contact_request_image']]);exit;
+            curl_setopt_array($curl, [
+                CURLOPT_URL => 'https://api.enviame.com.br/whatsapp/enviar/midia',
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => '',
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => 'POST',
+                CURLOPT_POSTFIELDS => [
+                    'instancia' => 'TgQGcv3mp6IN-AzG1gi5P-fGxhCalBOTjK',
+                    'contato' => $phone,
+                    'token' => 'rh5sCDXU-vylZ-VRswrLZK',
+                    'mensagem' => $settings['contact_request_message'],
+                    'midia' => new CURLFile($dirname, $mimeType, $filename),
+                ],
+            ]);
+        } else {
+            curl_setopt_array($curl, [
+                CURLOPT_URL => 'https://api.enviame.com.br/whatsapp/enviar/texto',
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => '',
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => 'POST',
+                CURLOPT_POSTFIELDS => json_encode([
+                    'instancia' => 'TgQGcv3mp6IN-AzG1gi5P-fGxhCalBOTjK',
+                    'token' => 'rh5sCDXU-vylZ-VRswrLZK',
+                    'mensagem' => $settings['contact_request_message'],
+                    'para' => [$phone],
+                    'delay' => '3',
+                ]),
+                CURLOPT_HTTPHEADER => [
+                    'Content-Type: application/json',
+                ],
+            ]);
+        }
+
+        $response = curl_exec($curl);
+        $httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+        $curlError = curl_error($curl);
+
+        curl_close($curl);
+
+        $message = '';
+        if ($curlError) {
+            $message .= 'Erro no cURL: ' . $curlError . '<br>';
+        } elseif ($httpCode !== 200) {
+            $message .= 'Erro na API (código HTTP ' . $httpCode . ')<br>';
+        } else {
+            $responseData = json_decode($response, true);
+            if (!(isset($responseData['mensagem']) && $responseData['mensagem'] === 'sucesso')) {
+                $message .= 'Erro ao enviar mídia: ' . ($responseData['mensagem'] ?? 'Resposta inválida da API') . '<br>';
+            }
+        }
+        if ($message) {
+            return json_encode(['status' => false, 'error' => $message]);
+        }
+    }
+
     // Looking to send emails in production? Check out our Email API/SMTP product!
     $phpMailer = new PHPMailer(true);
     $phpMailer->Mailer = $_ENV['MAIL_MAILER'];
@@ -892,6 +1022,85 @@ Obrigado por utilizar a CarePeople";
 
 function sendEmailToSupplier($pdo): string
 {
+    $statement = $pdo->prepare("SELECT * FROM tbl_user WHERE id=?");
+    $statement->execute([$_POST['id'] ?? null]);
+    $user = $statement->fetch(PDO::FETCH_ASSOC);
+
+    $statement = $pdo->prepare("SELECT contact_request_message, contact_request_image FROM tbl_settings WHERE id=1");
+    $statement->execute();
+    $settings = $statement->fetch(PDO::FETCH_ASSOC);
+    if ($user['phone'] && $settings['contact_request_message']) {
+        $curl = curl_init();
+        $dirname = $_SERVER['DOCUMENT_ROOT'] . '/assets/uploads/' . $settings['contact_request_image'];
+        $phone = '55' . $user['phone'];
+        if (is_file($dirname)) {
+            $filename = pathinfo($dirname, PATHINFO_BASENAME);
+            $mimeType = mime_content_type($dirname);
+            $settings['contact_request_message'] .= "\n
+                \nNome: " . $_SESSION['user']['name'] .
+                "\nE-mail: " . $_SESSION['user']['email'] .
+                "\nTelefone (WhatsApp): " . $_SESSION['user']['phone'];
+            curl_setopt_array($curl, [
+                CURLOPT_URL => 'https://api.enviame.com.br/whatsapp/enviar/midia',
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => '',
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => 'POST',
+                CURLOPT_POSTFIELDS => [
+                    'instancia' => 'TgQGcv3mp6IN-AzG1gi5P-fGxhCalBOTjK',
+                    'contato' => $phone,
+                    'token' => 'rh5sCDXU-vylZ-VRswrLZK',
+                    'mensagem' => $settings['contact_request_message'],
+                    'midia' => new CURLFile($dirname, $mimeType, $filename),
+                ],
+            ]);
+        } else {
+            curl_setopt_array($curl, [
+                CURLOPT_URL => 'https://api.enviame.com.br/whatsapp/enviar/texto',
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => '',
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => 'POST',
+                CURLOPT_POSTFIELDS => json_encode([
+                    'instancia' => 'TgQGcv3mp6IN-AzG1gi5P-fGxhCalBOTjK',
+                    'token' => 'rh5sCDXU-vylZ-VRswrLZK',
+                    'mensagem' => $settings['contact_request_message'],
+                    'para' => [$phone],
+                    'delay' => '3',
+                ]),
+                CURLOPT_HTTPHEADER => [
+                    'Content-Type: application/json',
+                ],
+            ]);
+        }
+
+        $response = curl_exec($curl);
+        $httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+        $curlError = curl_error($curl);
+
+        curl_close($curl);
+
+        $message = '';
+        if ($curlError) {
+            $message .= 'Erro no cURL: ' . $curlError . '<br>';
+        } elseif ($httpCode !== 200) {
+            $message .= 'Erro na API (código HTTP ' . $httpCode . ')<br>';
+        } else {
+            $responseData = json_decode($response, true);
+            if (!(isset($responseData['mensagem']) && $responseData['mensagem'] === 'sucesso')) {
+                $message .= 'Erro ao enviar mídia: ' . ($responseData['mensagem'] ?? 'Resposta inválida da API') . '<br>';
+            }
+        }
+        if ($message) {
+            return json_encode(['status' => false, 'error' => $message]);
+        }
+    }
 
     // Looking to send emails in production? Check out our Email API/SMTP product!
     $phpMailer = new PHPMailer(true);
@@ -909,58 +1118,40 @@ function sendEmailToSupplier($pdo): string
     $phpMailer->CharSet = 'UTF-8';
 
     try {
-        $statement = $pdo->prepare("SELECT name, email FROM tbl_user WHERE id=?");
-        $statement->execute([$_POST['id'] ?? null]);
-        $supplier = $statement->fetch(PDO::FETCH_ASSOC);
         $phpMailer->setFrom('contato@carepeople.com.br', 'CarePeople');
         $phpMailer->msgHTML(file_get_contents('template_email_supplier_contact.php'), __DIR__);
-        $phpMailer->addAddress($supplier['email'], $supplier['name']);
+        $phpMailer->addAddress($user['email'], $user['name']);
         $phpMailer->addReplyTo('contato@carepeople.com.br', 'CarePeople');
         $rows = [
-            'supplier_name' => $supplier['name'],
+            'supplier_name' => $user['name'],
             'customer_name' => $_SESSION['user']['name'],
-            'customer_phone' => $_SESSION['user']['phone'],
             'customer_email' => $_SESSION['user']['email'],
+            'customer_phone' => $_SESSION['user']['phone'] ?? '',
         ];
         foreach ($rows as $k => $row) {
             $phpMailer->Body = str_replace('{{' . $k . '}}', $row, $phpMailer->Body);
         }
         $phpMailer->CharSet = 'UTF-8';
-        $status = $phpMailer->send();
-        $message = "Caro {$_SESSION['user']['name']}\n
-Sua solicitação de contato foi enviada à {$supplier['name']}, em breve o mesmo entrará em contato com você.\n
-Obrigado por utilizar a CarePeople";
-
-        $twilioMessage = (new Client($_ENV['TWILIO_ACCOUNT_SID'], $_ENV['TWILIO_AUTH_TOKEN']))->messages
-            ->create("whatsapp:+{$_SESSION['user']['phone']}", // to
-                [
-                    "from" => "whatsapp:+{$_ENV['TWILIO_PHONE_NUMBER']}",
-                    "body" => $message
-                ]
-            );
-
-        if ($status) {
-            $status = is_null($twilioMessage->errorMessage);
-        }
-        return json_encode(['status' => $status, 'message' => $status ? $message : implode(chr(10), [$phpMailer->ErrorInfo, $twilioMessage->errorMessage])]);
+        $status = true;//$phpMailer->send();
+        return json_encode(['status' => $status]);
     } catch (Exception $e) {
-        return json_encode(['error' => $e->getMessage()]);
+        return json_encode(['status' => false, 'error' => $e->getMessage()]);
     }
+}
 
 
 //==========================================================================
 
 
-    function hirePlan($pdo): false|string
-    {
-        return json_encode(['status' => true]);
-    }
+function hirePlan($pdo): false|string
+{
+    return json_encode(['status' => true]);
+}
 
 //==========================================================================
 
 
-    function activatePlan($pdo): false|string
-    {
-        return json_encode(['status' => true]);
-    }
+function activatePlan($pdo): false|string
+{
+    return json_encode(['status' => true]);
 }

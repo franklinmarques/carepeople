@@ -1,31 +1,38 @@
 <?php
 
+use App\Models\CategoryModel;
+use App\Models\NewsModel;
+use App\Models\PageModel;
+use App\Models\SettingsModel;
+use App\Services\Container;
+
 ob_start();
-include('admin/inc/config.php');
-include('admin/inc/functions.php');
-include('admin/inc/CSRF_Protect.php');
+include('../bootstrap.php');
 
 /**
  * @var PDO $pdo
+ * @var CSRF_Protect $csrf
  */
+$container = new Container();
+$pdo = $container->get('pdo');
 
-$csrf = new CSRF_Protect();
+$csrf = $container->get('csrf');
+$csrf::setSession();
+
 $error_message = $success_message = '';
 $error_message1 = $success_message1 = $og_slug = '';
 
 // Getting the basic data for the website from database
-$statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
-$statement->execute();
-$result = $statement->fetch(PDO::FETCH_ASSOC);
+$settings = (new SettingsModel)->asArray();
 
-$logo = $result['logo'] ?? null;
-$favicon = $result['favicon'] ?? null;
-$contact_email = $result['contact_email'] ?? null;
-$contact_phone = $result['contact_phone'] ?? null;
-$color_front_end = $result['color_front_end'] ?? null;
-$color_back_end = $result['color_back_end'] ?? null;
-$top_bar_phone = $result['top_bar_phone'] ?? null;
-$top_bar_email = $result['top_bar_email'] ?? null;
+$logo = $settings['logo'] ?? null;
+$favicon = $settings['favicon'] ?? null;
+$contact_email = $settings['contact_email'] ?? null;
+$contact_phone = $settings['contact_phone'] ?? null;
+$color_front_end = $settings['color_front_end'] ?? null;
+$color_back_end = $settings['color_back_end'] ?? null;
+$top_bar_phone = $settings['top_bar_phone'] ?? null;
+$top_bar_email = $settings['top_bar_email'] ?? null;
 
 
 $statement = $pdo->prepare("SELECT b.*
@@ -99,54 +106,42 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
     $cur_page = substr($_SERVER['SCRIPT_NAME'], strrpos($_SERVER['SCRIPT_NAME'], '/') + 1);
 
     if ($cur_page == 'about.php') {
-        $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
-        $statement->execute([1]);
-        $result = $statement->fetch(PDO::FETCH_ASSOC);
+        $result = (new PageModel)->find(1)->asArray();
         $meta_description = $result['meta_description'] ?? '';
         $meta_keyword = $result['meta_keyword'] ?? '';
         $meta_title = $result['meta_title'] ?? '';
     }
 
     if ($cur_page == 'faq.php') {
-        $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
-        $statement->execute([3]);
-        $result = $statement->fetch(PDO::FETCH_ASSOC);
+        $result = (new PageModel)->find(3)->asArray();
         $meta_description = $result['meta_description'] ?? '';
         $meta_keyword = $result['meta_keyword'] ?? '';
         $meta_title = $result['meta_title'] ?? '';
     }
 
     if ($cur_page == 'testimonial.php') {
-        $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
-        $statement->execute([5]);
-        $result = $statement->fetch(PDO::FETCH_ASSOC);
+        $result = (new PageModel)->find(5)->asArray();
         $meta_description = $result['meta_description'] ?? '';
         $meta_keyword = $result['meta_keyword'] ?? '';
         $meta_title = $result['meta_title'] ?? '';
     }
 
     if ($cur_page == 'contact.php') {
-        $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
-        $statement->execute([2]);
-        $result = $statement->fetch(PDO::FETCH_ASSOC);
+        $result = (new PageModel)->find(2)->asArray();
         $meta_description = $result['meta_description'] ?? '';
         $meta_keyword = $result['meta_keyword'] ?? '';
         $meta_title = $result['meta_title'] ?? '';
     }
 
     if ($cur_page == 'news.php') {
-        $statement = $pdo->prepare("SELECT * FROM tbl_page WHERE page_id=?");
-        $statement->execute([4]);
-        $result = $statement->fetch(PDO::FETCH_ASSOC);
+        $result = (new PageModel)->find(4)->asArray();
         $meta_description = $result['meta_description'] ?? '';
         $meta_keyword = $result['meta_keyword'] ?? '';
         $meta_title = $result['meta_title'] ?? '';
     }
 
     if ($cur_page == 'news-single.php') {
-        $statement = $pdo->prepare("SELECT * FROM tbl_news WHERE news_id=?");
-        $statement->execute([$_REQUEST['id']]);
-        $result = $statement->fetch(PDO::FETCH_ASSOC);
+        $result = (new NewsModel)->find($_REQUEST['id'])->asArray();
         $og_photo = $result['photo'] ?? '';
         $og_title = $result['news_title'] ?? '';
         $og_description = substr(strip_tags($result['news_content'] ?? ''), 0, 200) . '...';
@@ -156,30 +151,22 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
     }
 
     if ($cur_page == 'category.php') {
-        $statement = $pdo->prepare("SELECT * FROM tbl_category WHERE category_id=?");
-        $statement->execute([$_REQUEST['id']]);
-        $result = $statement->fetch(PDO::FETCH_ASSOC);
+        $result = (new CategoryModel)->find($_REQUEST['id'])->asArray();
         $meta_description = $result['meta_description'] ?? '';
         $meta_keyword = $result['meta_keyword'] ?? '';
         $meta_title = $result['meta_title'] ?? '';
     }
 
     if ($cur_page == 'index.php') {
-        $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
-        $statement->execute();
-        $result = $statement->fetch(PDO::FETCH_ASSOC);
-        $meta_description = $result['meta_description_home'] ?? '';
-        $meta_keyword = $result['meta_keyword_home'] ?? '';
-        $meta_title = $result['meta_title_home'] ?? '';
+        $meta_description = $settings['meta_description_home'] ?? '';
+        $meta_keyword = $settings['meta_keyword_home'] ?? '';
+        $meta_title = $settings['meta_title_home'] ?? '';
     }
 
     if ($cur_page == 'search-result.php') {
-        $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=?");
-        $statement->execute([1]);
-        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-        $meta_description = $result['meta_description_search_result_page'] ?? '';
-        $meta_keyword = $result['meta_keyword_search_result_page'] ?? '';
-        $meta_title = $result['meta_title_search_result_page'] ?? '';
+        $meta_description = $settings['meta_description_search_result_page'] ?? '';
+        $meta_keyword = $settings['meta_keyword_search_result_page'] ?? '';
+        $meta_title = $settings['meta_title_search_result_page'] ?? '';
     }
 
 
@@ -609,7 +596,7 @@ foreach ($result as $row) {
                         <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_login"
                            style="color:#fff;"><u>Entrar</u></a>|
                         <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_register"
-                           style="color:#fff;"><u>Cadastre-se</u></a>
+                           style="color:#fff;"><u>Me cadastrar</u></a>
                     <?php endif; ?>
                 </div>
             </div>
@@ -679,7 +666,7 @@ foreach ($result as $row) {
                         <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_login"
                            style="color:#fff; font-size: 10px;"><u>Entrar</u></a>&emsp;
                         <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_register"
-                           style="color:#fff; font-size: 10px;"><u>Cadastre-se</u></a>
+                           style="color:#fff; font-size: 10px;"><u>Me cadastrar</u></a>
                     <?php endif; ?>
                 </div>
             </div>
@@ -909,7 +896,7 @@ foreach ($result as $row) {
                             <?php else: ?>
                                 <li><a href="#" data-bs-toggle="modal" data-bs-target="#modal_login">Entrar</a>
                                 </li>&emsp;
-                                <li><a href="#" data-bs-toggle="modal" data-bs-target="#modal_register">Cadastre-se</a>
+                                <li><a href="#" data-bs-toggle="modal" data-bs-target="#modal_register">Me cadastrar</a>
                                 </li>
                             <?php endif; ?>
                         </div>
@@ -1021,16 +1008,19 @@ foreach ($result as $row) {
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="user_type" id="role_product_company"
                                        value="Product Company">
-                                <label class="form-check-label" for="role_product_company">Fornecedor de produtos</label>
+                                <label class="form-check-label" for="role_product_company">Fornecedor de
+                                    produtos</label>
                             </div>
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="user_type" id="role_service_company"
                                        value="Service Company">
-                                <label class="form-check-label" for="role_service_company">Fornecedor de serviços</label>
+                                <label class="form-check-label" for="role_service_company">Fornecedor de
+                                    serviços</label>
                             </div>
                         </div>
                         <div class="col-12 col-sm-auto">
-                            <button type="button" class="btn btn-primary rounded-circle ml-3 btnAudioCadastro" onclick="executarAudioCadastro();" style="width: 38px;">
+                            <button type="button" class="btn btn-primary rounded-circle ml-3 btnAudioCadastro"
+                                    onclick="executarAudioCadastro();" style="width: 38px;">
                                 <i class="fa fa-volume-up text-white"></i>
                             </button>
                         </div>
@@ -1043,10 +1033,35 @@ foreach ($result as $row) {
                                    placeholder="Nome">
                             <span class="help-block text-danger"></span>
                         </div>
-                        <div class="col-12 col-md-3">
+                        <!--<div class="col-12 col-md-3">
                             <label for="form_register_ip_code">CEP (somente números)</label>
                             <input type="text" name="zip_code" id="form_register_ip_code" class="form-control zip_code"
                                    value="">
+                            <span class="help-block text-danger"></span>
+                        </div>-->
+                        <div class="col-auto">
+                            <label for="form_register_state_id">Estado</label>
+                            <select class="form-select" name="state_id" id="form_register_state_id"
+                                    onchange="search_cities_register();">
+                                <option value=""<?= strlen($user['state_id'] ?? '') == 0 ? ' selected' : '' ?>>
+                                    Estado
+                                </option>
+                                <?php foreach ($statesCode as $stateId => $stateCode): ?>
+                                    <option value="<?= $stateId ?>"<?= ($user['state_id'] === $stateId ? ' selected' : '') ?>><?= $stateCode ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                            <span class="help-block text-danger"></span>
+                        </div>
+                        <div class="col-12 col-md">
+                            <label for="form_register_city_id">Cidade</label>
+                            <select class="form-select" name="city_id" id="form_register_city_id">
+                                <option value=""<?= strlen($user['city_id'] ?? '') == 0 ? ' selected' : '' ?>>
+                                    Cidade
+                                </option>
+                                <?php foreach ($cities as $cityId => $cityName): ?>
+                                    <option value="<?= $cityId ?>"<?= ($user['city_id'] === $cityId ? ' selected' : '') ?>><?= $cityName ?></option>
+                                <?php endforeach; ?>
+                            </select>
                             <span class="help-block text-danger"></span>
                         </div>
                     </div>
@@ -1054,7 +1069,7 @@ foreach ($result as $row) {
                     <div class="row">
                         <div class="col-12 col-md">
                             <label for="form_register_phone">Telefone (WhatsApp)</label>
-                            <input type="text" class="form-control" name="phone" id="form_register_phone"
+                            <input type="text" class="form-control phone" name="phone" id="form_register_phone"
                                    placeholder="Telefone">
                             <span class="help-block text-danger"></span>
                         </div>
@@ -1149,11 +1164,14 @@ foreach ($result as $row) {
             <div class="modal-header">
                 <h4 class="modal-title"><span id="welcome_username" class="text-primary">Caro usuário</span></h4>
             </div>
-            <div class="modal-body">
-                <p style="font-size: 18px;">Seja <span id="welcome_status">bem-vindo</span> ao Portal "CarePeople". A
-                    partir desse momento, seus serviços e/ou produtos serão divulgados nas principais redes sociais por
+            <div class="modal-body text-center" id="welcome_message">
+                <p style="font-size: 18px;">Seja <span id="welcome_status">bem-vindo</span> ao Portal "CarePeople".
+                    A
+                    partir desse momento, seus serviços e/ou produtos serão divulgados nas principais redes sociais
+                    por
                     meio de nosso Portal.</p>
-                <p style="font-size: 18px;">Nosso objetivo é aproximar você a potenciais contratantes de seus serviços
+                <p style="font-size: 18px;">Nosso objetivo é aproximar você a potenciais contratantes de seus
+                    serviços
                     ou compradores de seus produtos.</p>
                 <p style="font-size: 18px;">Sua opinião é muito importante para nós. Fale conosco sempre que
                     desejar.</p>

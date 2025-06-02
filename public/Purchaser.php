@@ -4,17 +4,26 @@
  * @var PDO $pdo
  */
 
+use App\Services\Container;
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
 ob_start();
-include('admin/inc/config.php');
-include('admin/inc/CSRF_Protect.php');
-CSRF_Protect::setSession();
+include('../bootstrap.php');
+//include('admin/inc/config.php');
+//include('admin/inc/CSRF_Protect.php');
+//CSRF_Protect::setSession();
+
+$container = new Container();
+$pdo = $container->get('pdo');
+$csrf = $container->get('csrf');
+$csrf::setSession();
 
 
 //use Jarouche\ViaCEP\BuscaViaCEPJSON;
 //use FlyingLuscas\ViaCEP\ViaCEP;
 
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
+
 
 //require 'viacep/src/ViaCEP.php';
 //require 'buscaviacep/src/BuscaViaCEPJSON.php';

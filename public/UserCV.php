@@ -4,11 +4,18 @@
  * @var PDO $pdo
  */
 
-ob_start();
-include('admin/inc/config.php');
-include('admin/inc/CSRF_Protect.php');
-CSRF_Protect::setSession();
+use App\Services\Container;
 
+ob_start();
+include('../bootstrap.php');
+//include('admin/inc/config.php');
+//include('admin/inc/CSRF_Protect.php');
+//CSRF_Protect::setSession();
+
+$container = new Container();
+$pdo = $container->get('pdo');
+$csrf = $container->get('csrf');
+$csrf::setSession();
 
 $function = str_replace('/', '', $_SERVER['PATH_INFO']);
 

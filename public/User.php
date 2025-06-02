@@ -4,10 +4,18 @@
  * @var PDO $pdo
  */
 
+use App\Services\Container;
+
 ob_start();
-include('admin/inc/config.php');
-include('admin/inc/CSRF_Protect.php');
-CSRF_Protect::setSession();
+include('../bootstrap.php');
+//include('admin/inc/config.php');
+//include('admin/inc/CSRF_Protect.php');
+//CSRF_Protect::setSession();
+
+$container = new Container();
+$pdo = $container->get('pdo');
+$csrf = $container->get('csrf');
+$csrf::setSession();
 
 $function = str_replace('/', '', $_SERVER['PATH_INFO']);
 
@@ -115,14 +123,15 @@ function login($pdo = null): false|string
     if ($response) {
         return (json_encode($response));
     }
-
-    if (!isset($_SESSION)) {
+    if (session_status() !== PHP_SESSION_ACTIVE) {
         session_name('carepeople-uuid');
         session_start();
     }
 
     $_SESSION['user'] = $user;
-    CSRF_Protect::setCookie(isset($_POST['remember_me']) ? strtotime('+1 month') : 0);
+    $container = new Container();
+    $csrf = $container->get('csrf');
+    $csrf::setCookie(isset($_POST['remember_me']) ? strtotime('+1 month') : 0);
 
     $statement = $pdo->prepare("UPDATE tbl_patients SET service_date=NULL WHERE user_id=?");
     $statement->execute([$user['id']]);
@@ -214,8 +223,8 @@ function register($pdo): false|string
     $confirmPassword = $_POST['confirm_password'] ?? null;
 //    $source = $_POST['source'] ?? null;
     $zipCode = $_POST['zip_code'] ?? null;
-//    $stateId = $_POST['state_id'] ?? null;
-//    $cityId = $_POST['city_id'] ?? null;
+    $stateId = $_POST['state_id'] ?? null;
+    $cityId = $_POST['city_id'] ?? null;
 //    $neighborhood = $_POST['neighborhood'] ?? null;
 
     $response = [];
@@ -267,8 +276,8 @@ function register($pdo): false|string
         $address = null;
         $complement = null;
         $neighborhood = null;
-        $stateId = null;
-        $cityId = null;
+//        $stateId = null;
+//        $cityId = null;
     }
 
     if (empty($stateId)) {
@@ -358,13 +367,93 @@ function register($pdo): false|string
     $statement->execute([$id]);
     $user = $statement->fetch(PDO::FETCH_ASSOC);
 
-    if (empty($user)) {
-        $response['erro'] = 'Erro ao efetuar o cadastro.';
+    $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+    $statement->execute();
+    $settings = $statement->fetch(PDO::FETCH_ASSOC);
+    $welcome_message = match ($role) {
+        'Professional' => $settings['professional_welcome_message'],
+        'Contractor' => $settings['contractor_welcome_message'],
+        'Product Company', 'Service Company' => $settings['company_welcome_message'],
+        default => null,
+    };
+
+    if (!empty($user)) {
+        $_SESSION['user'] = $user;
+
+        $statement = $pdo->prepare("SELECT welcome_message, welcome_image FROM tbl_settings WHERE id=1");
+        $statement->execute();
+        $settings = $statement->fetch(PDO::FETCH_ASSOC);
+        if ($user['phone'] && $settings['welcome_message']) {
+            $curl = curl_init();
+            $dirname = $_SERVER['DOCUMENT_ROOT'] . '/assets/uploads/' . $settings['welcome_image'];
+            $phone = '55' . $user['phone'];
+            if (is_file($dirname)) {
+                $filename = pathinfo($dirname, PATHINFO_BASENAME);
+                $mimeType = mime_content_type($dirname);
+                curl_setopt_array($curl, [
+                    CURLOPT_URL => 'https://api.enviame.com.br/whatsapp/enviar/midia',
+                    CURLOPT_RETURNTRANSFER => true,
+                    CURLOPT_ENCODING => '',
+                    CURLOPT_MAXREDIRS => 10,
+                    CURLOPT_TIMEOUT => 0,
+                    CURLOPT_FOLLOWLOCATION => true,
+                    CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                    CURLOPT_CUSTOMREQUEST => 'POST',
+                    CURLOPT_POSTFIELDS => [
+                        'instancia' => 'TgQGcv3mp6IN-AzG1gi5P-fGxhCalBOTjK',
+                        'contato' => $phone,
+                        'token' => 'rh5sCDXU-vylZ-VRswrLZK',
+                        'mensagem' => $settings['welcome_message'],
+                        'midia' => new CURLFile($dirname, $mimeType, $filename),
+                    ],
+                ]);
+            } else {
+                curl_setopt_array($curl, [
+                    CURLOPT_URL => 'https://api.enviame.com.br/whatsapp/enviar/texto',
+                    CURLOPT_RETURNTRANSFER => true,
+                    CURLOPT_ENCODING => '',
+                    CURLOPT_MAXREDIRS => 10,
+                    CURLOPT_TIMEOUT => 0,
+                    CURLOPT_FOLLOWLOCATION => true,
+                    CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                    CURLOPT_CUSTOMREQUEST => 'POST',
+                    CURLOPT_POSTFIELDS => json_encode([
+                        'instancia' => 'TgQGcv3mp6IN-AzG1gi5P-fGxhCalBOTjK',
+                        'token' => 'rh5sCDXU-vylZ-VRswrLZK',
+                        'mensagem' => $settings['welcome_message'],
+                        'para' => [$phone],
+                        'delay' => '3',
+                    ]),
+                    CURLOPT_HTTPHEADER => [
+                        'Content-Type: application/json',
+                    ],
+                ]);
+            }
+
+            $response = curl_exec($curl);
+            $httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+            $curlError = curl_error($curl);
+
+            curl_close($curl);
+
+            $message = '';
+            if ($curlError) {
+                $message .= 'Erro no cURL: ' . $curlError . '<br>';
+            } elseif ($httpCode !== 200) {
+                $message .= 'Erro na API (código HTTP ' . $httpCode . ')<br>';
+            } else {
+                $responseData = json_decode($response, true);
+                if (!(isset($responseData['mensagem']) && $responseData['mensagem'] === 'sucesso')) {
+                    $message .= 'Erro ao enviar mídia: ' . ($responseData['mensagem'] ?? 'Resposta inválida da API') . '<br>';
+                }
+            }
+            if ($message) {
+                return json_encode(['status' => false, 'error' => $message]);
+            }
+        }
     }
 
-    $_SESSION['user'] = $user;
-
-    return json_encode(['status' => true, 'name' => $user['name'], 'role' => $user['role'] ?? null, 'gender' => $user['gender'] ?? null]);
+    return json_encode(['status' => !empty($user), 'name' => $user['name'] ?? null, 'role' => $user['role'] ?? null, 'gender' => $user['gender'] ?? null, 'message' => $welcome_message]);
 }
 
 //==========================================================================
@@ -1184,7 +1273,9 @@ function logout(): void
 {
     ob_start();
     unset($_SESSION['user']);
-    CSRF_Protect::setCookie(strtotime('-1 hour'));
+    $container = new Container();
+    $csrf = $container->get('csrf');
+    $csrf::setCookie(strtotime('-1 hour'));
     header('Location: ' . BASE_URL . 'index.php');
 }
 

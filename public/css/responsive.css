@@ -207,6 +207,10 @@
         border-bottom: 1px solid #ddd;
         margin-bottom: 10px;
     }
+
+    .testimonial-pra {
+        padding: 0;
+    }
 }
 
 @media only screen and (max-width: 435px) {

@@ -424,7 +424,7 @@ $cities = array_column($result, 'city_name', 'city_name');
     }
 
     .service-item .icon img {
-        width: 180px;
+        width: 135px;
     }
 
     #slider_header span {
@@ -487,7 +487,7 @@ $cities = array_column($result, 'city_name', 'city_name');
         }
 
         .service-item .icon img {
-            width: 160px;
+            width: 120px;
         }
 
         .slider-item .container .row {
@@ -581,6 +581,15 @@ $cities = array_column($result, 'city_name', 'city_name');
 
         #slider_header {
             padding-bottom: 20px;
+        }
+
+
+        .card.border-secondary {
+            border: 3px solid <?= '#' . $color_front_end ?> !important;
+        }
+
+        .card.border-secondary ul li a {
+            font-size: 1.2rem;
         }
     }
 
@@ -822,7 +831,35 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                                                                               ; */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                                                                                                           ; */
         font-size: 1.3rem;
     }
 
@@ -937,7 +974,35 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                                                                               ; */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                                                                                                           ; */
         font-size: 1.2rem;
     }
 
@@ -1132,7 +1197,6 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
         margin-bottom: 0;
     }
 
-
     @media only screen and (min-width: 768px) {
         #search_opportunities .input-group-sm > .custom-select,
         #search_opportunities .input-group-sm > .form-control:not(textarea) {
@@ -1169,6 +1233,10 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
 
         .contact-area h3 {
             font-size: 2.5rem !important;
+        }
+
+        .headline.headline-white h2 {
+            font-size: 40px;
         }
     }
 
@@ -1239,6 +1307,10 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
 
         .top-header a {
             font-weight: bold;
+        }
+
+        .headline h2 {
+            font-size: 32px;
         }
     }
 
@@ -1345,21 +1417,21 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
 </audio>
 
 <div class="top-header">
-    <hr class="border-white my-0">
+    <hr class="border-white my-0" style="opacity: 255;">
     <div class="container">
         <div class="row align-items-center">
             <div class="col">
                 <div class="top-header-left">
                     <a href="javascript:void(0);" role="button" class="px-1 text-white"
-                       onclick="exibirModalBoasVindas();">Quem somos</a>
+                       onclick="exibirModalBoasVindas();">Como funciona</a>
                     <a href="javascript:void(0);" role="button" class="px-1 text-white"
-                       onclick="exibirModalDivulgacao();">Divulgar</a>
+                       onclick="exibirModalDivulgacao();">Divulgar grátis</a>
                 </div>
             </div>
             <div class="col-auto text-end">
                 <div class="top-header-right">
                     <a href="javascript:void(0);" role="button" class="px-2"
-                       onclick="exibirModalAfiliados();">Afiliados</a>
+                       onclick="exibirModalAfiliados();">Quero ser afiliado</a>
                     <!--<a href="javascript:void(0);" role="button" class="px-2 btnAudioBoasVindas"
                        onclick="executarAudioBoasVindas();">
                         <i class="fa fa-volume-up text-white"></i>
@@ -1622,27 +1694,26 @@ foreach ($submenuPrivacy as $k => $submenu) {
 
 <?php if (empty($_SESSION['user']) || ($_SESSION['user']['role'] ?? null == 'Contractor')): ?>
     <div class="pt-1 container">
-        <form id="search_opportunities" action="<?= BASE_URL . 'contratar-cuidador.php' ?>"
-              method="get">
+        <form id="search_opportunities" action="<?= BASE_URL . 'contratar-cuidador.php' ?>" method="get">
             <div class="row">
                 <div class="col-12 col-md-6 offset-md-3">
                     <div class="row justify-content-between mt-0 searchbox">
-                        <div class="col-4 pb-3 col-md text-center">
+                        <div class="col-auto pb-3 text-start">
                             <input type="radio" class="btn-check category" name="cat" id="professionals"
                                    value="professionals"<?= $cat == 'professionals' ? ' checked' : '' ?>>
-                            <label class="btn btn-sm border-0 btn-outline-primary link_label rounded-pill px-4 py-1 m-1"
+                            <label class="btn border-0 btn-outline-primary link_label rounded-pill px-3 py-1 m-1"
                                    for="professionals">Profissionais</label>
                         </div>
-                        <div class="col-4 pb-3 col-md text-center">
+                        <div class="col-auto pb-3 text-center">
                             <input type="radio" class="btn-check category" name="cat" id="products"
                                    value="products"<?= $cat == 'products' ? ' checked' : '' ?>>
-                            <label class="btn btn-sm border-0 btn-outline-primary link_label rounded-pill px-4 py-1 m-1"
+                            <label class="btn border-0 btn-outline-primary link_label rounded-pill px-3 py-1 m-1"
                                    for="products">Produtos</label>
                         </div>
-                        <div class="col-4 pb-3 col-md text-center">
+                        <div class="col-auto pb-3 text-end">
                             <input type="radio" class="btn-check category" name="cat" id="services"
                                    value="services"<?= $cat == 'services' ? ' checked' : '' ?>>
-                            <label class="btn btn-sm border-0 btn-outline-primary link_label rounded-pill px-4 py-1 m-1"
+                            <label class="btn border-0 btn-outline-primary link_label rounded-pill px-3 py-1 m-1"
                                    for="services">Serviços</label>
                         </div>
                     </div>
@@ -1815,18 +1886,57 @@ foreach ($submenuPrivacy as $k => $submenu) {
                                 </li>
                             <?php endforeach; ?>
                         </ul>
-                        <div class="row justify-content-center">
+                        <!--<div class="row justify-content-center">
                             <div class="col col-md-5">
                                 <div class="input-group mb-3 rounded">
                                     <input type="text" id="search_product" class="form-control"
                                            placeholder="Digite o tipo de produto" aria-label="Digite o tipo de produto"
-                                           aria-describedby="btn_search_product" value="<?= $searchedProduct ?>">
+                                           aria-describedby="btn_search_product" value="<?php /*= $searchedProduct */ ?>">
                                     <button class="btn btn-secondary" type="button" id="btn_search_product">
                                         Procurar
                                     </button>
                                 </div>
                             </div>
-                        </div>
+                        </div>-->
+
+                        <!--Teste carrossel pequeno-->
+                        <!--<div class="row">
+                            <div class="col-4 offset-4 col-md-2 offset-md-5">
+                                <div class="professional-carousel owl-carousel">
+                                    <?php
+/*
+                                    $q = $pdo->prepare("
+								SELECT * 
+								FROM tbl_partner 
+								WHERE type = 1 AND is_active = 1 AND 
+								      (is_standard = 1 OR  (city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0))
+								ORDER BY is_standard ASC, id ASC
+							");
+                                    $q->execute();
+                                    $res = $q->fetchAll();
+                                    foreach ($res as $row) {
+                                        */?>
+                                        <div class="item">
+                                            <div class="photo">
+                                                <?php /*if ($row['url'] == ''): */?>
+                                                    <img src="<?php /*= BASE_URL; */?>assets/uploads/<?php /*= $row['photo']; */?>"
+                                                         alt="<?php /*= $row['name']; */?>">
+                                                <?php /*else: */?>
+                                                    <a href="<?php /*= $row['url']; */?>" target="_blank"><img
+                                                                src="<?php /*= BASE_URL; */?>assets/uploads/<?php /*= $row['photo']; */?>"
+                                                                alt="<?php /*= $row['name']; */?>"></a>
+                                                <?php /*endif; */?>
+
+                                            </div>
+                                        </div>
+                                        <?php
+/*                                    }
+                                    */?>
+                                </div>
+                            </div>
+                        </div>-->
+
+
                         <div class="tab-content mt-2 fw-bold">
                             <?php
                             $link = 'role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized" data-redirect="contratar-cuidador.php?cat=product" style="cursor: pointer;"';
@@ -1900,7 +2010,6 @@ foreach ($submenuPrivacy as $k => $submenu) {
                         </ul>
                         <div class="row">
                             <div class="col col-md-4 offset-md-4 mb-2">
-                                <label for="search_family"></label>
                                 <select id="search_family" class="form-select rounded">
                                     <?php foreach ($families as $family): ?>
                                         <option value="<?= $family ?>"<?= $fam == $family ? ' selected' : '' ?>><?= $family ?></option>
@@ -1937,6 +2046,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
                     </div>
                 </div>
             <?php endif; ?>
+            <hr class="m-1" style="border: 1px solid <?= '#' . ($color_front_end ?? 000) ?>;">
         </div>
     </div>
 <?php endif; ?>
@@ -2243,9 +2353,6 @@ foreach ($submenuPrivacy as $k => $submenu) {
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">
-                    <span class="text-primary uppercase">Bem vindos</span>
-                </h4>
                 <button class="btn btn-primary rounded-circle ml-3 btnAudioBoasVindas"
                         onclick="executarAudioBoasVindas();" style="width: 38px;">
                     <i class="fa fa-volume-up text-white"></i>
@@ -2253,26 +2360,24 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-
                 <h4 class="text-primary font-weight-bold text-center">O que é CarePeople?</h4>
-                <p>Somos a sua central de profissionais e empresas da área de cuidados pessoais e saúde!</p>
-                <h4 class="text-primary font-weight-bold text-center">Nossa missão?</h4>
-                <p>Conectar você aos melhores fornecedores de forma simples, rápida e eficiente.</p>
-                <p>Cadastre-se agora e aproveite serviços exclusivos e gratuitos!</p>
-                <h4 class="text-primary font-weight-bold text-center">CarePeople – Cuidando de quem cuida!</h4>
-                <hr class="m-1" style="border: 1px solid <?= '#' . $color_front_end ?>;">
-                <img src="assets/uploads/quemsomos.jpg" alt="">
+                <p>CarePeople é um portal de profissionais e fornecedores de produtos e serviços das áreas da saúde e de
+                    cuidados especiais localizados próximos a você.</p>
+                <h5 class="text-primary py-3 font-weight-bold text-center">Buscar profissionais, produtos e serviços é
+                    gratuito!</h5>
+                <h4 class="text-primary font-weight-bold text-center">Como funciona o CarePeople?</h4>
+                <p>Para utilizar os serviços gratuitos do CarePeople é muito simples, basta seguir os três passos
+                    abaixo.</p>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary btn-block text-nowrap" data-bs-dismiss="modal"
-                        data-bs-toggle="modal" data-bs-target="#modal_register">1. Crie uma conta gratuita
+
+            <div class="d-grid gap-2 px-4 pb-4">
+                <button class="btn btn-primary" type="button">1. Crie uma conta gratuita (utilize o botão "Me
+                    cadastrar")
                 </button>
-                <button type="button" class="btn btn-primary btn-block text-nowrap" data-bs-dismiss="modal"
-                        data-bs-toggle="modal" data-bs-target="#modal_login">2. Faça login
+                <button class="btn btn-primary" type="button">2. Entrar no portal (utilize o botão "Entrar")
                 </button>
-                <button type="button" class="btn btn-primary btn-block" data-bs-dismiss="modal"
-                        data-bs-toggle="modal" data-bs-target="#modal_register">3. Selecione o que deseja (contratar,
-                    comprar, divulgar)
+                <button class="btn btn-primary" type="button">3. Agora basta selecionar o que deseja: contratar
+                    profissionais, comprar produtos, encontrar serviços
                 </button>
             </div>
         </div>
@@ -2283,9 +2388,6 @@ foreach ($submenuPrivacy as $k => $submenu) {
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">
-                    <span class="text-primary uppercase">Divulgue produtos e serviços</span>
-                </h4>
                 <button class="btn btn-primary rounded-circle ml-3 btnAudioDivulgacao"
                         onclick="executarAudioDivulgacao();"
                         style="width: 38px;">
@@ -2294,16 +2396,14 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <h4 class="text-primary font-weight-bold">Olá, visitante!</h4>
-                <p>Você quer fechar mais negócios e alcançar os clientes certos?</p>
+                <h4 class="text-primary font-weight-bold text-center">Divulgue-se gratuitamente</h4>
+                <p>Olá, visitante!</p>
+                <p>Você quer ser visto por mais potenciais clientes e fechar mais negócios?</p>
                 <p>No portal CarePeople, você divulga seus serviços e produtos para um público segmentado, pronto para
                     contratar o que você oferece!</p>
-                <p>Cadastre-se agora e aproveite serviços exclusivos e gratuitos!</p>
-                <h4 class="text-primary font-weight-bold">CarePeople – Conectando oportunidades a você!</h4>
-                <hr class="m-1" style="border: 1px solid <?= '#' . $color_front_end ?>;">
-                <div class="text-center">
-                    <img src="assets/uploads/ImagemAtrair.jpg" alt="" style="height: 240px;">
-                </div>
+                <p>Cadastre-se, preencha sua ficha de qualificação e aproveite serviços exclusivos e gratuitos!</p>
+                <h4 class="text-primary font-weight-bold">CarePeople</h4>
+                <h4 class="text-primary font-weight-bold">Conecta você a potenciais compradores!</h4>
             </div>
         </div>
     </div>
@@ -2313,9 +2413,6 @@ foreach ($submenuPrivacy as $k => $submenu) {
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">
-                    <span class="text-primary uppercase">Torne-se um afiliado</span>
-                </h4>
                 <button class="btn btn-primary rounded-circle ml-3 btnAudioAfiliados"
                         onclick="executarAudioAfiliados();" style="width: 38px;">
                     <i class="fa fa-volume-up text-white"></i>
@@ -2323,20 +2420,17 @@ foreach ($submenuPrivacy as $k => $submenu) {
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <h4 class="text-primary font-weight-bold">Olá, visitante!</h4>
-                <p>Você sabia que pode ganhar uma grana extra de forma simples e rápida com a CarePeople?</p>
-                <p>Ao se associar à plataforma CarePeople, você pode indicar profissionais e fornecedores de produtos e,
-                    em troca, dividir os lucros que geramos com eles! Imagine, você fazendo dinheiro de maneira fácil e
-                    com uma plataforma que valoriza sua rede de contatos.</p>
-                <p>Não perca tempo! Cadastre-se agora e descubra como conquistar uma fonte de renda extra com todos os
-                    benefícios que a CarePeople tem para você.</p>
+                <h4 class="text-primary font-weight-bold text-center">Torne-se um afiliado CarePeople</h4>
+                <p>Olá, visitante!</p>
+                <p>Você sabia que pode aumentar sua renda mensal se tornando um afiliado CarePeople?</p>
+                <p>Ao se associar à plataforma CarePeople, toda vez que você indicar um novo usuário, profissional ou
+                    fornecedor de produtos ou serviços, você passa a receber mensalmente parte da mensalidade do mesmo
+                    enquanto ele estiver ativo na plataforma?</p>
+                <p>Valorize sua rede de contatos, cadastre-se, indique novos usuários para a CarePeople e conquiste uma
+                    renda extra com todos os benefícios que a CarePeople tem para você.</p>
                 <p></p>
-                <h4 class="text-primary font-weight-bold">CarePeople – Sua chance de ganhar dinheiro de forma
+                <h4 class="text-primary font-weight-bold">CarePeople – Sua chance de uma renda extra de forma
                     inteligente e prática!</h4>
-                <hr class="m-1" style="border: 1px solid <?= '#' . $color_front_end ?>;">
-                <div class="text-center">
-                    <img src="assets/uploads/Dinheiro.jpg" alt="" style="height: 240px;">
-                </div>
             </div>
         </div>
     </div>

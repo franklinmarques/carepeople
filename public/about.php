@@ -466,20 +466,24 @@ foreach ($professionalRestrictionsResult as $professionalRestrictionResult) {
     ];
 }
 
-$statement = $pdo->prepare("SELECT a.id, a.name, b.service_id
+$statement = $pdo->prepare("SELECT a.id, a.name, b.service_id, c.family_id
                                   FROM tbl_service a 
                                   LEFT JOIN tbl_professional_services b ON b.service_id = a.id AND b.user_id = ?
+                                  LEFT JOIN tbl_service c ON c.id = b.service_id
                                   WHERE a.category = 'Professional' AND a.status = 'Active'
                                   ORDER BY a.name ASC");
 $statement->execute([$userId]);
 $professionalServices = $statement->fetchAll(PDO::FETCH_ASSOC);
+$seriveFamilyIds = array_filter(array_unique(array_column($professionalServices, 'family_id')));
 
 
 $statement = $pdo->prepare("SELECT a.id, a.description, b.id AS checked 
                                             FROM tbl_specialties a 
                                     LEFT JOIN tbl_professional_specialties b ON b.specialty_id = a.id AND b.user_id = ?
+                                    WHERE a.service_family_id IN (?)
+                                    GROUP BY a.id, a.description
                                     ORDER BY a.description ASC");
-$statement->execute([$userId]);
+$statement->execute([$userId, implode(', ', $seriveFamilyIds ?: [0])]);
 $professionalSpecialties = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $statement = $pdo->prepare("SELECT investment_value, investment_value_company  FROM tbl_settings WHERE id=1");
@@ -785,7 +789,8 @@ $references = $statement->fetch();
                                             </div>
                                             <div class="col mb-3">
                                                 <label for="form_personal_data_phone">Telefone/WhatsApp</label>
-                                                <input type="text" id="form_personal_data_phone" class="form-control"
+                                                <input type="text" id="form_personal_data_phone"
+                                                       class="form-control phone"
                                                        name="phone" value="<?= $_SESSION['user']['phone'] ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
@@ -867,7 +872,8 @@ $references = $statement->fetch();
                                             <div class="col-12 col-md-6 mb-3">
                                                 <label for="form_references_phone">Telefone/WhatsApp</label>
                                                 <input type="text" id="form_references_phone" name="phone"
-                                                       class="form-control" value="<?= $references['phone'] ?? '' ?>"
+                                                       class="form-control phone"
+                                                       value="<?= $references['phone'] ?? '' ?>"
                                                        placeholder="(DDD) 9xxxx-xxxx">
                                                 <span class="help-block text-danger"></span>
                                             </div>
@@ -906,7 +912,8 @@ $references = $statement->fetch();
                                             <div class="col-12 col-md-6 mb-3">
                                                 <label for="form_references_phone_2">Telefone/WhatsApp</label>
                                                 <input type="text" id="form_references_phone_2" name="phone_2"
-                                                       class="form-control" value="<?= $references['phone_2'] ?? '' ?>"
+                                                       class="form-control phone"
+                                                       value="<?= $references['phone_2'] ?? '' ?>"
                                                        placeholder="(DDD) 9xxxx-xxxx">
                                                 <span class="help-block text-danger"></span>
                                             </div>
@@ -1267,11 +1274,11 @@ $references = $statement->fetch();
                                                 </table>
                                             </div>
                                         </div>
-                                        <!--<div class="col-12 col-md">
+                                        <div class="col-12 col-md">
                                             <hr class="d-block d-md-none">
-                                            <div class="alert alert-primary"><strong>Selecione das opções abaixo as
-                                                    habilidades específicas para cuidadores, auxiliares de enfermagem e
-                                                    enfermeiros</strong></div>
+                                            <div class="alert alert-primary"><strong>Selecione das opções abaixo todas
+                                                    as habilidades experiências que você domina e tecle no botão
+                                                    "Cadastrar' para associar as mesmas ao seu cadastro</strong></div>
                                             <br>
                                             <div class="row">
                                                 <div class="col">
@@ -1288,20 +1295,24 @@ $references = $statement->fetch();
                                             <form id="form_professional_specialties" class="form" action="#"
                                                   method="post"
                                                   autocomplete="off">
-                                                <?php /*foreach ($professionalSpecialties as $professionalSpecialty): */ ?>
-                                                    <div class="form-check">
-                                                        <input class="form-check-input" type="checkbox"
-                                                               name="specialty_id[<?php /*= $professionalSpecialty['id'] */ ?>]"
-                                                               id="specialty_id_<?php /*= $professionalSpecialty['id'] */ ?>"
-                                                               value="<?php /*= $professionalSpecialty['id'] */ ?>"<?php /*= $professionalSpecialty['checked'] ? ' checked' : '' */ ?>>
-                                                        <label class="form-check-label"
-                                                               for="specialty_id_<?php /*= $professionalSpecialty['id'] */ ?>">
-                                                            <?php /*= $professionalSpecialty['description'] */ ?>
-                                                        </label>
-                                                    </div>
-                                                <?php /*endforeach; */ ?>
+                                                <?php if ($professionalSpecialties): ?>
+                                                    <?php foreach ($professionalSpecialties as $professionalSpecialty): ?>
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox"
+                                                                   name="specialty_id[<?= $professionalSpecialty['id'] ?>]"
+                                                                   id="specialty_id_<?= $professionalSpecialty['id'] ?>"
+                                                                   value="<?= $professionalSpecialty['id'] ?>"<?php // $professionalSpecialty['checked'] ? ' checked' : '' ?>>
+                                                            <label class="form-check-label"
+                                                                   for="specialty_id_<?= $professionalSpecialty['id'] ?>">
+                                                                <?= $professionalSpecialty['description'] ?>
+                                                            </label>
+                                                        </div>
+                                                    <?php endforeach; ?>
+                                                <?php else: ?>
+                                                    <span class="text-center text-muted">Nenhuma experiência disponível para a(s) área(s) de atuação</span>
+                                                <?php endif; ?>
                                             </form>
-                                        </div>-->
+                                        </div>
                                     </div>
                                     <div id="modal_professional_experience" class="modal fade" tabindex="-1"
                                          role="dialog">
@@ -1831,11 +1842,11 @@ $references = $statement->fetch();
                                                     <label for="st2">Estado</label>
                                                     <select id="st2" class="form-select"
                                                             onchange="search_cities_shifts();">
-                                                        <option value=""<?= empty($_SESSION['user']['state_code']) ? ' selected' : '' ?>>
+                                                        <option value=""<?= empty($_SESSION['user']['state_id']) ? ' selected' : '' ?>>
                                                             Todos
                                                         </option>
                                                         <?php foreach ($states as $stateCode): ?>
-                                                            <option value="<?= $stateCode ?>"<?= $_SESSION['user']['state_code'] == $stateCode ? ' selected' : '' ?>><?= $stateCode ?></option>
+                                                            <option value="<?= $stateCode ?>"<?= $_SESSION['user']['state_id'] == $stateCode ? ' selected' : '' ?>><?= $stateCode ?></option>
                                                         <?php endforeach; ?>
                                                     </select>
                                                     <span class="help-block text-danger"></span>
@@ -1843,11 +1854,11 @@ $references = $statement->fetch();
                                                 <div class="col">
                                                     <label for="ct2">Cidade</label>
                                                     <select id="ct2" class="form-select">
-                                                        <option value=""<?= empty($_SESSION['user']['city_name']) ? ' selected' : '' ?>>
+                                                        <option value=""<?= empty($_SESSION['user']['city_id']) ? ' selected' : '' ?>>
                                                             Todas
                                                         </option>
                                                         <?php foreach ($cities as $cityName): ?>
-                                                            <option value="<?= $cityName ?>"<?= $_SESSION['user']['city_name'] == $cityName ? ' selected' : '' ?>><?= $cityName ?></option>
+                                                            <option value="<?= $cityName ?>"<?= $_SESSION['user']['city_id'] == $cityName ? ' selected' : '' ?>><?= $cityName ?></option>
                                                         <?php endforeach; ?>
                                                     </select>
                                                     <span class="help-block text-danger"></span>
@@ -3340,7 +3351,7 @@ $references = $statement->fetch();
                 },
                 success: function (json) {
                     if (json.status) {
-                        //location.href = 'about.php?tab=<?php //= $tab_experience ?>//';
+                        location.href = 'about.php?tab=<?= $tab_experience ?>';
                     } else if (json.user_id !== undefined) {
                         alert(json.user_id);
                     }

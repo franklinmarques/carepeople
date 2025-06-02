@@ -768,7 +768,7 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                             </div>
                                             <div class="col-12 col-md">
                                                 <label for="phone">Telefone (WhatsApp)</label>
-                                                <input type="text" id="phone" name="phone" class="form-control"
+                                                <input type="text" id="phone" name="phone" class="form-control phone"
                                                        placeholder="Telefone (WhatsApp)"
                                                        value="<?= $_SESSION['user']['phone'] ?>">
                                                 <span class="help-block text-danger"></span>
@@ -1122,7 +1122,7 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                                 <div class="col">
                                                     <div class="form-check form-check-inline">
                                                         <input class="form-check-input toggle-vis" type="checkbox"
-                                                               id="toggle_vis_family" value="1">
+                                                               id="toggle_vis_family" value="1" checked>
                                                         <label class="form-check-label" for="toggle_vis_family">
                                                             Exibir família
                                                         </label>
@@ -1202,7 +1202,9 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                                         <div class="row">
                                                             <div class="col">
                                                                 <label for="service_family_name">Família</label>
-                                                                <input type="text" name="family_name" id="service_family_name" class="form-control" value="">
+                                                                <input type="text" name="family_name"
+                                                                       id="service_family_name" class="form-control"
+                                                                       value="">
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>

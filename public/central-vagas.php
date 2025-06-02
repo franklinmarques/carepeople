@@ -421,11 +421,14 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             background-size: cover;
         }
 
+        .headline .row {
+            border-bottom: 1px solid<?= '#' . $color_front_end ?>;
+        }
+
         .headline h4 {
             margin-top: 0;
             margin-bottom: 20px;
             font-weight: 600;
-            border-bottom: 1px solid<?= '#' . $color_front_end ?>;
         }
 
         .single-cv {
@@ -585,7 +588,26 @@ $hasSegmentCourse = $statement->rowCount() > 0;
     <div class="single-blog">
         <div class="container">
             <div class="headline">
-                <h4>Central de Vagas</h4>
+                <div class="row">
+                    <div class="col">
+                        <h4>Central de Vagas</h4>
+                    </div>
+                    <?php if (isset($_SESSION['user'])): ?>
+                        <?php if ($_SESSION['user']['role'] == 'Professional'): ?>
+                            <div class="col-auto align-self-end text-end mb-2">
+                                <a href="<?= BASE_URL . 'about.php' ?>" class="btn btn-sm btn-primary">
+                                    <i class="fa fa-arrow-left"></i> Área do profissional
+                                </a>
+                            </div>
+                        <?php elseif (in_array($_SESSION['user']['role'], ['Product Company', 'Service Company'])): ?>
+                            <div class="col-auto align-self-end text-end mb-2">
+                                <a href="<?= BASE_URL . 'area-da-empresa.php' ?>" class="btn btn-sm btn-primary">
+                                    <i class="fa fa-arrow-left"></i> Área do fornecedor
+                                </a>
+                            </div>
+                        <?php endif; ?>
+                    <?php endif; ?>
+                </div>
             </div>
 
             <!--<ul class="nav nav-tabs nav-justified" id="myTab" role="tablist">
@@ -606,65 +628,65 @@ $hasSegmentCourse = $statement->rowCount() > 0;
             </ul>
             <br>-->
 
-<!--            <div class="tab-content" id="myTabContent">-->
+            <!--            <div class="tab-content" id="myTabContent">-->
             <br>
 
-                <div class="tab-pane fade show active" id="search_service" role="tabpanel"
-                     aria-labelledby="search_service-tab" tabindex="0">
+            <div class="tab-pane fade show active" id="search_service" role="tabpanel"
+                 aria-labelledby="search_service-tab" tabindex="0">
 
-                    <div class="row">
-                        <div class="col-12 col-md">
-                            <div class="row">
-                                <div class="col">
-                                    <label for="office">Digite sua atividade (cuidador, enfermeiro, dentista,
-                                        médico...)</label>
-                                    <input autocomplete="off" type="text" id="office" class="form-control"
-                                           placeholder="Todas" value="<?= $kw ?>">
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-auto align-self-end">
-                                    <button type="button" class="btn btn-default" onclick="fill_via_localization();"
-                                            title="Clique para preencher os campos com a sua localização atual"
-                                            style="border: 1px solid <?= '#' . $color_front_end ?>;">
-                                        <i class="fa fa-map-marker"></i>
-                                    </button>
-                                </div>
-                                <div class="col-auto">
-                                    <label for="st">Estado</label>
-                                    <select id="st" class="form-select" onchange="search_cities_shifts();">
-                                        <option value=""<?= strlen($st) == 0 ? ' selected' : '' ?>>Todos</option>
-                                        <?php foreach ($buscaEstados as $buscaEstado): ?>
-                                            <option value="<?= $buscaEstado ?>"<?= $st === $buscaEstado ? ' selected' : '' ?>><?= $buscaEstado ?></option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                </div>
-                                <div class="col-12 col-sm">
-                                    <label for="ct">Cidade</label>
-                                    <select id="ct" class="form-select">
-                                        <option value=""<?= strlen($ct) == 0 ? ' selected' : '' ?>>Todas</option>
-                                        <?php foreach ($buscaCidades as $buscaCidade): ?>
-                                            <option value="<?= $buscaCidade ?>"<?= $ct === $buscaCidade ? ' selected' : '' ?>><?= $buscaCidade ?></option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col">
-                                    <br>
-                                    <button type="button" class="btn btn-primary" onclick="search_vacancies_2();">
-                                        Procurar vagas
-                                    </button>
-                                </div>
+                <div class="row">
+                    <div class="col-12 col-md">
+                        <div class="row">
+                            <div class="col">
+                                <label for="office">Digite sua atividade (cuidador, enfermeiro, dentista,
+                                    médico...)</label>
+                                <input autocomplete="off" type="text" id="office" class="form-control"
+                                       placeholder="Todas" value="<?= $kw ?>">
                             </div>
                         </div>
-                        <div class="col-12 text-center col-md d-none d-md-block">
-                            <img src="<?= BASE_URL . 'assets/uploads/Vagas4.jpg' ?>" alt="">
+                        <div class="row">
+                            <div class="col-auto align-self-end">
+                                <button type="button" class="btn btn-default" onclick="fill_via_localization();"
+                                        title="Clique para preencher os campos com a sua localização atual"
+                                        style="border: 1px solid <?= '#' . $color_front_end ?>;">
+                                    <i class="fa fa-map-marker"></i>
+                                </button>
+                            </div>
+                            <div class="col-auto">
+                                <label for="st">Estado</label>
+                                <select id="st" class="form-select" onchange="search_cities_shifts();">
+                                    <option value=""<?= strlen($st) == 0 ? ' selected' : '' ?>>Todos</option>
+                                    <?php foreach ($buscaEstados as $buscaEstado): ?>
+                                        <option value="<?= $buscaEstado ?>"<?= $st === $buscaEstado ? ' selected' : '' ?>><?= $buscaEstado ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <div class="col-12 col-sm">
+                                <label for="ct">Cidade</label>
+                                <select id="ct" class="form-select">
+                                    <option value=""<?= strlen($ct) == 0 ? ' selected' : '' ?>>Todas</option>
+                                    <?php foreach ($buscaCidades as $buscaCidade): ?>
+                                        <option value="<?= $buscaCidade ?>"<?= $ct === $buscaCidade ? ' selected' : '' ?>><?= $buscaCidade ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <br>
+                                <button type="button" class="btn btn-primary" onclick="search_vacancies_2();">
+                                    Procurar vagas
+                                </button>
+                            </div>
                         </div>
                     </div>
+                    <div class="col-12 text-center col-md d-none d-md-block">
+                        <img src="<?= BASE_URL . 'assets/uploads/Vagas4.jpg' ?>" alt="">
+                    </div>
                 </div>
+            </div>
 
-                <!--<div class="tab-pane fade" id="service" role="tabpanel" aria-labelledby="service-tab" tabindex="0">
+            <!--<div class="tab-pane fade" id="service" role="tabpanel" aria-labelledby="service-tab" tabindex="0">
 
                     <div class="row">
                         <div class="col text-end">
@@ -700,10 +722,10 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                                 <div class="modal-body">
                                     <form id="form_job_exchange" class="form" action="#"
                                           method="post" autocomplete="off">
-                                        <?php /*$csrf->echoInputField(); */?>
+                                        <?php /*$csrf->echoInputField(); */ ?>
                                         <input type="hidden" name="exchange_id" value="">
                                         <input type="hidden" name="company_id"
-                                               value="<?php /*= $_SESSION['user']['id'] ?? '' */?>">
+                                               value="<?php /*= $_SESSION['user']['id'] ?? '' */ ?>">
                                         <div class="row">
                                             <div class="col-12 col-md-7">
                                                 <label for="requested_professional">Profissional desejado *</label>
@@ -762,9 +784,9 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                                                 <select name="state_id" id="state_id" class="form-select"
                                                         onchange="search_job_exchange_cities();">
                                                     <option value="">selecione...</option>
-                                                    <?php /*foreach ($states as $stateId => $stateCode): */?>
-                                                        <option value="<?php /*= $stateId */?>"<?php /*= $stateId == '35' ? ' selected' : '' */?>><?php /*= $stateCode */?></option>
-                                                    <?php /*endforeach; */?>
+                                                    <?php /*foreach ($states as $stateId => $stateCode): */ ?>
+                                                        <option value="<?php /*= $stateId */ ?>"<?php /*= $stateId == '35' ? ' selected' : '' */ ?>><?php /*= $stateCode */ ?></option>
+                                                    <?php /*endforeach; */ ?>
                                                 </select>
                                                 <span class="help-block text-danger"></span>
                                             </div>
@@ -772,9 +794,9 @@ $hasSegmentCourse = $statement->rowCount() > 0;
                                                 <label for="city_id">Cidade</label>
                                                 <select name="city_id" id="city_id" class="form-select">
                                                     <option value="">selecione...</option>
-                                                    <?php /*foreach ($cities as $cityId => $cityName): */?>
-                                                        <option value="<?php /*= $cityId */?>"><?php /*= $cityName */?></option>
-                                                    <?php /*endforeach; */?>
+                                                    <?php /*foreach ($cities as $cityId => $cityName): */ ?>
+                                                        <option value="<?php /*= $cityId */ ?>"><?php /*= $cityName */ ?></option>
+                                                    <?php /*endforeach; */ ?>
                                                 </select>
                                                 <span class="help-block text-danger"></span>
                                             </div>

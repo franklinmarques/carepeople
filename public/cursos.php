@@ -15,6 +15,14 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
 
     <style>
 
+        .btn-primary,
+        .btn-primary:hover {
+            color: #fff;
+            background-color: <?= '#' . $color_front_end ?>;
+            border-color: <?= '#' . $color_front_end ?>;
+            border-radius: 4px;
+        }
+
         .bg-area {
             background-image: url('<?= BASE_URL . 'assets/uploads/pessoas2.jpg' ?>');
             background-repeat: no-repeat;
@@ -73,6 +81,21 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                 <div class="col">
                     <h4>Portal de Cursos</h4>
                 </div>
+                <?php if (isset($_SESSION['user'])): ?>
+                    <?php if ($_SESSION['user']['role'] == 'Professional'): ?>
+                        <div class="col-auto align-self-end text-end mb-2">
+                            <a href="<?= BASE_URL . 'about.php' ?>" class="btn btn-sm btn-primary">
+                                <i class="fa fa-arrow-left"></i> Área do profissional
+                            </a>
+                        </div>
+                    <?php elseif (in_array($_SESSION['user']['role'], ['Product Company', 'Service Company'])): ?>
+                        <div class="col-auto align-self-end text-end mb-2">
+                            <a href="<?= BASE_URL . 'area-da-empresa.php' ?>" class="btn btn-sm btn-primary">
+                                <i class="fa fa-arrow-left"></i> Área do fornecedor
+                            </a>
+                        </div>
+                    <?php endif; ?>
+                <?php endif; ?>
             </div>
             <div class="row headline">
                 <div class="col">

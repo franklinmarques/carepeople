@@ -53,6 +53,7 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
     $('.rg').inputmask({'mask': '999999999', 'greedy': false});
     $('.cnpj').inputmask({'mask': '99.999.999/9999-99', 'greedy': false});
     $('.zip_code').inputmask({'mask': '99999999', 'clearIncomplete': false});
+    $('.phone').inputmask({mask: '99999999999', greedy: false, clearIncomplete: false});
 
     $('.tagsinput').tagsinput({
         'trimValue': true
@@ -354,6 +355,9 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
                     } else {
                         $('#welcome_username').html('Caro(a) ' + json.name);
                         $('#welcome_status').html('bem-vindo(a)');
+                    }
+                    if (json.message) {
+                        $('#welcome_message').html(json.message);
                     }
                     $('#modal_welcome_new_user').modal('show');
                 } else {

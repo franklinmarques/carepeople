@@ -401,10 +401,6 @@ $statement->execute([$_SESSION['user']['segment_id'] ?? null]);
 $hasSegmentCourse = $statement->rowCount() > 0;
 
 
-
-
-
-
 $statement = $pdo->prepare('SELECT a.*, b.city_name FROM tbl_caregiver_duties a 
                                    LEFT JOIN tbl_cities b ON b.city_id = a.city_id 
                                    WHERE a.user_id = ?');
@@ -465,7 +461,8 @@ $states = array_column($result, 'state_code', 'state_id');
         margin-top: 0;
         margin-bottom: 20px;
         font-weight: 600;
-        /*border-bottom: 1px solid*/<?php //= '#' . $color_front_end ?>/*;*/
+        /*border-bottom: 1px solid*/
+    <?php //= '#' . $color_front_end ?> /*;*/
     }
 
     .single-cv {
@@ -625,7 +622,26 @@ $states = array_column($result, 'state_code', 'state_id');
 <div class="single-blog">
     <div class="container">
         <div class="headline">
-            <h4>Central de Plantões</h4>
+            <div class="row">
+                <div class="col">
+                    <h4>Central de Plantões</h4>
+                </div>
+                <?php if (isset($_SESSION['user'])): ?>
+                    <?php if ($_SESSION['user']['role'] == 'Professional'): ?>
+                        <div class="col-auto align-self-end text-end mb-2">
+                            <a href="<?= BASE_URL . 'about.php' ?>" class="btn btn-sm btn-primary">
+                                <i class="fa fa-arrow-left"></i> Área do profissional
+                            </a>
+                        </div>
+                    <?php elseif (in_array($_SESSION['user']['role'], ['Product Company', 'Service Company'])): ?>
+                        <div class="col-auto align-self-end text-end mb-2">
+                            <a href="<?= BASE_URL . 'area-da-empresa.php' ?>" class="btn btn-sm btn-primary">
+                                <i class="fa fa-arrow-left"></i> Área do fornecedor
+                            </a>
+                        </div>
+                    <?php endif; ?>
+                <?php endif; ?>
+            </div>
         </div>
 
         <ul class="nav nav-tabs nav-justified" id="myTab" role="tablist">
@@ -2723,9 +2739,7 @@ $states = array_column($result, 'state_code', 'state_id');
     }
 
 
-
-// ==============================================
-
+    // ==============================================
 
 
     $(document).ready(function () {

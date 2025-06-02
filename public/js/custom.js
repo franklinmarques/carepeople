@@ -94,6 +94,28 @@
     });
 
 
+    $('.professional-carousel').owlCarousel({
+        loop: true,
+        autoplay: true,
+        nav: false,
+        autoplayTimeout: 2000,
+        autoplayHoverPause: true,
+        navText: ["<i class='fa fa-angle-left'></i>", "<i class='fa fa-angle-right'></i>"],
+        items: 7,
+        responsive: {
+            0: {
+                items: 3
+            },
+            520: {
+                items: 5
+            },
+            1000: {
+                items: 5
+            }
+        }
+    });
+
+
     $('.partner-carousel').owlCarousel({
         loop: true,
         autoplay: true,
