@@ -859,7 +859,14 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                                                                                                           ; */
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                                                                                                                  ; */
         font-size: 1.3rem;
     }
 
@@ -1002,7 +1009,14 @@ $cities = array_column($result, 'city_name', 'city_name');
 
 
 
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                                                                                                           ; */
+
+
+
+
+
+
+
+    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                                                                                                                  ; */
         font-size: 1.2rem;
     }
 
@@ -1697,24 +1711,30 @@ foreach ($submenuPrivacy as $k => $submenu) {
         <form id="search_opportunities" action="<?= BASE_URL . 'contratar-cuidador.php' ?>" method="get">
             <div class="row">
                 <div class="col-12 col-md-6 offset-md-3">
-                    <div class="row justify-content-between mt-0 searchbox">
-                        <div class="col-auto pb-3 text-start">
+                    <div class="d-flex justify-content-between mt-0 searchbox">
+                        <div class="col-auto text-center pb-3 p-1">
                             <input type="radio" class="btn-check category" name="cat" id="professionals"
                                    value="professionals"<?= $cat == 'professionals' ? ' checked' : '' ?>>
-                            <label class="btn border-0 btn-outline-primary link_label rounded-pill px-3 py-1 m-1"
+                            <label class="btn border-1 btn-outline-primary link_label rounded-pill w-100 py-1"
                                    for="professionals">Profissionais</label>
                         </div>
-                        <div class="col-auto pb-3 text-center">
+                        <div class="col-3 text-center pb-3 p-1">
                             <input type="radio" class="btn-check category" name="cat" id="products"
                                    value="products"<?= $cat == 'products' ? ' checked' : '' ?>>
-                            <label class="btn border-0 btn-outline-primary link_label rounded-pill px-3 py-1 m-1"
+                            <label class="btn border-1 btn-outline-primary link_label rounded-pill w-100 py-1"
                                    for="products">Produtos</label>
                         </div>
-                        <div class="col-auto pb-3 text-end">
+                        <div class="col-3 text-center pb-3 p-1">
                             <input type="radio" class="btn-check category" name="cat" id="services"
                                    value="services"<?= $cat == 'services' ? ' checked' : '' ?>>
-                            <label class="btn border-0 btn-outline-primary link_label rounded-pill px-3 py-1 m-1"
+                            <label class="btn border-1 btn-outline-primary link_label rounded-pill w-100 py-1"
                                    for="services">Serviços</label>
+                        </div>
+                        <div class="col-3 text-center pb-3 p-1">
+                            <input type="radio" class="btn-check category" name="cat" id="others"
+                                   value="others"<?= $cat == 'others' ? ' checked' : '' ?>>
+                            <label class="btn border-1 btn-outline-primary link_label rounded-pill w-100 py-1"
+                                   for="others">. . .</label>
                         </div>
                     </div>
                 </div>
@@ -1904,34 +1924,34 @@ foreach ($submenuPrivacy as $k => $submenu) {
                             <div class="col-4 offset-4 col-md-2 offset-md-5">
                                 <div class="professional-carousel owl-carousel">
                                     <?php
-/*
-                                    $q = $pdo->prepare("
-								SELECT * 
-								FROM tbl_partner 
-								WHERE type = 1 AND is_active = 1 AND 
-								      (is_standard = 1 OR  (city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0))
-								ORDER BY is_standard ASC, id ASC
-							");
-                                    $q->execute();
-                                    $res = $q->fetchAll();
-                                    foreach ($res as $row) {
-                                        */?>
+                        /*
+                                                            $q = $pdo->prepare("
+                                                        SELECT *
+                                                        FROM tbl_partner
+                                                        WHERE type = 1 AND is_active = 1 AND
+                                                              (is_standard = 1 OR  (city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0))
+                                                        ORDER BY is_standard ASC, id ASC
+                                                    ");
+                                                            $q->execute();
+                                                            $res = $q->fetchAll();
+                                                            foreach ($res as $row) {
+                                                                */ ?>
                                         <div class="item">
                                             <div class="photo">
-                                                <?php /*if ($row['url'] == ''): */?>
-                                                    <img src="<?php /*= BASE_URL; */?>assets/uploads/<?php /*= $row['photo']; */?>"
-                                                         alt="<?php /*= $row['name']; */?>">
-                                                <?php /*else: */?>
-                                                    <a href="<?php /*= $row['url']; */?>" target="_blank"><img
-                                                                src="<?php /*= BASE_URL; */?>assets/uploads/<?php /*= $row['photo']; */?>"
-                                                                alt="<?php /*= $row['name']; */?>"></a>
-                                                <?php /*endif; */?>
+                                                <?php /*if ($row['url'] == ''): */ ?>
+                                                    <img src="<?php /*= BASE_URL; */ ?>assets/uploads/<?php /*= $row['photo']; */ ?>"
+                                                         alt="<?php /*= $row['name']; */ ?>">
+                                                <?php /*else: */ ?>
+                                                    <a href="<?php /*= $row['url']; */ ?>" target="_blank"><img
+                                                                src="<?php /*= BASE_URL; */ ?>assets/uploads/<?php /*= $row['photo']; */ ?>"
+                                                                alt="<?php /*= $row['name']; */ ?>"></a>
+                                                <?php /*endif; */ ?>
 
                                             </div>
                                         </div>
                                         <?php
-/*                                    }
-                                    */?>
+                        /*                                    }
+                                                            */ ?>
                                 </div>
                             </div>
                         </div>-->
@@ -2044,6 +2064,38 @@ foreach ($submenuPrivacy as $k => $submenu) {
                             </div>
                         </div>
                     </div>
+                </div>
+            <?php elseif ($cat == 'others' && $what_we_do_title != ''): ?>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="headline">
+                            <h2><?= $what_we_do_title ?></h2>
+                            <div class="headline-icon"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <?php
+                    $link = 'role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
+                       data-redirect="contratar-cuidador.php?cat=other" style="cursor: pointer;"';
+                    foreach ($res1 as $row) {
+                        if (isset($_SESSION['user'])) {
+                            $link = 'href="' . BASE_URL . 'contratar-cuidador.php?cat=other&prof=' . str_replace(' ', '+', $row['name']) . '"';
+                        }
+                        ?>
+                        <div class="col-4 col-md-2">
+                            <a <?= $link ?>>
+                                <div class="service-item">
+                                    <div class="icon"><img
+                                                src="<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>"
+                                                alt="<?= $row['name'] ?>"></div>
+                                    <div class="title"><h2><strong><?= $row['name'] ?></strong></h2></div>
+                                </div>
+                            </a>
+                        </div>
+                        <?php
+                    }
+                    ?>
                 </div>
             <?php endif; ?>
             <hr class="m-1" style="border: 1px solid <?= '#' . ($color_front_end ?? 000) ?>;">

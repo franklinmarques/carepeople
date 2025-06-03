@@ -102,6 +102,12 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
     $meta_keyword = '';
     $meta_title = '';
 
+    if ($_SERVER['REDIRECT_STATUS'] == '404') {
+        $meta_title = 'CarePeople - 404';
+    } elseif ($_SERVER['REDIRECT_STATUS'] == '500') {
+        $meta_title = 'CarePeople - 500';
+    }
+
     // Getting the current page URL
     $cur_page = substr($_SERVER['SCRIPT_NAME'], strrpos($_SERVER['SCRIPT_NAME'], '/') + 1);
 
@@ -596,7 +602,7 @@ foreach ($result as $row) {
                         <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_login"
                            style="color:#fff;"><u>Entrar</u></a>|
                         <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_register"
-                           style="color:#fff;"><u>Me cadastrar</u></a>
+                           style="color:#fff;"><u>Cadastro</u></a>
                     <?php endif; ?>
                 </div>
             </div>
@@ -666,7 +672,7 @@ foreach ($result as $row) {
                         <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_login"
                            style="color:#fff; font-size: 10px;"><u>Entrar</u></a>&emsp;
                         <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_register"
-                           style="color:#fff; font-size: 10px;"><u>Me cadastrar</u></a>
+                           style="color:#fff; font-size: 10px;"><u>Cadastro</u></a>
                     <?php endif; ?>
                 </div>
             </div>
@@ -896,7 +902,7 @@ foreach ($result as $row) {
                             <?php else: ?>
                                 <li><a href="#" data-bs-toggle="modal" data-bs-target="#modal_login">Entrar</a>
                                 </li>&emsp;
-                                <li><a href="#" data-bs-toggle="modal" data-bs-target="#modal_register">Me cadastrar</a>
+                                <li><a href="#" data-bs-toggle="modal" data-bs-target="#modal_register">Cadastro</a>
                                 </li>
                             <?php endif; ?>
                         </div>
@@ -1016,6 +1022,12 @@ foreach ($result as $row) {
                                        value="Service Company">
                                 <label class="form-check-label" for="role_service_company">Fornecedor de
                                     serviços</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="user_type" id="role_other_company"
+                                       value="Other Company">
+                                <label class="form-check-label" for="role_other_company">Outros (hospitais, farmácias,
+                                    UPAs, etc)</label>
                             </div>
                         </div>
                         <div class="col-12 col-sm-auto">

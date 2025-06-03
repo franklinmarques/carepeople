@@ -26,6 +26,9 @@
     RewriteRule ^(.*?)/?$ $1.php [L]
 </IfModule>
 
+ErrorDocument 404 /404.php
+ErrorDocument 500 /500.php
+
 # php -- BEGIN cPanel-generated handler, do not edit
 # Defina o pacote “ea-php83” como a linguagem padrão de programação “PHP”.
 #<IfModule mime_module>

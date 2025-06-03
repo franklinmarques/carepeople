@@ -373,7 +373,7 @@ function register($pdo): false|string
     $welcome_message = match ($role) {
         'Professional' => $settings['professional_welcome_message'],
         'Contractor' => $settings['contractor_welcome_message'],
-        'Product Company', 'Service Company' => $settings['company_welcome_message'],
+        'Product Company', 'Service Company', 'Other Company' => $settings['company_welcome_message'],
         default => null,
     };
 

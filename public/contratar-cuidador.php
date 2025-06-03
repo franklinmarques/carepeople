@@ -36,11 +36,10 @@ $rowsEstados = $statement->fetchAll(PDO::FETCH_ASSOC);
 $buscaEstados = array_column($rowsEstados, 'state_code');
 
 
-$statement = $pdo->prepare("SELECT * FROM tbl_service ORDER BY name ASC");
+$statement = $pdo->prepare("SELECT * FROM tbl_service WHERE category = 'Professional' ORDER BY name ASC");
 $statement->execute();
 $serviceResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 $buscaTipos = array_column($serviceResult, 'name', 'name');
-
 
 $statement = $pdo->prepare("SELECT DISTINCT(name) FROM tbl_products WHERE category = 'Product' ORDER BY name");
 $statement->execute();
@@ -52,18 +51,25 @@ $statement->execute();
 $companyServicesResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 $buscaServicos = array_column($companyServicesResult, 'name');
 
+$statement = $pdo->prepare("SELECT * FROM tbl_service WHERE category = 'Other' ORDER BY name ASC");
+$statement->execute();
+$serviceResult = $statement->fetchAll(PDO::FETCH_ASSOC);
+$buscaOutros = array_column($serviceResult, 'name', 'name');
+
 $cat = $_GET['cat'] ?? 'professional';
 $prof = ($cat === 'professional' ? $_GET['prof'] ?? $_GET['kw'] ?? null : null);
 $prod = ($cat === 'product' ? $_GET['prod'] ?? null : null);
 $serv = ($cat === 'service' ? $_GET['serv'] ?? null : null);
+$other = ($cat === 'other' ? $_GET['other'] ?? null : null);
 $est = $_GET['est'] ?? $uf;
 $cid = $_GET['cid'] ?? $cidade;
 $lc = null;
 $page = $cat == 'professional' ? ($_GET['p'] ?? 1) : 1;
-$minPage = 1;
-$maxPage = 1;
-$totalPages = 1;
-$queryString = http_build_query(array_filter(['prof' => $prof, 'prod' => $prod, 'serv' => $serv, 'est' => $est, 'cid' => $cid]));
+$page2 = $cat == 'other' ? ($_GET['p'] ?? 1) : 1;
+$minPage = $minPage2 = 1;
+$maxPage = $maxPage2 = 1;
+$totalPages = $totalPages2 = 1;
+$queryString = http_build_query(array_filter(['prof' => $prof, 'prod' => $prod, 'serv' => $serv, 'other' => $other, 'est' => $est, 'cid' => $cid]));
 $url = BASE_URL . implode('?', ['contratar-cuidador.php', $queryString]);
 
 
@@ -78,36 +84,47 @@ $rowsCidades = $statement->fetchAll(PDO::FETCH_ASSOC);
 $buscaCidades = array_column($rowsCidades, 'city_name');
 
 
-$sqlProfessionals = "SELECT b.id, b.name, b.email, b.photo, d.state_code, e.city_name
+$sqlProfessionals = $sqlOthers = "SELECT b.id, b.name, b.email, b.photo, d.state_code, e.city_name
                      FROM tbl_professional_services a
                      LEFT JOIN tbl_user b ON b.id = a.user_id
                      LEFT JOIN tbl_service c ON c.id = a.service_id
                      LEFT JOIN tbl_states d ON d.state_id = b.state_id
                      LEFT JOIN tbl_cities e ON e.city_id = b.city_id
-                     WHERE ?";
-$whereProfessionals = [1];
+                     WHERE c.category = ?";
+$whereProfessionals = ['Professional'];
+$whereOthers = ['Other'];
 if ($est) {
     $sqlProfessionals .= " AND d.state_code = ?";
+    $sqlOthers .= " AND d.state_code = ?";
     $whereProfessionals[] = $est;
+    $whereOthers[] = $est;
 }
 if ($cid) {
     $sqlProfessionals .= " AND e.city_name = ?";
+    $sqlOthers .= " AND e.city_name = ?";
     $whereProfessionals[] = $cid;
+    $whereOthers[] = $cid;
 }
 if ($prof) {
     $sqlProfessionals .= " AND c.name LIKE ?";
     $whereProfessionals[] = '%' . $prof . '%';
 }
+if ($other) {
+    $sqlOthers .= " AND c.name LIKE ?";
+    $whereOthers[] = '%' . $other . '%';
+}
 if ($lc) {
     $sqlProfessionals .= " AND b.neighborhood LIKE ?";
+    $sqlOthers .= " AND b.neighborhood LIKE ?";
     $whereProfessionals[] = '%' . $lc . '%';
+    $whereOthers[] = '%' . $lc . '%';
 }
 $sqlProfessionals .= " GROUP BY b.id";
+$sqlOthers .= " GROUP BY b.id";
 
 $statement = $pdo->prepare($sqlProfessionals);
 $statement->execute($whereProfessionals);
 $totalProfessionals = $statement->rowCount();
-
 
 $limit = 10;
 $totalPages = ceil($totalProfessionals / $limit);
@@ -122,6 +139,26 @@ $rowsProfessionals = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $idProfessionals = array_column($rowsProfessionals, 'id');
 $indexesProfessionals = implode(',', $idProfessionals);
+
+
+$statement = $pdo->prepare($sqlOthers);
+$statement->execute($whereOthers);
+$totalOthers = $statement->rowCount();
+
+$limit2 = 10;
+$totalPages2 = ceil($totalOthers / $limit2);
+$minPage2 = max(1, $totalPages2 - 4);
+$maxPage2 = min($page2 + 4, $totalPages2);
+
+$sqlOthers .= ' LIMIT 10 OFFSET ' . (($page2 - 1) * $limit2);
+
+$statement = $pdo->prepare($sqlOthers);
+$statement->execute($whereOthers);
+$rowsOthers = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+$idOthers = array_column($rowsOthers, 'id');
+$indexesOthers = implode(',', $idOthers);
+
 
 $sqlProfessionalServices = "SELECT a.user_id, c.name
                             FROM tbl_professional_services a
@@ -180,6 +217,27 @@ foreach ($rowsProfessionals as $rowProfessional) {
 }
 if (count($availableProfessionals) % 2 == 1) {
     $availableProfessionals[] = [];
+}
+
+
+$availableOthers = [];
+foreach ($rowsOthers as $rowOther) {
+    $sevices = $professionalServices[$rowOther['id']];
+    $serviceLength = min(2, count($sevices) / 2 + (count($sevices) % 2));
+
+    $experiences = $professionalExperiences[$rowOther['id']] ?? [];
+
+    $availableOthers[$rowOther['id']] = [
+        'name' => $rowOther['name'],
+        'email' => $rowOther['email'],
+        'photo' => $rowOther['photo'],
+        'services1' => [$sevices[0] ?? null],
+        'services2' => [$sevices[1] ?? null],
+        'experiences' => $experiences,
+    ];
+}
+if (count($availableOthers) % 2 == 1) {
+    $availableOthers[] = [];
 }
 
 // =============================================================
@@ -430,6 +488,7 @@ $advertisers = $q->fetchAll();
             }
 
             .list_profissionais p,
+            .list_outros p,
             .list_produtos p,
             .list_servicos p {
                 font-size: .9rem !important;
@@ -565,6 +624,14 @@ $advertisers = $q->fetchAll();
                                 <span class="d-inline d-md-none">Serviços</span>
                             </label>
                         </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="cat" id="search_other"
+                                   value="other"<?= $cat == 'other' ? ' checked' : '' ?>>
+                            <label class="form-check-label" for="search_other">
+                                <span class="d-none d-md-inline">Contratar outros</span>
+                                <span class="d-inline d-md-none">Outros</span>
+                            </label>
+                        </div>
                     </div>
                 </div>
                 <div class="row">
@@ -587,7 +654,7 @@ $advertisers = $q->fetchAll();
                         <div id="select_produto" style="display: <?= $cat == 'product' ? 'block' : 'none' ?>;">
                             <label for="prod">Tipo de produto desejado</label>
                             <div class="input-group input-group-sm">
-                                <label class="input-group-text" for="inputGroupSelect01">
+                                <label class="input-group-text" for="inputGroupSelect02">
                                     <i class="fa fa-shopping-cart"></i>
                                 </label>
                                 <select name="prod" id="prod" class="form-select">
@@ -601,13 +668,27 @@ $advertisers = $q->fetchAll();
                         <div id="select_servico" style="display: <?= $cat == 'service' ? 'block' : 'none' ?>;">
                             <label for="serv">Tipo de serviço desejado</label>
                             <div class="input-group input-group-sm">
-                                <label class="input-group-text" for="inputGroupSelect01">
+                                <label class="input-group-text" for="inputGroupSelect03">
                                     <i class="fa fa-briefcase"></i>
                                 </label>
                                 <select name="serv" id="serv" class="form-select">
                                     <option value=""<?= strlen($serv ?? '') == 0 ? ' selected' : '' ?>>Todos</option>
                                     <?php foreach ($buscaServicos as $buscaServico): ?>
                                         <option value="<?= $buscaServico ?>"<?= $buscaServico === $serv ? ' selected' : '' ?>><?= $buscaServico ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="select_outro" style="display: <?= $cat == 'other' ? 'block' : 'none' ?>;">
+                            <label for="other">Hospitais, farmácias, UPAs, etc</label>
+                            <div class="input-group input-group-sm">
+                                <label class="input-group-text" for="inputGroupSelect04">
+                                    <i class="fa fa-medkit"></i>
+                                </label>
+                                <select name="other" id="other" class="form-select">
+                                    <option value=""<?= strlen($other ?? '') == 0 ? ' selected' : '' ?>>Todos</option>
+                                    <?php foreach ($buscaOutros as $buscaOutro): ?>
+                                        <option value="<?= $buscaOutro ?>"<?= $buscaOutro === $other ? ' selected' : '' ?>><?= $buscaOutro ?></option>
                                     <?php endforeach; ?>
                                 </select>
                             </div>
@@ -1107,6 +1188,156 @@ $advertisers = $q->fetchAll();
 
                 <?php else: ?>
                     <h5 class="text-center">Nenhum fornecedor de serviços próximo a esta localidade.</h5>
+                <?php endif; ?>
+            </div>
+
+            <div id="list_outros" style="display: <?= $cat == 'professional' ? 'block' : 'none' ?>;">
+                <h4 class="how_to_it_works_title">Hospitais, farmácias e UPAs disponíveis</h4>
+
+                <?php if ($availableOthers): ?>
+                    <?php $indexesOthers = 0; ?>
+                    <?php foreach ($availableOthers as $userId => $availableOther): ?>
+                        <?php if ($indexesOthers % 2 == 0): ?>
+                            <div class="row row-cols-1 row-cols-md-2">
+                        <?php endif; ?>
+                        <div class="col-12 d-flex">
+                            <?php if ($availableOther): ?>
+                                <div class="card flex-fill p-1 my-2 rounded card_professional"
+                                     style="border-width: 5px;">
+                                    <div class="card-header py-1">
+                                        <div class="row align-items-center no-gutters">
+                                            <div class="col">
+                                                <h5 class="d-block d-md-none card-title mb-1"><?= $availableOther['name'] ?></h5>
+                                                <h4 class="d-none d-md-block card-title mb-1"><?= $availableOther['name'] ?></h4>
+                                            </div>
+                                            <div class="col-auto mx-1">
+                                                <button class="btn btn-outline-primary btn-sm"
+                                                        onclick="get_available_professional(<?= $userId ?>)">
+                                                    Perfil
+                                                </button>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button class="btn btn-outline-primary btn-sm"
+                                                        title="Se deseja que o fornecedor te contate, acione este botão."
+                                                        data-bs-toggle="tooltip" data-placement="bottom"
+                                                        onclick="send_email_to_professional(<?= $userId ?>)">
+                                                    Solicitar contato
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-12 col-md-3 my-2 text-center">
+                                                <img src="assets/uploads/<?= $availableOther['photo'] ?? 'no-photo.jpg' ?>"
+                                                     class="card-img rounded-circle border"
+                                                     alt="assets/uploads/no-photo.jpg"
+                                                     style="width: 100px; height: 100px; object-fit: cover; border-color: <?= '#' . $color_front_end ?> !important;">
+                                            </div>
+                                            <div class="col">
+                                                <div class="row-cols-12">
+                                                    <h5 class="card-title mb-0"
+                                                        style="color: <?= '#' . $color_front_end ?>;">
+                                                        <u>Especialidades</u>
+                                                    </h5>
+                                                </div>
+                                                <div class="row mb-2">
+                                                    <div class="col-12 col-md">
+                                                        <div class="list-group list-group-flush">
+                                                            <?php if (array_key_exists('services1', $availableOther)): ?>
+                                                                <?php foreach ($availableOther['services1'] as $service): ?>
+                                                                    <div class="list-group-item p-0">
+                                                                        <div class="d-flex w-100 justify-content-between"
+                                                                             style="word-break: break-all;">
+                                                                            <p class="mb-0"><?= $service ?></p>
+                                                                        </div>
+                                                                    </div>
+                                                                <?php endforeach; ?>
+                                                            <?php endif; ?>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12 col-md px-3">
+                                                        <div class="list-group list-group-flush">
+                                                            <?php if (array_key_exists('services2', $availableOther)): ?>
+                                                                <?php foreach ($availableOther['services2'] as $service): ?>
+                                                                    <div class="list-group-item p-0">
+                                                                        <div class="d-flex w-100 justify-content-between"
+                                                                             style="word-break: break-all;">
+                                                                            <p class="mb-0"><?= $service ?></p>
+                                                                        </div>
+                                                                    </div>
+                                                                <?php endforeach; ?>
+                                                            <?php endif; ?>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row-cols-12">
+                                                    <h5 class="card-title mb-0"
+                                                        style="color: <?= '#' . $color_front_end ?>;"><u>Vivências do
+                                                            profissional</u></h5>
+                                                </div>
+                                                <div class="row-cols-12">
+                                                    <div class="list-group list-group-flush">
+                                                        <?php if (array_key_exists('experiences', $availableOther)): ?>
+                                                            <?php foreach ($availableOther['experiences'] as $experience): ?>
+                                                                <div class="list-group-item p-0">
+                                                                    <div class="d-flex w-100 justify-content-between">
+                                                                        <p class="professional_experience mb-0"><?= $experience ?></p>
+                                                                    </div>
+                                                                </div>
+                                                            <?php endforeach; ?>
+                                                        <?php endif; ?>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php else: ?>
+                                <div class="d-none d-md-block card flex-fill" style="border-width: 0;">
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                        <?php if ($indexesOthers % 2 == 1): ?>
+                            </div>
+                        <?php endif; ?>
+                        <?php $indexesOthers++; ?>
+                    <?php endforeach; ?>
+
+                    <br>
+
+                    <div class="row">
+                        <div class="col text-end col-md-12">
+                            <div class="pagination" style="margin-top: 0 !important;">
+
+                                <?php if ($page2 > 1): ?>
+                                    <a href="<?= $url ?>&p=<?= $page2 - 1 ?>" style="margin-right: 10px;">Anterior</a>
+                                <?php endif; ?>
+
+                                <?= $minPage2 > 1 ? ' ... ' : '' ?>
+
+                                <?php for ($i = $minPage2; $i < $page2; $i++): ?>
+                                    <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right: 10px;"><?= $i ?></a>
+                                <?php endfor; ?>
+
+                                <a role="button" style="margin-right: 10px;"><?= $page2 ?></a>
+
+                                <?php for ($i = $page2 + 1; $i <= $maxPage2; $i++): ?>
+                                    <a href="<?= $url ?>&p=<?= $i ?>" style="margin-right: 10px;"><?= $i ?></a>
+                                <?php endfor; ?>
+
+                                <?= $maxPage2 < $totalPages2 ? ' ... ' : '' ?>
+
+                                <?php if ($page2 < $totalPages2): ?>
+                                    <a href="<?= $url ?>&p=<?= $page2 + 1 ?>" style="margin-right: 10px;">Próxima</a>
+                                <?php endif; ?>
+
+                            </div>
+                        </div>
+                    </div>
+
+                <?php else: ?>
+                    <h5 class="text-center">Nenhum hospital, farmácia ou UPA próximo a esta localidade.</h5>
                 <?php endif; ?>
             </div>
         </div>
@@ -1644,20 +1875,26 @@ $advertisers = $q->fetchAll();
 
         $('#search_professional').on('change', function () {
             $('#select_profissional, #list_profissionais').show();
-            $('#select_produto, #select_servico, #list_produtos, #list_servicos').hide();
+            $('#select_produto, #select_servico, #select_outro, #list_produtos, #list_servicos, #list_outros').hide();
             $('#busca_oportunidades').prop('action', '<?= BASE_URL . 'contratar-cuidador.php' ?>');
         });
 
         $('#search_product').on('change', function () {
             $('#select_produto, #list_produtos').show();
-            $('#select_profissional, #select_servico, #list_profissionais, #list_servicos').hide();
+            $('#select_profissional, #select_servico, #select_outro, #list_profissionais, #list_servicos, #list_outros').hide();
             $('#busca_oportunidades').prop('action', '<?= BASE_URL . 'encontrar-produto-servico.php' ?>');
         });
 
         $('#search_service').on('change', function () {
             $('#select_servico, #list_servicos').show();
-            $('#select_profissional, #select_produto, #list_profissionais, #list_produtos').hide();
+            $('#select_profissional, #select_produto, #select_outro, #list_profissionais, #list_produtos, #list_outros').hide();
             $('#busca_oportunidades').prop('action', '<?= BASE_URL . 'encontrar-produto-servico.php' ?>');
+        });
+
+        $('#search_other').on('change', function () {
+            $('#select_outro, #list_outros').show();
+            $('#select_profissional, #select_produto, #select_servico, #list_profissionais, #list_produtos, #list_servicos').hide();
+            $('#busca_oportunidades').prop('action', '<?= BASE_URL . 'contratar-cuidador.php' ?>');
         });
 
 

@@ -10,7 +10,6 @@
 <script src="<?= BASE_URL ?>js/flatpickr.js"></script>
 <script src="<?= BASE_URL ?>js/flatpickr_l10n_pt.js"></script>
 <script src="<?= BASE_URL ?>js/summernote.js"></script>
-<script src="<?= BASE_URL ?>js/quill.js"></script>
 
 
 <script>

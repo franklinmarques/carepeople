@@ -5,7 +5,8 @@ use App\Services\CSRF_Protect;
 use App\Services\Request;
 use App\Services\Session;
 
-ini_set('error_reporting', E_ALL);
+error_reporting(E_ALL);
+ini_set('display_errors', ($_ENV['APP_ENVIRONMENT'] ?? '') == 'production' ? 0 : 1);
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: *');
 header('Access-Control-Allow-Headers: *');

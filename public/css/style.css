@@ -630,9 +630,9 @@ ul.main-menu li:hover ul li {
     background-size: cover;
     background-position: top center;
     background-repeat: no-repeat;
-    width: 95px;
-    height: 95px;
-    border: 5px solid #358fdc;
+    width: 148px;
+    height: 148px;
+    /*border: 5px solid #358fdc;*/
     margin: 0 auto;
 }
 
