@@ -215,27 +215,7 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
         <meta property="og:image" content="<?= BASE_URL . 'assets/uploads/' . $og_photo ?>">
     <?php endif; ?>
 
-    <!--<script type="text/javascript"
-            src="//platform-api.sharethis.com/js/sharethis.js#property=5993ef01e2587a001253a261&product=inline-share-buttons"></script>-->
-
     <style>
-
-        <?php
-            /*require_once "scssphp/scss.inc.php";
-
-            use ScssPhp\ScssPhp\Compiler;
-
-            $scss = new Compiler();
-
-            $scss->setVariables([
-                    'theme-colors' => [
-                            'primary' => "#{$color_front_end}",
-                            'secondary' => "#{$color_back_end}"
-                ]
-                ]);
-
-            echo $scss->compile('@import "bootstrap.scss";');*/
-        ?>
 
         .form-control:focus,
         .custom-file-input:focus ~ .custom-file-label {
@@ -432,6 +412,12 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
             color: <?= '#' . $color_front_end ?> !important;
         }
 
+        @media only screen and (min-width: 768px) {
+            .top-header a {
+                font-size: 16px;
+            }
+        }
+
         @media only screen and (max-width: 767px) {
             .btn_home {
                 width: 22px;
@@ -451,11 +437,10 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
             .logo img {
                 height: 20px !important;
             }
-        }
 
-        @media only screen and (min-width: 768px) {
-            .top-header a {
-                font-size: 16px;
+            .top-header a.nav-link {
+                font-size: 16px !important;
+                font-weight: normal !important;
             }
         }
 
@@ -492,6 +477,15 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
             display: inline-block;
             padding: 2px 0 !important;
         }
+
+        #form_register .form-select.register_family_or_service {
+            color: #fff;
+            background-color: <?= '#' . $color_front_end ?>;
+        }
+
+        #form_register .form-select.register_family_or_service:disabled {
+            color: #b5bcbf;
+        }
     </style>
 
 </head>
@@ -516,13 +510,24 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 foreach ($result as $row) {
     echo $row['code_body'];
 }
-?>
 
-<!--Preloader Start-->
-<!--<div id="preloader">
-    <div id="status" style="background-image: url(<?php /*echo BASE_URL; */ ?>img/preloader/preloader.gif)"></div>
-</div>-->
-<!--Preloader End-->
+
+$statement = $pdo->prepare("SELECT name FROM tbl_service ORDER BY name ASC");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$professionalServices = array_column($result, 'name');
+
+$statement = $pdo->prepare("SELECT name FROM tbl_default_service_families WHERE product = 1 ORDER BY name ASC");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$productFamilies = array_column($result, 'name');
+
+$statement = $pdo->prepare("SELECT name FROM tbl_default_service_families WHERE service = 1 ORDER BY name ASC");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$serviceFamilies = array_column($result, 'name');
+
+?>
 
 <audio id="background_audio_cadastro">
     <source src="<?= BASE_URL . 'media/Cadastro.mp3' ?>" type="audio/mpeg">
@@ -532,163 +537,128 @@ foreach ($result as $row) {
 <!--Top-Header Start-->
 <div class="top-header">
     <div class="container">
-        <div class="row align-items-center pt-1">
-            <div class="col-md d-none d-md-block">
-                <div class="top-header-left">
+
+
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid px-0">
+                <div class="d-inline-flex align-items-center">
                     <div class="btn btn-link logo" style="box-shadow: none;">
-                        <a href="<?= BASE_URL ?>"><img
-                                    src="<?= BASE_URL . 'assets/uploads/' . $logo ?>" alt=""></a>
+                        <a href="<?= BASE_URL ?>">
+                            <img src="<?= BASE_URL . 'assets/uploads/' . $logo ?>" alt="">
+                        </a>
                     </div>
                     <span class="text-light">|</span>
-                    <a class="btn btn-outline-light btn-sm rounded-circle text-center btn_home"
+                    <?php if (isset($_SESSION['user'])): ?>
+
+                    <?php endif; ?>
+                    <a class="btn btn-outline-light btn-sm ms-1 rounded-circle text-center btn_home"
                        href="<?= BASE_URL ?>"><i class="fa fa-home text-light"></i></a>
-                    <a class="btn btn-outline-light btn-sm rounded-circle text-center btn_home"
+                    <a class="btn btn-outline-light btn-sm ms-1 rounded-circle text-center btn_home"
                        href="<?= BASE_URL ?>contact"><i class="fa fa-envelope text-light"></i></a>
-                    <?php if (isset($_SESSION['user'])): ?>
-                        <?php if ($_SESSION['user']['role'] == 'Admin'): ?>
-                            <a href="admin" target="_blank" style="color: #fff;"><u>Área do administrador</u></a>&emsp;
-                        <?php elseif ($_SESSION['user']['role'] == 'Company'): ?>
-                            <!--                            <a href="area-da-empresa.php" style="color:#fff;"><u>Área da empresa</u></a>&emsp;-->
-                        <?php elseif ($_SESSION['user']['role'] == 'Purchaser' or $_SESSION['user']['role'] == 'Customer'): ?>
-                            <a href="disclaimer" style="color: #fff;"><u>Área do comprador</u></a>&emsp;
-                        <?php elseif ($_SESSION['user']['role'] == 'Professional'): ?>
-                            <!--                            <a href="about.php" style="color:#fff;"><u>Área do profissional</u></a>&emsp;-->
-                            <!--                            <a href="curriculum-vitae.php" style="color:#fff;"><u>Encontrar Plantões</u></a>-->
-                        <?php endif; ?>
-                        <a href="privacy-policy?tab=1" class="mx-1" style="color: #fff;"><u>Plantões</u></a>&emsp;
-                        <a href="central-vagas?tab=1" style="color: #fff;"><u>Vagas</u></a>&emsp;
-                        <a href="cursos" class="mx-1" style="color: #fff;"><u>Cursos</u></a>
-                    <?php else: ?>
-                        <a href="javascript:void(0)" class="mx-1" data-bs-toggle="modal"
-                           data-bs-target="#modal_unauthorized"
-                           style="color:#fff;" data-redirect="privacy-policy?tab=1"><u>Plantões</u></a>&emsp;
-                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
-                           style="color:#fff;" data-redirect="central-vagas?tab=1"><u>Vagas</u></a>&emsp;
-                        <a href="javascript:void(0)" class="mx-1" data-bs-toggle="modal"
-                           data-bs-target="#modal_unauthorized"
-                           style="color:#fff;" data-redirect="cursos"><u>Cursos</u></a>
-                    <?php endif; ?>
                 </div>
-            </div>
-            <div class="col-md-auto d-none d-md-block text-end">
-                <div class="top-header-right">
+
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
+                        aria-label="Toggle navigation">
                     <?php if (isset($_SESSION['user'])): ?>
-                        <div class="form-inline">
-                            <?php if ($_SESSION['user']['name'] == 'Contractor'): ?>
-                                <div id="menu_user" class="dropdown">
-                                    <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink"
-                                       data-bs-toggle="dropdown" aria-haspopup="true"
-                                       aria-expanded="false"><u>Olá, <?= $_SESSION['user']['name'] ?>!</u></a>
-                                    <div class="dropdown-menu main-submenu" aria-labelledby="dropdownMenuButton">
-                                        <a class="dropdown-item" href="javascript:void(0)"
-                                           onclick="set_profile();">Editar perfil</a>
-                                        <a class="dropdown-item" href="contact.php">Fale conosco</a>
-                                    </div>
-                                </div>
-                            <?php elseif ($_SESSION['user']['role'] == 'Company'): ?>
-                                <a href="area-da-empresa.php" style="color:#fff;"><u>Área da empresa</u></a>&emsp;
-                            <?php elseif ($_SESSION['user']['role'] == 'Contractor'): ?>
-                                <a href="javascript:void(0)" onclick="set_profile();"
-                                   style="color:#fff;"><u>Meu perfil</u></a>&emsp;
-                            <?php elseif ($_SESSION['user']['role'] == 'Professional'): ?>
-                                <a href="about.php" style="color:#fff;"><u>Área do profissional</u></a>&emsp;
-                            <?php else: ?>
-                                <a href="javascript:void(0)" onclick="set_profile();"
-                                   style="color:#fff;"><u><?= mb_strimwidth($_SESSION['user']['name'], 0, 7, '...') ?></u></a>&emsp;
-                            <?php endif; ?>
-                            <a href="<?= BASE_URL . 'User.php/logout' ?>"><u>Sair</u></a>
-                        </div>
-                    <?php else: ?>
-                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_login"
-                           style="color:#fff;"><u>Entrar</u></a>|
-                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_register"
-                           style="color:#fff;"><u>Cadastro</u></a>
+                        <span class="text-white me-2"
+                              style="font-size: 16px;">Olá, <?= mb_strimwidth($_SESSION['user']['name'], 0, 12, '...') ?></span>
                     <?php endif; ?>
-                </div>
-            </div>
-            <div class="col-auto d-block d-md-none" style="padding: 0 0 0 5px;">
-                <div class="top-header-left" style="text-align:left !important; line-height: 20px;">
-                    <div class="btn btn-link logo">
-                        <a href="<?= BASE_URL ?>"><img
-                                    src="<?= BASE_URL ?>assets/uploads/<?= $logo ?>" alt=""></a>
+                    <span class="fa fa-bars text-white"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-between" id="navbarNavAltMarkup">
+                    <div class="navbar-nav d-lg-none">
+                        <hr class="d-lg-none my-1 opacity-50 text-white">
+                        <a role="button" class="nav-link text-white" onclick="exibirModalBoasVindas();">Como
+                            funciona</a>
+                        <a role="button" class="nav-link text-white" onclick="exibirModalAfiliados();">Quero ser um
+                            afiliado</a>
+                        <a role="button" class="nav-link text-white" onclick="exibirModalDivulgacao();">Divulgue
+                            gratuitamente</a>
                     </div>
-                    <span class="text-light">|</span>
-                    <a class="btn btn-outline-light btn-sm text-center btn_home" href="<?= BASE_URL ?>"><i
-                                class="fa fa-home text-light"></i></a>
-                    <a class="btn btn-outline-light btn-sm text-center btn_home" href="
-                    <?= BASE_URL ?>contact"><i class="fa fa-envelope text-light"></i></a>
-                    <!--<a class="btn btn-outline-light btn-sm mx-1 text-center btn_home"
-                       href="<?php /*echo BASE_URL; */ ?>como-funciona.php"><i
-                                class="fa fa-question text-light"></i></a>-->
-                    <?php if (isset($_SESSION['user'])): ?>
-                        <?php if ($_SESSION['user']['role'] == 'Admin'): ?>
-                            <a href="admin" target="_blank" style="color:#fff; font-size: 11px;"><u>Área
-                                    admin</u></a>&emsp;
-                        <?php elseif ($_SESSION['user']['role'] == 'Company'): ?>
-                            <!--                            <a href="privacy-policy.php" style="color:#fff; font-size: 11px;"><u>Área emp.</u></a>&emsp;-->
-                        <?php elseif ($_SESSION['user']['role'] == 'Purchaser' or $_SESSION['user']['role'] == 'Customer'): ?>
-                            <a href="disclaimer" style="color:#fff; font-size: 11px;"><u>Área do
-                                    comprador</u></a>&emsp;
-                        <?php elseif ($_SESSION['user']['role'] == 'Professional'): ?>
-                            <!--                            <a href="about.php" style="color:#fff; font-size: 11px;"><u>Área prof.</u></a>&emsp;-->
-                            <!--                            <a href="curriculum-vitae.php" style="color:#fff; font-size: 11px;"><u>Cadastrar CV</u></a>-->
+                    <div class="navbar-nav">
+                        <?php if (isset($_SESSION['user'])): ?>
+                            <a class="nav-link text-white" href="<?= BASE_URL . 'privacy-policy?tab=1' ?>"><u>Portal de
+                                    plantões</u></a>
+                            <!--<a class="nav-link text-white" href="<?php /*= BASE_URL . 'central-vagas?tab=1' */ ?>"><u>Portal de
+                                    vagas</u></a>-->
+                            <a class="nav-link text-white" href="<?= BASE_URL . 'cursos' ?>"><u>Portal de cursos</u></a>
+                            <a class="nav-link text-white" href="<?= BASE_URL ?>"><u>Clube de descontos</u></a>
+                        <?php else: ?>
+                            <a class="nav-link text-white" role="button" data-bs-toggle="modal"
+                               data-bs-target="#modal_unauthorized" data-redirect="privacy-policy?tab=1">Portal de
+                                plantões</a>
+                            <!--<a class="nav-link text-white" role="button" data-bs-toggle="modal"
+                               data-bs-target="#modal_unauthorized" data-redirect="central-vagas?tab=1">Portal de
+                                vagas</a>-->
+                            <a class="nav-link text-white" role="button" data-bs-toggle="modal"
+                               data-bs-target="#modal_unauthorized" data-redirect="cursos">Portal de cursos</a>
+                            <a class="nav-link text-white" role="button" data-bs-toggle="modal"
+                               data-bs-target="#modal_unauthorized" data-redirect="index">Clube de descontos</a>
                         <?php endif; ?>
-                        <a href="privacy-policy?tab=1" class="mx-1"
-                           style="color:#fff; font-size: 11px;"><u>Plantões</u></a>
-                        <a href="central-vagas?tab=1" style="color:#fff; font-size: 11px;"><u>Vagas</u></a>
-                        <a href="cursos.php" class="mx-1" style="color:#fff; font-size: 11px;"><u>Cursos</u></a>
-                    <?php else: ?>
-                        <a href="privacy-policy?tab=1" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
-                           style="color:#fff; font-size: 10px;" class="mx-1"
-                           data-redirect="privacy-policy?tab=1"><u>Plantões</u></a>
-                        <a href="javascript::void(0);" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
-                           style="color:#fff; font-size: 10px;" data-redirect="central-vagas?tab=1"><u>Vagas</u></a>
-                        <a href="javascript::void(0);" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
-                           style="color:#fff; font-size: 10px;" class="mx-1" data-redirect="cursos"><u>Cursos</u></a>
-                    <?php endif; ?>
+                    </div>
+                    <div class="navbar-nav">
+                        <?php if (isset($_SESSION['user'])): ?>
+                            <div class="d-none d-lg-block">
+                                <div class="nav-item dropdown d-none d-lg-block">
+                                    <a class="nav-link dropdown-toggle text-white" href="#" role="button"
+                                       data-bs-toggle="dropdown" aria-expanded="false">
+                                        Olá, <?= mb_strimwidth($_SESSION['user']['name'], 0, 12, '...') ?>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <?php if ($_SESSION['user']['role'] == 'Admin'): ?>
+                                                <a class="dropdown-item" href="<?= ADMIN_URL ?>" target="_blank">Área do
+                                                    administrador</a>
+                                            <?php elseif ($_SESSION['user']['role'] == 'Professional'): ?>
+                                                <a class="dropdown-item" href="<?= BASE_URL ?>about">Área do
+                                                    profissional</a>
+                                            <?php elseif (in_array($_SESSION['user']['role'], ['Product Company', 'Service Company'])): ?>
+                                                <a class="dropdown-item" href="<?= BASE_URL ?>area-da-empresa">Área do
+                                                    fornecedor</a>
+                                            <?php endif; ?>
+                                        </li>
+                                        <li><a class="dropdown-item" role="button" onclick="set_profile();">Editar
+                                                perfil</a></li>
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li><a class="dropdown-item" href="<?= BASE_URL . 'User.php/logout' ?>">Sair</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="d-lg-none">
+                                <hr class="my-1 opacity-50 text-white">
+                                <?php if ($_SESSION['user']['role'] == 'Admin'): ?>
+                                    <a class="nav-link text-white" href="<?= ADMIN_URL ?>" target="_blank"><u>Área do
+                                            administrador</u></a>
+                                <?php elseif ($_SESSION['user']['role'] == 'Professional'): ?>
+                                    <a class="nav-link text-white" href="<?= BASE_URL ?>about"><u>Área do
+                                            profissional</u></a>
+                                <?php elseif (in_array($_SESSION['user']['role'], ['Product Company', 'Service Company'])): ?>
+                                    <a class="nav-link text-white" href="<?= BASE_URL ?>area-da-empresa"><u>Área do
+                                            fornecedor</u></a>
+                                <?php endif; ?>
+                                <a class="nav-link text-white" role="button" onclick="set_profile();">Editar perfil</a>
+                                <a class="nav-link text-white"
+                                   href="<?= BASE_URL . 'User.php/logout' ?>"><u>Sair</u></a>
+                            </div>
+                        <?php else: ?>
+                            <hr class="d-lg-none my-1 opacity-50 text-white">
+                            <a class="nav-link text-white" role="button" data-bs-toggle="modal"
+                               data-bs-target="#modal_login">Entrar</a>
+                            <span class="d-none d-lg-block text-white py-2">|</span>
+                            <a class="nav-link text-white" role="button" data-bs-toggle="modal"
+                               data-bs-target="#modal_register">Cadastre-se</a>
+                        <?php endif; ?>
+                    </div>
                 </div>
             </div>
-            <div class="col d-block d-md-none" style="padding: 0 10px 0 0;">
-                <div class="top-header-right" style="text-align:right !important; line-height: 30px;">
-                    <?php if (isset($_SESSION['user'])): ?>
-                        <div class="form-inline">
-                            <?php if ($_SESSION['user']['role'] == 'Company'): ?>
-                                <a href="area-da-empresa.php" style="color:#fff; font-size: 11px;"><u>Área
-                                        empresa</u></a>&emsp;
-                            <?php elseif ($_SESSION['user']['role'] == 'Contractor'): ?>
-                                <a href="javascript:void(0)" onclick="set_profile();"
-                                   style="color:#fff; font-size: 11px;"><u>Meu perfil</u></a>&emsp;
-                            <?php elseif ($_SESSION['user']['role'] == 'Professional'): ?>
-                                <a href="about.php" style="color:#fff; font-size: 11px;"><u>Área
-                                        profissional</u></a>&emsp;
-                            <?php else: ?>
-                                <a href="javascript:void(0)" onclick="set_profile();"
-                                   style="color:#fff; font-size: 11px;"><u><?= mb_strimwidth($_SESSION['user']['name'], 0, 7, '...') ?></u></a>&emsp;
-                            <?php endif; ?>
-                            <a href="<?= BASE_URL . 'User.php/logout' ?>"
-                               style="color:#fff; font-size: 11px;"><u>Sair</u></a>
-                        </div>
-                    <?php else: ?>
-                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_login"
-                           style="color:#fff; font-size: 10px;"><u>Entrar</u></a>&emsp;
-                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_register"
-                           style="color:#fff; font-size: 10px;"><u>Cadastro</u></a>
-                    <?php endif; ?>
-                </div>
-            </div>
-        </div>
+        </nav>
+
     </div>
 </div>
-
-<?php if (false and isset($_SESSION['user'])): ?>
-    <div class="container">
-        <div class="row w-100">
-            <div class="col text-end">
-                <small><?= $_SESSION['user']['name'] ?> <span class="text-success">on</span></small>
-            </div>
-        </div>
-    </div>
-<?php endif; ?>
 
 <div class="container d-none">
     <div id="slicknav"></div>
@@ -759,34 +729,6 @@ foreach ($result as $row) {
                         ?>
 
                         <li><a href="<?= BASE_URL ?>">Home</a></li>
-
-                        <?php if (isset($page_name_about)): ?>
-                            <!--<li><a href="<?php /*echo BASE_URL; */ ?>como-funciona.php"><?php /*echo $page_name_about; */ ?></a>
-                            </li>-->
-                            <!--<li>
-                                <a style="cursor: pointer;"><?php /*echo $page_name_about; */ ?></a>
-                                <ul class="main-submenu">
-                                    <?php
-                            /*                                    foreach ($submenuAbout as $k => $submenu) {
-                                                                    if ($submenu['menu_url'] == 'search-result' or empty($submenu['menu_private_access'])) {
-                                                                        $request = '?kw=&lc=&ct=&cp=';
-                                                                    } else {
-                                                                        $request = '';
-                                                                    }
-                                                                    $suffix = strstr($submenu['menu_url'], '?tab=') === false ? '.php' : '';
-
-                                                                    if ($user['role'] == 'Professional') {
-                                                                        echo '<li><a href="' . BASE_URL . $submenu['menu_url'] . $suffix . $request . '">' . $submenu['menu_name'] . '</a></li>';
-                                                                    } elseif ($user['role'] == 'Company') {
-                                                                        echo '<li><a href="javascript:void(0)" style="cursor: not-allowed;">' . $submenu['menu_name'] . '</a></li>';
-                                                                    } else {
-                                                                        echo '<li><a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal_unauthorized">' . $submenu['menu_name'] . '</a></li>';
-                                                                    }
-                                                                }
-                                                                */ ?>
-                                </ul>
-                            </li>-->
-                        <?php endif; ?>
 
                         <?php if (isset($page_name_disclaimer)): ?>
                             <li>
@@ -878,20 +820,6 @@ foreach ($result as $row) {
                             <li>
                                 <a href="<?= BASE_URL; ?>contact.php"><?= $page_name_contact ?></a>
                             </li>
-
-
-                            <!--<li>
-                                <a style="cursor: pointer;"><?php /*echo $page_name_contact; */ ?></a>
-                                <ul class="main-submenu dropdown-menu-right">
-                                    <li><a href="<?php /*echo BASE_URL; */ ?>contact.php">Página de contato</a></li>
-                                    <li><a href="tel:<?php /*echo $top_bar_phone; */ ?>"><i
-                                                    class="fa fa-phone"></i> <?php /*echo $top_bar_phone; */ ?></a>
-                                    </li>
-                                    <li class="text-nowrap"><a href="mailto:<?php /*echo $top_bar_email; */ ?>"><i
-                                                    class="fa fa-envelope-o"></i>
-                                            <?php /*echo $top_bar_email; */ ?> </a></li>
-                                </ul>
-                            </li>-->
                         <?php endif; ?>
 
                         <div class="d-block d-md-none" style="background-color: #eee;">
@@ -988,6 +916,12 @@ foreach ($result as $row) {
                 <div class="modal-title d-block d-sm-none">
                     <h4 style="font-family: inherit; font-weight: bold;">CarePeople</h4>
                 </div>
+                <div class="ml-3 d-block d-md-none" style="margin-left: 5px;">
+                    <button type="button" class="btn btn-primary rounded-circle ml-3 btnAudioCadastro"
+                            onclick="executarAudioCadastro();" style="width: 38px;">
+                        <i class="fa fa-volume-up text-white"></i>
+                    </button>
+                </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body" style="padding: 0 1rem;">
@@ -996,41 +930,71 @@ foreach ($result as $row) {
 
                     <div class="row">
                         <div class="col-12 col-sm-auto">
-                            <label style="font-weight:bold; color: <?= '#' . $color_front_end ?>">Selecione o
-                                seu perfil:</label>
+                            <label style="font-weight:bold; color: <?= '#' . $color_front_end ?>">Selecione o seu
+                                perfil:</label>
                         </div>
                         <div class="col-12 col-sm">
+                            <div class="form-check pb-2">
+                                <input class="form-check-input" type="radio" name="user_type" id="role_contractor"
+                                       value="Contractor">
+                                <label class="form-check-label" for="role_contractor">1 -
+                                    Contratante/comprador/cliente</label>
+                            </div>
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="user_type" id="role_professional"
                                        value="Professional" checked>
-                                <label class="form-check-label" for="role_professional">Profissional prestador de
+                                <label class="form-check-label" for="role_professional">2 - Profissional prestador de
                                     serviços</label>
                             </div>
+                            <select id="professional_service" name="professional_service"
+                                    class="form-select form-select-sm register_family_or_service w-auto ms-4" disabled>
+                                <option value="">Selecionar tipo</option>
+                                <?php foreach ($professionalServices as $professionalService): ?>
+                                    <option value="<?= $professionalService ?>"><?= $professionalService ?></option>
+                                <?php endforeach; ?>
+                            </select>
                             <div class="form-check">
-                                <input class="form-check-input" type="radio" name="user_type" id="role_contractor"
-                                       value="Contractor">
-                                <label class="form-check-label" for="role_contractor">Contratante/comprador</label>
+                                <input class="form-check-input" type="radio" name="user_type" id="role_affiliate"
+                                       value="Affiliate">
+                                <label class="form-check-label" for="role_affiliate">3 - Afiliado</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="radio" name="user_type" id="role_product_company"
+                                <input class="form-check-input" type="radio" name="user_type"
+                                       id="role_product_company"
                                        value="Product Company">
-                                <label class="form-check-label" for="role_product_company">Fornecedor de
+                                <label class="form-check-label" for="role_product_company">4 - Fornecedor de
                                     produtos</label>
                             </div>
+                            <select id="product_family" name="product_family"
+                                    class="form-select form-select-sm register_family_or_service w-auto ms-4" disabled>
+                                <option value="">Selecionar tipo</option>
+                                <?php foreach ($productFamilies as $productFamily): ?>
+                                    <option value="<?= $productFamily ?>"><?= $productFamily ?></option>
+                                <?php endforeach; ?>
+                            </select>
                             <div class="form-check">
-                                <input class="form-check-input" type="radio" name="user_type" id="role_service_company"
+                                <input class="form-check-input" type="radio" name="user_type"
+                                       id="role_service_company"
                                        value="Service Company">
-                                <label class="form-check-label" for="role_service_company">Fornecedor de
+                                <label class="form-check-label" for="role_service_company">5 - Fornecedor de
                                     serviços</label>
                             </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="user_type" id="role_other_company"
-                                       value="Other Company">
-                                <label class="form-check-label" for="role_other_company">Outros (hospitais, farmácias,
-                                    UPAs, etc)</label>
-                            </div>
+
+                            <select id="service_family" name="service_family"
+                                    class="form-select form-select-sm register_family_or_service w-auto ms-4" disabled>
+                                <option value="">Selecionar tipo</option>
+                                <?php foreach ($serviceFamilies as $serviceFamily): ?>
+                                    <option value="<?= $serviceFamily ?>"><?= $serviceFamily ?></option>
+                                <?php endforeach; ?>
+                            </select>
                         </div>
-                        <div class="col-12 col-sm-auto">
+                        <div class="col-12 col-sm-auto mt-2 mt-sm-0">
+                            <button id="btn_register_0" type="button" class="btn btn-success float-end"
+                                    onclick="register();" disabled>
+                                Finalizar cadastro
+                            </button>
+                        </div>
+                        <div class="col-12 col-sm-auto d-none d-md-block">
                             <button type="button" class="btn btn-primary rounded-circle ml-3 btnAudioCadastro"
                                     onclick="executarAudioCadastro();" style="width: 38px;">
                                 <i class="fa fa-volume-up text-white"></i>
@@ -1045,12 +1009,6 @@ foreach ($result as $row) {
                                    placeholder="Nome">
                             <span class="help-block text-danger"></span>
                         </div>
-                        <!--<div class="col-12 col-md-3">
-                            <label for="form_register_ip_code">CEP (somente números)</label>
-                            <input type="text" name="zip_code" id="form_register_ip_code" class="form-control zip_code"
-                                   value="">
-                            <span class="help-block text-danger"></span>
-                        </div>-->
                         <div class="col-auto">
                             <label for="form_register_state_id">Estado</label>
                             <select class="form-select" name="state_id" id="form_register_state_id"
@@ -1130,8 +1088,8 @@ foreach ($result as $row) {
                 </form>
             </div>
             <div class="modal-footer">
-                <button id="btn_register" type="button" class="btn btn-primary" onclick="register();" disabled>
-                    Cadastrar
+                <button id="btn_register" type="button" class="btn btn-success" onclick="register();" disabled>
+                    Finalizar cadastro
                 </button>
             </div>
         </div>
@@ -1177,13 +1135,10 @@ foreach ($result as $row) {
                 <h4 class="modal-title"><span id="welcome_username" class="text-primary">Caro usuário</span></h4>
             </div>
             <div class="modal-body text-center" id="welcome_message">
-                <p style="font-size: 18px;">Seja <span id="welcome_status">bem-vindo</span> ao Portal "CarePeople".
-                    A
-                    partir desse momento, seus serviços e/ou produtos serão divulgados nas principais redes sociais
-                    por
+                <p style="font-size: 18px;">Seja <span id="welcome_status">bem-vindo</span> ao Portal "CarePeople". A
+                    partir desse momento, seus serviços e/ou produtos serão divulgados nas principais redes sociais por
                     meio de nosso Portal.</p>
-                <p style="font-size: 18px;">Nosso objetivo é aproximar você a potenciais contratantes de seus
-                    serviços
+                <p style="font-size: 18px;">Nosso objetivo é aproximar você a potenciais contratantes de seus serviços
                     ou compradores de seus produtos.</p>
                 <p style="font-size: 18px;">Sua opinião é muito importante para nós. Fale conosco sempre que
                     desejar.</p>
@@ -1257,12 +1212,6 @@ foreach ($result as $row) {
                                                value="<?= $user['zip_code'] ?>">
                                         <span class="help-block text-danger"></span>
                                     </div>
-                                    <!--<div class="col-auto col-md-3 align-self-end">
-                                        <button id="btn_find_zip_code" type="button"
-                                                class="btn btn-primary"
-                                                onclick="find_zip_code()"><i class="fa fa-search"></i> Validar CEP
-                                        </button>
-                                    </div>-->
                                     <div class="col-12 col-md">
                                         <label for="form_user_info_phone">Telefone (DDD + número)</label>
                                         <input type="text" class="form-control" name="phone" id="form_user_info_phone"

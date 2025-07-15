@@ -42,7 +42,12 @@ $color_back_end = $row['color_back_end'] ?? '';
 $meta_description = $row['meta_description_search_result_page'] ?? '';
 $meta_keyword = $row['meta_keyword_search_result_page'] ?? '';
 $meta_title = 'APP Cuidador - CarePeople';
-
+$meta_title = 'APP Cuidador - CarePeople';
+if (is_file("../images/{$row['login_cuidador_bg']}")) {
+    $bg = BASE_URL . "images/{$row['login_cuidador_bg']}";
+} else {
+    $bg = null;
+}
 ?>
 <!DOCTYPE html>
 <html class="no-js" lang="pt-br">
@@ -71,6 +76,8 @@ $meta_title = 'APP Cuidador - CarePeople';
 
         .top-header {
             background: <?= '#' . $color_front_end ?> !important;
+            position: relative;
+            z-index: 100;
         }
 
         .logo {
@@ -109,7 +116,7 @@ $meta_title = 'APP Cuidador - CarePeople';
                 <div class="col">
                     <div class="top-header-left">
                         <a href="<?= APP_CUIDADOR_URL ?>plantoes" class="mx-1" style="color: #fff;"><u>Plantões</u></a>&emsp;
-                        <a href="<?= APP_CUIDADOR_URL ?>vagas" style="color: #fff;"><u>Vagas</u></a>&emsp;
+<!--                        <a href="--><?php //= APP_CUIDADOR_URL ?><!--vagas" style="color: #fff;"><u>Vagas</u></a>&emsp;-->
                         <a href="<?= APP_CUIDADOR_URL ?>cursos" class="mx-1" style="color: #fff;"><u>Cursos</u></a>
                     </div>
                 </div>

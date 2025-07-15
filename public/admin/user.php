@@ -42,21 +42,24 @@ $roleNames = [
     'Professional' => 'Profissional',
     'Product Company' => 'Fornecedor(a) de Produtos',
     'Service Company' => 'Fornecedor(a) de Serviços',
+    'Medical Center' => 'Centro médico',
+    'Medicine Station' => 'Posto de medicamento',
 ];
 $status = ['Active' => 'Ativo', 'Inactive' => 'Inativo'];
 
-$sql = "SELECT a.*, d.city_name,
+$sql = "SELECT a.*, d.city_name, e.state_name,
                IF(a.created_at > 0, DATE_FORMAT(a.created_at, '%d/%m/%Y %H:%i:%s'), NULL) AS create_date, 
                (CASE WHEN a.role IN ('Company', 'Customer') THEN a.cnpj
                      WHEN a.role IN ('Professional', 'Purchaser') THEN a.cpf 
                      END) AS document, 
                b.segment_name,
-               FORMAT(e.total_value_per_month, 2, 'de_DE') AS total_value_per_month
+               FORMAT(f.total_value_per_month, 2, 'de_DE') AS total_value_per_month
         FROM tbl_user a
         LEFT JOIN tbl_segments b ON b.segment_id = a.segment_id
         LEFT JOIN tbl_curriculum_vitae c ON c.user_id = a.id
         LEFT JOIN tbl_cities d ON d.city_id = a.city_id
-        LEFT JOIN tbl_plan_management e ON e.user_id = a.id AND e.is_active = 1 
+        LEFT JOIN tbl_states e ON e.state_id = a.state_id
+        LEFT JOIN tbl_plan_management f ON f.user_id = a.id AND f.is_active = 1 
         WHERE (a.state_id=? OR CHAR_LENGTH('$uf') = 0) AND 
               (a.city_id=? OR CHAR_LENGTH('$lc') = 0) AND
               (a.role=? OR CHAR_LENGTH('$rl') = 0)
@@ -121,12 +124,12 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             <tr>
                                 <th scope="col">SL</th>
                                 <th scope="col">Papel</th>
+                                <th scope="col">Família</th>
                                 <th scope="col">Status</th>
                                 <th scope="col">Nome</th>
                                 <th scope="col">E-mail</th>
                                 <th scope="col">Cidade</th>
-                                <th scope="col">CPF/CNPJ</th>
-                                <th scope="col">Segmento</th>
+                                <th scope="col">Estado</th>
                                 <th scope="col">Valor mensal</th>
                                 <th scope="col">Criado em</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Ações</th>
@@ -137,12 +140,12 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                 <tr>
                                     <th scope="row" class="text-end"><?= $i + 1 ?></th>
                                     <td><?= $roleNames[$row['role']] ?? $row['role'] ?></td>
+                                    <td><?= $row['family_or_service'] ?></td>
                                     <td><?= $status[$row['status']] ?? $row['status'] ?></td>
                                     <td><?= $row['name'] ?></td>
                                     <td><?= $row['email'] ?></td>
                                     <td><?= $row['city_name'] ?></td>
-                                    <td><?= $row['document'] ?></td>
-                                    <td><?= $row['segment_name'] ?></td>
+                                    <td><?= $row['state_name'] ?></td>
                                     <td><?= $row['total_value_per_month'] ?></td>
                                     <td><?= $row['create_date'] ?></td>
                                     <td class="text-nowrap">

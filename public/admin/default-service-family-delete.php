@@ -33,4 +33,4 @@ try {
     $pdo->rollBack();
 }
 
-header('location: default-service.php');
+header('location: default-service-family.php');

@@ -11,7 +11,13 @@ $statement = $pdo->prepare("SELECT a.*, b.name AS family FROM tbl_service a
 $statement->execute();
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $status = ['Active' => 'Ativo', 'Inactive' => 'Inativo'];
-$category = ['Professional' => 'Profissional', 'Service' => 'Serviço'];
+$category = [
+    'Affiliate' => 'Afiliado',
+    'Professional' => 'Profissional',
+    'Product' => 'Produto',
+    'Service' => 'Serviço',
+    'Other' => 'Outro',
+];
 
 ?>
     <section class="content-header">

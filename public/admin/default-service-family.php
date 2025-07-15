@@ -6,9 +6,22 @@ require_once('header.php');
  * @var PDO $pdo
  */
 
+$roleNames = [
+    'Admin' => 'Administador(a)',
+    'Affiliate' => 'Afiliado(a)',
+    'Contractor' => 'Contratante/Cliente/Comprador(a)',
+    'Professional' => 'Profissional',
+    'Product Company' => 'Fornecedor(a) de Produtos',
+    'Service Company' => 'Fornecedor(a) de Serviços',
+//    'Medical Center' => 'Centro médico',
+//    'Medicine Station' => 'Posto de medicamento',
+];
+
 $statement = $pdo->prepare("SELECT * FROM tbl_default_service_families");
 $statement->execute();
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+$role = $_REQUEST['role'] ?? '';
 
 ?>
     <section class="content-header">
@@ -31,7 +44,8 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             <thead class="thead-dark">
                             <tr>
                                 <th scope="col">SL</th>
-                                <th scope="col" class="w-100">Nome</th>
+                                <th scope="col" class="w-50">Família</th>
+                                <th scope="col" class="w-50">Perfil de usuário</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Ações</th>
                             </tr>
                             </thead>
@@ -40,6 +54,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                 <tr>
                                     <th scope="row" class="text-end"><?= $row['id'] ?></th>
                                     <td><?= $row['name'] ?></td>
+                                    <td><?= $roleNames[$row['role']] ?? $row['role'] ?></td>
                                     <td class="text-nowrap">
                                         <a href="default-service-family-edit.php?id=<?= $row['id'] ?>"
                                            class="btn btn-primary btn-sm">Editar</a>

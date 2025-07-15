@@ -6,6 +6,7 @@ include('header.php');
  * @var PDO $pdo
  * @var CSRF_Protect $csrf
  * @var string $color_front_end
+ * @var string $bg
  */
 
 $statement = $pdo->prepare('SELECT * FROM tbl_patients WHERE user_id = ?');
@@ -25,6 +26,20 @@ foreach ($result as $row) {
 
 <style>
 
+    #background {
+        background-image: url('<?= $bg ?>');
+        position: fixed;
+        top: 0;
+        opacity: .3;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center top;
+    }
+
+    .container {
+        position: relative;
+    }
+
     @media only screen and (max-width: 575px) {
         .container h4 {
             font-size: 1.12rem;
@@ -38,6 +53,7 @@ foreach ($result as $row) {
     Seu navegador não suporta o elemento de áudio.
 </audio>
 
+<div id="background" class="flex justify-content-center align-items-center w-100 vh-100 pt-5"></div>
 <div class="container">
     <div class="row my-4">
         <div class="col">

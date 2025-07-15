@@ -15,6 +15,7 @@ $csrf = $container->get('csrf');
 $csrf::setSession();
 
 /**
+ * @var CSRF_Protect $csrf
  * @var PDO $pdo
  */
 
@@ -57,6 +58,13 @@ if (isset($_POST['form1'])) {
                     session_start();
                 }
                 $_SESSION['user'] = $row;
+
+                $statement = $pdo->prepare("SELECT * FROM tbl_system_access");
+                $statement->execute();
+                $total = $statement->rowCount();
+                $statement = $pdo->prepare("INSERT INTO tbl_system_access (id,user_id,ip_address,user_agent,session_id,created_at) VALUES (?,?,?,?,?,NOW())");
+                $statement->execute([$total + 1, $row['id'], $_SERVER['REMOTE_ADDR'], $_SERVER['HTTP_USER_AGENT'], session_id()]);
+
                 $csrf::setCookie(isset($_POST['remember_me']) ? strtotime('+1 month') : 0);
                 header("location: index.php");
             }

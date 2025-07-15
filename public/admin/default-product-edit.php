@@ -20,11 +20,11 @@ if (isset($_POST['form1'])) {
         $valid = 0;
         $error_message .= "O nome do produto padrão não pode exceder 255 caracteres<br>";
     }
+    $familyId = $_POST['family_id'];
 
     $statement = $pdo->prepare("SELECT count(*) FROM tbl_default_products WHERE name=? AND id!=?");
     $statement->execute([$name, $_REQUEST['id']]);
     $result = $statement->fetchColumn();
-    var_dump($result);
     if ($result) {
         $valid = 0;
         $error_message .= "O nome do produto padrão já existe<br>";
@@ -33,8 +33,8 @@ if (isset($_POST['form1'])) {
     if ($valid == 1) {
 
         // updating into the database
-        $statement = $pdo->prepare("UPDATE tbl_default_products SET name=? WHERE id=?");
-        $statement->execute([$name, $_REQUEST['id']]);
+        $statement = $pdo->prepare("UPDATE tbl_default_products SET name=?, family_id=? WHERE id=?");
+        $statement->execute([$name, $familyId, $_REQUEST['id']]);
 
         $success_message = 'O produto padrão foi atualizado com sucesso.';
     }
@@ -55,6 +55,12 @@ if ($total == 0) {
     exit;
 }
 $name = $row['name'] ?? '';
+$familyId = $row['family_id'] ?? '';
+
+$statement = $pdo->prepare("SELECT id, name FROM tbl_default_service_families");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$families = array_column($result, 'name', 'id');
 
 ?>
 
@@ -90,10 +96,23 @@ $name = $row['name'] ?? '';
                         <div class="box-body">
 
                             <div class="form-group row">
+                                <label for="family_id" class="col-sm-3 control-label text-end"><strong>Família de
+                                        produtos padrão *</strong></label>
+                                <div class="col-sm-auto">
+                                    <select id="family_id" name="family_id" class="form-select">
+                                        <option value="">selecione...</option>
+                                        <?php foreach ($families as $id => $value): ?>
+                                            <option value="<?= $id ?>"<?= $id === $familyId ? ' selected' : '' ?>><?= $value ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row">
                                 <label for="name" class="col-sm-3 control-label text-end"><strong>Nome do produto padrão
                                         <span>*</span></strong></label>
                                 <div class="col-sm-6">
-                                    <textarea class="form-control" id="name" name="name" rows="3"><?= $name ?></textarea>
+                                    <textarea class="form-control" id="name" name="name"
+                                              rows="3"><?= $name ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">

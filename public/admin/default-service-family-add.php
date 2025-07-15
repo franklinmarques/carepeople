@@ -8,6 +8,15 @@ require_once('header.php');
 
 $success_message = $error_message = '';
 
+$roleNames = [
+    'Admin' => 'Administador(a)',
+    'Affiliate' => 'Afiliado(a)',
+    'Contractor' => 'Contratante/Cliente/Comprador(a)',
+    'Professional' => 'Profissional',
+    'Product Company' => 'Fornecedor(a) de Produtos',
+    'Service Company' => 'Fornecedor(a) de Serviços',
+];
+
 if (isset($_POST['form1'])) {
     $valid = 1;
 
@@ -30,9 +39,14 @@ if (isset($_POST['form1'])) {
     }
 
     if ($valid == 1) {
+
+        $role = $_POST['role'] ?? null;
+        $professional = $_POST['professional'] ?? null;
+        $product = $_POST['product'] ?? null;
+        $service = $_POST['service'] ?? null;
         // Saving data into the main table tbl_deficiency
-        $statement = $pdo->prepare("INSERT INTO tbl_default_service_families (name) VALUES (?)");
-        $statement->execute([$name]);
+        $statement = $pdo->prepare("INSERT INTO tbl_default_service_families (name, role, professional, product, service) VALUES (?,?,?,?,?)");
+        $statement->execute([$name, $role, $professional, $product, $service,]);
 
         $success_message = 'Família de serviços padrão adicionada com sucesso.';
     }
@@ -72,10 +86,50 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="name" class="col-sm-3 control-label text-end"><strong>Nome da família de
-                                        serviço padrão *</strong></label>
+                                <label for="name" class="col-sm-3 control-label text-end"><strong>Tipo de serviço
+                                        *</strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="name" name="name">
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label for="role" class="col-sm-3 control-label text-end"><strong>Perfil do
+                                        usuário</strong></label>
+                                <div class="col-sm-4">
+                                    <select name="role" class="form-select" id="role">
+                                        <option value="" selected>Nenhum</option>
+                                        <?php foreach ($roleNames as $roleId => $name): ?>
+                                            <option value="<?= $roleId ?>"><?= $name ?></option>
+                                        <?php endforeach; ?>
+                                        <option></option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label for="role" class="col-sm-3 control-label text-end"><strong>Válido
+                                        para</strong></label>
+                                <div class="col-sm-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="1" id="professional"
+                                               name="professional" checked>
+                                        <label class="form-check-label" for="professional">
+                                            Profissionais
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="1" id="product"
+                                               name="product" checked>
+                                        <label class="form-check-label" for="product">
+                                            Produtos
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="1" id="service"
+                                               name="service" checked>
+                                        <label class="form-check-label" for="service">
+                                            Serviços
+                                        </label>
+                                    </div>
                                 </div>
                             </div>
                             <div class="form-group row">

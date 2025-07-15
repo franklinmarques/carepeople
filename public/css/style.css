@@ -171,7 +171,7 @@ a {
 .headline h2 {
     text-align: center;
     position: relative;
-    font-size: 33px;
+    font-size: 26px;
     font-weight: 700;
     text-transform: capitalize;
     margin: 0;
@@ -2188,7 +2188,7 @@ div.pagination a {
     border: 1px solid #4a4a4a;
     text-decoration: none;
     background-color: #4a4a4a;
-    color: #FFF;
+    color: #FFF !important;
     font-weight: bold;
     font-size: 16px;
 }

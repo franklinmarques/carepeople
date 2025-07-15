@@ -44,7 +44,7 @@ if (isset($_POST['form1'])) {
 
         if ($path == '') {
             $statement = $pdo->prepare("UPDATE tbl_service SET name=?, category=?, family_id=?, status=?, short_des=?, des=? WHERE id=?");
-            $statement->execute([$_POST['name'], $_POST['category'], $_POST['family_id'], $_POST['status'], $_POST['short_des'], $_POST['des'], $_REQUEST['id']]);
+            $statement->execute([$_POST['name'], $_POST['category'], $_POST['family_id'] ?: null, $_POST['status'], $_POST['short_des'], $_POST['des'], $_REQUEST['id']]);
         } else {
 
             unlink('../assets/uploads/' . $_POST['current_photo']);

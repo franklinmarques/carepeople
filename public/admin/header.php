@@ -224,15 +224,15 @@ $cur_page = substr($_SERVER["SCRIPT_NAME"], strrpos($_SERVER["SCRIPT_NAME"], "/"
                 <li class="treeview <?= in_array($cur_page, ['service-add.php', 'service.php', 'service-edit.php', 'default-service.php', 'default-product.php', 'experience.php']) ? 'active' : '' ?>">
                     <a href="#">
                         <i class="fa fa-hand-o-right"></i>
-                        <span>Seção de Profissionais</span>
+                        <span>Seção de Usuários</span>
                         <span class="pull-right-container">
 								<i class="fa fa-angle-left pull-right"></i>
 							</span>
                     </a>
                     <ul class="treeview-menu">
-                        <li><a href="service.php"><i class="fa fa-circle-o"></i> Profissionais</a></li>
-                        <li><a href="default-service-family.php"><i class="fa fa-circle-o"></i> Famílias de Serviço
-                                Padrão</a>
+                        <li><a href="service.php"><i class="fa fa-circle-o"></i> Profissionais padrão</a></li>
+                        <li><a href="default-service-family.php"><i class="fa fa-circle-o"></i> Perfis/famílias de
+                                Usuários</a>
                         </li>
                         <li><a href="default-service.php"><i class="fa fa-circle-o"></i> Serviços Padrão</a>
                         </li>
@@ -322,6 +322,7 @@ $cur_page = substr($_SERVER["SCRIPT_NAME"], strrpos($_SERVER["SCRIPT_NAME"], "/"
                         <li><a href="deficiency.php"><i class="fa fa-circle-o"></i> Deficiências</a></li>
                         <li><a href="curriculum-vitae.php"><i class="fa fa-circle-o"></i> C.V.</a></li>
                         <li><a href="plans.php"><i class="fa fa-circle-o"></i> Planos</a></li>
+                        <li><a href="system-access.php"><i class="fa fa-circle-o"></i> Acessos ao sistema</a></li>
                         <li><a href="user.php"><i class="fa fa-circle-o"></i> Usuários</a></li>
                     </ul>
                 </li>

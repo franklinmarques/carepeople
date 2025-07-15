@@ -42,6 +42,7 @@ foreach ($result as $row) {
     $portal_mission = $row['portal_mission'];
     $background_music = $row['background_music'];
     $background_music_2 = $row['background_music_2'];
+    $login_cuidador_bg = $row['login_cuidador_bg'];
 }
 
 if (isset($_SESSION['user']['state_id']) and isset($_SESSION['user']['city_id'])) {
@@ -105,8 +106,15 @@ $lt_value = strip_tags(html_entity_decode($_REQUEST['id'] ?? ''));
 $uf_value = strip_tags($_REQUEST['uf'] ?? $uf);
 $lc_value = strip_tags($_REQUEST['lc'] ?? $lc);
 $activeLetter = strip_tags($_REQUEST['letter'] ?? 'A');
+$cat = $_REQUEST['cat'] ?? 'professionals';
 $fam = strip_tags($_REQUEST['fam'] ?? '');
-//print_r([$_REQUEST['lc'], $lc]);exit;
+if (strlen($fam) == 0) {
+    $statement = $pdo->prepare('SELECT name FROM tbl_default_service_families
+                                      WHERE role=? ORDER BY name ASC LIMIT 1');
+    $roles = ['products' => 'Product Company', 'services' => 'Service Company'];
+    $statement->execute([$roles[$cat] ?? '']);
+    $fam = $statement->fetch()['name'] ?? null;
+}
 
 $statement = $pdo->prepare('SELECT b.state_id, a.city_id
                                       FROM tbl_cities a
@@ -123,7 +131,6 @@ $statement = $pdo->prepare("SELECT a.* FROM tbl_advertisement a
                                      WHERE a.adv_location LIKE 'Home Page%'
                                            AND ((a.state_id=? AND a.city_id=? AND b.id = ?) OR (b.state_id=? AND b.city_id=?) OR b.name = 'CarePeople')
                                      ORDER BY RAND()");
-//print_r([$stateId, $cityId]);exit;
 $statement->execute([$stateId, $cityId, $userId, $stateId, $cityId]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 
@@ -135,12 +142,6 @@ foreach ($result as $k => $row) {
         'url' => $row['adv_url'],
         'adsense_code' => $row['adv_adsense_code'],
     ];
-
-//    $adv_id[$row['adv_location']][] = $k;
-//    $adv_type[$row['adv_location']][] = $row['adv_type'];
-//    $adv_photo[$row['adv_location']][] = $row['adv_photo'];
-//    $adv_url[$row['adv_location']][] = $row['adv_url'];
-//    $adv_adsense_code[$row['adv_location']][] = $row['adv_adsense_code'];
 }
 
 
@@ -204,27 +205,33 @@ if ($uf_value === '1') {
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $cities = array_column($result, 'city_name', 'city_name');
 
+if (is_file("images/$login_cuidador_bg")) {
+    $bg = BASE_URL . "images/$login_cuidador_bg";
+} else {
+    $bg = null;
+}
+
 ?>
 
 <link rel="stylesheet" href="<?= BASE_URL ?>css/typeaheadjs.css">
 
-<!--<video autoplay loop class="background-video">-->
-<!--    <source src="--><?php //= BASE_URL ?><!--assets/uploads/Video-Cuidador.mp4" type="video/mp4">-->
-<!--</video>-->
-
 <style>
 
-    /*.background-video {*/
-    /*    position: fixed;*/
-    /*    right: 0;*/
-    /*    bottom: 0;*/
-    /*    min-width: 100%;*/
-    /*    min-height: 100%;*/
-    /*    width: 100%;*/
-    /*    height: auto;*/
-    /*    z-index: -1000;*/
-    /*    background-size: contain;*/
-    /*}*/
+    #background {
+        background-image: url('<?= $bg ?>');
+        position: relative;
+        top: 0;
+        opacity: .3;
+        z-index: 0;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center top;
+    }
+
+    #background > div {
+        opacity: 1 !important;
+        z-index: 2 !important;
+    }
 
     a {
         text-decoration: none;
@@ -283,14 +290,6 @@ $cities = array_column($result, 'city_name', 'city_name');
         border-color: <?= '#' . $color_front_end ?>;
     }
 
-    /*.card button.btn-info,
-    #btn_search_offer,
-    #btn_search_offer_2 {
-        background-color: #57C8FF;
-        border-color: #53a3dd;
-        font-size: .8rem;
-    }*/
-
     #modal_offer .modal-dialog {
         padding-left: 14px !important;
         padding-right: 14px !important;
@@ -312,16 +311,6 @@ $cities = array_column($result, 'city_name', 'city_name');
         background-color: <?= '#' . $color_front_end ?>;
         border-color: <?= '#' . $color_front_end ?>;
     }
-
-    /*.service-item p {
-        font-size: 12em;
-        margin: 5px 0 4px 0;
-    }
-
-    .service-item .desc p {
-        text-align: left;
-        font-size: 14px;
-    }*/
 
     #menu-box .btn {
         color: #fff;
@@ -378,19 +367,6 @@ $cities = array_column($result, 'city_name', 'city_name');
         line-height: 1.3;
     }
 
-    /*.card .carousel-control-prev {
-        left: -23px;
-    }
-
-    .card .carousel-control-next {
-        left: calc(100% - 10px);
-    }
-
-    .card ol.carousel-indicators {
-        margin-top: 1rem;
-        margin-bottom: 0;
-    }*/
-
     .card .card-body .carousel img {
         padding: 5px 30px 25px 30px;
         /*padding: 5px 40px 35px 40px;*/
@@ -433,14 +409,12 @@ $cities = array_column($result, 'city_name', 'city_name');
 
     @media only screen and (max-width: 767px) {
         #menu-box {
-            /*padding: 15px 3px !important;*/
             width: 100%;
             margin: 0 auto;
             border-radius: 12px;
             position: relative;
             top: 20px;
             padding: 30px 0 0 0 !important;
-            /*background: rgba(255, 255, 255, 0.8);*/
             z-index: 1;
         }
 
@@ -469,7 +443,6 @@ $cities = array_column($result, 'city_name', 'city_name');
 
         #search_opportunities label {
             margin-bottom: 0;
-            /* color: #fff !important; */
         }
 
         .form-group label {
@@ -495,7 +468,7 @@ $cities = array_column($result, 'city_name', 'city_name');
         }
 
         .headline h2 {
-            font-size: 16px;
+            font-size: 16px !important;
         }
 
         .headline-icon {
@@ -564,14 +537,12 @@ $cities = array_column($result, 'city_name', 'city_name');
 
         /*------------------------------------------------*/
         #menu-box {
-            /*padding: 15px 20px;*/
             width: 700px;
             margin: 0 auto;
             border-radius: 12px;
             position: relative;
             top: 180px;
             padding: 30px 0 0 0 !important;
-            /*background: rgba(255, 255, 255, 0.8);*/
             z-index: 1;
         }
 
@@ -597,20 +568,6 @@ $cities = array_column($result, 'city_name', 'city_name');
     .slider-area form select {
         font-size: 0.9rem;
     }
-
-    /*.slider-area form ::placeholder { !* Chrome, Firefox, Opera, Safari 10.1+ *!
-        color: red !important;
-        opacity: 1 !important; !* Firefox *!
-    }
-
-    .slider-area form :-ms-input-placeholder { !* Internet Explorer 10-11 *!
-        color: red;
-    }
-
-    .slider-area form ::-ms-input-placeholder { !* Microsoft Edge *!
-        color: red;
-    }*/
-
 
     .slider-area .container .slider-text h1 {
         color: #ff0;
@@ -692,7 +649,6 @@ $cities = array_column($result, 'city_name', 'city_name');
         display: block;
         padding: 0;
         text-indent: -9999px;
-        /*background: #fff url(https://cdn4.iconfinder.com/data/icons/wirecons-free-vector-icons/32/menu-alt-512.png) 50% 50%/25px 25px no-repeat;*!*/
         background: #fff url(<?= BASE_URL . 'assets/uploads/target.png' ?>) 50% 50%/25px 25px no-repeat;
     }
 
@@ -722,302 +678,14 @@ $cities = array_column($result, 'city_name', 'city_name');
 
     #search_opportunities label {
         margin-bottom: 0;
-        /* color: #fff; */
-        font-weight: bold;
-        /* text-shadow: 1px 1px 1px
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                                                                                                                  ; */
-        font-size: 1.3rem;
+        font-weight: bold;;
+        */ font-size: 1.3rem;
     }
 
     .link_label {
         margin-bottom: 0;
-        /* color: #fff; */
-        font-weight: bold;
-        /* text-shadow: 1px 1px 1px
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <?php //echo '#' . $color_front_end; ?>                                                                                                                                                                                                                                                                                  ; */
-        font-size: 1.2rem;
+        font-weight: bold;;
+        */ font-size: 1.2rem;
     }
 
     input.category + label {
@@ -1036,7 +704,6 @@ $cities = array_column($result, 'city_name', 'city_name');
 
         .slider-area .container {
             padding-top: 10px;
-            /* padding-bottom: 45px; */
         }
 
         #btn_url_exchange {
@@ -1130,50 +797,6 @@ $companyProductsResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 $buscaProdutos = array_column($companyProductsResult, 'name');
 
 ?>
-<!--<hr style="margin: 0; border: 1px solid --><?php //= '#' . $color_front_end ?><!--">-->
-
-<!--<div class="slider-area">-->
-<!--    <div class="slider-item">-->
-<!--        <div class="container" style="padding-top: 0;">-->
-<!--            <div class="bg-3" style="opacity:0.1;"></div>-->
-<!--            <div class="bg-2" style="opacity:1; filter: brightness(100%); overflow: hidden;">-->
-
-<?php if ($search_third_photo): ?>
-    <!--                    <div class="carousel-item" style="height: 100%;">-->
-    <!--                    <img src="--><?php //echo BASE_URL . 'assets/uploads/' . $search_third_photo . '?' . date('Ymd'); ?><!--" class="d-block w-100 opacity-5" alt="...">-->
-    <!--                    </div>-->
-<?php endif; ?>
-<!--<div id="carousel-index" class="carousel slide carousel-fade bg-dark" data-ride="carousel"
-                     style="height: 100%;" data-interval="4000">
-                    <div class="carousel-inner" style="height: 100%;">
-                        <div class="carousel-item active" style="height: 100%;">
-                            <img src="<?php /*echo BASE_URL . 'assets/uploads/' . $search_photo . '?' . date('Ymd'); */ ?>"
-                                 class="d-block w-100 bg-dark opacity-5" alt="...">
-                        </div>
-                        <?php /*if ($search_second_photo): */ ?>
-                            <div class="carousel-item" style="height: 100%;">
-                                <img src="<?php /*echo BASE_URL . 'assets/uploads/' . $search_second_photo . '?' . date('Ymd'); */ ?>"
-                                     class="d-block w-100 opacity-5" alt="...">
-                            </div>
-                        <?php /*endif; */ ?>
-                        <?php /*if ($search_third_photo): */ ?>
-                            <div class="carousel-item" style="height: 100%;">
-                                <img src="<?php /*echo BASE_URL . 'assets/uploads/' . $search_third_photo . '?' . date('Ymd'); */ ?>"
-                                     class="d-block w-100 opacity-5" alt="...">
-                            </div>
-                        <?php /*endif; */ ?>
-                    </div>
-                </div>-->
-<!--            </div>-->
-<!--<div id="slider_header" class="row justify-content-center">
-                <div class="col text-center">
-                    <span style="color: <?php /*= '#' . $color_front_end */ ?>;"><strong>PROFISSIONAIS E PRODUTOS PRÓXIMOS A VOCÊ</strong></span>
-                </div>
-            </div>-->
-<!--        </div>-->
-<!--    </div>-->
-<!--</div>-->
-
 
 <style>
 
@@ -1226,7 +849,6 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
             padding: .25rem .5rem;
             font-size: .975rem;
             line-height: 2;
-            /*border-radius: .2rem;*/
         }
 
         #search_opportunities .btn-group-sm > .btn,
@@ -1257,6 +879,10 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
     @media only screen and (max-width: 767px) {
         .contact-area {
             padding-top: 0;
+        }
+
+        .contact-area h3 {
+            font-size: 1.2rem;
         }
 
         .how_to_it_works_title,
@@ -1298,7 +924,6 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
 
         #search_opportunities label {
             margin-bottom: 0;
-            /* color: #fff !important; */
             font-size: .8rem;
         }
 
@@ -1324,7 +949,7 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
         }
 
         .headline h2 {
-            font-size: 32px;
+            font-size: 20px;
         }
     }
 
@@ -1407,6 +1032,32 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
         font-weight: bold;
     }
 
+    #search_opportunities label {
+        box-sizing: content-box;
+    }
+
+    #search_opportunities label i {
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: inline-block;
+        vertical-align: -.125em;
+        width: 1em;
+        height: 1em;
+        border-radius: 50%;
+    }
+
+    .professional_icon {
+        background-image: url(images/ICONEPROFISSIONAIS.png);
+    }
+
+    .product_icon {
+        background-image: url(images/ICONEPRODUTOS.png);
+    }
+
+    .service_icon {
+        background-image: url(images/ICONESERVICOS.png);
+    }
+
 </style>
 
 <audio id="background_music">
@@ -1430,26 +1081,22 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
     Seu navegador não suporta o elemento de áudio.
 </audio>
 
-<div class="top-header">
+<div class="top-header d-none d-lg-block">
     <hr class="border-white my-0" style="opacity: 255;">
     <div class="container">
         <div class="row align-items-center">
             <div class="col">
                 <div class="top-header-left">
-                    <a href="javascript:void(0);" role="button" class="px-1 text-white"
+                    <a href="javascript:void(0);" role="button" class="ps-2 pe-3 text-white"
                        onclick="exibirModalBoasVindas();">Como funciona</a>
-                    <a href="javascript:void(0);" role="button" class="px-1 text-white"
-                       onclick="exibirModalDivulgacao();">Divulgar grátis</a>
+                    <a href="javascript:void(0);" role="button" class="px-2 text-white"
+                       onclick="exibirModalDivulgacao();">Divulgue gratuitamente</a>
                 </div>
             </div>
             <div class="col-auto text-end">
                 <div class="top-header-right">
-                    <a href="javascript:void(0);" role="button" class="px-2"
-                       onclick="exibirModalAfiliados();">Quero ser afiliado</a>
-                    <!--<a href="javascript:void(0);" role="button" class="px-2 btnAudioBoasVindas"
-                       onclick="executarAudioBoasVindas();">
-                        <i class="fa fa-volume-up text-white"></i>
-                    </a>-->
+                    <a href="javascript:void(0);" role="button" class="ps-3 pe-2"
+                       onclick="exibirModalAfiliados();">Quero ser um afiliado</a>
                 </div>
             </div>
         </div>
@@ -1496,10 +1143,11 @@ $advertisers = $q->fetchAll();
     </div>
 <?php endif; ?>
 
+
 <div class="contact-area">
     <div class="container text-center">
 
-        <h3 class="text-info mb-0 py-3" style="font-weight: bold;"><?= $portal_mission ?></h3>
+        <h3 class="text-primary mb-0 py-3" style="font-weight: bold;"><?= $portal_mission ?></h3>
 
         <?php if (($_SESSION['user']['role'] ?? null) === 'Contractor') : ?>
             <div class="col-12 col-sm-auto">
@@ -1510,159 +1158,79 @@ $advertisers = $q->fetchAll();
             </div>
         <?php endif; ?>
 
-        <div class="card center-block mt-0" style="color: <?= '#' . ($color_front_end ?? 000) ?>">
-            <!--<h4 id="how_to_hire_or_buy" class="text-center" style="font-weight: bold;">Passos para utilizar a
-                CarePeople</h4>-->
-
-            <!-- <div class="row">
-                    <div class="col">
-                        <img src="<?php // BASE_URL . 'assets/uploads/carepeopletst1.png' ?>"/>
-                    </div>
-                </div>  -->
-            <hr class="m-1" style="border: 1px solid <?= '#' . ($color_front_end ?? 000) ?>;">
-
-            <!--<div class="row mt-2">
-                    <div class="col-12 col-sm-3 mt-2 mb-3">
-                        <h4 style="font-weight: bold">Passo 1</h4>
-                        <div class="card">
-                            <?php /*if (isset($_SESSION['user'])): */ ?>
-                                <button type="button" class="btn btn-primary btn-block font-weight-bold btn_inactive">
-                                    Crie
-                                    uma conta gratuita
-                                </button>
-                            <?php /*else: */ ?>
-                                <button type="button" class="btn btn-primary btn-block font-weight-bold"
-                                        data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#modal_register">Crie uma
-                                    conta gratuita
-                                </button>
-                            <?php /*endif; */ ?>
-                        </div>
-                    </div>
-                    <div class="col-12 col-sm-3 mt-2 mb-3">
-                        <h4 style="font-weight: bold">Passo 2</h4>
-                        <div class="card">
-                            <?php /*if (isset($_SESSION['user'])): */ ?>
-                                <button type="button" class="btn btn-primary btn-block font-weight-bold btn_inactive">
-                                    Faça login
-                                </button>
-                            <?php /*else: */ ?>
-                                <button type="button" class="btn btn-primary btn-block font-weight-bold"
-                                        data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#modal_login">Faça login
-                                </button>
-                            <?php /*endif; */ ?>
-                        </div>
-                    </div>
-                    <div class="col-12 col-sm-6 mt-2">
-                        <h4 style="font-weight: bold">Passo 3</h4>
-                        <div class="row">
-                            <div class="col-12 col-sm">
-                                <div class="card mb-3">
-                                    <?php /*if (isset($_SESSION['user'])): */ ?>
-                                        <button type="button"
-                                                class="btn btn-primary btn-block font-weight-bold btn_inactive">Quero
-                                            contratar/comprar
-                                        </button>
-                                    <?php /*else: */ ?>
-                                        <button type="button" class="btn btn-primary btn-block font-weight-bold"
-                                                data-bs-dismiss="modal" data-bs-toggle="modal"
-                                                data-bs-target="#modal_unauthorized">
-                                            Quero contratar/comprar
-                                        </button>
-                                    <?php /*endif; */ ?>
-                                </div>
-                            </div>
-                            <div class="col-12 col-sm">
-                                <div class="card mb-3">
-                                    <?php /*if (isset($_SESSION['user'])): */ ?>
-                                        <button type="button"
-                                                class="btn btn-primary btn-block font-weight-bold btn_inactive">Quero
-                                            divulgar/vender
-                                        </button>
-                                    <?php /*else: */ ?>
-                                        <button type="button" class="btn btn-primary btn-block font-weight-bold"
-                                                data-bs-dismiss="modal" data-bs-toggle="modal"
-                                                data-bs-target="#modal_unauthorized">
-                                            Quero divulgar/vender
-                                        </button>
-                                    <?php /*endif; */ ?>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>-->
-        </div>
-
     </div>
 </div>
 
 
 <?php
-$cat = $_REQUEST['cat'] ?? 'professionals';
 $category = ucfirst(substr($cat, 0, -1));
 $q = $pdo->prepare("
-                        SELECT * FROM tbl_service a
-                        WHERE category = '$category' AND status = 'Active'
-                        ORDER BY name ASC
+                        SELECT a.*, b.name AS family_name FROM tbl_service a
+                        LEFT JOIN tbl_default_service_families b ON b.id = a.family_id
+                        WHERE a.category = '$category' AND a.status = 'Active'
+                        ORDER BY a.name ASC
                     ");
-//$q = $pdo->prepare("
-//                        SELECT a.*
-//                        FROM tbl_service a
-//                        LEFT JOIN tbl_professional_services b ON b.service_id = a.id
-//                        LEFT JOIN tbl_user c ON c.id = b.user_id
-//                        WHERE a.category = '$category'  AND a.status = 'Active' AND (c.city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0 OR c.city_id IS NULL)
-//                        ORDER BY a.id ASC
-//                    ");
 $q->execute();
 $res1 = $q->fetchAll();
-$resTitle = array(
+$q = $pdo->prepare("
+                        SELECT a.*, b.name AS family_name FROM tbl_service a
+                        LEFT JOIN tbl_default_service_families b ON b.id = a.family_id
+                        WHERE a.category = 'Professional' AND a.status = 'Active'
+                        ORDER BY a.name ASC
+                    ");
+$q->execute();
+$res1a = $q->fetchAll();
+$q = $pdo->prepare("
+                        SELECT a.*, b.name AS family_name FROM tbl_service a
+                        LEFT JOIN tbl_default_service_families b ON b.id = a.family_id
+                        WHERE a.category = 'Product' AND a.status = 'Active'
+                        ORDER BY a.name ASC
+                    ");
+$q->execute();
+$res1b = $q->fetchAll();
+$q = $pdo->prepare("
+                        SELECT a.*, b.name AS family_name FROM tbl_service a
+                        LEFT JOIN tbl_default_service_families b ON b.id = a.family_id
+                        WHERE a.category = 'Service' AND a.status = 'Active'
+                        ORDER BY a.name ASC
+                    ");
+$q->execute();
+$res1c = $q->fetchAll();
+$resTitle = [
     '1' => 'Profissionais',
     '2' => 'Todos',
     '3' => 'Empresas',
-);
+];
 
-/*$q = $pdo->prepare("
-                        SELECT a.*
-                        FROM tbl_products a
-                        LEFT JOIN tbl_user b ON b.id = a.company_user_id
-                        WHERE a.category = 'Product' AND (b.city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0 OR b.city_id IS NULL)
-                        AND (a.name LIKE '%$searchedProduct%' OR CHAR_LENGTH('$searchedProduct') = 0)
-                        ORDER BY a.name ASC, a.id ASC
-                    ");*/
 $arrLikeSearchProducts = [];
 foreach (explode(' ', $searchedProduct) as $searchP) {
-    $arrLikeSearchProducts[] = "a.name LIKE '%$searchP%'";
+    $arrLikeSearchProducts[] = "s.default_name LIKE '%$searchP%'";
 }
 $likeSearchProducts = implode(' OR ', $arrLikeSearchProducts);
 $q = $pdo->prepare("
                         SELECT s.default_name FROM (
-                            SELECT name AS default_name FROM tbl_default_products
+                            SELECT a.name AS default_name, b.name AS family_name 
+                            FROM tbl_default_products a 
+                            LEFT JOIN tbl_default_service_families b ON b.id = a.family_id
                             UNION
-                            SELECT a.name AS default_name
+                            SELECT a.name AS default_name, a.family_name
                             FROM tbl_products a
                             LEFT JOIN tbl_user b ON b.id = a.company_user_id AND (b.city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0 OR b.city_id IS NULL)
-                            WHERE ($likeSearchProducts OR CHAR_LENGTH('$searchedProduct') = 0) AND
-                                  a.category = 'Product' AND a.default_id IS NULL) s
+                            WHERE a.category = 'Product' AND a.default_id IS NULL) s
+                        WHERE ($likeSearchProducts OR CHAR_LENGTH('$searchedProduct') = 0) AND (s.family_name = '$fam' OR CHAR_LENGTH('$fam') = 0)
+                        GROUP BY s.default_name
                         ORDER BY s.default_name ASC
                     ");
 $q->execute();
 $res2 = $q->fetchAll();
-/*$q = $pdo->prepare("
-                        SELECT a.*
-                        FROM tbl_products a
-                        LEFT JOIN tbl_user b ON b.id = a.company_user_id
-                        WHERE a.category = 'Service' AND (b.city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0 OR b.city_id IS NULL)
-                        AND (a.name LIKE '%$searchedService%' OR CHAR_LENGTH('$searchedService') = 0)
-                        ORDER BY a.name ASC, a.id ASC
-                    ");*/
 
 
-$statement = $pdo->prepare("SELECT name FROM tbl_default_service_families ORDER BY name ASC");
+$statement = $pdo->prepare("SELECT name FROM tbl_default_service_families WHERE product = 1 ORDER BY name ASC");
 $statement->execute();
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
-$families = array_column($result, 'name');
-
-if (strlen($fam) == 0) {
-    $fam = array_values($families)[0];
+$productFamilies = array_column($result, 'name');
+if ($cat == 'products' and strlen($fam) == 0) {
+    $fam = $productFamilies[0] ?? '';
 }
 
 $arrLikeSearchServices = [];
@@ -1674,17 +1242,28 @@ $q = $pdo->prepare("
                         SELECT s.default_name FROM 
                             (SELECT a.name AS default_name, b.name AS family_name 
                              FROM tbl_default_services a 
-                             INNER JOIN tbl_default_service_families b ON b.id = a.family_id
+                             LEFT JOIN tbl_default_service_families b ON b.id = a.family_id
                         UNION
                             SELECT a.name AS default_name, a.family_name
                             FROM tbl_products a
                             LEFT JOIN tbl_user b ON b.id = a.company_user_id AND (b.city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0 OR b.city_id IS NULL)
                             WHERE a.category = 'Service' AND a.default_id IS NULL) s
                         WHERE ($likeSearchServices OR CHAR_LENGTH('$searchedService') = 0) AND (s.family_name = '$fam' OR CHAR_LENGTH('$fam') = 0)
+                        GROUP BY s.default_name
                         ORDER BY s.default_name ASC
                     ");
 $q->execute();
 $res3 = $q->fetchAll();
+
+
+$statement = $pdo->prepare("SELECT name FROM tbl_default_service_families WHERE service = 1 ORDER BY name ASC");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$serviceFamilies = array_column($result, 'name');
+
+if ($cat == 'services' and strlen($fam) == 0) {
+    $fam = $serviceFamilies[0] ?? '';
+}
 
 $submenu_index = [];
 $submenuAbout = [];
@@ -1705,271 +1284,238 @@ foreach ($submenuPrivacy as $k => $submenu) {
 
 ?>
 
-
-<?php if (empty($_SESSION['user']) || ($_SESSION['user']['role'] ?? null == 'Contractor')): ?>
-    <div class="pt-1 container">
-        <form id="search_opportunities" action="<?= BASE_URL . 'contratar-cuidador.php' ?>" method="get">
-            <div class="row">
-                <div class="col-12 col-md-6 offset-md-3">
-                    <div class="d-flex justify-content-between mt-0 searchbox">
-                        <div class="col-auto text-center pb-3 p-1">
-                            <input type="radio" class="btn-check category" name="cat" id="professionals"
-                                   value="professionals"<?= $cat == 'professionals' ? ' checked' : '' ?>>
-                            <label class="btn border-1 btn-outline-primary link_label rounded-pill w-100 py-1"
-                                   for="professionals">Profissionais</label>
-                        </div>
-                        <div class="col-3 text-center pb-3 p-1">
-                            <input type="radio" class="btn-check category" name="cat" id="products"
-                                   value="products"<?= $cat == 'products' ? ' checked' : '' ?>>
-                            <label class="btn border-1 btn-outline-primary link_label rounded-pill w-100 py-1"
-                                   for="products">Produtos</label>
-                        </div>
-                        <div class="col-3 text-center pb-3 p-1">
-                            <input type="radio" class="btn-check category" name="cat" id="services"
-                                   value="services"<?= $cat == 'services' ? ' checked' : '' ?>>
-                            <label class="btn border-1 btn-outline-primary link_label rounded-pill w-100 py-1"
-                                   for="services">Serviços</label>
-                        </div>
-                        <div class="col-3 text-center pb-3 p-1">
-                            <input type="radio" class="btn-check category" name="cat" id="others"
-                                   value="others"<?= $cat == 'others' ? ' checked' : '' ?>>
-                            <label class="btn border-1 btn-outline-primary link_label rounded-pill w-100 py-1"
-                                   for="others">. . .</label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!--<div class="row justify-content-center mt-0 searchbox">
-                <div class="col-auto pb-3 col-md text-center">
-
-                    <h4>Sou cliente, quero</h4>
-                    <?php /*if (isset($_SESSION['user'])): */ ?>
-                        <a href="<?php /*= BASE_URL . 'contratar-cuidador.php?cat=professional'; */ ?>"
-                           class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
-                            Contratar profissionais
-                        </a>
-                        <a href="<?php /*= BASE_URL . 'contratar-cuidador.php?cat=product'; */ ?>"
-                           class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
-                            Comprar produtos
-                        </a>
-                    <?php /*else: */ ?>
-                        <a role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
-                           data-redirect="contratar-cuidador.php?cat=professional" style="cursor: pointer;"
-                           class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
-                            Contratar profissionais
-                        </a>
-                        <a role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
-                           style="cursor: pointer;" data-redirect="contratar-cuidador.php?cat=product"
-                           class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
-                            Comprar produtos
-                        </a>
-                    <?php /*endif; */ ?>
-                </div>
-                <div class="col-auto col-md text-center">
-                    <h4>Sou anunciante, quero divulgar</h4>
-                    <?php /*if (isset($_SESSION['user'])): */ ?>
-                        <a href="<?php /*= BASE_URL . 'quero-ser-cuidador.php?cat=profile'; */ ?>"
-                           class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
-                            Meus serviços
-                        </a>
-                        <a href="<?php /*= BASE_URL . 'quero-ser-cuidador.php?cat=disclosure'; */ ?>"
-                           class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
-                            Meus produtos
-                        </a>
-                    <?php /*else: */ ?>
-                        <a role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
-                           data-redirect="quero-ser-cuidador.php?cat=profile" style="cursor: pointer;"
-                           class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
-                            Meus serviços
-                        </a>
-                        <a role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
-                           data-redirect="quero-ser-cuidador.php?cat=disclosure" style="cursor: pointer;"
-                           class="text-light link_label bg-info rounded-pill px-2 py-1 m-1">
-                            Meus produtos
-                        </a>
-                    <?php /*endif; */ ?>
-                    <br>
-                    <br>
-                </div>
-            </div>-->
-        </form>
-    </div>
-<?php endif; ?>
-
-<?php if ($what_we_do_status == 'Show'): ?>
-    <div class="service">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col col-md-10">
-                    <div class="banner-carousel owl-carousel">
-                        <?php foreach ($adv_home as $adv): ?>
-                            <div class="ad-full">
-                                <?php
-                                if ($adv['type'] == 'Adsense Code') {
-                                    echo $adv['adsense_code'];
-                                } else {
-                                    if ($adv['url'] == '') {
-                                        echo '<img src="assets/uploads/' . $adv['photo'] . '" alt="Anúncio">';
-                                    } else {
-                                        echo '<a href="' . (strstr($adv['url'], 'http') === false ? (!empty($_SERVER['HTTPS']) ? 'https://' : 'http://') : '') . $adv['url'] . '" target="_blank"><img src="assets/uploads/' . $adv['photo'] . '" alt="Anúncio"></a>';
-                                    }
-                                }
-                                ?>
+<div id="background2">
+    <?php if (empty($_SESSION['user']) || ($_SESSION['user']['role'] ?? null == 'Contractor')): ?>
+        <div class="pt-1 container">
+            <form id="search_opportunities" action="<?= BASE_URL . 'contratar-cuidador.php' ?>" method="get">
+                <div class="row">
+                    <div class="col-12 col-md-6 offset-md-3">
+                        <div class="d-flex justify-content-between mt-0 searchbox">
+                            <div class="col-auto text-center pb-3 p-1">
+                                <input type="radio" class="btn-check category" name="cat" id="professionals"
+                                       value="professionals"<?= $cat == 'professionals' ? ' checked' : '' ?>>
+                                <label class="btn border-1 btn-outline-primary link_label rounded-pill py-1"
+                                       for="professionals"><i class="professional_icon"></i> Profissionais</label>
                             </div>
-                        <?php endforeach; ?>
-                    </div>
-                </div>
-            </div>
-
-            <!--<div class="row">
-                <div class="col-md-12 text-center text-nowrap mb-3">
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input category" type="radio" name="cat" id="services"
-                               value="services"<?php /*= $cat == 'services' ? ' checked' : '' */ ?>>
-                        <label class="form-check-label" for="services"><strong>PROFISSIONAIS</strong>&emsp;</label>
-                    </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input category" type="radio" name="cat" id="products"
-                               value="products"<?php /*= $cat == 'products' ? 'checked' : '' */ ?>>
-                        <label class="form-check-label" for="products"><strong>PRODUTOS</strong>&nbsp;</label>
-                    </div>
-                </div>
-            </div>-->
-
-            <?php if ($cat == 'professionals' && $what_we_do_title != ''): ?>
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="headline">
-                            <h2><?= $what_we_do_title ?></h2>
-                            <div class="headline-icon"></div>
+                            <div class="col-auto text-center pb-3 p-1">
+                                <input type="radio" class="btn-check category" name="cat" id="products"
+                                       value="products"<?= $cat == 'products' ? ' checked' : '' ?>>
+                                <label class="btn border-1 btn-outline-primary link_label rounded-pill py-1"
+                                       for="products"><i class="product_icon"></i> Produtos</label>
+                            </div>
+                            <div class="col-auto text-center pb-3 p-1">
+                                <input type="radio" class="btn-check category" name="cat" id="services"
+                                       value="services"<?= $cat == 'services' ? ' checked' : '' ?>>
+                                <label class="btn border-1 btn-outline-primary link_label rounded-pill py-1"
+                                       for="services"><i class="service_icon"></i> Serviços</label>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <?php
-                    $link = 'role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
+            </form>
+            <hr class="m-1" style="border: 1px solid <?= '#' . ($color_front_end ?? 000) ?>;">
+        </div>
+    <?php endif; ?>
+
+    <div class="pt-1 container">
+    <div class="row">
+        <div class="col-12 col-md-6 offset-md-3">
+<!--        <div class="d-flex justify-content-between mt-0 searchbox">-->
+            <ul class="nav nav-pills nav-justified" id="pills-tab" role="tablist">
+                <li class="nav-item mx-2" role="presentation">
+                    <button class="nav-link p-1 fs-5 fw-bold category btn rounded-pill active" id="pills-professionals-tab" data-bs-toggle="pill" data-bs-target="#pills-professionals" type="button" role="tab" aria-controls="pills-professionals" aria-selected="true"><i class="professional_icon"></i> Profissionais</button>
+                </li>
+                <li class="nav-item mx-2" role="presentation">
+                    <button class="nav-link p-1 fs-5 fw-bold category btn rounded-pill" id="pills-products-tab" data-bs-toggle="pill" data-bs-target="#pills-products" type="button" role="tab" aria-controls="pills-products" aria-selected="false"><i class="product_icon"></i> Produtos</button>
+                </li>
+                <li class="nav-item mx-2" role="presentation">
+                    <button class="nav-link p-1 fs-5 fw-bold category btn rounded-pill" id="pills-services-tab" data-bs-toggle="pill" data-bs-target="#pills-services" type="button" role="tab" aria-controls="pills-services" aria-selected="false">
+                        Serviços
+                </li>
+            </ul>
+<!--        </div>-->
+        </div>
+    </div>
+
+
+    <div class="tab-content" id="pills-tabContent">
+        <div class="tab-pane show active" id="pills-professionals" role="tabpanel" aria-labelledby="pills-professionals-tab" tabindex="0">Profissionais</div>
+        <div class="tab-pane" id="pills-products" role="tabpanel" aria-labelledby="pills-products-tab" tabindex="0">Produtos</div>
+        <div class="tab-pane" id="pills-services" role="tabpanel" aria-labelledby="pills-services-tab" tabindex="0">Serviços</div>
+    </div>
+    </div>
+
+
+    <?php if ($what_we_do_status == 'Show'): ?>
+        <div class="service">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col col-md-10">
+                        <div class="banner-carousel owl-carousel">
+                            <?php foreach ($adv_home as $adv): ?>
+                                <div class="ad-full">
+                                    <?php
+                                    if ($adv['type'] == 'Adsense Code') {
+                                        echo $adv['adsense_code'];
+                                    } else {
+                                        if ($adv['url'] == '') {
+                                            echo '<img src="assets/uploads/' . $adv['photo'] . '" alt="Anúncio">';
+                                        } else {
+                                            echo '<a href="' . (!str_contains($adv['url'], 'http') ? (!empty($_SERVER['HTTPS']) ? 'https://' : 'http://') : '') . $adv['url'] . '" target="_blank"><img src="assets/uploads/' . $adv['photo'] . '" alt="Anúncio"></a>';
+                                        }
+                                    }
+                                    ?>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
+
+                <?php if ($cat == 'professionals' && $what_we_do_title != ''): ?>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="headline">
+                                <h2><?= $what_we_do_title ?></h2>
+                                <div class="headline-icon"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <?php
+                        $link = 'role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
                        data-redirect="contratar-cuidador.php?cat=professional" style="cursor: pointer;"';
-                    foreach ($res1 as $row) {
-                        if (isset($_SESSION['user'])) {
-                            $link = 'href="' . BASE_URL . 'contratar-cuidador.php?cat=professional&prof=' . str_replace(' ', '+', $row['name']) . '"';
+                        foreach ($res1a as $row) {
+                            if (isset($_SESSION['user'])) {
+                                $link = 'href="' . BASE_URL . 'contratar-cuidador.php?cat=professional&prof=' . str_replace(' ', '+', $row['name']) . '"';
+                            }
+                            ?>
+                            <div class="col-4 col-md-2">
+                                <a <?= $link ?>>
+                                    <div class="service-item">
+                                        <div class="icon"><img
+                                                    src="<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>"
+                                                    alt="<?= $row['name'] ?>"></div>
+                                        <div class="title">
+                                            <h2><strong><?= $row['name'] ?></strong></h2>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <?php
                         }
                         ?>
-                        <div class="col-4 col-md-2">
-                            <a <?= $link ?>>
-                                <!--                            <div class="service-item" data-bs-toggle="tooltip" data-placement="top"-->
-                                <!--                                 title="-->
-                                <?php //echo $row['short_des']; ?><!--">-->
-                                <div class="service-item">
-                                    <div class="icon"><img
-                                                src="<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>"
-                                                alt="<?= $row['name'] ?>"></div>
-                                    <div class="title"><h2><strong><?= $row['name'] ?></strong></h2></div>
-                                    <!--                            <div class="desc"><p>-->
-                                    <?php //echo $row['short_des']; ?><!--</p></div>-->
-                                </div>
-                            </a>
-                        </div>
-                        <?php
-                    }
-                    ?>
-                </div>
-            <?php elseif ($cat == 'products' && $what_we_do_title_2 != ''): ?>
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="headline">
-                            <h2><?= $what_we_do_title_2 ?></h2>
-                            <div class="headline-icon"></div>
+                    </div>
+                <?php elseif ($cat == 'products' && $what_we_do_title_2 != ''): ?>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="headline">
+                                <h2><?= $what_we_do_title_2 ?></h2>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col">
-                        <ul class="nav nav-pills justify-content-center mt-2 fw-bold">
-                            <?php
-                            $rows = [];
-                            foreach ($letter_indexes as $k => $letter):
-                                $rows[$k] = array_filter($res2, function ($item) use ($letter) {
-                                    return mb_strtoupper(substr($item['default_name'], 0, 1)) === mb_strtoupper($letter);
-//                                    $metaKeywords = explode(',', $item['default_name']);
-//                                    $initials = array_map(function ($metaKeyword) {
-//                                        return strtoupper(substr(trim($metaKeyword), 0, 1));
-//                                    }, $metaKeywords);
-//                                    return in_array($letter, $initials);
-                                });
-                                ?>
-                                <li class="nav-item">
-                                    <a class="nav_product nav-link<?= ($letter == $activeLetter ? ' active' : '') . ($rows[$k] ? ' text_strong' : ' text-muted') ?>"
-                                       id="nav_product_<?= $k ?>_tab" data-bs-toggle="pill"
-                                       data-bs-target="#pills_product_<?= $k ?>" type="button" role="tab"
-                                       aria-controls="pills_product_<?= $k ?>" aria-selected="true"><?= $letter ?></a>
-                                </li>
-                            <?php endforeach; ?>
-                        </ul>
-                        <!--<div class="row justify-content-center">
-                            <div class="col col-md-5">
-                                <div class="input-group mb-3 rounded">
-                                    <input type="text" id="search_product" class="form-control"
-                                           placeholder="Digite o tipo de produto" aria-label="Digite o tipo de produto"
-                                           aria-describedby="btn_search_product" value="<?php /*= $searchedProduct */ ?>">
-                                    <button class="btn btn-secondary" type="button" id="btn_search_product">
-                                        Procurar
-                                    </button>
-                                </div>
-                            </div>
-                        </div>-->
 
-                        <!--Teste carrossel pequeno-->
-                        <!--<div class="row">
-                            <div class="col-4 offset-4 col-md-2 offset-md-5">
-                                <div class="professional-carousel owl-carousel">
-                                    <?php
-                        /*
-                                                            $q = $pdo->prepare("
-                                                        SELECT *
-                                                        FROM tbl_partner
-                                                        WHERE type = 1 AND is_active = 1 AND
-                                                              (is_standard = 1 OR  (city_id = '$cityId' OR CHAR_LENGTH('$cityId') = 0))
-                                                        ORDER BY is_standard ASC, id ASC
-                                                    ");
-                                                            $q->execute();
-                                                            $res = $q->fetchAll();
-                                                            foreach ($res as $row) {
-                                                                */ ?>
-                                        <div class="item">
-                                            <div class="photo">
-                                                <?php /*if ($row['url'] == ''): */ ?>
-                                                    <img src="<?php /*= BASE_URL; */ ?>assets/uploads/<?php /*= $row['photo']; */ ?>"
-                                                         alt="<?php /*= $row['name']; */ ?>">
-                                                <?php /*else: */ ?>
-                                                    <a href="<?php /*= $row['url']; */ ?>" target="_blank"><img
-                                                                src="<?php /*= BASE_URL; */ ?>assets/uploads/<?php /*= $row['photo']; */ ?>"
-                                                                alt="<?php /*= $row['name']; */ ?>"></a>
-                                                <?php /*endif; */ ?>
-
-                                            </div>
+                    <div class="row justify-content-center">
+                        <?php
+                        //                        $link = 'role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
+                        //                       data-redirect="contratar-cuidador.php?cat=product" style="cursor: pointer;"';
+                        foreach ($res1b as $row) {
+//                            if (isset($_SESSION['user'])) {
+                            $link = 'href="' . BASE_URL . "?cat=products&letter=$activeLetter&fam=" . str_replace(' ', '+', $row['family_name']) . '"';
+//                            }
+                            ?>
+                            <div class="col-4 col-md-2">
+                                <a <?= $link ?>>
+                                    <div class="service-item">
+                                        <div class="icon"><img
+                                                    src="<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>"
+                                                    alt="<?= $row['name'] ?>"></div>
+                                        <div class="title text-center">
+                                            <h2>
+                                                <strong><?= $row['name'] ?></strong>
+                                            </h2>
+                                            <?php if ($row['family_name'] === $fam): ?>
+                                                <span class="badge rounded-circle text-bg-success p-1">
+                                                        <i class="fa fa-check"></i>
+                                                    </span>
+                                            <?php endif; ?>
                                         </div>
-                                        <?php
-                        /*                                    }
-                                                            */ ?>
-                                </div>
+                                    </div>
+                                </a>
                             </div>
-                        </div>-->
-
-
-                        <div class="tab-content mt-2 fw-bold">
                             <?php
-                            $link = 'role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized" data-redirect="contratar-cuidador.php?cat=product" style="cursor: pointer;"';
-                            foreach ($letter_indexes as $k => $letter): ?>
-                                <div class="tab-pane<?= $letter == $activeLetter ? ' show active' : '' ?>"
-                                     id="pills_product_<?= $k ?>"
-                                     role="tabpanel" aria-labelledby="pills_product_<?= $k ?>_tab">
-                                    <div class="row">
-                                        <div class="col col-md-8 offset-md-2">
-                                            <div class="card border-secondary text-center" style="border-radius: 4px;">
-                                                <ul class="list-group list-group-flush"
-                                                    style="max-height: 382px; overflow-y: scroll;">
-                                                    <?php if ($rows[$k]): ?>
+                        }
+                        ?>
+                    </div>
+
+                    <!--<div class="row justify-content-center mt-3">
+                        <div class="col-auto">
+                            <select id="search_product_family"
+                                    class="form-select rounded border-1 border-primary fw-bold">
+                                <option value=""<?php /*= strlen($fam) == 0 ? ' selected' : '' */ ?>>Todos</option>
+                                <?php /*foreach ($productFamilies as $productFamily): */ ?>
+                                    <option value="<?php /*= $productFamily */ ?>"<?php /*= $fam == $productFamily ? ' selected' : '' */ ?>><?php /*= $productFamily */ ?></option>
+                                <?php /*endforeach; */ ?>
+                            </select>
+                        </div>
+                    </div>-->
+                    <div class="row">
+                        <div class="col">
+                            <ul class="nav nav-pills justify-content-center mt-2 fw-bold">
+                                <?php
+                                $rows = [];
+                                foreach ($letter_indexes as $k => $letter):
+                                    $rows[$k] = array_filter($res2, function ($item) use ($letter) {
+                                        $str = mb_strtoupper(mb_substr($item['default_name'], 0, 1));
+                                        if (in_array($str, ['Á', 'À', 'Ã', 'Â', 'Ä'])) {
+                                            $str = 'A';
+                                        } elseif (in_array($str, ['É', 'È', 'Ê', 'Ë'])) {
+                                            $str = 'E';
+                                        } elseif (in_array($str, ['Í', 'Ì', 'Î', 'Ï'])) {
+                                            $str = 'I';
+                                        } elseif (in_array($str, ['Ó', 'Ò', 'Õ', 'Ô', 'Ö'])) {
+                                            $str = 'O';
+                                        } elseif (in_array($str, ['Ú', 'Ù', 'Û', 'Ü'])) {
+                                            $str = 'U';
+                                        }
+                                        return $str === mb_strtoupper($letter);
+                                    });
+                                    if (!$rows[$k]) {
+                                        if ($letter == $activeLetter) {
+                                            $activeLetter = null;
+                                        }
+                                        continue;
+                                    }
+                                    if (is_null($activeLetter)) {
+                                        $activeLetter = $letter;
+                                    }
+                                    ?>
+                                    <li class="nav-item">
+                                        <a class="nav_product nav-link<?= ($letter == $activeLetter ? ' active' : '') ?> text_strong"
+                                           id="nav_product_<?= $k ?>_tab" data-bs-toggle="pill"
+                                           data-bs-target="#pills_product_<?= $k ?>" type="button" role="tab"
+                                           aria-controls="pills_product_<?= $k ?>"
+                                           aria-selected="true"><?= $letter ?></a>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+
+
+                            <div class="tab-content mt-2 fw-bold">
+                                <?php
+                                $link = 'role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized" data-redirect="contratar-cuidador.php?cat=product" style="cursor: pointer;"';
+                                foreach ($letter_indexes as $k => $letter):
+                                    if (!$rows[$k]) {
+                                        continue;
+                                    } ?>
+                                    <div class="tab-pane<?= $letter == $activeLetter ? ' show active' : '' ?>"
+                                         id="pills_product_<?= $k ?>"
+                                         role="tabpanel" aria-labelledby="pills_product_<?= $k ?>_tab">
+                                        <div class="row">
+                                            <div class="col col-md-8 offset-md-2">
+                                                <div class="card border-secondary text-center"
+                                                     style="border-radius: 4px;">
+                                                    <ul class="list-group list-group-flush"
+                                                        style="max-height: 382px; overflow-y: scroll;">
                                                         <?php foreach ($rows[$k] as $row):
                                                             if (isset($_SESSION['user'])) {
                                                                 $link = 'href="' . BASE_URL . 'contratar-cuidador.php?cat=product&prod=' . str_replace(' ', '+', $row['default_name']) . '"';
@@ -1980,128 +1526,220 @@ foreach ($submenuPrivacy as $k => $submenu) {
                                                                 <a class="text-primary" <?= $link ?>><?= $row['default_name']; ?></a>
                                                             </li>
                                                         <?php endforeach; ?>
-                                                    <?php else: ?>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                                <?php if (!array_filter($rows)): ?>
+                                    <div class="row">
+                                        <div class="col col-md-8 offset-md-2">
+                                            <div class="card border-secondary text-center" style="border-radius: 4px;">
+                                                <ul class="list-group list-group-flush"
+                                                    style="max-height: 382px; overflow-y: scroll;">
                                                     <li class="list-group-item text-muted"
                                                         style="padding: .25rem 1.25rem;">
                                                         Nenhum produto encontrado
                                                     </li>
                                                 </ul>
-                                                <?php endif; ?>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            <?php endforeach; ?>
+                                <?php endif; ?>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-            <?php elseif ($cat == 'services' && $what_we_do_title_3 != ''): ?>
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="headline">
-                            <h2><?= $what_we_do_title_3 ?></h2>
-                            <div class="headline-icon"></div>
+                <?php elseif ($cat == 'services' && $what_we_do_title_3 != ''): ?>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="headline">
+                                <h2><?= $what_we_do_title_3 ?></h2>
+                                <div class="headline-icon"></div>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col">
-                        <ul class="nav nav-pills justify-content-center fw-bold">
+
+
+                    <div class="row justify-content-center">
+                        <?php
+                        //                        $link = 'role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
+                        //                       data-redirect="contratar-cuidador.php?cat=service" style="cursor: pointer;"';
+                        foreach ($res1c as $row) {
+//                            if (isset($_SESSION['user'])) {
+                            $link = 'href="' . BASE_URL . "?cat=services&letter=$activeLetter&fam=" . str_replace(' ', '+', $row['family_name']) . '"';
+//                            }
+                            ?>
+                            <div class="col-4 col-md-2">
+                                <a <?= $link ?>>
+                                    <div class="service-item">
+                                        <div class="icon"><img
+                                                    src="<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>"
+                                                    alt="<?= $row['name'] ?>">
+                                        </div>
+                                        <div class="title text-center">
+                                            <h2>
+                                                <strong><?= $row['name'] ?></strong>
+                                            </h2>
+                                            <?php if ($row['family_name'] === $fam): ?>
+                                                <span class="badge rounded-circle text-bg-success p-1">
+                                                        <i class="fa fa-check"></i>
+                                                    </span>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
                             <?php
-                            $rows = [];
-                            foreach ($letter_indexes as $k => $letter):
-                                $rows[$k] = array_filter($res3, function ($item) use ($letter) {
-                                    return mb_strtoupper(substr($item['default_name'], 0, 1)) === mb_strtoupper($letter);
-                                });
-                                ?>
-                                <!--<li class="nav-item">
-                                    <a class="nav_service nav-link<?php /*= ($letter == $activeLetter ? ' active' : '') . ($rows[$k] ? ' text_strong' : ' text-muted') */
-                                ?>"
-                                       id="nav_service_<?php /*= $k */
-                                ?>_tab" data-bs-toggle="pill"
-                                       data-bs-target="#pills_service_<?php /*= $k */
-                                ?>" type="button" role="tab"
-                                       aria-controls="pills_service_<?php /*= $k */
-                                ?>" aria-selected="true"><?php /*= $letter */
-                                ?></a>
-                                </li>-->
-                            <?php endforeach; ?>
-                        </ul>
-                        <div class="row">
-                            <div class="col col-md-4 offset-md-4 mb-2">
-                                <select id="search_family" class="form-select rounded">
-                                    <?php foreach ($families as $family): ?>
-                                        <option value="<?= $family ?>"<?= $fam == $family ? ' selected' : '' ?>><?= $family ?></option>
-                                    <?php endforeach; ?>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col col-md-8 offset-md-2">
-                                <div class="card border-secondary text-center" style="border-radius: 4px;">
-                                    <ul class="list-group list-group-flush"
-                                        style="max-height: 382px; overflow-y: scroll;">
-                                        <?php if ($res3): ?>
-                                            <?php foreach ($res3 as $row):
-                                                if (isset($_SESSION['user'])) {
-                                                    $link = 'href="' . BASE_URL . 'contratar-cuidador.php?cat=service&serv=' . str_replace(' ', '+', $row['default_name']) . '"';
-                                                }
-                                                ?>
-                                                <li class="list-group-item"
-                                                    style="padding: .25rem 1.25rem;">
-                                                    <a class="text-primary fw-bold" <?= $link ?>><?= $row['default_name']; ?></a>
-                                                </li>
-                                            <?php endforeach; ?>
-                                        <?php else: ?>
-                                        <li class="list-group-item text-muted"
-                                            style="padding: .25rem 1.25rem;">
-                                            Nenhum serviço encontrado
-                                        </li>
-                                    </ul>
-                                    <?php endif; ?>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            <?php elseif ($cat == 'others' && $what_we_do_title != ''): ?>
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="headline">
-                            <h2><?= $what_we_do_title ?></h2>
-                            <div class="headline-icon"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <?php
-                    $link = 'role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
-                       data-redirect="contratar-cuidador.php?cat=other" style="cursor: pointer;"';
-                    foreach ($res1 as $row) {
-                        if (isset($_SESSION['user'])) {
-                            $link = 'href="' . BASE_URL . 'contratar-cuidador.php?cat=other&prof=' . str_replace(' ', '+', $row['name']) . '"';
                         }
                         ?>
-                        <div class="col-4 col-md-2">
-                            <a <?= $link ?>>
-                                <div class="service-item">
-                                    <div class="icon"><img
-                                                src="<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>"
-                                                alt="<?= $row['name'] ?>"></div>
-                                    <div class="title"><h2><strong><?= $row['name'] ?></strong></h2></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col mb-3">
+                            <!--<div class="row justify-content-center mt-3">
+                                <div class="col-auto">
+                                    <select id="search_service_family"
+                                            class="form-select rounded border-1 border-primary fw-bold">
+                                        <option value=""<?php /*= strlen($fam) == 0 ? ' selected' : '' */ ?>>Todos</option>
+                                        <?php /*foreach ($serviceFamilies as $serviceFamily): */ ?>
+                                            <option value="<?php /*= $serviceFamily */ ?>"<?php /*= $fam == $serviceFamily ? ' selected' : '' */ ?>><?php /*= $serviceFamily */ ?></option>
+                                        <?php /*endforeach; */ ?>
+                                    </select>
                                 </div>
-                            </a>
+                            </div>-->
+                            <div class="row justify-content-center">
+                                <div class="col-auto mb-2">
+                                    <ul class="nav nav-pills justify-content-center mt-2 fw-bold">
+                                        <?php
+                                        $rows = [];
+                                        foreach ($letter_indexes as $k => $letter):
+                                            $rows[$k] = array_filter($res3, function ($item) use ($letter) {
+                                                $str = mb_strtoupper(mb_substr($item['default_name'], 0, 1));
+                                                if (in_array($str, ['Á', 'À', 'Ã', 'Â', 'Ä'])) {
+                                                    $str = 'A';
+                                                } elseif (in_array($str, ['É', 'È', 'Ê', 'Ë'])) {
+                                                    $str = 'E';
+                                                } elseif (in_array($str, ['Í', 'Ì', 'Î', 'Ï'])) {
+                                                    $str = 'I';
+                                                } elseif (in_array($str, ['Ó', 'Ò', 'Õ', 'Ô', 'Ö'])) {
+                                                    $str = 'O';
+                                                } elseif (in_array($str, ['Ú', 'Ù', 'Û', 'Ü'])) {
+                                                    $str = 'U';
+                                                }
+                                                return $str === mb_strtoupper($letter);
+                                            });
+                                            if (!$rows[$k]) {
+                                                if ($letter == $activeLetter) {
+                                                    $activeLetter = null;
+                                                }
+                                                continue;
+                                            }
+                                            if (is_null($activeLetter)) {
+                                                $activeLetter = $letter;
+                                            }
+                                            ?>
+                                            <li class="nav-item">
+                                                <a class="nav_service nav-link<?= ($letter == $activeLetter ? ' active' : '') ?> text_strong"
+                                                   id="nav_service_<?= $k ?>_tab" data-bs-toggle="pill"
+                                                   data-bs-target="#pills_service_<?= $k ?>" type="button" role="tab"
+                                                   aria-controls="pills_service_<?= $k ?>"
+                                                   aria-selected="true"><?= $letter ?></a>
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="tab-content mt-2 fw-bold">
+                                <?php
+                                $link = 'role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized" data-redirect="contratar-cuidador.php?cat=service" style="cursor: pointer;"';
+                                foreach ($letter_indexes as $k => $letter):
+                                    if (!$rows[$k]) {
+                                        continue;
+                                    } ?>
+                                    <div class="tab-pane<?= $letter == $activeLetter ? ' show active' : '' ?>"
+                                         id="pills_service_<?= $k ?>"
+                                         role="tabpanel" aria-labelledby="pills_service_<?= $k ?>_tab">
+                                        <div class="row">
+                                            <div class="col col-md-8 offset-md-2">
+                                                <div class="card border-secondary text-center"
+                                                     style="border-radius: 4px;">
+                                                    <ul class="list-group list-group-flush"
+                                                        style="max-height: 382px; overflow-y: scroll;">
+                                                        <?php foreach ($rows[$k] as $row):
+                                                            if (isset($_SESSION['user'])) {
+                                                                $link = 'href="' . BASE_URL . 'contratar-cuidador.php?cat=service&prod=' . str_replace(' ', '+', $row['default_name']) . '"';
+                                                            }
+                                                            ?>
+                                                            <li class="list-group-item"
+                                                                style="padding: .25rem 1.25rem;">
+                                                                <a class="text-primary" <?= $link ?>><?= $row['default_name']; ?></a>
+                                                            </li>
+                                                        <?php endforeach; ?>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                                <?php if (!array_filter($rows)): ?>
+                                    <div class="row">
+                                        <div class="col col-md-8 offset-md-2">
+                                            <div class="card border-secondary text-center" style="border-radius: 4px;">
+                                                <ul class="list-group list-group-flush"
+                                                    style="max-height: 382px; overflow-y: scroll;">
+                                                    <li class="list-group-item text-muted"
+                                                        style="padding: .25rem 1.25rem;">
+                                                        Nenhum serviço encontrado
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
                         </div>
+                    </div>
+                <?php elseif ($cat == 'others' && $what_we_do_title != ''): ?>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="headline">
+                                <h2><?= $what_we_do_title ?></h2>
+                                <div class="headline-icon"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
                         <?php
-                    }
-                    ?>
-                </div>
-            <?php endif; ?>
-            <hr class="m-1" style="border: 1px solid <?= '#' . ($color_front_end ?? 000) ?>;">
+                        $link = 'role="button" data-bs-toggle="modal" data-bs-target="#modal_unauthorized"
+                       data-redirect="contratar-cuidador.php?cat=other" style="cursor: pointer;"';
+                        foreach ($res1 as $row) {
+                            if (isset($_SESSION['user'])) {
+                                $link = 'href="' . BASE_URL . 'contratar-cuidador.php?cat=other&prof=' . str_replace(' ', '+', $row['name']) . '"';
+                            }
+                            ?>
+                            <div class="col-4 col-md-2">
+                                <a <?= $link ?>>
+                                    <div class="service-item">
+                                        <div class="icon"><img
+                                                    src="<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>"
+                                                    alt="<?= $row['name'] ?>"></div>
+                                        <div class="title"><h2><strong><?= $row['name'] ?></strong></h2></div>
+                                    </div>
+                                </a>
+                            </div>
+                            <?php
+                        }
+                        ?>
+                    </div>
+                <?php endif; ?>
+                <hr class="m-1" style="border: 1px solid <?= '#' . ($color_front_end ?? 000) ?>;">
+            </div>
         </div>
-    </div>
-<?php endif; ?>
+    <?php endif; ?>
+</div>
 
 
 <?php if ($job_by_company_status == 'Show' or true): ?>
@@ -2237,7 +1875,7 @@ foreach ($submenuPrivacy as $k => $submenu) {
     <div class="testimonial-area"
          style="background-image: url(<?= BASE_URL . 'assets/uploads/' . $testimonial_photo ?>)">
         <div class="container">
-            <div class="bg-2" style="background-color: #333;"></div>
+            <div class="bg-2" style="background-color: #bfbfbf;"></div>
             <div class="row">
 
                 <?php if ($testimonial_title != ''): ?>
@@ -2566,50 +2204,54 @@ require_once('scripts_js.php');
 
     $('.cep').inputmask({'mask': '99999-999', 'greedy': false});
 
-    $('input.category').on('change', function () {
+    $('input.category4').on('change', function () {
         window.location.href = '<?= BASE_URL . '?cat='; ?>' + this.value;
     });
 
+    $('#search_product_family').on('change', function () {
+        searchProductValues();
+    });
+
+
     $('#btn_search_product').on('click', function () {
+        searchProductValues();
+    });
+
+    function searchProductValues() {
         const values = [];
         if (window.location.href.includes('cat=')) {
             values.push('cat=' + $('input.category:checked').val());
         }
-        const product = $('#search_product').val();
-        if (product.length > 0) {
-            values.push('product=' + product);
-        }
-        const letter = product.length > 0 ? product.charAt(0) : $('.nav_product.active').html();
+        const letter = $('.nav_product.active').html();
         if (letter.length > 0) {
             values.push('letter=' + letter);
         }
+        const fam = $('#search_product_family').val();
+        if (fam.length > 0) {
+            values.push('fam=' + fam);
+        }
         window.location.href = '<?= BASE_URL ?>' + (values ? '?' + values.join('&') : '');
-    });
+    }
 
-    $('#search_family').on('change', function () {
-        searchValues();
+    $('#search_service_family').on('change', function () {
+        searchServiceValues();
     });
 
 
     $('#btn_search_service').on('click', function () {
-        searchValues();
+        searchServiceValues();
     });
 
-    function searchValues() {
+    function searchServiceValues() {
         const values = [];
         if (window.location.href.includes('cat=')) {
             values.push('cat=' + $('input.category:checked').val());
         }
-        // const service = $('#search_service').val();
-        // if (service.length > 0) {
-        //     values.push('service=' + service);
-        // }
-        // const letter = service.length > 0 ? service.charAt(0) : $('.nav_service.active').html();
-        // const letter = $('.nav_service.active').html();
-        // if (letter.length > 0) {
-        //     values.push('letter=' + letter);
-        // }
-        const fam = $('#search_family').val();
+        const letter = $('.nav_service.active').html();
+        if (letter.length > 0) {
+            values.push('letter=' + letter);
+        }
+        const fam = $('#search_service_family').val();
         if (fam.length > 0) {
             values.push('fam=' + fam);
         }

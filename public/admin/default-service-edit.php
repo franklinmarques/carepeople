@@ -11,7 +11,7 @@ $success_message = $error_message = '';
 if (isset($_POST['form1'])) {
     $valid = 1;
 
-    if (empty($familyId = trim($_POST['family_id']))) {
+    if (empty($familyId = $_POST['family_id'])) {
         $valid = 0;
         $error_message .= "A família de serviços padrão não pode estar vazia<br>";
     }

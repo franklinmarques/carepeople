@@ -11,6 +11,10 @@ class DefaultServiceFamiliesModel extends Model
 
     public int $id;
     public string $name;
+    public string $role;
+    public int|null $professional;
+    public int|null $product;
+    public int|null $service;
     public DateTime|null $created_at;
     public DateTime|null $updated_at;
 

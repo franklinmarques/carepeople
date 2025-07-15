@@ -138,7 +138,7 @@ $statement->execute($whereProfessionals);
 $rowsProfessionals = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $idProfessionals = array_column($rowsProfessionals, 'id');
-$indexesProfessionals = implode(',', $idProfessionals);
+$indexesProfessionals = implode(',', $idProfessionals) ?: 0;
 
 
 $statement = $pdo->prepare($sqlOthers);
@@ -201,7 +201,7 @@ foreach ($rowsProfessionalExperiences as $rowProfessionalExperience) {
 
 $availableProfessionals = [];
 foreach ($rowsProfessionals as $rowProfessional) {
-    $sevices = $professionalServices[$rowProfessional['id']];
+    $sevices = $professionalServices[$rowProfessional['id']] ?? [];
     $serviceLength = min(2, count($sevices) / 2 + (count($sevices) % 2));
 
     $experiences = $professionalExperiences[$rowProfessional['id']] ?? [];
@@ -529,6 +529,13 @@ $advertisers = $q->fetchAll();
 
         #product_list .nav-link {
             padding: .25rem 1rem;
+            border-radius: 0;
+            color: <?= '#' . $color_front_end ?>;
+        }
+
+        #product_list .nav-link.active {
+            color: #fff;
+            background-color: <?= '#' . $color_front_end ?>;
         }
 
         #product_content .card {
@@ -553,6 +560,43 @@ $advertisers = $q->fetchAll();
         #modal_view_profile .nav-link {
             padding: .5rem .7rem;
         }
+
+        #modal_view_profile .modal-body {
+            overflow: hidden;
+            position: relative;
+        }
+
+        #modal_view_profile .modal-body div.img {
+            background-image: url(images/Cuidador_de_idosos_5.png);
+            opacity: .3;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: auto;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center top;
+        }
+
+        .btn_solicitar_contato {
+            background-image: url(images/SolicitarContato.png);
+            background-color: transparent;
+            background-size: contain;
+            background-repeat: no-repeat;
+            width: 165px;
+            height: 58px;
+        }
+
+        .btn_solicitar_contato_sm {
+            background-image: url(images/SolicitarContato.png);
+            background-color: transparent;
+            background-size: contain;
+            background-repeat: no-repeat;
+            width: 88px;
+            height: 31px;
+        }
+
     </style>
 
     <hr style="margin: 0; border: 1px solid <?= '#' . $color_front_end ?>;">
@@ -624,14 +668,14 @@ $advertisers = $q->fetchAll();
                                 <span class="d-inline d-md-none">Serviços</span>
                             </label>
                         </div>
-                        <div class="form-check form-check-inline">
+                        <!--<div class="form-check form-check-inline">
                             <input class="form-check-input" type="radio" name="cat" id="search_other"
-                                   value="other"<?= $cat == 'other' ? ' checked' : '' ?>>
+                                   value="other"<?php /*= $cat == 'other' ? ' checked' : '' */ ?>>
                             <label class="form-check-label" for="search_other">
                                 <span class="d-none d-md-inline">Contratar outros</span>
                                 <span class="d-inline d-md-none">Outros</span>
                             </label>
-                        </div>
+                        </div>-->
                     </div>
                 </div>
                 <div class="row">
@@ -775,31 +819,22 @@ $advertisers = $q->fetchAll();
                                      style="border-width: 5px;">
                                     <div class="card-header py-1">
                                         <div class="row align-items-center no-gutters">
-                                            <div class="col">
-                                                <h5 class="d-block d-md-none card-title mb-1"><?= $availableProfessional['name'] ?></h5>
-                                                <h4 class="d-none d-md-block card-title mb-1"><?= $availableProfessional['name'] ?></h4>
+                                            <div class="col-6 col-sm-8">
+                                                <h5 class="d-block d-md-none card-title mb-1 text-truncate"><?= $availableProfessional['name'] ?></h5>
+                                                <h4 class="d-none d-md-block card-title mb-1 text-truncate"><?= $availableProfessional['name'] ?></h4>
                                             </div>
-                                            <div class="col-auto mx-1">
-                                                <button class="btn btn-outline-primary btn-sm"
+                                            <div class="col-auto g-0">
+                                                <button class="btn btn-outline-primary btn-sm text-nowrap"
                                                         onclick="get_available_professional(<?= $userId ?>)">
-                                                    Perfil
+                                                    Ver perfil
                                                 </button>
-                                            </div>
-                                            <div class="col-auto">
-                                                <button class="btn btn-outline-primary btn-sm"
+                                                <button class="btn btn_solicitar_contato_sm"
+                                                        style="border-radius: 0 !important;"
                                                         title="Se deseja que o fornecedor te contate, acione este botão."
                                                         data-bs-toggle="tooltip" data-placement="bottom"
-                                                        onclick="send_email_to_professional(<?= $userId ?>)">
-                                                    Solicitar contato
+                                                        onclick="send_email_to_professional(<?php /*= $userId */ ?>)">
                                                 </button>
                                             </div>
-                                            <!--                                        <div class="col-auto">-->
-                                            <!--                                            <i class="fa fa-star"></i>-->
-                                            <!--                                            <i class="fa fa-star"></i>-->
-                                            <!--                                            <i class="fa fa-star"></i>-->
-                                            <!--                                            <i class="fa fa-star-half-empty"></i>-->
-                                            <!--                                            <i class="fa fa-star-o"></i>-->
-                                            <!--                                        </div>-->
                                         </div>
                                     </div>
                                     <div class="card-body">
@@ -929,24 +964,22 @@ $advertisers = $q->fetchAll();
                         <div class="col d-flex">
                             <?php if (is_array($availableProvider)): ?>
                                 <div class="card flex-fill p-1 my-2 rounded card_provider" style="border-width: 5px;">
-                                    <div class="card-header py-1 pr-1">
+                                    <div class="card-header py-1">
                                         <div class="row align-items-center no-gutters">
-                                            <div class="col">
-                                                <h5 class="d-block d-md-none card-title mb-1"><?= $availableProvider['company'] ?></h5>
-                                                <h4 class="d-none d-md-block card-title mb-1"><?= $availableProvider['company'] ?></h4>
+                                            <div class="col-6 col-sm-8">
+                                                <h5 class="d-block d-md-none card-title mb-1 text-truncate"><?= $availableProvider['company'] ?></h5>
+                                                <h4 class="d-none d-md-block card-title mb-1 text-truncate"><?= $availableProvider['company'] ?></h4>
                                             </div>
-                                            <div class="col-auto p-0">
-                                                <button class="btn btn-outline-primary btn-sm"
+                                            <div class="col-auto g-0">
+                                                <button class="btn btn-outline-primary btn-sm text-nowrap"
                                                         onclick="get_available_product_service(<?= $productId ?>)">
                                                     Produtos
                                                 </button>
-                                            </div>
-                                            <div class="col-auto">
-                                                <button class="btn btn-outline-primary btn-sm"
-                                                        data-bs-toggle="tooltip" data-placement="bottom"
+                                                <button class="btn btn_solicitar_contato_sm"
+                                                        style="border-radius: 0 !important;"
                                                         title="Se deseja que o fornecedor te contate, acione este botão."
+                                                        data-bs-toggle="tooltip" data-placement="bottom"
                                                         onclick="send_email_to_supplier(<?= $productId ?>)">
-                                                    Orçamento
                                                 </button>
                                             </div>
                                         </div>
@@ -1066,24 +1099,22 @@ $advertisers = $q->fetchAll();
                         <div class="col d-flex">
                             <?php if (is_array($availableService)): ?>
                                 <div class="card flex-fill p-1 my-2 rounded card_provider" style="border-width: 5px;">
-                                    <div class="card-header py-1 pr-1">
+                                    <div class="card-header py-1">
                                         <div class="row align-items-center no-gutters">
-                                            <div class="col">
-                                                <h5 class="d-block d-md-none card-title mb-1"><?= $availableService['company'] ?></h5>
-                                                <h4 class="d-none d-md-block card-title mb-1"><?= $availableService['company'] ?></h4>
+                                            <div class="col-6 col-sm-8">
+                                                <h5 class="d-block d-md-none card-title mb-1 text-truncate"><?= $availableService['company'] ?></h5>
+                                                <h4 class="d-none d-md-block card-title mb-1 text-truncate"><?= $availableService['company'] ?></h4>
                                             </div>
-                                            <div class="col-auto p-0">
-                                                <button class="btn btn-outline-primary btn-sm"
+                                            <div class="col-auto g-0">
+                                                <button class="btn btn-outline-primary btn-sm text-nowrap"
                                                         onclick="get_available_product_service(<?= $productId ?>)">
-                                                    Produtos
+                                                    Serviços
                                                 </button>
-                                            </div>
-                                            <div class="col-auto">
-                                                <button class="btn btn-outline-primary btn-sm"
-                                                        data-bs-toggle="tooltip" data-placement="bottom"
+                                                <button class="btn btn_solicitar_contato_sm"
+                                                        style="border-radius: 0 !important;"
                                                         title="Se deseja que o fornecedor te contate, acione este botão."
+                                                        data-bs-toggle="tooltip" data-placement="bottom"
                                                         onclick="send_email_to_supplier(<?= $productId ?>)">
-                                                    Orçamento
                                                 </button>
                                             </div>
                                         </div>
@@ -1191,7 +1222,7 @@ $advertisers = $q->fetchAll();
                 <?php endif; ?>
             </div>
 
-            <div id="list_outros" style="display: <?= $cat == 'professional' ? 'block' : 'none' ?>;">
+            <div id="list_outros" style="display: <?= $cat == 'others' ? 'block' : 'none' ?>;">
                 <h4 class="how_to_it_works_title">Hospitais, farmácias e UPAs disponíveis</h4>
 
                 <?php if ($availableOthers): ?>
@@ -1213,7 +1244,7 @@ $advertisers = $q->fetchAll();
                                             <div class="col-auto mx-1">
                                                 <button class="btn btn-outline-primary btn-sm"
                                                         onclick="get_available_professional(<?= $userId ?>)">
-                                                    Perfil
+                                                    Ver perfil
                                                 </button>
                                             </div>
                                             <div class="col-auto">
@@ -1350,9 +1381,17 @@ $advertisers = $q->fetchAll();
                 <div class="modal-header pb-0">
                     <h4 class="modal-title w-100" style="font-weight: bold; color: <?= '#' . $color_front_end ?>;"><span
                                 id="profile_name" class="profile_input"></span></h4>
+                    <div class="col-auto g-0">
+                        <button class="btn btn_solicitar_contato" style="border-radius: 0 !important; box-shadow: none;"
+                                title="Se deseja que o fornecedor te contate, acione este botão."
+                                data-bs-toggle="tooltip" data-placement="bottom"
+                                onclick="send_email_to_professional(<?php /*= $userId */ ?>)">
+                        </button>
+                    </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
+                    <div class="img w-100 vh-100"></div>
                     <div class="d-none">
                         <div class="row">
                             <div class="col-auto">
@@ -1813,8 +1852,13 @@ $advertisers = $q->fetchAll();
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" onclick="send_email_to_professional(52)">Solicitar
-                        contato
+                    <!--                    <button type="button" class="btn btn-primary" onclick="send_email_to_professional(52)">Solicitar-->
+                    <!--                        contato-->
+                    <!--                    </button>-->
+                    <button class="btn btn_solicitar_contato" style="border-radius: 0 !important; box-shadow: none;"
+                            title="Se deseja que o fornecedor te contate, acione este botão."
+                            data-bs-toggle="tooltip" data-placement="bottom"
+                            onclick="send_email_to_professional(<?php /*= $userId */ ?>)">
                     </button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
                 </div>
@@ -1823,7 +1867,7 @@ $advertisers = $q->fetchAll();
     </div>
 
     <div id="modal_view_product" class="modal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
+        <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header pb-1">
                     <h4 class="modal-title" style="font-weight: bold; color: <?= '#' . $color_front_end ?>;"><span
@@ -1834,11 +1878,11 @@ $advertisers = $q->fetchAll();
                     <div class="row">
                         <div id="product_photo" class="col align-self-end">Produtos</div>
                         <div class="col text-end">
-                            <button class="btn btn-outline-primary btn-sm" id="product_company_id"
-                                    data-bs-toggle="tooltip" data-placement="bottom"
+                            <button class="btn btn_solicitar_contato"
+                                    style="border-radius: 0 !important; box-shadow: none;"
                                     title="Se deseja que o fornecedor te contate, acione este botão."
-                                    onclick="javascript::void(0);">
-                                Solicitar orçamento
+                                    data-bs-toggle="tooltip" data-placement="bottom"
+                                    onclick="send_email_to_professional(<?php /*= $userId */ ?>)">
                             </button>
                         </div>
                     </div>

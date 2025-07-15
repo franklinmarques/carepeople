@@ -1467,7 +1467,7 @@ function saveDefaultServices($pdo): false|string
     $companyUserId = $_SESSION['user']['id'];
     $productIds = $_POST['product_id'] ?? [0];
     $values = implode(', ', array_pad([], count($productIds), '?'));
-    $statement = $pdo->prepare("DELETE FROM tbl_products WHERE category = 'Service' AND default_id IS NOT NULL AND default_id NOT IN ($values) AND company_user_id=?");
+    $statement = $pdo->prepare("DELETE FROM tbl_products WHERE category = 'Service' AND default_service_id IS NOT NULL AND default_service_id NOT IN ($values) AND company_user_id=?");
     $statement->execute(array_merge($productIds, [$companyUserId]));
 
     $statement = $pdo->prepare("SELECT * FROM tbl_default_services WHERE id IN ($values) AND name NOT IN 
@@ -1475,7 +1475,6 @@ function saveDefaultServices($pdo): false|string
     $statement->execute(array_merge($productIds, [$companyUserId]));
     $rows = $statement->fetchAll(PDO::FETCH_ASSOC);
     if ($rows) {
-        $values = implode(', ', array_pad([], count($rows), "(?, ?, 'Service', ?)"));
         $data = [];
         foreach ($rows as $row) {
             $data[] = $companyUserId;
@@ -1483,7 +1482,8 @@ function saveDefaultServices($pdo): false|string
             $data[] = 'Service';
             $data[] = $row['id'];
         }
-        $statement = $pdo->prepare("INSERT INTO tbl_products (company_user_id,name,category,default_id) VALUES $values");
+        $values = implode(', ', array_pad([], count($rows), "(?, ?, ?, ?)"));
+        $statement = $pdo->prepare("INSERT INTO tbl_products (company_user_id,name,category,default_service_id) VALUES $values");
         $statement->execute($data);
     }
 

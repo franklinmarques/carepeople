@@ -87,3 +87,8 @@ function rgba2rgb($hex, $alpha): string
 
     return '#' . dechex($cor1) . dechex($cor2) . dechex($cor3);
 }
+
+function removeAccents($str): false|string
+{
+    return iconv('UTF-8', 'ASCII', $str);
+}

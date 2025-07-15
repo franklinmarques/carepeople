@@ -78,7 +78,7 @@ switch ($function) {
         echo getLocalization($pdo);
         break;
     case 'logout':
-        logout();
+        logout($pdo);
         break;
     default:
         die;
@@ -92,7 +92,7 @@ function login($pdo = null): false|string
 
     $response = [];
 
-    if (strlen($email) == 0) {
+    if (strlen($email ?? '') == 0) {
         $response['email'] = 'O e-mail é obrigatório.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $response['email'] = 'O e-mail é inválido.';
@@ -100,7 +100,7 @@ function login($pdo = null): false|string
         $response['email'] = 'O e-mail não pode ultrapassar 255 caracteres.';
     }
 
-    if (strlen($password) == 0) {
+    if (strlen($password ?? '') == 0) {
         $response['password'] = 'A senha é obrigatória.';
     } elseif (strlen($password) > 255) {
         $response['password'] = 'A senha deve conter até 255 caracteres.';
@@ -133,12 +133,19 @@ function login($pdo = null): false|string
     $csrf = $container->get('csrf');
     $csrf::setCookie(isset($_POST['remember_me']) ? strtotime('+1 month') : 0);
 
+    $statement = $pdo->prepare("SELECT * FROM tbl_system_access");
+    $statement->execute();
+    $total = $statement->rowCount();
+
+    $statement = $pdo->prepare("INSERT INTO tbl_system_access (id,user_id,ip_address,user_agent,session_id,created_at) VALUES (?,?,?,?,?,NOW())");
+    $statement->execute([$total + 1, $user['id'], $_SERVER['REMOTE_ADDR'], $_SERVER['HTTP_USER_AGENT'], session_id()]);
+
     $statement = $pdo->prepare("UPDATE tbl_patients SET service_date=NULL WHERE user_id=?");
     $statement->execute([$user['id']]);
 
-    if (strlen($redirect = $_POST['redirect'] ?? null) == 0) {
+    if (strlen($redirect = $_POST['redirect'] ?? '') == 0) {
         $redirect = match ($user['role']) {
-            'Product Company', 'Service Company' => 'area-da-empresa.php',
+            'Product Company', 'Service Company', 'Medical Center', 'Medicine Station' => 'area-da-empresa.php',
             'Professional' => 'about.php',
 //            'Contractor' => 'contratar-cuidador.php',
             'Customer', 'Purchaser' => 'disclaimer.php',
@@ -159,7 +166,7 @@ function forgetPassword($pdo): false|string
 
     $response = [];
 
-    if (strlen($email) == 0) {
+    if (strlen($email ?? '') == 0) {
         $response['email'] = 'O e-mail de recuperação é obrigatório.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $response['email'] = 'O e-mail de recuperação é inválido.';
@@ -214,6 +221,12 @@ function forgetPassword($pdo): false|string
 function register($pdo): false|string
 {
     $role = $_POST['user_type'] ?? null;
+    $familyOrService = match ($role) {
+        'Professional' => $_POST['professional_service'] ?? null,
+        'Product Company' => $_POST['product_family'] ?? null,
+        'Service Company' => $_POST['service_family'] ?? null,
+        default => null,
+    };
     $name = $_POST['name'] ?? null;
 //    $rg = $_POST['rg'] ?? null;
 //    $cnpj = $_POST['cnpj'] ?? null;
@@ -233,13 +246,13 @@ function register($pdo): false|string
         $response['terms_and_conditions'] = 'Não é possiver efetuar o cadastro fora dos Termos de Uso.';
     }
 
-    if (strlen($name) == 0) {
+    if (strlen($name ?? '') == 0) {
         $response['name'] = 'O nome é obrigatório.';
     } elseif (strlen($name) > 255) {
         $response['name'] = 'O nome deve conter até 255 caracteres.';
     }
 
-    if (strlen($zipCode)) {
+    if (strlen($zipCode ?? '')) {
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_HEADER, false);
         curl_setopt($ch, CURLOPT_URL, "viacep.com.br/ws/$zipCode/json/");
@@ -302,11 +315,11 @@ function register($pdo): false|string
 //        $cnpj = null;
 //    }
 
-    if (strlen($phone) > 50) {
+    if (strlen($phone ?? '') > 50) {
         $response['phone'] = 'O campo telefone deve conter até 50 caracteres.';
     }
 
-    if (strlen($email) == 0) {
+    if (strlen($email ?? '') == 0) {
         $response['email'] = 'O e-mail é obrigatório.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $response['email'] = 'O e-mail é inválido.';
@@ -321,13 +334,13 @@ function register($pdo): false|string
         }
     }
 
-    if (strlen($password) == 0) {
+    if (strlen($password ?? '') == 0) {
         $response['password'] = 'A senha é obrigatória.';
     } elseif (strlen($password) > 255) {
         $response['password'] = 'A senha deve conter até 255 caracteres.';
     }
 
-    if (strlen($confirmPassword) == 0) {
+    if (strlen($confirmPassword ?? '') == 0) {
         $response['confirm_password'] = 'A confirmação de senha é obrigatória.';
     } elseif (strlen($confirmPassword) > 255) {
         $response['confirm_password'] = 'A confirmação de senha deve conter até 255 caracteres.';
@@ -354,12 +367,12 @@ function register($pdo): false|string
         $phone,
 //        $source,
         $role,
+        $familyOrService,
         'Active',
         uniqid()
     ];
 
-    $statement = $pdo->prepare("INSERT INTO tbl_user (name,zip_code,state_id,city_id,neighborhood,address,complement,email,password,phone,role,status,token,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,NOW())");
-//    $statement = $pdo->prepare("INSERT INTO tbl_user (name,zip_code,state_id,city_id,neighborhood,rg,cnpj,email,password,phone,source,role,status,token,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,NOW())");
+    $statement = $pdo->prepare("INSERT INTO tbl_user (name,zip_code,state_id,city_id,neighborhood,address,complement,email,password,phone,role,family_or_service,status,token,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,NOW())");
     $statement->execute($data);
     $id = $pdo->lastInsertId();
 
@@ -373,7 +386,7 @@ function register($pdo): false|string
     $welcome_message = match ($role) {
         'Professional' => $settings['professional_welcome_message'],
         'Contractor' => $settings['contractor_welcome_message'],
-        'Product Company', 'Service Company', 'Other Company' => $settings['company_welcome_message'],
+        'Product Company', 'Service Company', 'Other Company', 'Medical Center', 'Medicine Station' => $settings['company_welcome_message'],
         default => null,
     };
 
@@ -448,7 +461,7 @@ function register($pdo): false|string
                 }
             }
             if ($message) {
-                return json_encode(['status' => false, 'error' => $message]);
+//                return json_encode(['status' => false, 'error' => $message]);
             }
         }
     }
@@ -461,7 +474,7 @@ function findZipCode(): false|string
 {
     $formatedZipCode = preg_replace("/[^0-9\-]/", "", ($_POST['zip_code'] ?? ''));
 
-    if (strlen($formatedZipCode) == 0) {
+    if (strlen($formatedZipCode ?? '') == 0) {
         return json_encode(['erro' => 'O CEP é obrigatório.']);
     }
 
@@ -707,13 +720,13 @@ function saveProfile($pdo)
 
     $response = [];
 
-    if (strlen($name) == 0) {
+    if (strlen($name ?? '') == 0) {
         $response['name'] = 'O nome é obrigatório.';
     } elseif (strlen($name) > 255) {
         $response['name'] = 'O nome deve conter até 255 caracteres.';
     }
 
-    if (strlen($photo) > 0) {
+    if (strlen($photo ?? '') > 0) {
         $ext = pathinfo($photo, PATHINFO_EXTENSION);
         if (!in_array(strtolower($ext), ['jpg', 'png', 'jpeg', 'gif'])) {
             $response['photo'] = 'Você deve fazer o upload de arquivos jpg, jpeg, gif ou png.';
@@ -734,7 +747,7 @@ function saveProfile($pdo)
         }
     }
 
-    if (strlen($video) > 0) {
+    if (strlen($video ?? '') > 0) {
         $ext = pathinfo($video, PATHINFO_EXTENSION);
         if (!in_array(strtolower($ext), ['mp4', 'avi', 'mpeg', 'mpg', 'mov', 'wmv', 'flv', 'ogg'])) {
             $response['video'] = 'Você deve fazer o upload de arquivos mp4, avi, mpeg, mpg,mov, wmv, flv, ogg.';
@@ -883,7 +896,7 @@ function saveInfo($pdo)
 
     $response = [];
 
-    if (strlen($zipCode) > 0) {
+    if (strlen($zipCode ?? '') > 0) {
         $zipCode = preg_replace("/[^0-9\-]/", "", $zipCode);
 //        if (preg_match('/^\d{5}-\d{3}$/', $zipCode) == false) {
 //            $response['zip_code'] = 'O CEP deve conter um formato válido.';
@@ -1269,9 +1282,13 @@ function getLocalization($pdo): false|string
 }
 
 //==========================================================================
-function logout(): void
+function logout($pdo): void
 {
     ob_start();
+
+    $statement = $pdo->prepare("UPDATE tbl_system_access SET deleted_at = NOW() WHERE session_id=?");
+    $statement->execute([session_id()]);
+
     unset($_SESSION['user']);
     $container = new Container();
     $csrf = $container->get('csrf');

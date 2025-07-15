@@ -448,10 +448,12 @@ if (strlen($result['investment_value_company']) > 0) {
     $investmentValueCompany = number_format($result['investment_value_company'], 2, ',', '.');
 }
 
-$statement = $pdo->prepare("SELECT a.id, a.name, b.id AS product_id FROM tbl_default_products a 
-                                   LEFT JOIN tbl_products b ON b.name = a.name AND b.company_user_id=?
-                                    ORDER BY a.id ASC");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement = $pdo->prepare("SELECT a.id, a.name, c.id AS product_id 
+                                   FROM tbl_default_products a 
+                                   INNER JOIN tbl_default_service_families b ON b.id = a.family_id AND b.name = ?
+                                   LEFT JOIN tbl_products c ON b.name = a.name AND c.company_user_id=? AND c.category = 'Product'
+                                    ORDER BY a.name ASC");
+$statement->execute([$_SESSION['user']['family_or_service'] ?? null, $_SESSION['user']['id'] ?? null]);
 $defaultProductsResults = $statement->fetchAll(PDO::FETCH_ASSOC);
 $companyDefaultProducts = [];
 foreach ($defaultProductsResults as $dpr) {
@@ -463,13 +465,17 @@ foreach ($defaultProductsResults as $dpr) {
     ];
 }
 
+$statement = $pdo->prepare("SELECT id, name FROM tbl_default_service_families WHERE role = ? ORDER BY name ASC");
+$statement->execute([$_SESSION['user']['role'] ?? null]);
+$defaultServiceFamiliesResults = $statement->fetchAll(PDO::FETCH_ASSOC);
+$defaultServiceFamilies = array_column($defaultServiceFamiliesResults, 'name', 'id');
 
 $statement = $pdo->prepare("SELECT a.id, a.name, b.name AS family, c.id AS product_id 
                                    FROM tbl_default_services a 
-                                   INNER JOIN tbl_default_service_families b ON b.id = a.family_id
+                                   INNER JOIN tbl_default_service_families b ON b.id = a.family_id AND b.name = ?
                                    LEFT JOIN tbl_products c ON c.name = a.name AND c.company_user_id=? AND c.category = 'Service'
                                     ORDER BY a.name ASC");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$_SESSION['user']['family_or_service'] ?? null, $_SESSION['user']['id'] ?? null]);
 $defaultServicesResults = $statement->fetchAll(PDO::FETCH_ASSOC);
 $companyDefaultServices = [];
 foreach ($defaultServicesResults as $dpr) {
@@ -477,7 +483,6 @@ foreach ($defaultServicesResults as $dpr) {
         '<div>
             <input class="form-check-input" type="checkbox" name="product_id[' . $dpr['id'] . ']" id="checkboxNoLabel2_' . $dpr['id'] . '" value="' . $dpr['id'] . '" aria-label="..."' . ($dpr['product_id'] ? ' checked' : '') . '>
          </div>',
-        '<label for="checkboxNoLabel2_' . $dpr['id'] . '">' . $dpr['family'] . '</label>',
         '<label for="checkboxNoLabel2_' . $dpr['id'] . '">' . $dpr['name'] . '</label>',
     ];
 }
@@ -658,7 +663,7 @@ for ($i = 0; $i < $sheet_count; $i++) {
         <div class="container">
             <div class="row">
                 <div class="col">
-                    <h4>Área do fornecedor <?= $categoryName ? " ($categoryName)" : '' ?></h4>
+                    <h4>Área do fornecedor (<?= $categoryName ?: 'Serviços' ?>)</h4>
                 </div>
                 <div class="col-auto align-self-start text-end mb-2">
                     <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"
@@ -712,7 +717,7 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                    href="#tab_4" data-bs-toggle="list">
                                     4. Produtos
                                 </a>
-                            <?php elseif (($_SESSION['user']['role'] ?? '') == 'Service Company'): ?>
+                            <?php elseif (in_array(($_SESSION['user']['role'] ?? ''), ['Service Company', 'Medical Center', 'Medicine Station'])): ?>
                                 <a id="id_tab_5" role="tab" aria-controls="tab_5"
                                    class="list-group-item list-group-item-action<?= $tab === '5' ? ' active' : '' ?>"
                                    href="#tab_5" data-bs-toggle="list">
@@ -724,11 +729,13 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                href="<?= BASE_URL . 'privacy-policy.php?tab=1' ?>">
                                 5. <u>Central de plantões</u>
                             </a>
-                            <a id="id_tab_8" aria-controls="tab_8"
-                               class="list-group-item list-group-item-action"
-                               href="<?= BASE_URL . 'central-vagas.php?tab=1' ?>">
-                                6. <u>Central de vagas</u>
-                            </a>
+                            <?php if (!in_array(($_SESSION['user']['role'] ?? ''), ['Product Company', 'Service Company', 'Medical Center', 'Medicine Station'])): ?>
+                                <a id="id_tab_8" aria-controls="tab_8"
+                                   class="list-group-item list-group-item-action"
+                                   href="<?= BASE_URL . 'central-vagas.php?tab=1' ?>">
+                                    6. <u>Central de vagas</u>
+                                </a>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <br>
@@ -1118,16 +1125,7 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                     <div class="tab-content" id="myTabServicesContent">
                                         <div class="tab-pane fade show active" id="default_service_tab_pane"
                                              role="tabpanel" aria-labelledby="default_service_tab" tabindex="0">
-                                            <div class="row justify-content-around">
-                                                <div class="col">
-                                                    <div class="form-check form-check-inline">
-                                                        <input class="form-check-input toggle-vis" type="checkbox"
-                                                               id="toggle_vis_family" value="1" checked>
-                                                        <label class="form-check-label" for="toggle_vis_family">
-                                                            Exibir família
-                                                        </label>
-                                                    </div>
-                                                </div>
+                                            <div class="row justify-content-end">
                                                 <div class="col-auto">
                                                     <button type="button" class="btn btn-success"
                                                             id="btn_save_company_default_services"
@@ -1142,7 +1140,6 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                                         <thead>
                                                         <tr>
                                                             <th scope="col">#</th>
-                                                            <th scope="col">Família</th>
                                                             <th scope="col">Serviço</th>
                                                         </tr>
                                                         </thead>
@@ -1202,9 +1199,13 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                                         <div class="row">
                                                             <div class="col">
                                                                 <label for="service_family_name">Família</label>
-                                                                <input type="text" name="family_name"
-                                                                       id="service_family_name" class="form-control"
-                                                                       value="">
+                                                                <select name="family_name" id="service_family_name"
+                                                                        class="form-select">
+                                                                    <option value="">Nenhum</option>
+                                                                    <?php foreach ($defaultServiceFamilies as $defaultServiceFamilyId => $defaultServiceFamilyName): ?>
+                                                                        <option value="<?= $defaultServiceFamilyId ?>"><?= $defaultServiceFamilyName ?></option>
+                                                                    <?php endforeach; ?>
+                                                                </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
                                                         </div>
@@ -1898,17 +1899,6 @@ for ($i = 0; $i < $sheet_count; $i++) {
         });
 
 
-        $(document).ready(function () {
-            $('input.toggle-vis').on('change', function () {
-                const values = $(this).val().split(',');
-                values.forEach(value => {
-                    let column = table_company_default_services.column(value);
-                    column.visible(!column.visible());
-                });
-            });
-        });
-
-
         const table_vacancy_job = $('#table_vacancy_job').DataTable({
             searching: false,
             data: <?= json_encode($professionalExperience) ?>,
@@ -2037,13 +2027,9 @@ for ($i = 0; $i < $sheet_count; $i++) {
                     targets: 0
                 },
                 {
-                    visible: document.getElementById('toggle_vis_family').checked,
-                    targets: 1
-                },
-                {
-                    width: '50%',
+                    width: '100%',
                     className: 'text-nowrap',
-                    targets: [1, 2]
+                    targets: 1
                 }
             ]
         });

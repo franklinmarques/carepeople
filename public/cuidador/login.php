@@ -1,20 +1,28 @@
 <?php
 
+use App\Models\SettingsModel;
+
 include('header.php');
 
 /**
  * @var CSRF_Protect $csrf
  * @var string $color_front_end
  */
+
+$settings = (new SettingsModel)->find(1)->asArray();
+if (is_file("../images/{$settings['login_cuidador_bg']}")) {
+    $loginCuidadorBg = BASE_URL . "images/{$settings['login_cuidador_bg']}";
+} else {
+    $loginCuidadorBg = null;
+}
 ?>
 
     <style>
         #background {
-            background-image: url('<?= BASE_URL . 'images/Cuidador_de_idosos_3.jpg' ?>');
+            background-image: url('<?= $loginCuidadorBg ?>');
             background-repeat: no-repeat;
             background-size: cover;
             background-position: center top;
-            /*background-attachment: fixed;*/
             background-color: rgba(0, 0, 0, 0.5);;
         }
     </style>

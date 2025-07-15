@@ -10,6 +10,8 @@ require_once('header.php');
 
 $success_message = $error_message = '';
 
+$family = $_REQUEST['family'] ?? '';
+
 if (isset($_POST['form1'])) {
     $valid = 1;
 
@@ -93,8 +95,16 @@ if (isset($_POST['form1'])) {
     }
 }
 
+$statement = $pdo->prepare("SELECT a.id, a.name FROM tbl_default_service_families a 
+                                   INNER JOIN tbl_default_services b ON b.family_id = a.id 
+                                   ORDER BY a.name ASC");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$families = array_column($result, 'name', 'id');
+
 $statement = $pdo->prepare("SELECT a.id, a.name, b.name AS family FROM tbl_default_services a 
-                                   INNER JOIN tbl_default_service_families b ON b.id = a.family_id");
+                                   LEFT JOIN tbl_default_service_families b ON b.id = a.family_id
+                                   WHERE (b.id = '$family' OR CHAR_LENGTH('$family') = 0)");
 $statement->execute();
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 
@@ -140,6 +150,26 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             </div>
                         </div>
                     </form>
+
+                    <div class="box-body">
+                        <form id="search_family" class="form" action="#" method="post" autocomplete="off">
+                            <div class="form-group row">
+                                <label for="family_id"
+                                       class="col-sm-3 control-label text-end"><strong>Filtrar por
+                                        família</strong></label>
+                                <div class="col-sm-6">
+                                    <select id="family_id" class="form-select" onchange="filter_family();">
+                                        <option value=""<?= strlen($family) == 0 ? ' selected' : '' ?>>Todas</option>
+                                        <?php foreach ($families as $familyId => $familyName): ?>
+                                            <option value="<?= $familyId ?>"<?= $familyId == $family ? ' selected' : '' ?>><?= $familyName ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <hr>
+
                     <div class="box-body table-responsive">
                         <table id="example1" class="table table-bordered table-striped table-sm">
                             <thead class="thead-dark">
@@ -195,5 +225,24 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
         </div>
     </div>
 
+
+    <script>
+        function filter_family() {
+            const url = '<?= BASE_URL . $_SERVER['PHP_SELF'] ?>'
+            const family_id = document.getElementById('family_id')['value'];
+
+            const q = [];
+            let request = '';
+
+            if (family_id.length > 0) {
+                q.push('family=' + family_id);
+            }
+            if (q.length > 0) {
+                request = '?' + q.join('&').replace('_', '+');
+            }
+
+            window.location = url + request;
+        }
+    </script>
 
 <?php require_once('footer.php'); ?>

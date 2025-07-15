@@ -24,6 +24,9 @@ $csrf::setSession();
 $function = str_replace('/', '', $_SERVER['PATH_INFO']);
 
 switch ($function) {
+    case 'searchFamiliesOrServicesByRole':
+        echo searchFamiliesOrServicesByRole($pdo);
+        break;
     case 'searchCities':
         echo searchCities($pdo);
         break;
@@ -41,6 +44,41 @@ switch ($function) {
         break;
     default:
         die;
+}
+
+
+function searchFamiliesOrServicesByRole($pdo): false|string
+{
+    $role = $_GET['role'];
+    $familyOrService = $_GET['family_or_service'];
+    if ($role == 'Professional') {
+        $statement = $pdo->prepare("SELECT name FROM tbl_service ORDER BY name ASC");
+        $statement->execute();
+        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+        $familiesOrServices = array_column($result, 'name');
+    } elseif ($role == 'Product Company') {
+        $statement = $pdo->prepare("SELECT name FROM tbl_default_service_families WHERE product = 1 ORDER BY name ASC");
+        $statement->execute();
+        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+        $familiesOrServices = array_column($result, 'name');
+    } elseif ($role == 'Service Company') {
+        $statement = $pdo->prepare("SELECT name FROM tbl_default_service_families WHERE service = 1 ORDER BY name ASC");
+        $statement->execute();
+        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+        $familiesOrServices = array_column($result, 'name');
+    } else {
+        $familiesOrServices = [];
+    }
+
+    $selectedFamilyOrService = in_array($familyOrService, $familiesOrServices) ? $familyOrService : '';
+    $options = '<option value=""' . (empty($selectedFamilyOrService) ? ' selected' : '') . '>Nenhuma</option>';
+
+    foreach ($familiesOrServices as $name) {
+        $selected = ($selectedFamilyOrService == $name ? ' selected' : '');
+        $options .= '<option value="' . $name . '"' . $selected . '>' . $name . '</option>';
+    }
+
+    return json_encode(['families_or_services' => $options]);
 }
 
 

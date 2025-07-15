@@ -11,7 +11,8 @@ class SettingsModel extends Model
     public int $id;
     public string $logo;
     public string $logo_admin;
-    public string $logo_bg;
+    public string $login_bg;
+    public string $login_cuidador_bg;
     public string $favicon;
     public string $footer_about;
     public string $footer_copyright;

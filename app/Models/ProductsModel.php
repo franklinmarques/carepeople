@@ -14,6 +14,7 @@ class ProductsModel extends Model
     public string $category; #enum
     public null|string $family_name;
     public int|null $default_id;
+    public int|null $default_service_id;
     public null|string $photo;
     public null|string $photo2;
     public null|string $photo3;

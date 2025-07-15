@@ -59,8 +59,8 @@ if (isset($_POST['form1'])) {
         move_uploaded_file($path_tmp, '../assets/uploads/' . $final_name);
 
 
-        $statement = $pdo->prepare("INSERT INTO tbl_service (name,category,family_id,status,short_des,des,photo) VALUES (?,?,?,?,?,?)");
-        $statement->execute([$_POST['name'], $_POST['category'], $_POST['family_id'], $_POST['status'], $_POST['short_des'], $_POST['des'], $final_name]);
+        $statement = $pdo->prepare("INSERT INTO tbl_service (name,category,family_id,status,short_des,des,photo) VALUES (?,?,?,?,?,?,?)");
+        $statement->execute([$_POST['name'], $_POST['category'], $_POST['family_id'] ?: null, $_POST['status'], $_POST['short_des'], $_POST['des'], $final_name]);
 
         $success_message = 'Profissional adicionado com sucesso!';
 

@@ -172,6 +172,50 @@ if (isset($_POST['form_login_bg'])) {
     }
 }
 
+
+if (isset($_POST['form_login_cuidador_bg'])) {
+    $valid = 1;
+
+    $path = $_FILES['login_cuidador_bg']['name'] ?? null;
+    $path_tmp = $_FILES['login_cuidador_bg']['tmp_name'] ?? null;
+
+    if ($path == '') {
+        $valid = 0;
+        $error_message .= 'Você deve selecionar uma foto<br>';
+    } else {
+        $ext = pathinfo($path, PATHINFO_EXTENSION);
+        $file_name = basename($path, '.' . $ext);
+        if ($ext != 'jpg' && $ext != 'png' && $ext != 'jpeg' && $ext != 'gif' && $ext != 'JPG' && $ext != 'PNG' && $ext != 'JPEG' && $ext != 'GIF') {
+            $valid = 0;
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
+        }
+    }
+
+    if ($valid == 1) {
+
+        // removing the existing photo
+        $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+        $statement->execute();
+        $row = $statement->fetch(PDO::FETCH_ASSOC);
+        $login_cuidador_bg = $row['login_cuidador_bg'];
+        $favicon = $row['favicon'];
+        if (is_file('../images/' . $login_cuidador_bg)) {
+            unlink('../images/' . $login_cuidador_bg);
+        }
+
+        // updating the data
+        $final_name = 'login_cuidador_bg' . '.' . $ext;
+        move_uploaded_file($path_tmp, '../images/' . $final_name);
+
+        // updating the database
+        $statement = $pdo->prepare("UPDATE tbl_settings SET login_cuidador_bg=? WHERE id=1");
+        $statement->execute([$final_name]);
+
+        $success_message = 'O plano de fundo de login do cuidador foi atualizado com sucesso.';
+
+    }
+}
+
 if (isset($_POST['form3'])) {
 
     // updating the database
@@ -783,6 +827,7 @@ $logo = $row['logo'] ?? '';
 $logo_admin = $row['logo_admin'] ?? '';
 $favicon = $row['favicon'] ?? '';
 $login_bg = $row['login_bg'] ?? '';
+$login_cuidador_bg = $row['login_cuidador_bg'] ?? '';
 $footer_about = $row['footer_about'] ?? '';
 $footer_copyright = $row['footer_copyright'] ?? '';
 $contact_address = $row['contact_address'] ?? '';
@@ -1106,6 +1151,7 @@ $company_welcome_message = $row['company_welcome_message'] ?? '';
                         </div>
 
                         <div class="tab-pane" id="tab_pane_3" role="tabpanel" aria-labelledby="tab_3" tabindex="0">
+                            <h3 style="font-size: 18px;">Login do Administrador</h3>
                             <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
                                 <div class="box box-info">
                                     <div class="box-body">
@@ -1142,6 +1188,51 @@ $company_welcome_message = $row['company_welcome_message'] ?? '';
                                             <div class="col-sm-6">
                                                 <button type="submit" class="btn btn-success pull-left"
                                                         name="form_login_bg">Atualizar Foto
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <h3 style="font-size: 18px;">Login do Cuidador</h3>
+                            <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Foto
+                                                    existente</strong></label>
+                                            <div class="col-sm-6" style="padding-top: 6px;">
+                                                <?php if (is_file('../images/' . $login_cuidador_bg)) : ?>
+                                                    <img src="../images/<?= $login_cuidador_bg ?>"
+                                                         class="existing-photo"
+                                                         style="height: 250px; max-width: 100%;" alt="">
+                                                <?php else: ?>
+                                                    <img src="../assets/uploads/no-photo.jpg"
+                                                         style="height: 250px; max-width: 100%;" alt="">
+                                                <?php endif; ?>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col offset-2">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_login_cuidador_bg"<?= strlen($login_cuidador_bg ?? '') > 0 ? '' : ' disabled' ?>>
+                                                    Excluir foto existente
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Nova
+                                                    Foto</strong></label>
+                                            <div class="col-sm-6" style="padding-top: 6px;">
+                                                <input type="file" name="login_cuidador_bg">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_login_cuidador_bg">Atualizar Foto
                                                 </button>
                                             </div>
                                         </div>

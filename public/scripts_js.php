@@ -180,8 +180,14 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
         $('#modal_register [name="user_type"][value="Contractor"]').prop('checked', true).trigger('change');
     });
 
+    $('#form_register [name="user_type"]').on('change', function () {
+        $('#professional_service').prop('disabled', this.value !== 'Professional');
+        $('#product_family').prop('disabled', this.value !== 'Product Company');
+        $('#service_family').prop('disabled', this.value !== 'Service Company');
+    });
+
     $('#form_register_terms_and_conditions').on('change', function () {
-        $('#btn_register').prop('disabled', this.checked === false);
+        $('#btn_register, #btn_register_0').prop('disabled', this.checked === false);
     });
 
     function executarAudioCadastro() {

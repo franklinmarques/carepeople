@@ -643,6 +643,16 @@ $references = $statement->fetch();
             padding: 5px 0 15px;
         }
 
+        #btn_collapse_1.collapsed i {
+            transition: transform .35s ease;
+            transform: rotate(180deg)
+        }
+
+        #btn_collapse_1:not(.collapsed) i {
+            transition: transform .35s ease;
+            transform: rotate(0deg)
+        }
+
     </style>
 
     <audio id="background_music">
@@ -686,10 +696,10 @@ $references = $statement->fetch();
                             <div class="row justify-content-around" style="font-size: 1.5rem;">
                                 <a id="btn_collapse_1" href="#list-tab" data-bs-toggle="collapse" role="button"
                                    aria-expanded="false"
-                                   aria-controls="list-tab"><i class="fa fa-caret-down"></i></a>
-                                <a id="btn_collapse_2" href="#list-tab" data-bs-toggle="collapse" role="button"
+                                   aria-controls="list-tab"><i class="fa fa-caret-up"></i> <span class="fs-6">Menu</span></a>
+                                <!--<a id="btn_collapse_2" href="#list-tab" data-bs-toggle="collapse" role="button"
                                    aria-expanded="false"
-                                   aria-controls="list-tab"><i class="fa fa-caret-up"></i></a>
+                                   aria-controls="list-tab"><i class="fa fa-caret-down"></i></a>-->
                             </div>
                         </div>
                         <div class="list-group collapse show list-group-flush" id="list-tab" role="tablist">
@@ -743,13 +753,13 @@ $references = $statement->fetch();
                                      role="tabpanel" aria-labelledby="id_tab_1">
                                     <form action="#" id="form_personal_data" class="form-horizontal" autocomplete="off">
                                         <div class="row">
-                                            <div class="col mb-3">
+                                            <div class="col-12 col-md mb-3">
                                                 <label for="form_personal_data_name">Nome</label>
                                                 <input type="text" id="form_personal_data_name" class="form-control"
                                                        name="name" value="<?= $_SESSION['user']['name'] ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
-                                            <div class="col-auto mb-3">
+                                            <div class="col-12 col-md-auto mb-3">
                                                 <label for="form_personal_data_id">Código do profissional</label>
                                                 <input type="text" id="form_personal_data_id" name="id"
                                                        value="<?= $_SESSION['user']['id'] ?? '' ?>"
@@ -1890,7 +1900,8 @@ $references = $statement->fetch();
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><span id="title_plans" class="text-primary uppercase">PLANOS</span>
+                    <h4 class="modal-title"><span id="title_plans"
+                                                  class="text-primary uppercase">PLANOS DE ASSINATURA</span>
                     </h4>
                 </div>
                 <div class="modal-body">
@@ -1925,6 +1936,11 @@ $references = $statement->fetch();
                         </tr>
                         <tr>
                             <td>Enviar currículo para clientes</td>
+                            <td></td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Utilizar a agenda do cuidador</td>
                             <td></td>
                             <td class="text-center"><i class="fa fa-check text-success"></i></td>
                         </tr>

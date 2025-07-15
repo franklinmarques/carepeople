@@ -33,6 +33,7 @@ $roleNames = [
 if (isset($_POST['form_profile'])) {
     $name = $_POST['name'] ?? null;
     $role = $_POST['role'] ?? null;
+    $familyOrService = $_POST['family_or_service'] ?? null;
     $status = $_POST['status'] ?? null;
     $plan = strlen($_POST['plan'] ?? '') > 0 ? $_POST['plan'] : null;
     $photo = $_FILES['photo']['name'] ?? null;
@@ -71,8 +72,8 @@ if (isset($_POST['form_profile'])) {
     }
 
     if ($valid == 1) {
-        $statement = $pdo->prepare("UPDATE tbl_user SET name=?, role=?, plan=?, status=?, photo=? WHERE id=?");
-        $statement->execute([$name, $role, $plan, $status, $photo, $_REQUEST['id']]);
+        $statement = $pdo->prepare("UPDATE tbl_user SET name=?, role=?, family_or_service=?, plan=?, status=?, photo=? WHERE id=?");
+        $statement->execute([$name, $role, $familyOrService, $plan, $status, $photo, $_REQUEST['id']]);
         $success_message = 'O perfil do usuário foi atualizado com sucesso.';
     }
 }
@@ -441,8 +442,9 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                         <div class="form-group row">
                                             <label for="role"
                                                    class="col-sm-2 control-label text-end"><strong>Papel </strong></label>
-                                            <div class="col-sm-2">
-                                                <select id="role" name="role" class="form-select">
+                                            <div class="col-auto">
+                                                <select id="role" name="role" class="form-select"
+                                                        onchange="change_families_or_services()">
                                                     <option value="Admin" <?= $user['role'] == 'Admin' ? 'selected' : '' ?>>
                                                         Administador(a)
                                                     </option>
@@ -465,6 +467,40 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                             </div>
                                         </div>
                                         <div class="form-group row">
+                                            <label for="family_or_service"
+                                                   class="col-sm-2 control-label text-end"><strong>Família </strong></label>
+                                            <div class="col-auto">
+                                                <select id="family_or_service" name="family_or_service"
+                                                        class="form-select">
+                                                    <option value="" <?= is_null($user['family_or_service']) ? 'selected' : '' ?>>
+                                                        Nenhuma
+                                                    </option>
+                                                    <?php
+                                                    if ($user['role'] == 'Professional') {
+                                                        $statement = $pdo->prepare("SELECT name FROM tbl_service ORDER BY name ASC");
+                                                        $statement->execute();
+                                                        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+                                                        $familiesOrServices = array_column($result, 'name');
+                                                    } elseif ($user['role'] == 'Product Company') {
+                                                        $statement = $pdo->prepare("SELECT name FROM tbl_default_service_families WHERE product = 1 ORDER BY name ASC");
+                                                        $statement->execute();
+                                                        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+                                                        $familiesOrServices = array_column($result, 'name');
+                                                    } elseif ($user['role'] == 'Service Company') {
+                                                        $statement = $pdo->prepare("SELECT name FROM tbl_default_service_families WHERE service = 1 ORDER BY name ASC");
+                                                        $statement->execute();
+                                                        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+                                                        $familiesOrServices = array_column($result, 'name');
+                                                    } else {
+                                                        $familiesOrServices = [];
+                                                    }
+                                                    foreach ($familiesOrServices as $familyOrService): ?>
+                                                        <option value="<?= $familyOrService ?>"<?= $familyOrService == $user['family_or_service'] ? ' selected' : '' ?>><?= $familyOrService ?></option>
+                                                    <?php endforeach; ?>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
                                             <label for="plan"
                                                    class="col-sm-2 control-label text-end"><strong>Plano </strong></label>
                                             <div class="col-sm-1">
@@ -480,7 +516,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                         <div class="form-group row">
                                             <label for="status"
                                                    class="col-sm-2 control-label text-end"><strong>Status </strong></label>
-                                            <div class="col-sm-2">
+                                            <div class="col-auto">
                                                 <select id="status" name="status" class="form-select">
                                                     <option value="Active" <?= $user['status'] == 'Active' ? 'selected' : '' ?>>
                                                         Ativo
@@ -1292,6 +1328,34 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
     </section>
 
     <script>
+
+        function change_families_or_services() {
+            const role = $('#role option:selected').val();
+            const family_or_service = $('#family_or_service option:selected').val();
+
+            $.ajax({
+                url: '<?= BASE_URL . 'admin/Ajax.php/searchFamiliesOrServicesByRole' ?>',
+                data: {
+                    role: $('#role').val(),
+                    family_or_service: $('#family_or_service').val(),
+                },
+                type: 'GET',
+                dataType: 'json',
+                beforeSend: function () {
+                    $('#role, #family_or_service').prop('disabled', true).find('option:selected').text('Wait...');
+                },
+                success: function ({families_or_services}) {
+                    $('#family_or_service').html(families_or_services);
+                },
+                error: function () {
+                    $('#family_or_service option:selected').text(family_or_service);
+                },
+                complete: function () {
+                    $('#role option:selected').text(role);
+                    $('#role, #family_or_service').prop('disabled', false);
+                }
+            });
+        }
 
         function change_state() {
             const state_text = $('#state_id option:selected').text();

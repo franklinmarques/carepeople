@@ -20,6 +20,7 @@ if (isset($_POST['form1'])) {
         $valid = 0;
         $error_message .= "O nome do produto padrão não pode exceder 255 caracteres<br>";
     }
+    $familyId = $_POST['family_id'];
 
     $statement = $pdo->prepare("SELECT count(*) FROM tbl_default_products WHERE name=?");
     $statement->execute([$name]);
@@ -31,12 +32,18 @@ if (isset($_POST['form1'])) {
 
     if ($valid == 1) {
         // Saving data into the main table tbl_deficiency
-        $statement = $pdo->prepare("INSERT INTO tbl_default_products (name) VALUES (?)");
-        $statement->execute([$name]);
+        $statement = $pdo->prepare("INSERT INTO tbl_default_products (name, family_id) VALUES (?,?)");
+        $statement->execute([$name, $familyId]);
 
         $success_message = 'Produto padrão adicionado com sucesso.';
     }
 }
+
+$statement = $pdo->prepare("SELECT id, name FROM tbl_default_service_families");
+$statement->execute();
+$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$families = array_column($result, 'name', 'id');
+
 ?>
 
     <section class="content-header">
@@ -70,6 +77,18 @@ if (isset($_POST['form1'])) {
 
                     <div class="box box-info">
                         <div class="box-body">
+                            <div class="form-group row">
+                                <label for="family_id" class="col-sm-3 control-label text-end"><strong>Família de
+                                        produtos padrão *</strong></label>
+                                <div class="col-sm-auto">
+                                    <select id="family_id" name="family_id" class="form-select">
+                                        <option value="">selecione...</option>
+                                        <?php foreach ($families as $id => $value): ?>
+                                            <option value="<?= $id ?>"><?= $value ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
                             <div class="form-group row">
                                 <label for="name" class="col-sm-3 control-label text-end"><strong>Nome do produto padrão
                                         *</strong></label>

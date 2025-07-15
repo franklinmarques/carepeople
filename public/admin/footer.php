@@ -122,6 +122,9 @@
             info: true,
             autoWidth: false
         });
+        $("#example3").DataTable({
+            order: [[1, 'desc'], [2, 'desc']]
+        });
 
         $('#confirm-delete').on('show.bs.modal', function (e) {
             $(this).find('.btn-ok').attr('href', $(e.relatedTarget).data('href'));
