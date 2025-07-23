@@ -404,7 +404,7 @@ function register($pdo): false|string
                 $filename = pathinfo($dirname, PATHINFO_BASENAME);
                 $mimeType = mime_content_type($dirname);
                 curl_setopt_array($curl, [
-                    CURLOPT_URL => 'https://api.enviame.com.br/whatsapp/enviar/midia',
+                    CURLOPT_URL => $_ENV['ENVIAME_URL'] . 'whatsapp/enviar/midia',
                     CURLOPT_RETURNTRANSFER => true,
                     CURLOPT_ENCODING => '',
                     CURLOPT_MAXREDIRS => 10,
@@ -413,16 +413,16 @@ function register($pdo): false|string
                     CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                     CURLOPT_CUSTOMREQUEST => 'POST',
                     CURLOPT_POSTFIELDS => [
-                        'instancia' => 'TgQGcv3mp6IN-AzG1gi5P-fGxhCalBOTjK',
+                        'instancia' => $_ENV['ENVIAME_INSTANCIA'],
                         'contato' => $phone,
-                        'token' => 'rh5sCDXU-vylZ-VRswrLZK',
+                        'token' => $_ENV['ENVIAME_TOKEN'],
                         'mensagem' => $settings['welcome_message'],
                         'midia' => new CURLFile($dirname, $mimeType, $filename),
                     ],
                 ]);
             } else {
                 curl_setopt_array($curl, [
-                    CURLOPT_URL => 'https://api.enviame.com.br/whatsapp/enviar/texto',
+                    CURLOPT_URL => $_ENV['ENVIAME_URL'] . 'whatsapp/enviar/texto',
                     CURLOPT_RETURNTRANSFER => true,
                     CURLOPT_ENCODING => '',
                     CURLOPT_MAXREDIRS => 10,
@@ -431,8 +431,8 @@ function register($pdo): false|string
                     CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                     CURLOPT_CUSTOMREQUEST => 'POST',
                     CURLOPT_POSTFIELDS => json_encode([
-                        'instancia' => 'TgQGcv3mp6IN-AzG1gi5P-fGxhCalBOTjK',
-                        'token' => 'rh5sCDXU-vylZ-VRswrLZK',
+                        'instancia' => $_ENV['ENVIAME_INSTANCIA'],
+                        'token' => $_ENV['ENVIAME_TOKEN'],
                         'mensagem' => $settings['welcome_message'],
                         'para' => [$phone],
                         'delay' => '3',

@@ -14,7 +14,7 @@ if (isset($_POST['form1'])) {
     if (empty($error_message)) {
         $curl = curl_init();
         curl_setopt_array($curl, [
-            CURLOPT_URL => 'https://api.enviame.com.br/whatsapp/enviar/texto',
+            CURLOPT_URL => $_ENV['ENVIAME_URL'] . 'whatsapp/enviar/texto',
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => '',
             CURLOPT_MAXREDIRS => 10,
@@ -23,8 +23,8 @@ if (isset($_POST['form1'])) {
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => 'POST',
             CURLOPT_POSTFIELDS => json_encode([
-                'instancia' => 'TgQGcv3mp6IN-AzG1gi5P-fGxhCalBOTjK',
-                'token' => 'rh5sCDXU-vylZ-VRswrLZK',
+                'instancia' => $_ENV['ENVIAME_INSTANCIA'],
+                'token' => $_ENV['ENVIAME_TOKEN'],
                 'mensagem' => $_POST['message'],
                 'para' => [$_POST['phone']],
                 'delay' => '3',
@@ -59,7 +59,7 @@ if (isset($_POST['form2'])) {
     if (empty($error_message)) {
         $curl = curl_init();
         curl_setopt_array($curl, [
-            CURLOPT_URL => 'https://api.enviame.com.br/whatsapp/enviar/midia',
+            CURLOPT_URL => $_ENV['ENVIAME_URL'] . 'whatsapp/enviar/midia',
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => '',
             CURLOPT_MAXREDIRS => 10,
@@ -68,8 +68,8 @@ if (isset($_POST['form2'])) {
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => 'POST',
             CURLOPT_POSTFIELDS => json_encode([
-                'instancia' => 'TgQGcv3mp6IN-AzG1gi5P-fGxhCalBOTjK',
-                'token' => 'rh5sCDXU-vylZ-VRswrLZK',
+                'instancia' => $_ENV['ENVIAME_INSTANCIA'],
+                'token' => $_ENV['ENVIAME_TOKEN'],
 //                'contato' => [$_POST['phone']],
                 'mensagem' => [$_POST['message']],
                 'para' => $_POST['phone'],
@@ -116,7 +116,7 @@ if (isset($_POST['form3'])) {
     if (empty($error_message)) {
         $curl = curl_init();
         curl_setopt_array($curl, [
-            CURLOPT_URL => 'https://api.enviame.com.br/whatsapp/enviar/documento',
+            CURLOPT_URL => $_ENV['ENVIAME_URL'] . 'whatsapp/enviar/documento',
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => '',
             CURLOPT_MAXREDIRS => 10,
@@ -125,8 +125,8 @@ if (isset($_POST['form3'])) {
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => 'POST',
             CURLOPT_POSTFIELDS => json_encode([
-                'instancia' => 'TgQGcv3mp6IN-AzG1gi5P-fGxhCalBOTjK',
-                'token' => 'rh5sCDXU-vylZ-VRswrLZK',
+                'instancia' => $_ENV['ENVIAME_INSTANCIA'],
+                'token' => $_ENV['ENVIAME_TOKEN'],
                 'contato' => $_POST['phone'],
                 'mensagem' => $_POST['message'],
                 'documento' => new CURLFile($_FILES['document']['tmp_name']),
