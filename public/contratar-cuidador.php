@@ -2078,8 +2078,8 @@ $advertisers = $q->fetchAll();
                         alert(error ? error : 'A solicitação não pôde ser enviada.');
                     }
                 },
-                error: function () {
-                    alert('Erro ao enviar o e-mail.');
+                error: function (i, e) {
+                    alert(e);
                 }
             });
         }

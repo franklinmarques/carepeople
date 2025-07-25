@@ -25,8 +25,8 @@ if (isset($_POST['form1'])) {
             CURLOPT_POSTFIELDS => json_encode([
                 'instancia' => $_ENV['ENVIAME_INSTANCIA'],
                 'token' => $_ENV['ENVIAME_TOKEN'],
+                'para' => $_POST['phone'],
                 'mensagem' => $_POST['message'],
-                'para' => [$_POST['phone']],
                 'delay' => '3',
             ]),
             CURLOPT_HTTPHEADER => [
@@ -34,8 +34,7 @@ if (isset($_POST['form1'])) {
             ],
         ]);
 
-        $response = curl_exec($curl);
-
+        $response = json_decode(curl_exec($curl));
         curl_close($curl);
 
         if ($response->mensagem === 'sucesso') {
@@ -51,10 +50,10 @@ if (isset($_POST['form2'])) {
         $error_message .= 'O telefone é obrigatório<br>';
     }
     if (empty($_POST['message'])) {
-//        $error_message .= 'A mensagem é obrigatório<br>';
+        $error_message .= 'A mensagem é obrigatória<br>';
     }
     if (empty($_FILES['media'])) {
-//        $error_message .= 'A mídia é obrigatória<br>';
+        $error_message .= 'A mídia é obrigatória<br>';
     }
     if (empty($error_message)) {
         $curl = curl_init();
@@ -67,38 +66,22 @@ if (isset($_POST['form2'])) {
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => 'POST',
-            CURLOPT_POSTFIELDS => json_encode([
+            CURLOPT_POSTFIELDS => [
                 'instancia' => $_ENV['ENVIAME_INSTANCIA'],
                 'token' => $_ENV['ENVIAME_TOKEN'],
-//                'contato' => [$_POST['phone']],
-                'mensagem' => [$_POST['message']],
-                'para' => $_POST['phone'],
+                'contato' => $_POST['phone'],
+                'mensagem' => $_POST['message'],
                 'midia' => new CURLFile($_FILES['media']['tmp_name']),
-            ]),
+            ],
         ]);
 
+        $response = json_decode(curl_exec($curl));
+        curl_close($curl);
 
-        echo '<pre>';
-        var_dump(json_encode([
-            'instancia' => 'TgQGcv3mp6IN-AzG1gi5P-fGxhCalBOTjK',
-            'token' => 'rh5sCDXU-vylZ-VRswrLZK',
-//                'contato' => [$_POST['phone']],
-            'mensagem' => $_POST['message'],
-            'para' => $_POST['phone'],
-            'midia' => new CURLFile($_FILES['media']['tmp_name']),
-        ]));
-
-        $response = curl_exec($curl);
-
-        echo '<br>';
-        var_dump($response);
-
-        echo '</pre>';
-
-        if ($response->mensagem === 'sucesso') {
+        if ($response->status) {
             $success_message = 'Mídia enviada com sucesso, verifique o seu WhatsApp!';
-        } elseif ($response->mensagem === 'erro') {
-            $error_message .= 'Erro ao enviar mídia.';
+        } else {
+            $error_message .= $response->erro ?? $response->mensagem ?? 'Erro ao enviar mídia.';
         }
     }
 }
@@ -124,24 +107,23 @@ if (isset($_POST['form3'])) {
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => 'POST',
-            CURLOPT_POSTFIELDS => json_encode([
+            CURLOPT_POSTFIELDS => [
                 'instancia' => $_ENV['ENVIAME_INSTANCIA'],
                 'token' => $_ENV['ENVIAME_TOKEN'],
                 'contato' => $_POST['phone'],
                 'mensagem' => $_POST['message'],
-                'documento' => new CURLFile($_FILES['document']['tmp_name']),
-            ]),
+                'documento' => new CURLFILE($_FILES['document']['tmp_name'])
+            ],
             CURLOPT_HTTPHEADER => [],
         ]);
 
-        $response = curl_exec($curl);
-
+        $response = json_decode(curl_exec($curl));
         curl_close($curl);
 
-        if ($response->mensagem === 'sucesso') {
+        if ($response->status) {
             $success_message = 'Documento enviada com sucesso, verifique o seu WhatsApp!';
-        } elseif ($response->mensagem === 'erro') {
-            $error_message .= 'Erro ao enviar documento.';
+        } else {
+            $error_message .= $response->erro ?? $response->mensagem ?? 'Erro ao enviar documento.';
         }
     }
 }
