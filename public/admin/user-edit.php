@@ -9,25 +9,25 @@ require_once('header.php');
 $error_message = $success_message = '';
 
 $months = [
-    '01' => 'Janeiro',
-    '02' => 'Fevereiro',
-    '03' => 'Março',
-    '04' => 'Abril',
-    '05' => 'Maio',
-    '06' => 'Junho',
-    '07' => 'Julho',
-    '08' => 'Agosto',
-    '09' => 'Setembro',
-    '10' => 'Outubro',
-    '11' => 'Novembro',
-    '12' => 'Dezembro',
+        '01' => 'Janeiro',
+        '02' => 'Fevereiro',
+        '03' => 'Março',
+        '04' => 'Abril',
+        '05' => 'Maio',
+        '06' => 'Junho',
+        '07' => 'Julho',
+        '08' => 'Agosto',
+        '09' => 'Setembro',
+        '10' => 'Outubro',
+        '11' => 'Novembro',
+        '12' => 'Dezembro',
 ];
 
 $roleNames = [
-    'Professional' => 'Profissional',
-    'Contractor' => 'Contratante',
-    'Product Company' => 'Fornecedor de Produtos',
-    'Service Company' => 'Fornecedor de Serviços',
+        'Professional' => 'Profissional',
+        'Contractor' => 'Contratante',
+        'Product Company' => 'Fornecedor de Produtos',
+        'Service Company' => 'Fornecedor de Serviços',
 ];
 
 if (isset($_POST['form_profile'])) {
@@ -35,6 +35,9 @@ if (isset($_POST['form_profile'])) {
     $role = $_POST['role'] ?? null;
     $familyOrService = $_POST['family_or_service'] ?? null;
     $status = $_POST['status'] ?? null;
+    $wannaBeAnAffiliate = $_POST['wanna_be_an_affiliate'] ?? null;
+    $referralAffiliateCode = $_POST['referral_affiliate_code'] ?? null;
+    $pixKey = $_POST['pix_key'] ?? null;
     $plan = strlen($_POST['plan'] ?? '') > 0 ? $_POST['plan'] : null;
     $photo = $_FILES['photo']['name'] ?? null;
 
@@ -72,8 +75,8 @@ if (isset($_POST['form_profile'])) {
     }
 
     if ($valid == 1) {
-        $statement = $pdo->prepare("UPDATE tbl_user SET name=?, role=?, family_or_service=?, plan=?, status=?, photo=? WHERE id=?");
-        $statement->execute([$name, $role, $familyOrService, $plan, $status, $photo, $_REQUEST['id']]);
+        $statement = $pdo->prepare("UPDATE tbl_user SET name=?, role=?, family_or_service=?, plan=?, status=?, photo=?, wanna_be_an_affiliate=?, referral_affiliate_code=?, pix_key=? WHERE id=?");
+        $statement->execute([$name, $role, $familyOrService, $plan, $status, $photo, $wannaBeAnAffiliate, $referralAffiliateCode, $pixKey, $_REQUEST['id']]);
         $success_message = 'O perfil do usuário foi atualizado com sucesso.';
     }
 }
@@ -123,23 +126,23 @@ if (isset($_POST['form_info'])) {
         $actualUser = $statement->fetch(PDO::FETCH_ASSOC);
 
         $data = [
-            $zipCode,
-            $phone,
-            in_array($role, ['Professional', 'Purchaser']) ? $cpf : $actualUser['cpf'],
-            in_array($role, ['Professional', 'Purchaser']) ? $rg : $actualUser['rg'],
-            in_array($role, ['Professional', 'Purchaser']) ? $office : $actualUser['office'],
-            in_array($role, ['Company', 'Customer']) ? $cnpj : $actualUser['cnpj'],
-            in_array($role, ['Company', 'Customer']) ? $companyName : $actualUser['company_name'],
-            $segmentId,
-            in_array($role, ['Professional', 'Purchaser']) ? $deficiencyId : $actualUser['deficiency_id'],
-            in_array($role, ['Company', 'Customer']) ? $companyURL : $actualUser['company_url'],
-            in_array($role, ['Company', 'Customer']) ? $contactName : $actualUser['contact_name'],
-            in_array($role, ['Company', 'Customer']) ? $productCategories : $actualUser['product_categories'],
-            in_array($role, ['Professional', 'Purchaser']) ? $contactRole : $actualUser['contact_role'],
-            in_array($role, ['Professional', 'Purchaser']) ? $contactRemuneration : $actualUser['contact_remuneration'],
-            $stateId,
-            $cityId,
-            $_REQUEST['id']
+                $zipCode,
+                $phone,
+                in_array($role, ['Professional', 'Purchaser']) ? $cpf : $actualUser['cpf'],
+                in_array($role, ['Professional', 'Purchaser']) ? $rg : $actualUser['rg'],
+                in_array($role, ['Professional', 'Purchaser']) ? $office : $actualUser['office'],
+                in_array($role, ['Company', 'Customer']) ? $cnpj : $actualUser['cnpj'],
+                in_array($role, ['Company', 'Customer']) ? $companyName : $actualUser['company_name'],
+                $segmentId,
+                in_array($role, ['Professional', 'Purchaser']) ? $deficiencyId : $actualUser['deficiency_id'],
+                in_array($role, ['Company', 'Customer']) ? $companyURL : $actualUser['company_url'],
+                in_array($role, ['Company', 'Customer']) ? $contactName : $actualUser['contact_name'],
+                in_array($role, ['Company', 'Customer']) ? $productCategories : $actualUser['product_categories'],
+                in_array($role, ['Professional', 'Purchaser']) ? $contactRole : $actualUser['contact_role'],
+                in_array($role, ['Professional', 'Purchaser']) ? $contactRemuneration : $actualUser['contact_remuneration'],
+                $stateId,
+                $cityId,
+                $_REQUEST['id']
         ];
 
         $statement = $pdo->prepare("UPDATE tbl_user SET zip_code=?, phone=?, cpf=?, rg=?, office=?, cnpj=?, company_name=?, segment_id=?, deficiency_id=?, company_url=?, contact_name=?, product_categories=?, contact_role=?, contact_remuneration=?, state_id=?, city_id=? WHERE id=?");
@@ -235,31 +238,31 @@ if (isset($_POST['form_plans'])) {
     }
 
     $data = [
-        $_POST['plan_1'] ?? null,
-        $_POST['plan_2'] ?? null,
-        $_POST['plan_3'] ?? null,
-        $_POST['plan_4'] ?? null,
-        $_POST['plan_5'] ?? null,
-        $_POST['plan_6'] ?? null,
-        $_POST['plan_7'] ?? null,
-        $_POST['plan_8'] ?? null,
-        $_POST['plan_9'] ?? null,
-        $_POST['plan_10'] ?? null,
-        $_POST['plan_11'] ?? null,
-        $_POST['plan_12'] ?? null,
-        $_POST['total_views_plan_1'] ?? null,
-        $_POST['total_views_plan_2'] ?? null,
-        $_POST['total_views_plan_3'] ?? null,
-        $_POST['total_views_plan_4'] ?? null,
-        $_POST['total_views_plan_5'] ?? null,
-        $_POST['total_views_plan_6'] ?? null,
-        $_POST['total_views_plan_7'] ?? null,
-        $_POST['total_views_plan_8'] ?? null,
-        $_POST['total_views_plan_9'] ?? null,
-        $_POST['total_views_plan_10'] ?? null,
-        $_POST['total_views_plan_11'] ?? null,
-        $_POST['total_views_plan_12'] ?? null,
-        $_REQUEST['id'],
+            $_POST['plan_1'] ?? null,
+            $_POST['plan_2'] ?? null,
+            $_POST['plan_3'] ?? null,
+            $_POST['plan_4'] ?? null,
+            $_POST['plan_5'] ?? null,
+            $_POST['plan_6'] ?? null,
+            $_POST['plan_7'] ?? null,
+            $_POST['plan_8'] ?? null,
+            $_POST['plan_9'] ?? null,
+            $_POST['plan_10'] ?? null,
+            $_POST['plan_11'] ?? null,
+            $_POST['plan_12'] ?? null,
+            $_POST['total_views_plan_1'] ?? null,
+            $_POST['total_views_plan_2'] ?? null,
+            $_POST['total_views_plan_3'] ?? null,
+            $_POST['total_views_plan_4'] ?? null,
+            $_POST['total_views_plan_5'] ?? null,
+            $_POST['total_views_plan_6'] ?? null,
+            $_POST['total_views_plan_7'] ?? null,
+            $_POST['total_views_plan_8'] ?? null,
+            $_POST['total_views_plan_9'] ?? null,
+            $_POST['total_views_plan_10'] ?? null,
+            $_POST['total_views_plan_11'] ?? null,
+            $_POST['total_views_plan_12'] ?? null,
+            $_REQUEST['id'],
     ];
 
     try {
@@ -395,6 +398,11 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                     type="button" role="tab" aria-controls="tab_pane_7" aria-selected="false">Boletos
                             </button>
                         </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="tab_8" data-bs-toggle="tab" data-bs-target="#tab_pane_8"
+                                    type="button" role="tab" aria-controls="tab_pane_8" aria-selected="false">Convidados
+                            </button>
+                        </li>
                     </ul>
                     <div class="tab-content">
 
@@ -525,6 +533,44 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                                         Inativo
                                                     </option>
                                                 </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col offset-sm-2">
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="checkbox" id="wanna_be_an_affiliate" value="1"
+                                                               name="wanna_be_an_affiliate"<?= $user['wanna_be_an_affiliate'] ? ' checked' : '' ?>>
+                                                        Sou um afiliado
+                                                        <span class="help-block text-danger"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="id" class="col-sm-2 control-label text-end"><strong>Código
+                                                    de afiliado</strong></label>
+                                            <div class="col-sm-6">
+                                                <input class="form-control" type="text" id="id" readonly
+                                                       value="<?= $user['id'] ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="pix_key" class="col-sm-2 control-label text-end"><strong>Chave
+                                                    PIX</strong></label>
+                                            <div class="col-sm-6">
+                                                <input class="form-control" type="text" id="pix_key" name="pix_key"
+                                                       value="<?= $user['pix_key'] ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="referral_affiliate_code"
+                                                   class="col-sm-2 control-label text-end"><strong>Código do afiliado
+                                                    indicador</strong></label>
+                                            <div class="col-sm-6">
+                                                <input class="form-control" type="text" id="referral_affiliate_code"
+                                                       name="referral_affiliate_code"
+                                                       value="<?= $user['referral_affiliate_code'] ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row">
@@ -1283,25 +1329,77 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                                 $statement->execute([$_REQUEST['id']]);
                                                 $payments = $statement->fetchAll(PDO::FETCH_ASSOC);
                                                 if ($payments):
-                                                    foreach ($payments as $i => $payment): ?>
+                                                    foreach ($payments as $i => $affiliate): ?>
                                                         <tr>
                                                             <th scope="row" class="text-end"><?= $i + 1 ?></th>
-                                                            <td><?= $payment['issue_month'] . '/' . $payment['issue_year'] ?></td>
-                                                            <td><?= number_format($payment['generated_value'], 2, ',', '.') ?></td>
-                                                            <td class="text-center"><?= date('d/m/Y', strtotime($payment['created_at'])) ?></td>
-                                                            <td class="text-center"><?= date('d/m/Y', strtotime($payment['due_date'])) ?></td>
-                                                            <td class="text-center"><?= date('d/m/Y', strtotime($payment['payday'])) ?></td>
+                                                            <td><?= $affiliate['issue_month'] . '/' . $affiliate['issue_year'] ?></td>
+                                                            <td><?= number_format($affiliate['generated_value'], 2, ',', '.') ?></td>
+                                                            <td class="text-center"><?= date('d/m/Y', strtotime($affiliate['created_at'])) ?></td>
+                                                            <td class="text-center"><?= date('d/m/Y', strtotime($affiliate['due_date'])) ?></td>
+                                                            <td class="text-center"><?= date('d/m/Y', strtotime($affiliate['payday'])) ?></td>
                                                             <td class="text-center">
-                                                                <i class="<?= $payment['billet_sent'] ? 'fa fa-check text-success' : 'fa fa-times text-danger' ?>">
+                                                                <i class="<?= $affiliate['billet_sent'] ? 'fa fa-check text-success' : 'fa fa-times text-danger' ?>">
                                                             </td>
                                                             <td class="text-nowrap">
                                                                 <div class="btn-block">
-                                                                    <button onclick="send_billet_by_email(<?= $payment['id'] ?>)"
+                                                                    <button onclick="send_billet_by_email(<?= $affiliate['id'] ?>)"
                                                                             class="btn btn-success btn-sm btnSendBilletByEmail">
                                                                         <i class="fa fa-email"></i> Enviar por e-mail
                                                                     </button>
                                                                 </div>
                                                             </td>
+                                                        </tr>
+                                                    <?php endforeach; ?>
+                                                <?php else: ?>
+                                                    <tr>
+                                                        <td colspan="8" class="text-center text-muted">Nenhum registro
+                                                            encontrado
+                                                        </td>
+                                                    </tr>
+                                                <?php endif; ?>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+
+                        <div class="tab-pane" id="tab_pane_8" role="tabpanel" aria-labelledby="tab_8" tabindex="0">
+                            <form class="form-horizontal" action="" method="post">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="table-responsive">
+                                            <table id="example6" class="table table-bordered table-striped table-sm"
+                                                   style="width: 100%;">
+                                                <thead class="thead-dark">
+                                                <tr>
+                                                    <th scope="col">Nome do indicado</th>
+                                                    <th scope="col">Data de cadastro</th>
+                                                    <th scope="col">Tipo de plano</th>
+                                                    <th scope="col">Valor dos benefícios</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <?php
+                                                $statement = $pdo->prepare("SELECT name, 
+                                                                                         DATE_FORMAT(created_at, '%d/%m/%Y') as created_at,
+                                                                                         IF(plan > 0, plan, 'Gratuito') AS plan 
+                                                                                  FROM tbl_user 
+                                                                                  WHERE referral_affiliate_code=? 
+                                                                                  ORDER BY created_at DESC");
+                                                $statement->execute([$_REQUEST['id']]);
+                                                $affiliates = $statement->fetchAll(PDO::FETCH_ASSOC);
+                                                if ($affiliates):
+                                                    foreach ($affiliates as $i => $affiliate): ?>
+                                                        <tr>
+                                                            <th scope="row" class="text-end"><?= $i + 1 ?></th>
+                                                            <td><?= $affiliate['name'] ?></td>
+                                                            <td class="text-center"><?= $affiliate['created_at'] ?></td>
+                                                            <td><?= $affiliate['plan'] ?></td>
+                                                            <td><?= $affiliate['benefit_value'] ?? null ?></td>
                                                         </tr>
                                                     <?php endforeach; ?>
                                                 <?php else: ?>
@@ -1326,6 +1424,8 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
         </div>
 
     </section>
+
+<?php require_once('scripts_js.php'); ?>
 
     <script>
 

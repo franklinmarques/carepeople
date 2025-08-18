@@ -142,4 +142,7 @@ $category_icon = $row['category_icon'] ?? '';
         </div>
     </div>
 
-<?php require_once('footer.php'); ?>
+<?php
+require_once('scripts_js.php');
+require_once('footer.php');
+?>

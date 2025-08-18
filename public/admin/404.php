@@ -22,4 +22,7 @@ require_once('header.php');
 
     </div>
 
-<?php require_once('footer.php'); ?>
+<?php
+require_once('scripts_js.php');
+require_once('footer.php');
+?>

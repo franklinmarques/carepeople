@@ -716,7 +716,7 @@ if (isset($_POST['form_welcome'])) {
         // updating the database
         $statement = $pdo->prepare("UPDATE tbl_settings SET welcome_image=?,welcome_message=? WHERE id=1");
         $statement->execute([
-            $final_name, $welcome_message]);
+                $final_name, $welcome_message]);
 
         $success_message = 'Mensagem de boas-vindas atualizada com sucesso.';
     }
@@ -771,30 +771,75 @@ if (isset($_POST['form_contact_request'])) {
 
 if (isset($_POST['form_welcome_messages'])) {
     $params = [
-        strlen($_POST['professional_welcome_message']) ? $_POST['professional_welcome_message'] : null,
-        strlen($_POST['contractor_welcome_message']) ? $_POST['contractor_welcome_message'] : null,
-        strlen($_POST['company_welcome_message']) ? $_POST['company_welcome_message'] : null,
+            strlen($_POST['professional_welcome_message']) ? $_POST['professional_welcome_message'] : null,
+            strlen($_POST['affiliate_welcome_message']) ? $_POST['affiliate_welcome_message'] : null,
+            strlen($_POST['contractor_welcome_message']) ? $_POST['contractor_welcome_message'] : null,
+            strlen($_POST['company_welcome_message']) ? $_POST['company_welcome_message'] : null,
     ];
     // updating the database
-    $statement = $pdo->prepare("UPDATE tbl_settings SET professional_welcome_message=?, contractor_welcome_message=?, company_welcome_message=? WHERE id=1");
+    $statement = $pdo->prepare("UPDATE tbl_settings SET professional_welcome_message=?, affiliate_welcome_message=?, contractor_welcome_message=?, company_welcome_message=? WHERE id=1");
     $statement->execute($params);
 
     $success_message = 'As configurações das mensagens de boas-vindas foram atualizadas com sucesso.';
 }
 
+if (isset($_POST['form_home_caregiver_schedule'])) {
+    $valid = 1;
+
+    $path = $_FILES['login_cuidador_bg']['name'] ?? null;
+    $path_tmp = $_FILES['login_cuidador_bg']['tmp_name'] ?? null;
+
+    // removing the existing photo
+    $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+    $statement->execute();
+    $row = $statement->fetch(PDO::FETCH_ASSOC);
+
+    if ($path == '') {
+        if (empty($row['login_cuidador_bg'])) {
+            $valid = 0;
+            $error_message .= 'Você deve selecionar uma foto<br>';
+        }
+    } else {
+        $ext = pathinfo($path, PATHINFO_EXTENSION);
+        $file_name = basename($path, '.' . $ext);
+        if (!in_array($ext, ['jpg', 'png', 'jpeg', 'gif'])) {
+            $valid = 0;
+            $error_message .= 'Você deve fazer upload de um arquivo jpg, jpeg, gif ou png<br>';
+        }
+    }
+
+    if ($valid == 1) {
+        $login_cuidador_bg = $row['login_cuidador_bg'];
+        if (is_file('../images/' . $login_cuidador_bg)) {
+            unlink('../images/' . $login_cuidador_bg);
+        }
+
+        // updating the data
+        $final_name = 'login_cuidador_bg' . '.' . $ext;
+        move_uploaded_file($path_tmp, '../images/' . $final_name);
+
+        // updating the database
+        $statement = $pdo->prepare("UPDATE tbl_settings SET login_cuidador_bg=? WHERE id=1");
+        $statement->execute([$final_name]);
+
+        $success_message = 'A imagem de login da agenda de cuidadores foi atualizada com sucesso.';
+    }
+}
+
 $formDeletePhoto = [
-    'form_delete_photo_logo',
-    'form_delete_photo_logo_admin',
-    'form_delete_photo_favicon',
-    'form_delete_login_bg',
-    'form_delete_search_photo',
-    'form_delete_search_second_photo',
-    'form_delete_search_third_photo',
-    'form_delete_testimonial_photo',
-    'form_delete_newsletter_photo',
-    'form_delete_banner_service',
-    'form_delete_welcome_image',
-    'form_delete_contact_request_image',
+        'form_delete_photo_logo',
+        'form_delete_photo_logo_admin',
+        'form_delete_photo_favicon',
+        'form_delete_login_bg',
+        'form_delete_search_photo',
+        'form_delete_search_second_photo',
+        'form_delete_search_third_photo',
+        'form_delete_testimonial_photo',
+        'form_delete_newsletter_photo',
+        'form_delete_banner_service',
+        'form_delete_welcome_image',
+        'form_delete_contact_request_image',
+        'form_delete_login_cuidador_bg',
 ];
 
 foreach ($formDeletePhoto as $row) {
@@ -808,11 +853,17 @@ foreach ($formDeletePhoto as $row) {
         $statement->execute();
         $row2 = $statement->fetch();
         $deletePhoto = $row2['delete_photo'];
-        if (is_file('../assets/uploads/' . $deletePhoto)) {
-            unlink('../assets/uploads/' . $deletePhoto);
+        if ($row === 'form_delete_login_cuidador_bg') {
+            if (is_file('../images/' . $deletePhoto)) {
+                unlink('../images/' . $deletePhoto);
+            }
+        } else {
+            if (is_file('../assets/uploads/' . $deletePhoto)) {
+                unlink('../assets/uploads/' . $deletePhoto);
+            }
         }
 
-        $statement = $pdo->prepare("UPDATE tbl_settings SET {$photo}=null WHERE id=1");
+        $statement = $pdo->prepare("UPDATE tbl_settings SET $photo=null WHERE id=1");
         $statement->execute();
 
         $success_message = 'Dados atualizados com sucesso.';
@@ -896,6 +947,7 @@ $welcome_image = $row['welcome_image'] ?? '';
 $contact_request_message = $row['contact_request_message'] ?? '';
 $contact_request_image = $row['contact_request_image'] ?? '';
 $professional_welcome_message = $row['professional_welcome_message'] ?? '';
+$affiliate_welcome_message = $row['affiliate_welcome_message'] ?? '';
 $contractor_welcome_message = $row['contractor_welcome_message'] ?? '';
 $company_welcome_message = $row['company_welcome_message'] ?? '';
 
@@ -1006,6 +1058,12 @@ $company_welcome_message = $row['company_welcome_message'] ?? '';
                             <button class="nav-link" id="tab_14" data-bs-toggle="tab" data-bs-target="#tab_pane_14"
                                     type="button" role="tab" aria-controls="tab_pane_14" aria-selected="false">Mensagens
                                 de boas-vindas
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab_15" data-bs-toggle="tab" data-bs-target="#tab_pane_15"
+                                    type="button" role="tab" aria-controls="tab_pane_15" aria-selected="false">Home
+                                agenda cuidador
                             </button>
                         </li>
                     </ul>
@@ -2456,18 +2514,27 @@ $company_welcome_message = $row['company_welcome_message'] ?? '';
                                         </div>
                                         <div class="form-group row">
                                             <label for="editor2" class="col-sm-2 control-label text-end"><strong>Mensagem
-                                                    do contratante</strong></label>
+                                                    do afiliado</strong></label>
                                             <div class="col-sm-9">
                                                 <textarea class="form-control" id="editor2"
+                                                          name="affiliate_welcome_message"
+                                                          style="height: 100px;"><?= $affiliate_welcome_message ?></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="editor3" class="col-sm-2 control-label text-end"><strong>Mensagem
+                                                    do contratante</strong></label>
+                                            <div class="col-sm-9">
+                                                <textarea class="form-control" id="editor3"
                                                           name="contractor_welcome_message"
                                                           style="height: 100px;"><?= $contractor_welcome_message ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="editor3" class="col-sm-2 control-label text-end"><strong>Mensagem
+                                            <label for="editor4" class="col-sm-2 control-label text-end"><strong>Mensagem
                                                     da empresa</strong></label>
                                             <div class="col-sm-9">
-                                                <textarea class="form-control" id="editor3"
+                                                <textarea class="form-control" id="editor4"
                                                           name="company_welcome_message"
                                                           style="height: 100px;"><?= $company_welcome_message ?></textarea>
                                             </div>
@@ -2484,7 +2551,54 @@ $company_welcome_message = $row['company_welcome_message'] ?? '';
                                 </div>
                             </form>
 
+                        </div>
 
+                        <div class="tab-pane" id="tab_pane_15" role="tabpanel" aria-labelledby="tab_15" tabindex="0">
+                            <h3 style="font-size: 18px;">Home agenda cuidador</h3>
+                            <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row mb-2">
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Foto
+                                                    existente</strong></label>
+                                            <div class="col-sm-6" style="padding-top: 6px;">
+                                                <?php if (is_file('../images/' . $login_cuidador_bg)) : ?>
+                                                    <img src="../images/<?= $login_cuidador_bg ?>"
+                                                         class="existing-photo"
+                                                         style="height: 40px;" alt="">
+                                                <?php else: ?>
+                                                    <img src="../assets/uploads/no-photo.jpg" style="height: 40px;"
+                                                         alt="">
+                                                <?php endif; ?>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col offset-2">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_login_cuidador_bg"<?= strlen($login_cuidador_bg) > 0 ? '' : ' disabled' ?>>
+                                                    Excluir foto existente
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label text-end"><strong>Nova
+                                                    Foto</strong></label>
+                                            <div class="col-sm-6" style="padding-top: 6px;">
+                                                <input type="file" name="login_cuidador_bg">
+                                            </div>
+                                        </div>
+                                        <div class="form- row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_home_caregiver_schedule">
+                                                    Atualizar
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
 
                     </div>
@@ -2495,4 +2609,7 @@ $company_welcome_message = $row['company_welcome_message'] ?? '';
 
     </section>
 
-<?php require_once('footer.php'); ?>
+<?php
+require_once('scripts_js.php');
+require_once('footer.php');
+?>

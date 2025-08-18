@@ -9,11 +9,11 @@ require_once('header.php');
 $success_message = $error_message = '';
 
 $locations = [
-    'Home Page (Below What We Do)' => 'Página inicial (abaixo do que fazemos)',
-    'Home Page (Below Company Section)' => 'Página inicial (abaixo da seção Super Ofertas)',
-    'Home Page (Below Category Section)' => 'Página inicial (abaixo da seção Vagas por categoria)',
-    'Search Page (Top of Page)' => 'Página de pesquisa (topo da página)',
-    'Search Page (Bottom of Page)' => 'Página de pesquisa (parte inferior da página)',
+        'Home Page (Below What We Do)' => 'Página inicial (abaixo do que fazemos)',
+        'Home Page (Below Company Section)' => 'Página inicial (abaixo da seção Super Ofertas)',
+        'Home Page (Below Category Section)' => 'Página inicial (abaixo da seção Vagas por categoria)',
+        'Search Page (Top of Page)' => 'Página de pesquisa (topo da página)',
+        'Search Page (Bottom of Page)' => 'Página de pesquisa (parte inferior da página)',
 //    'Home Page (Below What We Do)' => 'Home Page (Below What We Do)',
 //    'Home Page (Below Company Section)' => 'Home Page (Below Super Offers Section)',
 //    'Home Page (Below Category Section)' => 'Home Page (Below Vacancies by Category Section)',
@@ -160,7 +160,8 @@ $states = $statement->fetchAll();
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="company_id" class="col-sm-3 control-label text-end"><strong>Empresa anunciante</strong></label>
+                                <label for="company_id" class="col-sm-3 control-label text-end"><strong>Empresa
+                                        anunciante</strong></label>
                                 <div class="col-sm-6">
                                     <select id="company_id" name="company_id" class="form-select">
                                         <option value="">Nenhum</option>
@@ -182,7 +183,8 @@ $states = $statement->fetchAll();
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="adv_adsense_code" class="col-sm-3 control-label text-end"><strong>Códogo Adsense</strong></label>
+                                <label for="adv_adsense_code" class="col-sm-3 control-label text-end"><strong>Códogo
+                                        Adsense</strong></label>
                                 <div class="col-sm-8">
                                         <textarea id="adv_adsense_code" name="adv_adsense_code" class="form-control"
                                                   cols="30" rows="10" style="height: 280px;"></textarea>
@@ -212,6 +214,8 @@ $states = $statement->fetchAll();
         </div>
 
     </section>
+
+<?php require_once('scripts_js.php'); ?>
 
     <script>
         function change_adv_companies() {

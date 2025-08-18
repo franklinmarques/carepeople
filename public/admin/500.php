@@ -22,4 +22,7 @@ require_once('header.php');
         <h4>Erro interno do servidor</h4>
     </div>
 
-<?php require_once('footer.php'); ?>
+<?php
+require_once('scripts_js.php');
+require_once('footer.php');
+?>

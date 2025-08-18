@@ -112,4 +112,7 @@ $offer_category_name = $row['offer_category_name'] ?? '';
 
     </section>
 
-<?php require_once('footer.php'); ?>
+<?php
+require_once('scripts_js.php');
+require_once('footer.php');
+?>

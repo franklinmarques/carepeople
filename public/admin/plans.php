@@ -25,10 +25,10 @@ if (isset($_POST['form1'])) {
 
         foreach ($postGroup as $post) {
             $data = [
-                $post['category'],
-                strlen($post['description']) > 0 ? $post['description'] : null,
-                str_replace(['.', ','], ['', '.'], $post['value'] ?? 0),
-                $post['has_view_counter'] ?? null,
+                    $post['category'],
+                    strlen($post['description']) > 0 ? $post['description'] : null,
+                    str_replace(['.', ','], ['', '.'], $post['value'] ?? 0),
+                    $post['has_view_counter'] ?? null,
             ];
 
             if (strlen($post['id']) > 0) {
@@ -77,19 +77,19 @@ foreach ($result as $row) {
 }
 
 $titles = [
-    '1' => 'Cadastro de vagas/oportunidades',
-    '2' => 'Cadastro de plantões',
-    '3' => 'Procura de profissionais',
-    '4' => 'Cadastro de cursos',
-    '5' => 'Banner homepage (abaixo imagem)',
-    '6' => 'Banner homepage (abaixo busca categorias)',
-    '7' => 'Banner sessão parceiros',
-    '8' => 'Banner página procura por cargo (parte superior)',
-    '9' => 'Banner página procura por cargo (parte inferior)',
-    '10' => 'Extra 1',
-    '11' => 'Extra 2',
-    '12' => 'Extra 3',
-    '13' => 'Extra 4',
+        '1' => 'Cadastro de vagas/oportunidades',
+        '2' => 'Cadastro de plantões',
+        '3' => 'Procura de profissionais',
+        '4' => 'Cadastro de cursos',
+        '5' => 'Banner homepage (abaixo imagem)',
+        '6' => 'Banner homepage (abaixo busca categorias)',
+        '7' => 'Banner sessão parceiros',
+        '8' => 'Banner página procura por cargo (parte superior)',
+        '9' => 'Banner página procura por cargo (parte inferior)',
+        '10' => 'Extra 1',
+        '11' => 'Extra 2',
+        '12' => 'Extra 3',
+        '13' => 'Extra 4',
 ];
 
 ?>
@@ -192,4 +192,7 @@ $titles = [
 
     </section>
 
-<?php require_once('footer.php'); ?>
+<?php
+require_once('scripts_js.php');
+require_once('footer.php');
+?>

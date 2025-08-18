@@ -225,6 +225,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
         </div>
     </div>
 
+<?php require_once('scripts_js.php'); ?>
 
     <script>
         function filter_family() {

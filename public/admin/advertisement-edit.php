@@ -109,11 +109,11 @@ $adv_adsense_code = $row['adv_adsense_code'] ?? '';
 $adv_status = $row['adv_status'] ?? '';
 
 $locations = [
-    'Home Page (Below What We Do)' => 'Página inicial (abaixo do que fazemos)',
-    'Home Page (Below Company Section)' => 'Página inicial (abaixo da seção Super Ofertas)',
-    'Home Page (Below Category Section)' => 'Página inicial (abaixo da seção Vagas por categoria)',
-    'Search Page (Top of Page)' => 'Página de pesquisa (topo da página)',
-    'Search Page (Bottom of Page)' => 'Página de pesquisa (parte inferior da página)',
+        'Home Page (Below What We Do)' => 'Página inicial (abaixo do que fazemos)',
+        'Home Page (Below Company Section)' => 'Página inicial (abaixo da seção Super Ofertas)',
+        'Home Page (Below Category Section)' => 'Página inicial (abaixo da seção Vagas por categoria)',
+        'Search Page (Top of Page)' => 'Página de pesquisa (topo da página)',
+        'Search Page (Bottom of Page)' => 'Página de pesquisa (parte inferior da página)',
 //    'Home Page (Below What We Do)' => 'Home Page (Below What We Do)',
 //    'Home Page (Below Company Section)' => 'Home Page (Below Super Offers Section)',
 //    'Home Page (Below Category Section)' => 'Home Page (Below Vacancies by Category Section)',
@@ -311,6 +311,8 @@ $companies = $statement->fetchAll();
         </div>
 
     </section>
+
+<?php require_once('scripts_js.php'); ?>
 
     <script>
         function change_adv_companies() {

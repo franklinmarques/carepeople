@@ -220,4 +220,7 @@ $states = array_column($result, 'state_code', 'state_id');
         }
     </script>
 
-<?php require_once('footer.php'); ?>
+<?php
+require_once('scripts_js.php');
+require_once('footer.php');
+?>

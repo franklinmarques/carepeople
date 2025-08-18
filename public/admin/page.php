@@ -555,14 +555,14 @@ if (isset($_POST['form_extra'])) {
 
 
 $formDeletePhoto = [
-    '1' => 'form_delete_photo_about',
-    '3' => 'form_delete_photo_faq',
-    '4' => 'form_delete_photo_blog',
-    '5' => 'form_delete_photo_testimonial',
-    '2' => 'form_delete_photo_contact',
-    '7' => 'form_delete_photo_terms',
-    '8' => 'form_delete_photo_privacy',
-    '6' => 'form_delete_photo_disclaimer',
+        '1' => 'form_delete_photo_about',
+        '3' => 'form_delete_photo_faq',
+        '4' => 'form_delete_photo_blog',
+        '5' => 'form_delete_photo_testimonial',
+        '2' => 'form_delete_photo_contact',
+        '7' => 'form_delete_photo_terms',
+        '8' => 'form_delete_photo_privacy',
+        '6' => 'form_delete_photo_disclaimer',
 ];
 $ids = array_keys(array_intersect($formDeletePhoto, $_POST));
 foreach ($ids as $id) {
@@ -1972,4 +1972,7 @@ $status_extra = $row['status'] ?? '';
 
     </section>
 
-<?php require_once('footer.php'); ?>
+<?php
+require_once('scripts_js.php');
+require_once('footer.php');
+?>

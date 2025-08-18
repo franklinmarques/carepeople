@@ -36,14 +36,14 @@ $statement->execute([$uf, $lc]);
 $result = $statement->fetchAll();
 $roles = array_column($result, 'role', 'role');
 $roleNames = [
-    'Admin' => 'Administador(a)',
-    'Affiliate' => 'Afiliado(a)',
-    'Contractor' => 'Contratante',
-    'Professional' => 'Profissional',
-    'Product Company' => 'Fornecedor(a) de Produtos',
-    'Service Company' => 'Fornecedor(a) de Serviços',
-    'Medical Center' => 'Centro médico',
-    'Medicine Station' => 'Posto de medicamento',
+        'Admin' => 'Administador(a)',
+        'Affiliate' => 'Afiliado(a)',
+        'Contractor' => 'Contratante',
+        'Professional' => 'Profissional',
+        'Product Company' => 'Fornecedor(a) de Produtos',
+        'Service Company' => 'Fornecedor(a) de Serviços',
+        'Medical Center' => 'Centro médico',
+        'Medicine Station' => 'Posto de medicamento',
 ];
 $status = ['Active' => 'Ativo', 'Inactive' => 'Inativo'];
 
@@ -118,8 +118,36 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                         </form>
                     </div>
                     <hr>
+                    <div class="row mx-1">
+                        <label for="role" class="col-auto control-label text-end"><strong>Exibir
+                                coluna(s)</strong></label>
+                        <div class="col">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="toggle_vis_11" value="option1"
+                                       onchange="toggleVis(11)" checked>
+                                <label class="form-check-label" for="toggle_vis_11">Data de criação</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="toggle_vis_5" value="option2"
+                                       onchange="toggleVis(5)" checked>
+                                <label class="form-check-label" for="toggle_vis_5">E-mail</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="toggle_vis_6" value="option3"
+                                       onchange="toggleVis(6)" checked>
+                                <label class="form-check-label" for="toggle_vis_6">Celular/WhatsApp</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="toggle_vis_10" value="option3"
+                                       onchange="toggleVis(10)" checked>
+                                <label class="form-check-label" for="toggle_vis_10">Afiliado</label>
+                            </div>
+
+
+                        </div>
+                    </div>
                     <div class="box-body table-responsive">
-                        <table id="example1" class="table table-bordered table-striped table-sm" style="width: 100%;">
+                        <table id="example4" class="table table-bordered table-striped table-sm" style="width: 100%;">
                             <thead class="thead-dark">
                             <tr>
                                 <th scope="col">SL</th>
@@ -128,9 +156,11 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                 <th scope="col">Status</th>
                                 <th scope="col">Nome</th>
                                 <th scope="col">E-mail</th>
+                                <th scope="col">Celular/WhatsApp</th>
                                 <th scope="col">Cidade</th>
                                 <th scope="col">Estado</th>
                                 <th scope="col">Valor mensal</th>
+                                <th scope="col">Afiliado</th>
                                 <th scope="col">Criado em</th>
                                 <th scope="col" data-searchable="false" data-orderable="false">Ações</th>
                             </tr>
@@ -144,9 +174,13 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                     <td><?= $status[$row['status']] ?? $row['status'] ?></td>
                                     <td><?= $row['name'] ?></td>
                                     <td><?= $row['email'] ?></td>
+                                    <td><?= $row['phone'] ?></td>
                                     <td><?= $row['city_name'] ?></td>
                                     <td><?= $row['state_name'] ?></td>
                                     <td><?= $row['total_value_per_month'] ?></td>
+                                    <td class="text-center">
+                                        <?= $row['wanna_be_an_affiliate'] ? '<i class="fa fa-check text-success"></i>' : '' ?>
+                                    </td>
                                     <td><?= $row['create_date'] ?></td>
                                     <td class="text-nowrap">
                                         <div class="btn-block">
@@ -197,6 +231,8 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
         </div>
     </div>
 
+<?php require_once('scripts_js.php'); ?>
+
     <script>
         function filter_user() {
             const state_id = document.getElementById('state_id')['value'];
@@ -220,6 +256,15 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
             }
 
             window.location = window.location.href + request;
+        }
+
+        const table4 = $("#example4").DataTable({
+            iDisplayLength: 100
+        });
+
+        function toggleVis(e) {
+            const column = table4.column(e);
+            column.visible(!column.visible());
         }
     </script>
 

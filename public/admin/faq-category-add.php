@@ -66,7 +66,8 @@ if (isset($_POST['form1'])) {
                     <div class="box box-info">
                         <div class="box-body">
                             <div class="form-group row">
-                                <label for="faq_category_name" class="col-sm-3 control-label text-end"><strong>Nome da categoria de FAQ <span>*</span></strong></label>
+                                <label for="faq_category_name" class="col-sm-3 control-label text-end"><strong>Nome da
+                                        categoria de FAQ <span>*</span></strong></label>
                                 <div class="col-sm-4">
                                     <input type="text" class="form-control" id="faq_category_name"
                                            name="faq_category_name" autocomplete="off">
@@ -88,4 +89,7 @@ if (isset($_POST['form1'])) {
 
     </section>
 
-<?php require_once('footer.php'); ?>
+<?php
+require_once('scripts_js.php');
+require_once('footer.php');
+?>

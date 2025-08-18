@@ -74,66 +74,71 @@ $coursesKnowledgeAreasList = ['' => 'None'] + array_column($result, 'name', 'id'
 
 ?>
 
-<section class="content-header">
-    <div class="content-header-left">
-        <h1>Editar especialização do curso</h1>
-    </div>
-    <div class="content-header-right">
-        <a href="course-specialization.php" class="btn btn-primary btn-sm">Ver todas</a>
-    </div>
-</section>
+    <section class="content-header">
+        <div class="content-header-left">
+            <h1>Editar especialização do curso</h1>
+        </div>
+        <div class="content-header-right">
+            <a href="course-specialization.php" class="btn btn-primary btn-sm">Ver todas</a>
+        </div>
+    </section>
 
-<section class="content">
+    <section class="content">
 
-    <div class="row">
-        <div class="col">
+        <div class="row">
+            <div class="col">
 
-            <?php if ($error_message): ?>
-                <div class="callout callout-danger">
-                    <p><?= $error_message ?></p>
-                </div>
-            <?php endif; ?>
+                <?php if ($error_message): ?>
+                    <div class="callout callout-danger">
+                        <p><?= $error_message ?></p>
+                    </div>
+                <?php endif; ?>
 
-            <?php if ($success_message): ?>
-                <div class="callout callout-success">
-                    <p><?= $success_message ?></p>
-                </div>
-            <?php endif; ?>
+                <?php if ($success_message): ?>
+                    <div class="callout callout-success">
+                        <p><?= $success_message ?></p>
+                    </div>
+                <?php endif; ?>
 
-            <form class="form-horizontal" action="" method="post">
-                <div class="box box-info">
-                    <div class="box-body">
-                        <div class="form-group row">
-                            <label for="knowledge_area_id" class="col-sm-3 control-label text-end"><strong>Área de
-                                    Conhecimento do Curso <span>*</span></strong></label>
-                            <div class="col-sm-4">
-                                <select id="knowledge_area_id" name="knowledge_area_id" class="form-select">
-                                    <?php foreach ($coursesKnowledgeAreasList as $knowledgeAreaId => $knowledgeAreaName) : ?>
-                                        <option value="<?= $knowledgeAreaId ?>"<?= $knowledge_area_id == $knowledgeAreaId ? ' selected' : '' ?>><?= $knowledgeAreaName ?></option>
-                                    <?php endforeach; ?>
-                                </select>
+                <form class="form-horizontal" action="" method="post">
+                    <div class="box box-info">
+                        <div class="box-body">
+                            <div class="form-group row">
+                                <label for="knowledge_area_id" class="col-sm-3 control-label text-end"><strong>Área de
+                                        Conhecimento do Curso <span>*</span></strong></label>
+                                <div class="col-sm-4">
+                                    <select id="knowledge_area_id" name="knowledge_area_id" class="form-select">
+                                        <?php foreach ($coursesKnowledgeAreasList as $knowledgeAreaId => $knowledgeAreaName) : ?>
+                                            <option value="<?= $knowledgeAreaId ?>"<?= $knowledge_area_id == $knowledgeAreaId ? ' selected' : '' ?>><?= $knowledgeAreaName ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for="name" class="col-sm-3 control-label text-end"><strong>Nome da Especialização do
-                                    Curso <span>*</span></strong></label>
-                            <div class="col-sm-4">
-                                <input type="text" class="form-control" id="name" name="name" value="<?= $name ?>"
-                                       autocomplete="off">
+                            <div class="form-group row">
+                                <label for="name" class="col-sm-3 control-label text-end"><strong>Nome da Especialização
+                                        do
+                                        Curso <span>*</span></strong></label>
+                                <div class="col-sm-4">
+                                    <input type="text" class="form-control" id="name" name="name" value="<?= $name ?>"
+                                           autocomplete="off">
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for="" class="col-sm-3 control-label"></label>
-                            <div class="col-sm-6">
-                                <button type="submit" class="btn btn-success pull-left" name="form1">Atualizar</button>
+                            <div class="form-group row">
+                                <label for="" class="col-sm-3 control-label"></label>
+                                <div class="col-sm-6">
+                                    <button type="submit" class="btn btn-success pull-left" name="form1">Atualizar
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
-    </div>
 
-</section>
+    </section>
 
-<?php require_once('footer.php'); ?>
+<?php
+require_once('scripts_js.php');
+require_once('footer.php');
+?>

@@ -230,4 +230,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 
     </section>
 
-<?php require_once('footer.php'); ?>
+<?php
+require_once('scripts_js.php');
+require_once('footer.php');
+?>

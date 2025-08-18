@@ -219,7 +219,8 @@ $cities = $statement->fetchAll();
                                 </div>
                             </div>
                             <div class="form-group row mb-2">
-                                <label for="" class="col-sm-2 control-label text-end"><strong>Foto existente</strong></label>
+                                <label for="" class="col-sm-2 control-label text-end"><strong>Foto
+                                        existente</strong></label>
                                 <div class="col-sm-7" style="padding-top: 5px">
                                     <img id="current_photo" src="<?= BASE_URL . 'assets/uploads/' . $photo ?>"
                                          alt="Slider Photo" style="width: 180px;">
@@ -280,4 +281,7 @@ $cities = $statement->fetchAll();
         }
     </script>
 
-<?php require_once('footer.php'); ?>
+<?php
+require_once('scripts_js.php');
+require_once('footer.php');
+?>

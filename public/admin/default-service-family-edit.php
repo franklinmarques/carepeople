@@ -9,12 +9,12 @@ require_once('header.php');
 $success_message = $error_message = '';
 
 $roleNames = [
-    'Admin' => 'Administador(a)',
-    'Affiliate' => 'Afiliado(a)',
-    'Contractor' => 'Contratante/Cliente/Comprador(a)',
-    'Professional' => 'Profissional',
-    'Product Company' => 'Fornecedor(a) de Produtos',
-    'Service Company' => 'Fornecedor(a) de Serviços',
+        'Admin' => 'Administador(a)',
+        'Affiliate' => 'Afiliado(a)',
+        'Contractor' => 'Contratante/Cliente/Comprador(a)',
+        'Professional' => 'Profissional',
+        'Product Company' => 'Fornecedor(a) de Produtos',
+        'Service Company' => 'Fornecedor(a) de Serviços',
 //    'Medical Center' => 'Centro médico',
 //    'Medicine Station' => 'Posto de medicamento',
 ];
@@ -169,4 +169,7 @@ $service = $row['service'] ?? '';
 
     </section>
 
-<?php require_once('footer.php'); ?>
+<?php
+require_once('scripts_js.php');
+require_once('footer.php');
+?>

@@ -248,4 +248,7 @@ if (isset($_POST['form3'])) {
         </div>
     </section>
 
-<?php require_once('footer.php'); ?>
+<?php
+require_once('scripts_js.php');
+require_once('footer.php');
+?>

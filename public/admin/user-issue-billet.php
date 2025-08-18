@@ -26,18 +26,18 @@ $error_message = '';
 $success_message = '';
 
 $months = [
-    '01' => 'Janeiro',
-    '02' => 'Fevereiro',
-    '03' => 'Março',
-    '04' => 'Abril',
-    '05' => 'Maio',
-    '06' => 'Junho',
-    '07' => 'Julho',
-    '08' => 'Agosto',
-    '09' => 'Setembro',
-    '10' => 'Outubro',
-    '11' => 'Novembro',
-    '12' => 'Dezembro',
+        '01' => 'Janeiro',
+        '02' => 'Fevereiro',
+        '03' => 'Março',
+        '04' => 'Abril',
+        '05' => 'Maio',
+        '06' => 'Junho',
+        '07' => 'Julho',
+        '08' => 'Agosto',
+        '09' => 'Setembro',
+        '10' => 'Outubro',
+        '11' => 'Novembro',
+        '12' => 'Dezembro',
 ];
 
 if (isset($_POST['form1']) or isset($_POST['form2'])) {
@@ -101,10 +101,10 @@ if (isset($_POST['form1']) or isset($_POST['form2'])) {
             $mail->msgHTML(file_get_contents('template_billet_email.php'), dirname(__DIR__));
             $mail->addAddress($user['email'], $user['name']);
             $mailMsgData = [
-                'name' => $user['name'],
-                'month_year' => $months[$issueMonth] . '/' . $issueYear,
-                'generated_value' => $originalGeneratedValue,
-                'due_date' => $originalDueDate,
+                    'name' => $user['name'],
+                    'month_year' => $months[$issueMonth] . '/' . $issueYear,
+                    'generated_value' => $originalGeneratedValue,
+                    'due_date' => $originalDueDate,
             ];
             foreach ($mailMsgData as $field => $value) {
                 $mail->Body = str_replace('{{' . $field . '}}', $value, $mail->Body);
@@ -208,4 +208,7 @@ if (isset($_POST['form1']) or isset($_POST['form2'])) {
 
     </section>
 
-<?php require_once('footer.php'); ?>
+<?php
+require_once('scripts_js.php');
+require_once('footer.php');
+?>

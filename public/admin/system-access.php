@@ -33,14 +33,14 @@ $statement->execute();
 $result = $statement->fetchAll();
 $roles = array_column($result, 'role', 'role');
 $roleNames = [
-    'Admin' => 'Administador(a)',
-    'Affiliate' => 'Afiliado(a)',
-    'Contractor' => 'Contratante',
-    'Professional' => 'Profissional',
-    'Product Company' => 'Fornecedor(a) de Produtos',
-    'Service Company' => 'Fornecedor(a) de Serviços',
-    'Medical Center' => 'Centro médico',
-    'Medicine Station' => 'Posto de medicamento',
+        'Admin' => 'Administador(a)',
+        'Affiliate' => 'Afiliado(a)',
+        'Contractor' => 'Contratante',
+        'Professional' => 'Profissional',
+        'Product Company' => 'Fornecedor(a) de Produtos',
+        'Service Company' => 'Fornecedor(a) de Serviços',
+        'Medical Center' => 'Centro médico',
+        'Medicine Station' => 'Posto de medicamento',
 ];
 $status = ['Active' => 'Ativo', 'Inactive' => 'Inativo'];
 
@@ -196,6 +196,8 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
             </div>
         </div>
     </div>
+
+<?php require_once('scripts_js.php'); ?>
 
     <script>
         function filter_system_access() {

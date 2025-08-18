@@ -12,11 +12,11 @@ $statement->execute();
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $status = ['Active' => 'Ativo', 'Inactive' => 'Inativo'];
 $category = [
-    'Affiliate' => 'Afiliado',
-    'Professional' => 'Profissional',
-    'Product' => 'Produto',
-    'Service' => 'Serviço',
-    'Other' => 'Outro',
+        'Affiliate' => 'Afiliado',
+        'Professional' => 'Profissional',
+        'Product' => 'Produto',
+        'Service' => 'Serviço',
+        'Other' => 'Outro',
 ];
 
 ?>
@@ -104,5 +104,7 @@ $category = [
         </div>
     </div>
 
-
-<?php require_once('footer.php'); ?>
+<?php
+require_once('scripts_js.php');
+require_once('footer.php');
+?>
