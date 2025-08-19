@@ -1377,7 +1377,7 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                                 <thead class="thead-dark">
                                                 <tr>
                                                     <th scope="col">Nome do indicado</th>
-                                                    <th scope="col">Data de cadastro</th>
+                                                    <th scope="col" class="text-center">Data de cadastro</th>
                                                     <th scope="col">Tipo de plano</th>
                                                     <th scope="col">Valor dos benefícios</th>
                                                 </tr>
@@ -1395,7 +1395,6 @@ $planManagement = $statement->fetch(PDO::FETCH_ASSOC);
                                                 if ($affiliates):
                                                     foreach ($affiliates as $i => $affiliate): ?>
                                                         <tr>
-                                                            <th scope="row" class="text-end"><?= $i + 1 ?></th>
                                                             <td><?= $affiliate['name'] ?></td>
                                                             <td class="text-center"><?= $affiliate['created_at'] ?></td>
                                                             <td><?= $affiliate['plan'] ?></td>

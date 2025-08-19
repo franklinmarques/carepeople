@@ -9,6 +9,8 @@ require_once('header.php');
 $uf = $_REQUEST['uf'] ?? '';
 $lc = $_REQUEST['lc'] ?? '';
 $rl = $_REQUEST['role'] ?? '';
+$af = $_REQUEST['af'] ?? '';
+$conv = $_REQUEST['conv'] ?? '';
 
 $statement = $pdo->prepare('SELECT b.state_id, b.state_code FROM tbl_user a 
                                      INNER JOIN tbl_states b ON b.state_id = a.state_id 
@@ -47,6 +49,8 @@ $roleNames = [
 ];
 $status = ['Active' => 'Ativo', 'Inactive' => 'Inativo'];
 
+$sqlAf = $af == 1 ? 'a.wanna_be_an_affiliate IS NOT NULL' : ($af == 2 ? 'a.wanna_be_an_affiliate IS NULL' : "CHAR_LENGTH('$af') = 0");
+$sqlConv = $conv == 1 ? 'a.referral_affiliate_code IS NOT NULL' : ($conv == 2 ? 'a.referral_affiliate_code IS NULL' : "CHAR_LENGTH('$conv') = 0");
 $sql = "SELECT a.*, d.city_name, e.state_name,
                IF(a.created_at > 0, DATE_FORMAT(a.created_at, '%d/%m/%Y %H:%i:%s'), NULL) AS create_date, 
                (CASE WHEN a.role IN ('Company', 'Customer') THEN a.cnpj
@@ -62,7 +66,8 @@ $sql = "SELECT a.*, d.city_name, e.state_name,
         LEFT JOIN tbl_plan_management f ON f.user_id = a.id AND f.is_active = 1 
         WHERE (a.state_id=? OR CHAR_LENGTH('$uf') = 0) AND 
               (a.city_id=? OR CHAR_LENGTH('$lc') = 0) AND
-              (a.role=? OR CHAR_LENGTH('$rl') = 0)
+              (a.role=? OR CHAR_LENGTH('$rl') = 0) AND
+              ($sqlAf) AND ($sqlConv)
         ORDER BY a.created_at DESC";
 $statement = $pdo->prepare($sql);
 $statement->execute([$uf, $lc, $rl]);
@@ -112,6 +117,30 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                         <?php foreach ($roles as $role): ?>
                                             <option value="<?= $role ?>"<?= $role == $rl ? ' selected' : '' ?>><?= $roleNames[$role] ?? $role ?></option>
                                         <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label for="wanna_be_an_affiliate"
+                                       class="col-sm-1 control-label text-end"><strong>Usuários</strong></label>
+                                <div class="col-auto">
+                                    <select id="wanna_be_an_affiliate" class="form-select" onchange="filter_user();">
+                                        <option value=""<?= strlen($af) == 0 ? ' selected' : '' ?>>Todos</option>
+                                        <option value="1"<?= $af == 1 ? ' selected' : '' ?>>Somente afiliados
+                                        </option>
+                                        <option value="2"<?= $af == 2 ? ' selected' : '' ?>>Somente não
+                                            afiliados
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="col-auto">
+                                    <select id="referral_affiliate_code" class="form-select" onchange="filter_user();">
+                                        <option value=""<?= strlen($conv) == 0 ? ' selected' : '' ?>>Todos</option>
+                                        <option value="1"<?= $conv == 1 ? ' selected' : '' ?>>Somente convidados
+                                        </option>
+                                        <option value="2"<?= $conv == 2 ? ' selected' : '' ?>>Somente não
+                                            convidados
+                                        </option>
                                     </select>
                                 </div>
                             </div>
@@ -238,6 +267,8 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
             const state_id = document.getElementById('state_id')['value'];
             const city_id = document.getElementById('city_id')['value'];
             const role = document.getElementById('role')['value'];
+            const affiliate = document.getElementById('wanna_be_an_affiliate')['value'];
+            const guest = document.getElementById('referral_affiliate_code')['value'];
 
             const q = [];
             let request = '';
@@ -251,11 +282,17 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
             if (role.length > 0) {
                 q.push('role=' + role);
             }
+            if (affiliate.length > 0) {
+                q.push('af=' + affiliate);
+            }
+            if (guest.length > 0) {
+                q.push('conv=' + guest);
+            }
             if (q.length > 0) {
                 request = '?' + q.join('&').replace('_', '+');
             }
 
-            window.location = window.location.href + request;
+            window.location = window.location.origin + window.location.pathname + request;
         }
 
         const table4 = $("#example4").DataTable({
