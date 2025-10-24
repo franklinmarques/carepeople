@@ -5,6 +5,7 @@
  */
 
 use App\Services\Container;
+use Random\RandomException;
 
 ob_start();
 include('../bootstrap.php');
@@ -73,6 +74,12 @@ switch ($function) {
         break;
     case 'saveReferences':
         echo saveReferences($pdo);
+        break;
+    case 'savePixKey':
+        echo savePixKey($pdo);
+        break;
+    case 'stopBeingAnAffiliate':
+        echo stopBeingAnAffiliate($pdo);
         break;
     case 'getLocalization':
         echo getLocalization($pdo);
@@ -147,6 +154,7 @@ function login($pdo = null): false|string
         $redirect = match ($user['role']) {
             'Product Company', 'Service Company', 'Medical Center', 'Medicine Station' => 'area-da-empresa.php',
             'Professional' => 'about.php',
+            'Affiliate' => 'area-do-afiliado.php',
 //            'Contractor' => 'contratar-cuidador.php',
             'Customer', 'Purchaser' => 'disclaimer.php',
             default => 'index.php',
@@ -223,6 +231,7 @@ function register($pdo): false|string
     $role = $_POST['user_type'] ?? null;
     $familyOrService = match ($role) {
         'Professional' => $_POST['professional_service'] ?? null,
+        'Affiliate' => $_POST['affiliate_service'] ?? null,
         'Product Company' => $_POST['product_family'] ?? null,
         'Service Company' => $_POST['service_family'] ?? null,
         default => null,
@@ -239,6 +248,7 @@ function register($pdo): false|string
     $stateId = $_POST['state_id'] ?? null;
     $cityId = $_POST['city_id'] ?? null;
 //    $neighborhood = $_POST['neighborhood'] ?? null;
+    $referralAffiliateCode = $_POST['referral_affiliate_code'] ?? null;
 
     $response = [];
 
@@ -250,6 +260,15 @@ function register($pdo): false|string
         $response['name'] = 'O nome é obrigatório.';
     } elseif (strlen($name) > 255) {
         $response['name'] = 'O nome deve conter até 255 caracteres.';
+    }
+
+    if ($referralAffiliateCode) {
+        $statement = $pdo->prepare("SELECT * FROM tbl_user WHERE id=?");
+        $statement->execute([$referralAffiliateCode]);
+        $count = $statement->rowCount();
+        if ($count == 0) {
+            $response['referral_affiliate_code'] = 'O Código do Afiliado Indicador é inválido.';
+        }
     }
 
     if (strlen($zipCode ?? '')) {
@@ -368,11 +387,13 @@ function register($pdo): false|string
 //        $source,
         $role,
         $familyOrService,
+        $referralAffiliateCode,
+        0,
         'Active',
         uniqid()
     ];
 
-    $statement = $pdo->prepare("INSERT INTO tbl_user (name,zip_code,state_id,city_id,neighborhood,address,complement,email,password,phone,role,family_or_service,status,token,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,NOW())");
+    $statement = $pdo->prepare("INSERT INTO tbl_user (name,zip_code,state_id,city_id,neighborhood,address,complement,email,password,phone,role,family_or_service,referral_affiliate_code,plan,status,token,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,NOW())");
     $statement->execute($data);
     $id = $pdo->lastInsertId();
 
@@ -385,6 +406,7 @@ function register($pdo): false|string
     $settings = $statement->fetch(PDO::FETCH_ASSOC);
     $welcome_message = match ($role) {
         'Professional' => $settings['professional_welcome_message'],
+        'Affiliate' => $settings['affiliate_welcome_message'],
         'Contractor' => $settings['contractor_welcome_message'],
         'Product Company', 'Service Company', 'Other Company', 'Medical Center', 'Medicine Station' => $settings['company_welcome_message'],
         default => null,
@@ -393,7 +415,8 @@ function register($pdo): false|string
     if (!empty($user)) {
         $_SESSION['user'] = $user;
 
-        $statement = $pdo->prepare("SELECT welcome_message, welcome_image FROM tbl_settings WHERE id=1");
+        $statement = $pdo->prepare("SELECT welcome_message, welcome_image, whatsapp_api_instance, whatsapp_api_token 
+                                    FROM tbl_settings WHERE id=1");
         $statement->execute();
         $settings = $statement->fetch(PDO::FETCH_ASSOC);
         if ($user['phone'] && $settings['welcome_message']) {
@@ -413,9 +436,9 @@ function register($pdo): false|string
                     CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                     CURLOPT_CUSTOMREQUEST => 'POST',
                     CURLOPT_POSTFIELDS => [
-                        'instancia' => $_ENV['ENVIAME_INSTANCIA'],
+                        'instancia' => $settings['whatsapp_api_instance'] ?: $_ENV['ENVIAME_INSTANCIA'],
                         'contato' => $phone,
-                        'token' => $_ENV['ENVIAME_TOKEN'],
+                        'token' => $settings['whatsapp_api_token'] ?: $_ENV['ENVIAME_TOKEN'],
                         'mensagem' => $settings['welcome_message'],
                         'midia' => new CURLFile($dirname, $mimeType, $filename),
                     ],
@@ -431,10 +454,10 @@ function register($pdo): false|string
                     CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                     CURLOPT_CUSTOMREQUEST => 'POST',
                     CURLOPT_POSTFIELDS => json_encode([
-                        'instancia' => $_ENV['ENVIAME_INSTANCIA'],
-                        'token' => $_ENV['ENVIAME_TOKEN'],
+                        'instancia' => $settings['whatsapp_api_instance'] ?: $_ENV['ENVIAME_INSTANCIA'],
+                        'token' => $settings['whatsapp_api_token'] ?: $_ENV['ENVIAME_TOKEN'],
                         'mensagem' => $settings['welcome_message'],
-                        'para' => [$phone],
+                        'para' => $phone,
                         'delay' => '3',
                     ]),
                     CURLOPT_HTTPHEADER => [
@@ -461,13 +484,33 @@ function register($pdo): false|string
                 }
             }
             if ($message) {
-//                return json_encode(['status' => false, 'error' => $message]);
+                return json_encode(['status' => false, 'error' => $message]);
             }
         }
     }
 
     return json_encode(['status' => !empty($user), 'name' => $user['name'] ?? null, 'role' => $user['role'] ?? null, 'gender' => $user['gender'] ?? null, 'message' => $welcome_message]);
 }
+
+//==========================================================================
+
+function sendEmail($pdo, $courseId)
+{
+    $statement = $pdo->prepare("SELECT b.email FROM tbl_courses a INNER JOIN tbl_user b ON b.id = a.company_id WHERE a.id=?");
+    $statement->execute([$courseId]);
+    $company = $statement->fetch(PDO::FETCH_ASSOC);
+
+    $to = $company['email'];
+    $subject = 'the subject';
+    $message = file_get_contents('template_email');
+    $headers = 'From: webmaster@example.com' . "\r\n" .
+        'Reply-To: webmaster@example.com' . "\r\n" .
+        'X-Mailer: PHP/' . phpversion();
+
+
+    mail($to, $subject, $message, $headers);
+}
+
 
 //==========================================================================
 function findZipCode(): false|string
@@ -792,6 +835,9 @@ function saveProfile($pdo)
 }
 
 
+/**
+ * @throws RandomException
+ */
 function savePhotoVideo($pdo)
 {
     $photo = $_FILES['photo']['name'] ?? null;
@@ -803,13 +849,21 @@ function savePhotoVideo($pdo)
         die;
     }
 
+    $prefix = match ($_SESSION['user']['role'] ?? null) {
+        'Professional' => 'fp',
+        'Product Company' => 'lp',
+        'Service Company' => 'ls',
+        default => '',
+    };
+
     if (strlen($photo ?? '') > 0) {
         $ext = pathinfo($photo, PATHINFO_EXTENSION);
         if (!in_array(strtolower($ext), ['jpg', 'png', 'jpeg', 'gif'])) {
             $response['photo'] = 'Você deve fazer o upload de arquivos jpg, jpeg, gif ou png.';
             $photo = null;
         } else {
-            $photo = basename($photo);
+//            $photo = basename($photo);
+            $photo = $prefix . strtotime('now') . '_' . bin2hex(random_bytes(10)) . '.' . $ext;
         }
     } else {
         $statement = $pdo->prepare("SELECT photo FROM tbl_user WHERE id=?");
@@ -830,7 +884,8 @@ function savePhotoVideo($pdo)
             $response['video'] = 'Você deve fazer o upload de arquivos mp4, avi, mpeg, mpg,mov, wmv, flv, ogg.';
             $video = null;
         } else {
-            $video = basename($video);
+//            $video = basename($video);
+            $video = $prefix . strtotime('now') . '_' . bin2hex(random_bytes(10)) . '.' . $ext;
         }
     } else {
         $statement = $pdo->prepare("SELECT video FROM tbl_user WHERE id=?");
@@ -1096,9 +1151,12 @@ function saveAccount($pdo)
 //==========================================================================
 function deleteAccount($pdo): false|string
 {
+    if ($_SERVER['REQUEST_METHOD'] !== 'DELETE') {
+        http_response_code(405);
+        return json_encode(['status' => false, 'message' => 'Método não permitido.']);
+    }
     $statement = $pdo->prepare("DELETE FROM tbl_user WHERE id=?");
     $statement->execute([$_SESSION['user']['id']]);
-    logout();
     return json_encode(['status' => true]);
 }
 
@@ -1121,9 +1179,10 @@ function savePersonalData($pdo): false|string
     $stateId = $_POST['state_id'] ?? null;
     $zipCode = $_POST['zip_code'] ?? null;
     $companyUrl = $_POST['company_url'] ?? null;
-    $email = $_POST['email'] ?? null;
+    $email = $_POST['email'] ?? ($_SESSION['user']['email'] ?? null);
     $professionalRegistration = $_POST['professional_registration'] ?? null;
     $regulatoryBody = $_POST['regulatory_body'] ?? null;
+    $wannaBeAnAffiliate = $_POST['wanna_be_an_affiliate'] ?? null;
 
     $response = [];
 
@@ -1160,13 +1219,15 @@ function savePersonalData($pdo): false|string
         $email,
         $professionalRegistration,
         $regulatoryBody,
+        $wannaBeAnAffiliate,
         $id
     ];
 
     $statement2 = $pdo->prepare("SELECT name, cnpj, phone, rg, expedition_date, emitter_organ, 
                                         emitter_state_id, mother_name, address, address_number, 
                                         neighborhood, city_id, state_id, zip_code, company_url, 
-                                        email, professional_registration, regulatory_body
+                                        email, professional_registration, regulatory_body, 
+                                        wanna_be_an_affiliate
                                  FROM tbl_user WHERE id=?");
     $statement2->execute([$id]);
     $oldUser = array_values($statement2->fetch(PDO::FETCH_ASSOC));
@@ -1180,9 +1241,10 @@ function savePersonalData($pdo): false|string
     }
 
     $statement1 = $pdo->prepare("UPDATE tbl_user SET name=?, cnpj=?, phone=?, rg=?, expedition_date=?, 
-                    emitter_organ=?, emitter_state_id=?, mother_name=?, address=?, address_number=?, neighborhood=?, 
-                    city_id=?, state_id=?, zip_code=?, company_url=?, email=?, professional_registration=?, 
-                    regulatory_body=?, updated_at=NOW() WHERE id=?");
+                    emitter_organ=?, emitter_state_id=?, mother_name=?, address=?, address_number=?, 
+                    neighborhood=?,  city_id=?, state_id=?, zip_code=?, company_url=?, email=?, 
+                    professional_registration=?,  regulatory_body=?, wanna_be_an_affiliate=?, updated_at=NOW() 
+                WHERE id=?");
     $statement1->execute($data);
 
     $statement2 = $pdo->prepare("SELECT * FROM tbl_user WHERE id=?");
@@ -1245,6 +1307,42 @@ function saveReferences($pdo): false|string
                                         created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,NOW(),NOW())");
     }
     $statement1->execute($data);
+
+    return json_encode(['status' => true]);
+}
+
+//==========================================================================
+
+function savePixKey(mixed $pdo): false|string
+{
+    $userId = $_SESSION['user']['id'] ?? null;
+    if (empty($userId)) {
+        die;
+    }
+    $pixKey = $_POST['pix_key'] ?? null;
+    $statement1 = $pdo->prepare("UPDATE tbl_user SET pix_key=?, updated_at=NOW() WHERE id=?");
+    $statement1->execute([$pixKey, $userId]);
+
+    $_SESSION['user']['pix_key'] = $pixKey;
+
+    return json_encode(['status' => true]);
+}
+
+//==========================================================================
+
+function stopBeingAnAffiliate(mixed $pdo): false|string
+{
+    $userId = $_SESSION['user']['id'] ?? null;
+    if (empty($userId)) {
+        die;
+    }
+    $statement1 = $pdo->prepare("UPDATE tbl_user SET wanna_be_an_affiliate=?, updated_at=NOW() WHERE id=?");
+    $statement1->execute([null, $userId]);
+
+    $statement1 = $pdo->prepare("UPDATE tbl_user SET referral_affiliate_code=?, updated_at=NOW() WHERE referral_affiliate_code=?");
+    $statement1->execute([null, $userId]);
+
+    $_SESSION['user']['wanna_be_an_affiliate'] = null;
 
     return json_encode(['status' => true]);
 }

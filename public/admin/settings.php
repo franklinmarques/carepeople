@@ -826,6 +826,20 @@ if (isset($_POST['form_home_caregiver_schedule'])) {
     }
 }
 
+if (isset($_POST['form_whatsapp_api'])) {
+    $statement = $pdo->prepare("UPDATE tbl_settings SET whatsapp_api_instance=?, whatsapp_api_token=? WHERE id=1");
+    $statement->execute([$_POST['whatsapp_api_instance'] ?: null, $_POST['whatsapp_api_token'] ?: null]);
+
+    $success_message = 'Parâmetros do WhatsApp atualizados com sucesso.';
+}
+
+if (isset($_POST['form_ai'])) {
+    $statement = $pdo->prepare("UPDATE tbl_settings SET ai_enabled=?, ai_element_code=? WHERE id=1");
+    $statement->execute([$_POST['ai_enabled'] ?? 0, $_POST['ai_element_code'] ?: null]);
+
+    $success_message = 'Inteligência Artificial configurada com sucesso.';
+}
+
 $formDeletePhoto = [
         'form_delete_photo_logo',
         'form_delete_photo_logo_admin',
@@ -950,6 +964,10 @@ $professional_welcome_message = $row['professional_welcome_message'] ?? '';
 $affiliate_welcome_message = $row['affiliate_welcome_message'] ?? '';
 $contractor_welcome_message = $row['contractor_welcome_message'] ?? '';
 $company_welcome_message = $row['company_welcome_message'] ?? '';
+$whatsapp_api_instance = $row['whatsapp_api_instance'] ?? '';
+$whatsapp_api_token = $row['whatsapp_api_token'] ?? '';
+$ai_enabled = $row['ai_enabled'] ?? '';
+$ai_element_code = $row['ai_element_code'] ?? '';
 
 ?>
     <section class="content-header">
@@ -1064,6 +1082,18 @@ $company_welcome_message = $row['company_welcome_message'] ?? '';
                             <button class="nav-link" id="tab_15" data-bs-toggle="tab" data-bs-target="#tab_pane_15"
                                     type="button" role="tab" aria-controls="tab_pane_15" aria-selected="false">Home
                                 agenda cuidador
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab_16" data-bs-toggle="tab" data-bs-target="#tab_pane_16"
+                                    type="button" role="tab" aria-controls="tab_pane_16" aria-selected="false">
+                                Parâmetros WhatsApp
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab_17" data-bs-toggle="tab" data-bs-target="#tab_pane_17"
+                                    type="button" role="tab" aria-controls="tab_pane_17" aria-selected="false">
+                                I. A.
                             </button>
                         </li>
                     </ul>
@@ -2593,6 +2623,79 @@ $company_welcome_message = $row['company_welcome_message'] ?? '';
                                                 <button type="submit" class="btn btn-success pull-left"
                                                         name="form_home_caregiver_schedule">
                                                     Atualizar
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="tab-pane" id="tab_pane_16" role="tabpanel" aria-labelledby="tab_16" tabindex="0">
+                            <h3 style="font-size: 18px;">Parâmetros do WhatsApp</h3>
+                            <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for="whatsapp_api_instance"
+                                                   class="col-sm-2 control-label text-end"><strong>Instância
+                                                    <span>*</span></strong></label>
+                                            <div class="col-sm-4">
+                                                <input type="text" class="form-control" id="whatsapp_api_instance"
+                                                       name="whatsapp_api_instance"
+                                                       value="<?= $whatsapp_api_instance ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="whatsapp_api_token"
+                                                   class="col-sm-2 control-label text-end"><strong>Token <span>*</span></strong></label>
+                                            <div class="col-sm-3">
+                                                <input type="text" class="form-control" id="whatsapp_api_token"
+                                                       name="whatsapp_api_token" value="<?= $whatsapp_api_token ?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_whatsapp_api">Salvar
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="tab-pane" id="tab_pane_17" role="tabpanel" aria-labelledby="tab_17" tabindex="0">
+                            <h3 style="font-size: 18px;">Inteligência Artificial</h3>
+                            <form class="form-horizontal" action="" method="post">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <div class="form-check col offset-2">
+                                                <input class="form-check-input" type="checkbox" value="1"
+                                                       name="ai_enabled"
+                                                       id="ai_enabled"<?= $ai_enabled ? ' checked' : '' ?>>
+                                                <label class="form-check-label" for="ai_enabled">
+                                                    Ativar I.A. de atendimento (Home)
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="ai_element_code"
+                                                   class="col-sm-2 control-label text-end"><strong>Embeded</strong></label>
+                                            <div class="col-sm-6">
+                                                <textarea name="ai_element_code" id="ai_element_code"
+                                                          class="form-control"
+                                                          rows="10"><?= $ai_element_code ?></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left" name="form_ai">
+                                                    Salvar
                                                 </button>
                                             </div>
                                         </div>

@@ -893,13 +893,14 @@ function sendEmailToProfessional($pdo): string
     $statement->execute([$_POST['id'] ?? null]);
     $user = $statement->fetch(PDO::FETCH_ASSOC);
 
-    $statement = $pdo->prepare("SELECT contact_request_message, contact_request_image FROM tbl_settings WHERE id=1");
+    $statement = $pdo->prepare("SELECT contact_request_message, contact_request_image, whatsapp_api_instance, 
+                                whatsapp_api_token FROM tbl_settings WHERE id=1");
     $statement->execute();
     $settings = $statement->fetch(PDO::FETCH_ASSOC);
     if ($user['phone'] && $settings['contact_request_message']) {
         $curl = curl_init();
         $dirname = $_SERVER['DOCUMENT_ROOT'] . '/assets/uploads/' . $settings['contact_request_image'];
-        $phone = '55' . $user['phone'];
+        $phone = $user['phone'];
 
         if (is_file($dirname) or true) {
             $settings['contact_request_message'] .= "\n
@@ -908,7 +909,6 @@ function sendEmailToProfessional($pdo): string
                 "\nTelefone (WhatsApp): " . $_SESSION['user']['phone'];
             $filename = pathinfo($dirname, PATHINFO_BASENAME);
             $mimeType = mime_content_type($dirname);
-//            var_dump([$dirname, $mimeType, $filename, $settings['contact_request_image']]);exit;
             curl_setopt_array($curl, [
                 CURLOPT_URL => $_ENV['ENVIAME_URL'] . 'whatsapp/enviar/midia',
                 CURLOPT_RETURNTRANSFER => true,
@@ -919,9 +919,9 @@ function sendEmailToProfessional($pdo): string
                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                 CURLOPT_CUSTOMREQUEST => 'POST',
                 CURLOPT_POSTFIELDS => [
-                    'instancia' => $_ENV['ENVIAME_INSTANCIA'],
+                    'instancia' => $settings['whatsapp_api_instance'] ?: $_ENV['ENVIAME_INSTANCIA'],
                     'contato' => $phone,
-                    'token' => $_ENV['ENVIAME_TOKEN'],
+                    'token' => $settings['whatsapp_api_token'] ?: $_ENV['ENVIAME_TOKEN'],
                     'mensagem' => $settings['contact_request_message'],
                     'midia' => new CURLFile($dirname, $mimeType, $filename),
                 ],
@@ -937,10 +937,10 @@ function sendEmailToProfessional($pdo): string
                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                 CURLOPT_CUSTOMREQUEST => 'POST',
                 CURLOPT_POSTFIELDS => json_encode([
-                    'instancia' => $_ENV['ENVIAME_INSTANCIA'],
-                    'token' => $_ENV['ENVIAME_TOKEN'],
+                    'instancia' => $settings['whatsapp_api_instance'] ?: $_ENV['ENVIAME_INSTANCIA'],
+                    'token' => $settings['whatsapp_api_token'] ?: $_ENV['ENVIAME_TOKEN'],
                     'mensagem' => $settings['contact_request_message'],
-                    'para' => [$phone],
+                    'para' => $phone,
                     'delay' => '3',
                 ]),
                 CURLOPT_HTTPHEADER => [
@@ -971,7 +971,6 @@ function sendEmailToProfessional($pdo): string
         }
     }
 
-    // Looking to send emails in production? Check out our Email API/SMTP product!
     $phpMailer = new PHPMailer(true);
     $phpMailer->Mailer = $_ENV['MAIL_MAILER'];
     $phpMailer->SMTPAuth = $_ENV['MAIL_SMTP_AUTH'] === 'true';
@@ -1006,7 +1005,7 @@ function sendEmailToProfessional($pdo): string
             'time' => date('H:i'),
         ];
         foreach ($rows as $k => $row) {
-            $phpMailer->Body = str_replace('{{' . $k . '}}', $row, $phpMailer->Body);
+            $phpMailer->Body = str_replace('{{' . $k . '}}', $row ?? '', $phpMailer->Body ?? '');
         }
         $phpMailer->CharSet = 'UTF-8';
         $status = $phpMailer->send();
@@ -1026,7 +1025,8 @@ function sendEmailToSupplier($pdo): string
     $statement->execute([$_POST['id'] ?? null]);
     $user = $statement->fetch(PDO::FETCH_ASSOC);
 
-    $statement = $pdo->prepare("SELECT contact_request_message, contact_request_image FROM tbl_settings WHERE id=1");
+    $statement = $pdo->prepare("SELECT contact_request_message, contact_request_image, whatsapp_api_instance, whatsapp_api_token 
+                                FROM tbl_settings WHERE id=1");
     $statement->execute();
     $settings = $statement->fetch(PDO::FETCH_ASSOC);
     if ($user['phone'] && $settings['contact_request_message']) {
@@ -1050,9 +1050,9 @@ function sendEmailToSupplier($pdo): string
                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                 CURLOPT_CUSTOMREQUEST => 'POST',
                 CURLOPT_POSTFIELDS => [
-                    'instancia' => $_ENV['ENVIAME_INSTANCIA'],
+                    'instancia' => $settings['whatsapp_api_instance'] ?: $_ENV['ENVIAME_INSTANCIA'],
                     'contato' => $phone,
-                    'token' => $_ENV['ENVIAME_TOKEN'],
+                    'token' => $settings['whatsapp_api_instance'] ?: $_ENV['ENVIAME_TOKEN'],
                     'mensagem' => $settings['contact_request_message'],
                     'midia' => new CURLFile($dirname, $mimeType, $filename),
                 ],
@@ -1068,10 +1068,10 @@ function sendEmailToSupplier($pdo): string
                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                 CURLOPT_CUSTOMREQUEST => 'POST',
                 CURLOPT_POSTFIELDS => json_encode([
-                    'instancia' => $_ENV['ENVIAME_INSTANCIA'],
-                    'token' => $_ENV['ENVIAME_TOKEN'],
+                    'instancia' => $settings['whatsapp_api_instance'] ?: $_ENV['ENVIAME_INSTANCIA'],
+                    'token' => $settings['whatsapp_api_token'] ?: $_ENV['ENVIAME_TOKEN'],
                     'mensagem' => $settings['contact_request_message'],
-                    'para' => [$phone],
+                    'para' => $phone,
                     'delay' => '3',
                 ]),
                 CURLOPT_HTTPHEADER => [
@@ -1129,10 +1129,10 @@ function sendEmailToSupplier($pdo): string
             'customer_phone' => $_SESSION['user']['phone'] ?? '',
         ];
         foreach ($rows as $k => $row) {
-            $phpMailer->Body = str_replace('{{' . $k . '}}', $row, $phpMailer->Body);
+            $phpMailer->Body = str_replace('{{' . $k . '}}', $row ?? '', $phpMailer->Body ?? '');
         }
         $phpMailer->CharSet = 'UTF-8';
-        $status = true;//$phpMailer->send();
+        $status = $phpMailer->send();
         return json_encode(['status' => $status]);
     } catch (Exception $e) {
         return json_encode(['status' => false, 'error' => $e->getMessage()]);

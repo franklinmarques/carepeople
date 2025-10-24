@@ -832,7 +832,7 @@ $advertisers = $q->fetchAll();
                                                         style="border-radius: 0 !important;"
                                                         title="Se deseja que o fornecedor te contate, acione este botão."
                                                         data-bs-toggle="tooltip" data-placement="bottom"
-                                                        onclick="send_email_to_professional(<?php /*= $userId */ ?>)">
+                                                        onclick="send_email_to_professional(<?= $userId ?>)">
                                                 </button>
                                             </div>
                                         </div>
@@ -1385,7 +1385,7 @@ $advertisers = $q->fetchAll();
                         <button class="btn btn_solicitar_contato" style="border-radius: 0 !important; box-shadow: none;"
                                 title="Se deseja que o fornecedor te contate, acione este botão."
                                 data-bs-toggle="tooltip" data-placement="bottom"
-                                onclick="send_email_to_professional(<?php /*= $userId */ ?>)">
+                                onclick="send_email_to_professional(0)">
                         </button>
                     </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -1548,8 +1548,7 @@ $advertisers = $q->fetchAll();
                                                 </div>
                                                 <div class="card-text mb-1" style="word-break: break-all;">Período de
                                                     trabalho:
-                                                    <span id="references_period_2
-" class="profile_input"></span>
+                                                    <span id="references_period_2" class="profile_input"></span>
                                                 </div>
                                                 <div class="card-text mb-1" style="word-break: break-all;">Atividades
                                                     realizadas:
@@ -1858,7 +1857,7 @@ $advertisers = $q->fetchAll();
                     <button class="btn btn_solicitar_contato" style="border-radius: 0 !important; box-shadow: none;"
                             title="Se deseja que o fornecedor te contate, acione este botão."
                             data-bs-toggle="tooltip" data-placement="bottom"
-                            onclick="send_email_to_professional(<?php /*= $userId */ ?>)">
+                            onclick="send_email_to_professional(0)">
                     </button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
                 </div>
@@ -1882,7 +1881,7 @@ $advertisers = $q->fetchAll();
                                     style="border-radius: 0 !important; box-shadow: none;"
                                     title="Se deseja que o fornecedor te contate, acione este botão."
                                     data-bs-toggle="tooltip" data-placement="bottom"
-                                    onclick="send_email_to_professional(<?php /*= $userId */ ?>)">
+                                    onclick="send_email_to_professional(0)">
                             </button>
                         </div>
                     </div>
@@ -1953,6 +1952,7 @@ $advertisers = $q->fetchAll();
                 },
                 success: function (json) {
                     $('#profile_name').html(json.name);
+                    $('#modal_view_profile .btn_solicitar_contato, #modal_view_product .btn_solicitar_contato').attr('onclick', 'send_email_to_professional(' + id + ')');
 
                     if (json.photo) {
                         $('#modal_view_profile .modal-body img').prop('src', '<?= BASE_URL . 'assets/uploads/'?>' + json.photo);
@@ -2058,8 +2058,9 @@ $advertisers = $q->fetchAll();
                         alert(json.message ? json.message : 'O e-mail não pôde ser enviado.');
                     }
                 },
-                error: function () {
-                    alert('Erro ao enviar o e-mail.');
+                error: function (event, jqxhr, settings, thrownError) {
+                    alert("Erro AJAX:", thrownError, settings);
+                    // alert('Erro ao enviar o e-mail.');
                 }
             });
         }
@@ -2078,8 +2079,9 @@ $advertisers = $q->fetchAll();
                         alert(error ? error : 'A solicitação não pôde ser enviada.');
                     }
                 },
-                error: function (i, e) {
-                    alert(e);
+                error: function (event, jqxhr, settings, thrownError) {
+                    alert("Erro AJAX:", thrownError, settings);
+                    // alert('Erro ao enviar o e-mail.');
                 }
             });
         }

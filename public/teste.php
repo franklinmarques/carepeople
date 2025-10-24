@@ -1,8 +1,18 @@
 <?php
 
-require_once('header.php');
+use App\Services\Container;
+
+ob_start();
+include('../bootstrap.php');
+
+$container = new Container();
+$pdo = $container->get('pdo');
 
 $success_message = $error_message = $phone = $message = '';
+
+$statement = $pdo->prepare("SELECT whatsapp_api_instance, whatsapp_api_token FROM tbl_settings WHERE id=1");
+$statement->execute();
+$settings = $statement->fetch(PDO::FETCH_ASSOC);
 
 if (isset($_POST['form1'])) {
     if (empty($_POST['phone'])) {
@@ -14,24 +24,24 @@ if (isset($_POST['form1'])) {
     if (empty($error_message)) {
         $curl = curl_init();
         curl_setopt_array($curl, [
-            CURLOPT_URL => $_ENV['ENVIAME_URL'] . 'whatsapp/enviar/texto',
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => '',
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 0,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => 'POST',
-            CURLOPT_POSTFIELDS => json_encode([
-                'instancia' => $_ENV['ENVIAME_INSTANCIA'],
-                'token' => $_ENV['ENVIAME_TOKEN'],
-                'para' => $_POST['phone'],
-                'mensagem' => $_POST['message'],
-                'delay' => '3',
-            ]),
-            CURLOPT_HTTPHEADER => [
-                'Content-Type: application/json',
-            ],
+                CURLOPT_URL => 'https://api-marcos.enviame.com.br/whatsapp/enviar/texto',
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => '',
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => 'POST',
+                CURLOPT_POSTFIELDS => json_encode([
+                        'instancia' => $settings['whatsapp_api_instance'] ?: '2Ug3R0nXE7eL-LebcNM2j-b0rVKkaOef9j',
+                        'token' => $settings['whatsapp_api_token'] ?: 'BQ8Oiz-a2U1H1-13M1p8',
+                        'para' => $_POST['phone'],
+                        'mensagem' => $_POST['message'],
+                        'delay' => '3',
+                ]),
+                CURLOPT_HTTPHEADER => [
+                        'Content-Type: application/json',
+                ],
         ]);
 
         $response = json_decode(curl_exec($curl));
@@ -58,21 +68,21 @@ if (isset($_POST['form2'])) {
     if (empty($error_message)) {
         $curl = curl_init();
         curl_setopt_array($curl, [
-            CURLOPT_URL => $_ENV['ENVIAME_URL'] . 'whatsapp/enviar/midia',
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => '',
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 0,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => 'POST',
-            CURLOPT_POSTFIELDS => [
-                'instancia' => $_ENV['ENVIAME_INSTANCIA'],
-                'token' => $_ENV['ENVIAME_TOKEN'],
-                'contato' => $_POST['phone'],
-                'mensagem' => $_POST['message'],
-                'midia' => new CURLFile($_FILES['media']['tmp_name']),
-            ],
+                CURLOPT_URL => 'https://api-marcos.enviame.com.br/whatsapp/enviar/midia',
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => '',
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => 'POST',
+                CURLOPT_POSTFIELDS => [
+                        'instancia' => $settings['whatsapp_api_instance'] ?: '2Ug3R0nXE7eL-LebcNM2j-b0rVKkaOef9j',
+                        'token' => $settings['whatsapp_api_token'] ?: 'BQ8Oiz-a2U1H1-13M1p8',
+                        'contato' => $_POST['phone'],
+                        'mensagem' => $_POST['message'],
+                        'midia' => new CURLFile($_FILES['media']['tmp_name'], $_FILES['media']['type'], $_FILES['media']['name']),
+                ],
         ]);
 
         $response = json_decode(curl_exec($curl));
@@ -99,22 +109,22 @@ if (isset($_POST['form3'])) {
     if (empty($error_message)) {
         $curl = curl_init();
         curl_setopt_array($curl, [
-            CURLOPT_URL => $_ENV['ENVIAME_URL'] . 'whatsapp/enviar/documento',
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => '',
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 0,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => 'POST',
-            CURLOPT_POSTFIELDS => [
-                'instancia' => $_ENV['ENVIAME_INSTANCIA'],
-                'token' => $_ENV['ENVIAME_TOKEN'],
-                'contato' => $_POST['phone'],
-                'mensagem' => $_POST['message'],
-                'documento' => new CURLFILE($_FILES['document']['tmp_name'])
-            ],
-            CURLOPT_HTTPHEADER => [],
+                CURLOPT_URL => 'https://api-marcos.enviame.com.br/whatsapp/enviar/documento',
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => '',
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => 'POST',
+                CURLOPT_POSTFIELDS => [
+                        'instancia' => $settings['whatsapp_api_instance'] ?: '2Ug3R0nXE7eL-LebcNM2j-b0rVKkaOef9j',
+                        'token' => $settings['whatsapp_api_token'] ?: 'BQ8Oiz-a2U1H1-13M1p8',
+                        'contato' => $_POST['phone'],
+                        'mensagem' => $_POST['message'],
+                        'documento' => new CURLFILE($_FILES['document']['tmp_name'], $_FILES['document']['type'], $_FILES['document']['name'])
+                ],
+                CURLOPT_HTTPHEADER => [],
         ]);
 
         $response = json_decode(curl_exec($curl));

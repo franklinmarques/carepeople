@@ -85,6 +85,14 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
     $(document).ready(function () {
         bsCustomFileInput.init();
         geolocalization();
+
+        if (sessionStorage.getItem('carepeople_register')) {
+            go_to_login();
+            $('#modal_login').modal('show');
+            $('#form_login [name="email"]').val(sessionStorage.getItem('carepeople_email'));
+            sessionStorage.removeItem('carepeople_register');
+            sessionStorage.removeItem('carepeople_email');
+        }
     });
 
 
@@ -203,16 +211,11 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
         }
     }
 
-    if (sessionStorage.getItem('carepeople_register') === 'on') {
-        go_to_login();
-        $('#modal_login').modal('show');
-        sessionStorage.removeItem('carepeople_register');
-    }
-
     function welcome(elem) {
         $('#modal_welcome_new_user').modal('hide');
         // let role = btn.value;
         sessionStorage.setItem('carepeople_register', 'on');
+        sessionStorage.setItem('carepeople_email', $('#form_register [name="email"]').val());
         switch (elem.dataset.role) {
             case 'Product Company':
             case 'Service Company':
@@ -362,8 +365,19 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
                         $('#welcome_username').html('Caro(a) ' + json.name);
                         $('#welcome_status').html('bem-vindo(a)');
                     }
+                    if (json.role === 'Affiliate') {
+                        $('#welcome_message').hide();
+                        $('#welcome_message_2').show();
+                    } else {
+                        $('#welcome_message_2').hide();
+                        $('#welcome_message').show();
+                    }
                     if (json.message) {
-                        $('#welcome_message').html(json.message);
+                        if (json.role === 'Affiliate') {
+                            $('#welcome_message_2').html(json.message);
+                        } else {
+                            $('#welcome_message').html(json.message);
+                        }
                     }
                     $('#modal_welcome_new_user').modal('show');
                 } else {
@@ -515,22 +529,26 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
 
     function delete_user_account() {
         if (confirm('Tem certeza que quer excluir a sua conta?')) {
-            window.location.href = '<?= BASE_URL ?>User.php/deleteAccount';
-            //$.ajax({
-            //    'url': '<?php //= BASE_URL . 'User.php/deleteAccount' ?>//',
-            //    'success': function (json) {
-            //        if (json.status) {
-            //            window.location.href = '<?php //= BASE_URL ?>//User.php/logout';
-            //        } else {
-            //            if (json.erro) {
-            //                $.each(json, function (key, value) {
-            //                    $('#form_user_account [name="' + key + '"]').parent('.form-group').addClass('has-error');
-            //                    $('#form_user_account [name="' + key + '"] ~ span.help-block').text(value);
-            //                });
-            //            }
-            //        }
-            //    }
-            //});
+            $.ajax({
+                'url': '<?= BASE_URL . 'User.php/deleteAccount' ?>',
+                'type': 'DELETE',
+                'dataType': 'json',
+                'success': function (json) {
+                    if (json.status) {
+                        window.location.href = '<?= BASE_URL ?>User.php/logout';
+                    } else {
+                        if (json.erro) {
+                            $.each(json, function (key, value) {
+                                $('#form_user_account [name="' + key + '"]').parent('.form-group').addClass('has-error');
+                                $('#form_user_account [name="' + key + '"] ~ span.help-block').text(value);
+                            });
+                        }
+                    }
+                },
+                'error': function (jqXHR) {
+                    alert(jqXHR.responseJSON.message);
+                }
+            });
         }
     }
 

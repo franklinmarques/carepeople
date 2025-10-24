@@ -27,7 +27,8 @@ if (is_file("../images/{$settings['login_cuidador_bg']}")) {
         }
     </style>
 
-    <div id="background" class="flex justify-content-center align-items-center w-100 vh-100 pt-5">
+    <div id="background" class="flex justify-content-center align-items-center w-100 vh-100"
+         style="padding-top: 12rem !important;">
         <div class="card text-center rounded m-auto" style="width: 20rem;">
             <div class="card-header p-2">
                 <h4 class="color-theme">Agenda do cuidador</h4>
@@ -42,20 +43,11 @@ if (is_file("../images/{$settings['login_cuidador_bg']}")) {
                         <input type="email" name="email" class="form-control" id="email" placeholder="E-mail">
                         <span class="help-block text-danger"></span>
                     </div>
-                    <div class="mb-1">
+                    <div class="mb-3">
                         <label for="password" class="form-label"></label>
                         <input type="password" name="password" class="form-control" id="password" placeholder="Senha"
                                autocomplete="new-password">
                         <span class="help-block text-danger"></span>
-                    </div>
-                    <div class="my-3">
-                        <div class="form-check">
-                            <input name="remember_me" class="form-check-input" type="checkbox" value=""
-                                   id="remember_me">
-                            <label class="form-check-label" for="remember_me">
-                                Manter-me conectado
-                            </label>
-                        </div>
                     </div>
                     <a href="#" class="btn btn-primary" onclick="signIn();">Entrar</a>
                 </form>

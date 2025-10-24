@@ -52,86 +52,86 @@ $search_photo = $row['search_photo'];
 $color_front_end = $row['color_front_end'];
 
 $languageList = [
-    'af' => 'Africâner',
-    'ar' => 'Arábico',
-    'az' => 'Azerbaijano',
-    'bg' => 'Búlgaro',
-    'bn' => 'Bengali',
-    'bs' => 'Bósnio',
-    'ca' => 'Catalão',
-    'cs' => 'Tcheco',
-    'cy' => 'Galês',
-    'da' => 'Dinamarquês',
-    'de' => 'Alemão',
-    'el' => 'Grego',
-    'en' => 'Inglês',
-    'eo' => 'Esperanto',
-    'es' => 'Espanhol',
-    'et' => 'Estoniano',
-    'eu' => 'Basco',
-    'fa' => 'Persa',
-    'fi' => 'Finlandês',
-    'fo' => 'Faroês',
-    'fr' => 'Francês',
-    'gl' => 'Galego',
-    'gn' => 'Guarani',
-    'gu' => 'Guzerate',
-    'he' => 'Hebraico',
-    'hi' => 'Hindi',
-    'hr' => 'Croata',
-    'hu' => 'Húngaro',
-    'id' => 'Indonésio',
-    'is' => 'Islandês',
-    'it' => 'Italiano',
-    'ja' => 'Japonês',
-    'ka' => 'Georgiano',
-    'km' => 'Khmer',
-    'ko' => 'Coreano',
-    'ku' => 'Curdo',
-    'la' => 'Latin',
-    'lt' => 'Lituano',
-    'lv' => 'Letão',
-    'mk' => 'Macedônio',
-    'mn' => 'Mongol',
-    'ms' => 'Malaio',
-    'nl' => 'Flamengo',
-    'no' => 'Norueguês',
-    'oc' => 'Occitano',
-    'pl' => 'Polonês',
-    'pt' => 'Português',
-    'ro' => 'Romeno',
-    'ru' => 'Russo',
-    'si' => 'Cingalês',
-    'sk' => 'Eslovaco',
-    'sl' => 'Esloveno',
-    'sq' => 'Albanês',
-    'sr' => 'Sérvio',
-    'sv' => 'Sueco',
-    'th' => 'Tailandês',
-    'tr' => 'Turco',
-    'tt' => 'Tártaro',
-    'ug' => 'Uigur',
-    'uk' => 'Ucraniano',
-    'uz' => 'Uzbeque',
-    'vi' => 'Vietnamita',
-    'zh' => 'Chinês',
-    'cmn' => 'Mandarin',
+        'af' => 'Africâner',
+        'ar' => 'Arábico',
+        'az' => 'Azerbaijano',
+        'bg' => 'Búlgaro',
+        'bn' => 'Bengali',
+        'bs' => 'Bósnio',
+        'ca' => 'Catalão',
+        'cs' => 'Tcheco',
+        'cy' => 'Galês',
+        'da' => 'Dinamarquês',
+        'de' => 'Alemão',
+        'el' => 'Grego',
+        'en' => 'Inglês',
+        'eo' => 'Esperanto',
+        'es' => 'Espanhol',
+        'et' => 'Estoniano',
+        'eu' => 'Basco',
+        'fa' => 'Persa',
+        'fi' => 'Finlandês',
+        'fo' => 'Faroês',
+        'fr' => 'Francês',
+        'gl' => 'Galego',
+        'gn' => 'Guarani',
+        'gu' => 'Guzerate',
+        'he' => 'Hebraico',
+        'hi' => 'Hindi',
+        'hr' => 'Croata',
+        'hu' => 'Húngaro',
+        'id' => 'Indonésio',
+        'is' => 'Islandês',
+        'it' => 'Italiano',
+        'ja' => 'Japonês',
+        'ka' => 'Georgiano',
+        'km' => 'Khmer',
+        'ko' => 'Coreano',
+        'ku' => 'Curdo',
+        'la' => 'Latin',
+        'lt' => 'Lituano',
+        'lv' => 'Letão',
+        'mk' => 'Macedônio',
+        'mn' => 'Mongol',
+        'ms' => 'Malaio',
+        'nl' => 'Flamengo',
+        'no' => 'Norueguês',
+        'oc' => 'Occitano',
+        'pl' => 'Polonês',
+        'pt' => 'Português',
+        'ro' => 'Romeno',
+        'ru' => 'Russo',
+        'si' => 'Cingalês',
+        'sk' => 'Eslovaco',
+        'sl' => 'Esloveno',
+        'sq' => 'Albanês',
+        'sr' => 'Sérvio',
+        'sv' => 'Sueco',
+        'th' => 'Tailandês',
+        'tr' => 'Turco',
+        'tt' => 'Tártaro',
+        'ug' => 'Uigur',
+        'uk' => 'Ucraniano',
+        'uz' => 'Uzbeque',
+        'vi' => 'Vietnamita',
+        'zh' => 'Chinês',
+        'cmn' => 'Mandarin',
 ];
 sort($languageList);
 
 $months = [
-    '01' => 'Janeiro',
-    '02' => 'Fevereiro',
-    '03' => 'Março',
-    '04' => 'Abril',
-    '05' => 'Maio',
-    '06' => 'Junho',
-    '07' => 'Julho',
-    '08' => 'Agosto',
-    '09' => 'Setembro',
-    '10' => 'Outubro',
-    '11' => 'Novembro',
-    '12' => 'Dezembro',
+        '01' => 'Janeiro',
+        '02' => 'Fevereiro',
+        '03' => 'Março',
+        '04' => 'Abril',
+        '05' => 'Maio',
+        '06' => 'Junho',
+        '07' => 'Julho',
+        '08' => 'Agosto',
+        '09' => 'Setembro',
+        '10' => 'Outubro',
+        '11' => 'Novembro',
+        '12' => 'Dezembro',
 ];
 $optionMonths = '<option value="">Selecione...</option>' . "\n";
 foreach ($months as $month => $monthName) {
@@ -154,14 +154,14 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $professionalExperience = [];
 foreach ($result as $row) {
     $professionalExperience[] = [
-        $row['company_name'],
-        implode('/', array_filter([$months[$row['start_month']], $row['start_year']])),
-        implode('/', array_filter([$months[$row['end_month']] ?? '', $row['end_year']])),
-        $row['actual_job'] ? '<i class="fa fa-check text-success"></i>' : '<i class="fa fa-times text-danger"></i>',
-        $row['hide_for_companies'] ? '<i class="fa fa-check text-success"></i>' : '<i class="fa fa-times text-danger"></i>',
-        '<button class="btn btn-primary btn-sm" onclick="edit_professional_experience(' . $row['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+            $row['company_name'],
+            implode('/', array_filter([$months[$row['start_month']], $row['start_year']])),
+            implode('/', array_filter([$months[$row['end_month']] ?? '', $row['end_year']])),
+            $row['actual_job'] ? '<i class="fa fa-check text-success"></i>' : '<i class="fa fa-times text-danger"></i>',
+            $row['hide_for_companies'] ? '<i class="fa fa-check text-success"></i>' : '<i class="fa fa-times text-danger"></i>',
+            '<button class="btn btn-primary btn-sm" onclick="edit_professional_experience(' . $row['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_professional_experience(' . $row['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
-        $row['id']
+            $row['id']
     ];
 }
 
@@ -182,29 +182,29 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $jobExchanges = [];
 foreach ($result as $row) {
     $jobExchanges[] = [
-        $row['publication_date_de'],
-        $row['requested_professional'],
-        $row['state_code'],
-        $row['city_name'],
-        '<button class="btn btn-primary btn-sm" onclick="edit_job_exchange(' . $row['exchange_id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+            $row['publication_date_de'],
+            $row['requested_professional'],
+            $row['state_code'],
+            $row['city_name'],
+            '<button class="btn btn-primary btn-sm" onclick="edit_job_exchange(' . $row['exchange_id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_job_exchange(' . $row['exchange_id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>'
     ];
 }
 
 
 $levelAcademicTraining = [
-    '0' => 'Fundamental',
-    '1' => 'Médio',
-    '2' => 'Superior',
-    '3' => 'Pós-Graduação',
-    '4' => 'Mestrado',
-    '5' => 'Doutorado'
+        '0' => 'Fundamental',
+        '1' => 'Médio',
+        '2' => 'Superior',
+        '3' => 'Pós-Graduação',
+        '4' => 'Mestrado',
+        '5' => 'Doutorado'
 ];
 
 $statusAcademicTraining = [
-    '0' => 'Cursando',
-    '1' => 'Concluído',
-    '-1' => 'Trancado'
+        '0' => 'Cursando',
+        '1' => 'Concluído',
+        '-1' => 'Trancado'
 ];
 
 $statement = $pdo->prepare("SELECT * FROM tbl_cv_academic_training WHERE cv_user_id=?");
@@ -213,23 +213,23 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $academicTraining = [];
 foreach ($result as $row) {
     $academicTraining[] = [
-        $row['institution_name'],
-        $levelAcademicTraining[$row['level']] ?? null,
-        implode('/', array_filter([$months[$row['start_month']], $row['start_year']])),
-        implode('/', array_filter([$months[$row['end_month']] ?? '', $row['end_year']])),
-        $statusAcademicTraining[$row['status']] ?? null,
-        '<button class="btn btn-primary btn-sm" onclick="edit_academic_training(' . $row['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+            $row['institution_name'],
+            $levelAcademicTraining[$row['level']] ?? null,
+            implode('/', array_filter([$months[$row['start_month']], $row['start_year']])),
+            implode('/', array_filter([$months[$row['end_month']] ?? '', $row['end_year']])),
+            $statusAcademicTraining[$row['status']] ?? null,
+            '<button class="btn btn-primary btn-sm" onclick="edit_academic_training(' . $row['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_academic_training(' . $row['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
-        $row['id']
+            $row['id']
     ];
 }
 
 
 $levelLanguage = [
-    '0' => 'Básico',
-    '1' => 'Intermediário',
-    '2' => 'Avançado',
-    '3' => 'Fluente'
+        '0' => 'Básico',
+        '1' => 'Intermediário',
+        '2' => 'Avançado',
+        '3' => 'Fluente'
 ];
 
 $statement = $pdo->prepare("SELECT * FROM tbl_cv_languages WHERE cv_user_id=?");
@@ -238,11 +238,11 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $language = [];
 foreach ($result as $row) {
     $language[] = [
-        $languageList[$row['language']] ?? null,
-        $levelLanguage[$row['level']] ?? null,
-        '<button class="btn btn-primary btn-sm" onclick="edit_language(' . $row['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+            $languageList[$row['language']] ?? null,
+            $levelLanguage[$row['level']] ?? null,
+            '<button class="btn btn-primary btn-sm" onclick="edit_language(' . $row['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_language(' . $row['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
-        $row['id']
+            $row['id']
     ];
 }
 
@@ -397,8 +397,8 @@ $professionalServicesProvidedResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 $professionalServicesProvided = [];
 foreach ($professionalServicesProvidedResult as $professionalServiceProvidedResult) {
     $professionalServicesProvided[] = [
-        $professionalServiceProvidedResult['description'],
-        '<button class="btn btn-primary btn-sm" onclick="edit_professional_service_provided(' . $professionalServiceProvidedResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+            $professionalServiceProvidedResult['description'],
+            '<button class="btn btn-primary btn-sm" onclick="edit_professional_service_provided(' . $professionalServiceProvidedResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_professional_service_provided(' . $professionalServiceProvidedResult['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
     ];
 }
@@ -413,10 +413,10 @@ $professionalCoursesResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 $professionalCourses = [];
 foreach ($professionalCoursesResult as $professionalCourseResult) {
     $professionalCourses[] = [
-        $professionalCourseResult['course'],
-        $professionalCourseResult['year'],
-        $professionalCourseResult['status'],
-        '<button class="btn btn-primary btn-sm" onclick="edit_professional_course(' . $professionalCourseResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+            $professionalCourseResult['course'],
+            $professionalCourseResult['year'],
+            $professionalCourseResult['status'],
+            '<button class="btn btn-primary btn-sm" onclick="edit_professional_course(' . $professionalCourseResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_professional_course(' . $professionalCourseResult['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
     ];
 }
@@ -430,8 +430,8 @@ $professionalExperiencesResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 $professionalExperiences = [];
 foreach ($professionalExperiencesResult as $professionalExperienceResult) {
     $professionalExperiences[] = [
-        $professionalExperienceResult['description'],
-        '<button class="btn btn-primary btn-sm" onclick="edit_professional_experience(' . $professionalExperienceResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+            $professionalExperienceResult['description'],
+            '<button class="btn btn-primary btn-sm" onclick="edit_professional_experience(' . $professionalExperienceResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_professional_experience(' . $professionalExperienceResult['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
     ];
 }
@@ -445,8 +445,8 @@ $professionalPreferencesResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 $professionalPreferences = [];
 foreach ($professionalPreferencesResult as $professionalPreferenceResult) {
     $professionalPreferences[] = [
-        $professionalPreferenceResult['description'],
-        '<button class="btn btn-primary btn-sm" onclick="edit_professional_preference(' . $professionalPreferenceResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+            $professionalPreferenceResult['description'],
+            '<button class="btn btn-primary btn-sm" onclick="edit_professional_preference(' . $professionalPreferenceResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_professional_preference(' . $professionalPreferenceResult['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
     ];
 }
@@ -460,8 +460,8 @@ $professionalRestrictionsResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 $professionalRestrictions = [];
 foreach ($professionalRestrictionsResult as $professionalRestrictionResult) {
     $professionalRestrictions[] = [
-        $professionalRestrictionResult['description'],
-        '<button class="btn btn-primary btn-sm" onclick="edit_professional_restriction(' . $professionalRestrictionResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
+            $professionalRestrictionResult['description'],
+            '<button class="btn btn-primary btn-sm" onclick="edit_professional_restriction(' . $professionalRestrictionResult['id'] . ')" title="Editar"><i class="fa fa-pencil"></i></button>
          <button class="btn btn-danger btn-sm excluir" onclick="delete_professional_restriction(' . $professionalRestrictionResult['id'] . ')" title="Excluir"><i class="fa fa-trash"></i></button>',
     ];
 }
@@ -503,9 +503,26 @@ $statement = $pdo->prepare("SELECT * FROM tbl_professional_references WHERE user
 $statement->execute([$userId]);
 $references = $statement->fetch();
 
+$planName = empty($_SESSION['user']['plan'] ?? '') ? 'Gratuito' : $_SESSION['user']['plan'];
+
+$statement = $pdo->prepare("SELECT name, 
+                                        DATE_FORMAT(created_at, '%d/%m/%Y') as created_at,
+                                        IF(plan > 0, plan, 'Gratuito') AS plan 
+                                  FROM tbl_user 
+                                  WHERE referral_affiliate_code=?
+                                  ORDER BY created_at DESC");
+$statement->execute([$userId]);
+$affiliates = $statement->fetchAll();
+
 ?>
 
     <style>
+
+        .table thead tr th,
+        .card .card-body h5,
+        .card .card-body h6 {
+            color: <?= '#' . $color_front_end ?> !important;
+        }
 
         .bg-area {
             background-image: url('<?= BASE_URL . 'assets/uploads/pessoas2.jpg' ?>');
@@ -686,7 +703,7 @@ $references = $statement->fetch();
             </div>
             <div class="row headline">
                 <div class="col">
-                    <h6>(Complete seu cadastro selecionando as opções 1 a 10 e preenchendo os campos)</h6>
+                    <h6>(Complete seu cadastro selecionando as opções 1 a 10)</h6>
                 </div>
             </div>
             <div class="row">
@@ -696,7 +713,8 @@ $references = $statement->fetch();
                             <div class="row justify-content-around" style="font-size: 1.5rem;">
                                 <a id="btn_collapse_1" href="#list-tab" data-bs-toggle="collapse" role="button"
                                    aria-expanded="false"
-                                   aria-controls="list-tab"><i class="fa fa-caret-up"></i> <span class="fs-6">Menu</span></a>
+                                   aria-controls="list-tab"><i class="fa fa-caret-up"></i> <span
+                                            class="fs-6">Menu</span></a>
                                 <!--<a id="btn_collapse_2" href="#list-tab" data-bs-toggle="collapse" role="button"
                                    aria-expanded="false"
                                    aria-controls="list-tab"><i class="fa fa-caret-down"></i></a>-->
@@ -733,12 +751,17 @@ $references = $statement->fetch();
                             <a id="id_tab_10" role="tab" aria-controls="tab_10"
                                class="list-group-item list-group-item-action<?= $tab === '10' ? ' active' : '' ?>"
                                href="#tab_10" data-bs-toggle="list">10. Restrições</a>
-                            <a id="id_tab_11" aria-controls="tab_11"
-                               class="list-group-item list-group-item-action<?= $tab === '11' ? ' active' : '' ?>"
-                               href="<?= BASE_URL . 'privacy-policy.php?tab=1' ?>">11. <u>Central de plantões</u></a>
+                            <!--<a id="id_tab_11" aria-controls="tab_11"
+                               class="list-group-item list-group-item-action<?php /*= $tab === '11' ? ' active' : '' */ ?>"
+                               href="<?php /*= BASE_URL . 'privacy-policy.php?tab=1' */ ?>">11. <u>Central de plantões</u></a>
                             <a id="id_tab_12" aria-controls="tab_12"
-                               class="list-group-item list-group-item-action<?= $tab === '12' ? ' active' : '' ?>"
-                               href="<?= BASE_URL . 'central-vagas.php?tab=1' ?>">12. <u>Central de vagas</u></a>
+                               class="list-group-item list-group-item-action<?php /*= $tab === '12' ? ' active' : '' */ ?>"
+                               href="<?php /*= BASE_URL . 'central-vagas.php?tab=1' */ ?>">12. <u>Central de vagas</u></a>-->
+                            <?php if ($_SESSION['user']['wanna_be_an_affiliate'] ?? ''): ?>
+                                <a id="id_tab_11" role="tab" aria-controls="tab_11"
+                                   class="list-group-item list-group-item-action<?= $tab === '11' ? ' active' : '' ?>"
+                                   href="#tab_11" data-bs-toggle="list">11. Área do afiliado</a>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <br>
@@ -756,7 +779,7 @@ $references = $statement->fetch();
                                             <div class="col-12 col-md mb-3">
                                                 <label for="form_personal_data_name">Nome</label>
                                                 <input type="text" id="form_personal_data_name" class="form-control"
-                                                       name="name" value="<?= $_SESSION['user']['name'] ?>">
+                                                       name="name" value="<?= $_SESSION['user']['name'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-auto mb-3">
@@ -766,9 +789,28 @@ $references = $statement->fetch();
                                                        class="form-control" readonly>
                                                 <span class="help-block text-danger"></span>
                                             </div>
+                                            <?php if (empty($_SESSION['user']['wanna_be_an_affiliate'])): ?>
+                                                <div class="col-12 col-md-3 mb-3 align-self-end">
+                                                    <button type="button" class="btn btn-sm btn-danger"
+                                                            data-bs-toggle="modal" data-bs-target="#modal_afiliado"
+                                                            title="Clique e conheça os benefícios de ser um afiliado">
+                                                        Conheça o Programa Afiliados
+                                                    </button>
+                                                    <!--<div class="form-check">
+                                                    <input class="form-check-input" type="checkbox"
+                                                           name="wanna_be_an_affiliate"
+                                                           id="form_personal_data_wanna_be_an_affiliate"
+                                                           value="<?php /*= $_SESSION['user']['wanna_be_an_affiliate'] ?? '' */ ?>"<?php /*= $_SESSION['user']['wanna_be_an_affiliate'] ?? '' ? ' checked' : '' */ ?>>
+                                                    <label class="form-check-label"
+                                                           for="form_personal_data_wanna_be_an_affiliate">
+                                                        Quero ser afiliado
+                                                    </label>
+                                                </div>-->
+                                                </div>
+                                            <?php endif; ?>
                                         </div>
                                         <div class="row">
-                                            <div class="col-6 mb-3">
+                                            <div class="col-12 col-md-6 mb-3">
                                                 <label for="form_personal_data_professional_registration">Registro
                                                     profissional</label>
                                                 <input type="text" id="form_personal_data_professional_registration"
@@ -783,25 +825,24 @@ $references = $statement->fetch();
                                                         class="form-select">
                                                     <?php
                                                     $regulartoryBodies = [
-                                                        '' => 'selecione...',
-                                                        'COREN' => 'COREN',
-                                                        'CRP' => 'CRP',
-                                                        'CRO' => 'CRO',
-                                                        'CRM' => 'CRM',
-                                                        'CREFITO' => 'CREFITO',
-                                                        'CRF' => 'CRF',
+                                                            '' => 'selecione...',
+                                                            'COREN' => 'COREN',
+                                                            'CRP' => 'CRP',
+                                                            'CRO' => 'CRO',
+                                                            'CRM' => 'CRM',
+                                                            'CREFITO' => 'CREFITO',
+                                                            'CRF' => 'CRF',
                                                     ];
                                                     foreach ($regulartoryBodies as $value => $name): ?>
-                                                        <option value="<?= $value ?>"<?= $value == $_SESSION['user']['regulatory_body'] ? ' selected' : '' ?>><?= $name ?></option>
+                                                        <option value="<?= $value ?>"<?= $value == ($_SESSION['user']['regulatory_body'] ?? '') ? ' selected' : '' ?>><?= $name ?></option>
                                                     <?php endforeach; ?>
                                                 </select>
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col mb-3">
-                                                <label for="form_personal_data_phone">Telefone/WhatsApp</label>
-                                                <input type="text" id="form_personal_data_phone"
-                                                       class="form-control phone"
-                                                       name="phone" value="<?= $_SESSION['user']['phone'] ?>">
+                                                <label for="form_personal_data_plan">Seu plano</label>
+                                                <input type="text" id="form_personal_data_plan" class="form-control"
+                                                       name="plan" value="<?= $planName ?>" readonly>
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
@@ -810,11 +851,11 @@ $references = $statement->fetch();
                                                 <label for="form_personal_data_state_id">Estado</label>
                                                 <select id="form_personal_data_state_id" name="state_id"
                                                         class="form-select" onchange="search_cities_personal_data();">
-                                                    <option value=""<?= empty($_SESSION['user']['state_id']) ? ' selected' : '' ?>>
+                                                    <option value=""<?= empty($_SESSION['user']['state_id'] ?? '') ? ' selected' : '' ?>>
                                                         Estado
                                                     </option>
                                                     <?php foreach ($states as $stateId => $stateCode): ?>
-                                                        <option value="<?= $stateId ?>"<?= $_SESSION['user']['state_id'] == $stateId ? ' selected' : '' ?>><?= $stateCode ?></option>
+                                                        <option value="<?= $stateId ?>"<?= ($_SESSION['user']['state_id'] ?? '') == $stateId ? ' selected' : '' ?>><?= $stateCode ?></option>
                                                     <?php endforeach; ?>
                                                 </select>
                                                 <span class="help-block text-danger"></span>
@@ -823,13 +864,20 @@ $references = $statement->fetch();
                                                 <label for="form_personal_data_city_id">Cidade</label>
                                                 <select id="form_personal_data_city_id" name="city_id"
                                                         class="form-select">
-                                                    <option value=""<?= empty($_SESSION['user']['city_id']) ? ' selected' : '' ?>>
+                                                    <option value=""<?= empty($_SESSION['user']['city_id'] ?? '') ? ' selected' : '' ?>>
                                                         Cidade
                                                     </option>
                                                     <?php foreach ($cities as $cityId => $cityName): ?>
-                                                        <option value="<?= $cityId ?>"<?= $_SESSION['user']['city_id'] == $cityId ? ' selected' : '' ?>><?= $cityName ?></option>
+                                                        <option value="<?= $cityId ?>"<?= ($_SESSION['user']['city_id'] ?? '') == $cityId ? ' selected' : '' ?>><?= $cityName ?></option>
                                                     <?php endforeach; ?>
                                                 </select>
+                                                <span class="help-block text-danger"></span>
+                                            </div>
+                                            <div class="col-12 col-md-auto mb-3">
+                                                <label for="form_personal_data_phone">Telefone/WhatsApp</label>
+                                                <input type="text" id="form_personal_data_phone"
+                                                       class="form-control phone"
+                                                       name="phone" value="<?= $_SESSION['user']['phone'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
@@ -839,14 +887,14 @@ $references = $statement->fetch();
                                                 <input type="text" id="form_personal_data_neighborhood"
                                                        name="neighborhood"
                                                        class="form-control"
-                                                       value="<?= $_SESSION['user']['neighborhood'] ?>">
+                                                       value="<?= $_SESSION['user']['neighborhood'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-4 mb-3">
                                                 <label for="form_personal_data_zip_code">CEP (somente números)</label>
                                                 <input type="text" id="form_personal_data_zip_code" name="zip_code"
                                                        class="form-control zip_code"
-                                                       value="<?= $_SESSION['user']['zip_code'] ?>">
+                                                       value="<?= $_SESSION['user']['zip_code'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
@@ -970,7 +1018,7 @@ $references = $statement->fetch();
                                             <div class="col mb-3">
                                                 <label for="form_personal_data_email">E-mail *</label>
                                                 <input type="email" id="form_personal_data_email" class="form-control"
-                                                       name="email" value="<?= $_SESSION['user']['email'] ?>">
+                                                       name="email" value="<?= $_SESSION['user']['email'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
@@ -1256,17 +1304,39 @@ $references = $statement->fetch();
 
                                 <div class="tab-pane<?= $tab === '8' ? ' show active' : '' ?>" id="tab_8"
                                      role="tabpanel" aria-labelledby="id_tab_8">
-                                    <div class="row justify-content-between">
-                                        <div class="col-12 col-md">
+
+                                    <div class="col">
+                                        <h5>Experiências/vivências</h5>
+                                    </div>
+                                    <ul class="nav nav-tabs nav-justified my-4" id="myTab_8" role="tablist">
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link active" id="tab_8_specific" data-bs-toggle="tab"
+                                                    data-bs-target="#tab_8_specific_pane" type="button" role="tab"
+                                                    aria-controls="tab_8_specific_pane" aria-selected="true">Suas
+                                                experiências
+                                            </button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="tab_8_generic" data-bs-toggle="tab"
+                                                    data-bs-target="#tab_8_generic_pane" type="button" role="tab"
+                                                    aria-controls="tab_8_generic_pane" aria-selected="false">Banco de
+                                                experiências
+                                            </button>
+                                        </li>
+                                    </ul>
+
+                                    <div class="tab-content" id="myTabContent_8">
+                                        <div class="tab-pane fade show active" id="tab_8_specific_pane" role="tabpanel"
+                                             aria-labelledby="tab_8_specific" tabindex="0">
+
                                             <div class="col">
-                                                <h6>Clique no botão "+ Experiência/Vivência" e informe a seus clientes,
-                                                    as suas experiências e vivências profissionais diferenciais</h6>
+                                                <h6>Para adicionar experiências, acione o botão abaixo.</h6>
                                             </div>
                                             <div class="col-auto">
                                                 <button type="button" class="btn btn-outline-primary"
                                                         onclick="add_professional_experience();">
                                                 <span class="d-none d-sm-block">
-                                                    <i class="fa fa-plus"></i> Experiência/Vivência</span>
+                                                    <i class="fa fa-plus"></i> Nova Experiência</span>
                                                     <span class="d-block d-sm-none"><i class="fa fa-plus"></i></span>
                                                 </button>
                                             </div>
@@ -1276,35 +1346,34 @@ $references = $statement->fetch();
                                                        style="width: 100%;">
                                                     <thead>
                                                     <tr>
-                                                        <th scope="col">Experiência/vivência</th>
+                                                        <th scope="col">Sua lista de experiências</th>
                                                         <th scope="col">Ações</th>
                                                     </tr>
                                                     </thead>
                                                     <tbody></tbody>
                                                 </table>
                                             </div>
+
                                         </div>
-                                        <div class="col-12 col-md">
-                                            <hr class="d-block d-md-none">
-                                            <div class="alert alert-primary"><strong>Selecione das opções abaixo todas
-                                                    as habilidades experiências que você domina e tecle no botão
-                                                    "Cadastrar' para associar as mesmas ao seu cadastro</strong></div>
-                                            <br>
+                                        <div class="tab-pane fade" id="tab_8_generic_pane" role="tabpanel"
+                                             aria-labelledby="tab_8_generic" tabindex="0">
+
                                             <div class="row">
-                                                <div class="col">
-                                                    <h4>Experiências:</h4>
-                                                </div>
                                                 <div class="col-auto">
                                                     <button type="button" class="btn btn-success"
                                                             id="btn_save_professional_specialties"
-                                                            onclick="save_professional_specialties();">Salvar
+                                                            onclick="save_professional_specialties();">Incluir
                                                     </button>
+                                                </div>
+                                                <div class="col">
+                                                    <h6>Selecione da lista abaixo as experiências que deseja incluir em
+                                                        sua lista de experiências de vida e acione o botão
+                                                        "incluir".</h6>
                                                 </div>
                                             </div>
                                             <hr>
                                             <form id="form_professional_specialties" class="form" action="#"
-                                                  method="post"
-                                                  autocomplete="off">
+                                                  method="post" autocomplete="off">
                                                 <?php if ($professionalSpecialties): ?>
                                                     <?php foreach ($professionalSpecialties as $professionalSpecialty): ?>
                                                         <div class="form-check">
@@ -1322,6 +1391,17 @@ $references = $statement->fetch();
                                                     <span class="text-center text-muted">Nenhuma experiência disponível para a(s) área(s) de atuação</span>
                                                 <?php endif; ?>
                                             </form>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="row justify-content-between">
+                                        <div class="col-12 col-md">
+
+                                        </div>
+                                        <div class="col-12 col-md">
+                                            <hr class="d-block d-md-none">
+
                                         </div>
                                     </div>
                                     <div id="modal_professional_experience" class="modal fade" tabindex="-1"
@@ -1505,6 +1585,118 @@ $references = $statement->fetch();
                                 </div>
 
                                 <div class="tab-pane<?= $tab === '11' ? ' show active' : '' ?>" id="tab_11"
+                                     role="tabpanel" aria-labelledby="id_tab_11">
+                                    <div class="row">
+                                        <div class="col mb-3">
+                                            <label for="chave_pix" class="form-label">Chave PIX</label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" name="chave_pix" id="chave_pix"
+                                                       aria-describedby="chave_pix_addon"
+                                                       value="<?= $_SESSION['user']['pix_key'] ?? '' ?>">
+                                                <button class="btn btn-outline-secondary" type="button"
+                                                        id="chave_pix_addon" onclick="salvarChavePix();">Salvar
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link active" id="affiliate-list-tab" data-bs-toggle="tab"
+                                                    data-bs-target="#affiliate-list-tab-pane" type="button" role="tab"
+                                                    aria-controls="affiliate-list-tab-pane" aria-selected="true">Lista
+                                                de convidados
+                                            </button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="affiliate-rules-tab" data-bs-toggle="tab"
+                                                    data-bs-target="#affiliate-rules-tab-pane" type="button" role="tab"
+                                                    aria-controls="affiliate-rules-tab-pane" aria-selected="false">
+                                                Regras do programa
+                                            </button>
+                                        </li>
+                                    </ul>
+                                    <div class="tab-content" id="myTabContent">
+                                        <div class="tab-pane fade show active" id="affiliate-list-tab-pane"
+                                             role="tabpanel" aria-labelledby="affiliate-list-tab" tabindex="0">
+                                            <div class="row justify-content-end">
+                                                <div class="col-auto mb-3">
+                                                    <button type="button" class="btn btn-sm btn-danger"
+                                                            onclick="deixarDeSerUmAfiliado();">
+                                                        Deixar de ser um afiliado
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table id="table_affiliates" class="table table-striped table-sm"
+                                                       style="width: 100%;">
+                                                    <thead>
+                                                    <tr>
+                                                        <th scope="col">Nome do indicado</th>
+                                                        <th scope="col">Data de cadastro</th>
+                                                        <th scope="col">Tipo de plano</th>
+                                                        <th scope="col">Valor de benefício (R$)</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    <?php foreach ($affiliates as $affiliate): ?>
+                                                        <tr>
+                                                            <td><?= $affiliate['name'] ?></td>
+                                                            <td><?= $affiliate['created_at'] ?></td>
+                                                            <td><?= $affiliate['plan'] ?></td>
+                                                            <td><?= $affiliate['benefit_value'] ?? null ?></td>
+                                                        </tr>
+                                                    <?php endforeach; ?>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane fade" id="affiliate-rules-tab-pane" role="tabpanel"
+                                             aria-labelledby="affiliate-rules-tab" tabindex="0">
+                                            <h4 style=" font-weight: bold; color: <?= '#' . $color_front_end ?>;"
+                                                class="text-center">PROGRAMA "AFILIADOS"</h4>
+                                            <h5 style="margin-bottom: 0; font-weight: bold; color: <?= '#' . $color_front_end ?>;">
+                                                O que é ser um afiliado?</h5>
+                                            <p>Um afiliado do Ecossistema CarePeople é um profissional ou empresa, das
+                                                áreas de cuidados pessoais ou saúde, que apos se cadastrarem no
+                                                Ecossistema, passam a divulgar a utilidade, a simplicidade de uso e
+                                                todos os benefícios que o mesmo atraz, visando com esta divulgação
+                                                atrair novos profissionais e/ou empresa para também fazer parte desta
+                                                comunidade.</p>
+                                            <h5 style="margin-bottom: 0; font-weight: bold; color: <?= '#' . $color_front_end ?>;">
+                                                Benefícios de um afiliado:</h5>
+                                            <p>Os afiliados do Ecossistema Carepeople tem como benefício principal a
+                                                participação nos resultados financeiros do Ecossistema, ou seja
+                                                receberão 25% de toda a receita que for gerada por todos os
+                                                profissionais e/ou empresa indicadas pelo mesmo, que se inscreverem em
+                                                um dos planos pagos do Ecossistema. O afiliado controlará todos os seus
+                                                indicador por meio de sua conta pessoal!</p>
+                                            <h5 style="margin-bottom: 0; font-weight: bold; color: <?= '#' . $color_front_end ?>;">
+                                                Custo de ser um afiliado:</h5>
+                                            <p>Não existe nem existirá nunca custo algum para se tornar ou deixar de ser
+                                                um afiliado. Existirá somente benefícios.</p>
+                                            <h5 style="margin-bottom: 0; font-weight: bold; color: <?= '#' . $color_front_end ?>;">
+                                                Como ganhar dinheiro como afiliado?</h5>
+                                            <p>Para se tornar um afiliado, basta acionar o botão "Clique aqui para se
+                                                tornar um afiliado" abaixo nesta tela. Apos isso você deve fornecer o
+                                                seu código de usuário para seus colegas profissionais ou empresas que
+                                                conhece indicando que eles devem, ao se inscrever no Ecossistema,
+                                                preencher quando solicitado o seu código. Ao fazer isso eles estarão
+                                                ligados a você e quando os mesmos passarem a pagar qualquer um dos
+                                                planos pagos, você começará a receber 25% da mensalidade paga por
+                                                ele.</p>
+                                            <h5 style="margin-bottom: 0; font-weight: bold; color: <?= '#' . $color_front_end ?>;">
+                                                Quando receberei meu benefício financeiro?</h5>
+                                            <p>Os benefícios mensais estão condicionados ao efetivo recebimento das
+                                                mensalidades dos usuários indicados, ou seja, somente serão repassados
+                                                aos afiliados valores efetivamente recebidos dos seus indicados. Os
+                                                valores serão repassados em até 5 dias contados da data de transferência
+                                                via PIX, cuja chave deve ser cadastrada e mantida atualizada no cadastro
+                                                da área do afiliado.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane<?= $tab === '111' ? ' show active' : '' ?>" id="tab_111"
                                      role="tabpanel" aria-labelledby="id_tab_11">
                                     <div class="row justify-content-between">
                                         <div class="col-auto">
@@ -1852,11 +2044,11 @@ $references = $statement->fetch();
                                                     <label for="st2">Estado</label>
                                                     <select id="st2" class="form-select"
                                                             onchange="search_cities_shifts();">
-                                                        <option value=""<?= empty($_SESSION['user']['state_id']) ? ' selected' : '' ?>>
+                                                        <option value=""<?= empty($_SESSION['user']['state_id'] ?? '') ? ' selected' : '' ?>>
                                                             Todos
                                                         </option>
                                                         <?php foreach ($states as $stateCode): ?>
-                                                            <option value="<?= $stateCode ?>"<?= $_SESSION['user']['state_id'] == $stateCode ? ' selected' : '' ?>><?= $stateCode ?></option>
+                                                            <option value="<?= $stateCode ?>"<?= ($_SESSION['user']['state_id'] ?? '') == $stateCode ? ' selected' : '' ?>><?= $stateCode ?></option>
                                                         <?php endforeach; ?>
                                                     </select>
                                                     <span class="help-block text-danger"></span>
@@ -1864,11 +2056,11 @@ $references = $statement->fetch();
                                                 <div class="col">
                                                     <label for="ct2">Cidade</label>
                                                     <select id="ct2" class="form-select">
-                                                        <option value=""<?= empty($_SESSION['user']['city_id']) ? ' selected' : '' ?>>
+                                                        <option value=""<?= empty($_SESSION['user']['city_id'] ?? '') ? ' selected' : '' ?>>
                                                             Todas
                                                         </option>
                                                         <?php foreach ($cities as $cityName): ?>
-                                                            <option value="<?= $cityName ?>"<?= $_SESSION['user']['city_id'] == $cityName ? ' selected' : '' ?>><?= $cityName ?></option>
+                                                            <option value="<?= $cityName ?>"<?= ($_SESSION['user']['city_id'] ?? '') == $cityName ? ' selected' : '' ?>><?= $cityName ?></option>
                                                         <?php endforeach; ?>
                                                     </select>
                                                     <span class="help-block text-danger"></span>
@@ -2046,6 +2238,76 @@ $references = $statement->fetch();
                         <div class="col">
                             <button type="button" class="btn btn-sm btn-default" data-bs-dismiss="modal">
                                 Fechar
+                            </button>
+                            <br>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal_afiliado" class="modal fade" tabindex="-1" data-backdrop="static" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header pb-0">
+                    <h4 class="modal-title"><span id="title_plano_ouro" class="uppercase">PROGRAMA "AFILIADOS"</span>
+                    </h4>
+                </div>
+                <div class="modal-body">
+                    <h5 style="margin-bottom: 0; font-weight: bold; color: <?= '#' . $color_front_end ?>;">O que é ser
+                        um afiliado?</h5>
+                    <p>Um afiliado do Ecossistema CarePeople é um profissional ou empresa, das áreas de cuidados
+                        pessoais ou saúde, que apos se cadastrarem no Ecossistema, passam a divulgar a utilidade, a
+                        simplicidade de uso e todos os benefícios que o mesmo atraz, visando com esta divulgação atrair
+                        novos profissionais e/ou empresa para também fazer parte desta comunidade.</p>
+                    <h5 style="margin-bottom: 0; font-weight: bold; color: <?= '#' . $color_front_end ?>;">Benefícios de
+                        um afiliado:</h5>
+                    <p>Os afiliados do Ecossistema Carepeople tem como benefício principal a participação nos resultados
+                        financeiros do Ecossistema, ou seja receberão 25% de toda a receita que for gerada por todos os
+                        profissionais e/ou empresa indicadas pelo mesmo, que se inscreverem em um dos planos pagos do
+                        Ecossistema. O afiliado controlará todos os seus indicador por meio de sua conta pessoal!</p>
+                    <h5 style="margin-bottom: 0; font-weight: bold; color: <?= '#' . $color_front_end ?>;">Custo de ser
+                        um afiliado:</h5>
+                    <p>Não existe nem existirá nunca custo algum para se tornar ou deixar de ser um afiliado. Existirá
+                        somente benefícios.</p>
+                    <h5 style="margin-bottom: 0; font-weight: bold; color: <?= '#' . $color_front_end ?>;">Como ganhar
+                        dinheiro como afiliado?</h5>
+                    <p>Para se tornar um afiliado, basta acionar o botão "Clique aqui para se tornar um afiliado" abaixo
+                        nesta tela. Apos isso você deve fornecer o seu código de usuário para seus colegas profissionais
+                        ou empresas que conhece indicando que eles devem, ao se inscrever no Ecossistema, preencher
+                        quando solicitado o seu código. Ao fazer isso eles estarão ligados a você e quando os mesmos
+                        passarem a pagar qualquer um dos planos pagos, você começará a receber 25% da mensalidade paga
+                        por ele.</p>
+                    <h5 style="margin-bottom: 0; font-weight: bold; color: <?= '#' . $color_front_end ?>;">Quando
+                        receberei meu benefício financeiro?</h5>
+                    <p>Os benefícios mensais estão condicionados ao efetivo recebimento das mensalidades dos usuários
+                        indicados, ou seja, somente serão repassados aos afiliados valores efetivamente recebidos dos
+                        seus indicados. Os valores serão repassados em até 5 dias contados da data de transferência via
+                        PIX, cuja chave deve ser cadastrada e mantida atualizada no cadastro da área do afiliado.</p>
+                    <div class="checkbox">
+                        <label for="affiliate_terms_and_conditions" class="fw-bold">
+                            <input type="checkbox" name="affiliate_terms_and_conditions"
+                                   id="affiliate_terms_and_conditions">&nbsp;
+                            Ao selecionar o botão ao lado, declaro que li, entendi e aceitei as regras para participação
+                            do programa de afiliados, nesta data!
+                            <span class="help-block text-danger"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="col-12 col-md mb-2 text-center">
+                            <button id="btnSerUmAfiliado" type="button" class="btn btn-primary text-nowrap fw-bold"
+                                    onclick="serUmAfiliado();">
+                                Clique aqui para se tornar um afiliado
+                            </button>
+                        </div>
+                        <div class="col-12 col-md mb-2 text-center">
+                            <button type="button" class="btn btn-sm btn-default fw-bold"
+                                    style="border-color: #2a2a2a; border-radius: .4rem; padding: .375rem .75rem; font-size: 1rem;"
+                                    data-bs-dismiss="modal">
+                                Não desejo ser um afiliado por hora
                             </button>
                             <br>
                         </div>
@@ -3505,6 +3767,57 @@ $references = $statement->fetch();
                     $('#modal_plano_ouro').modal('hide')
                 }
             });
+        }
+
+        $('#modal_afiliado').on('show.bs.modal', function () {
+            $('#affiliate_terms_and_conditions').prop('checked', false).trigger('change');
+        });
+
+        $('#affiliate_terms_and_conditions').on('change', function (e, i) {
+            $('#btnSerUmAfiliado').prop('disabled', !e.currentTarget.checked);
+        });
+
+        function serUmAfiliado() {
+            $.ajax({
+                url: '<?= BASE_URL . 'User.php/savePersonalData' ?>',
+                type: 'POST',
+                data: {
+                    name: $('#form_personal_data_name').val(),
+                    wanna_be_an_affiliate: 1
+                },
+                success: function () {
+                    $('#modal_afiliado').modal('hide');
+                    alert('Pedido de afiliação enviado com sucesso!');
+                    window.location.reload();
+                }
+            });
+        }
+
+
+        function salvarChavePix() {
+            $.ajax({
+                url: '<?= BASE_URL . 'User.php/savePixKey' ?>',
+                type: 'POST',
+                data: {pix_key: $('#chave_pix').val()},
+                success: function () {
+                    alert('Chave PIX salva com sucesso!');
+                    window.location.reload();
+                }
+            });
+        }
+
+
+        function deixarDeSerUmAfiliado() {
+            if (confirm('Tem certeza de que quer deixar de ser um afiliado?')) {
+                $.ajax({
+                    url: '<?= BASE_URL . 'User.php/stopBeingAnAffiliate' ?>',
+                    type: 'POST',
+                    success: function () {
+                        alert('Pedido de desfiliação enviado com sucesso!');
+                        window.location.reload();
+                    }
+                });
+            }
         }
 
     </script>

@@ -16,7 +16,7 @@ class Container implements ContainerInterface
         }
         if (!$this->has($id)) {
             exit($id);
-            throw new ContainerException();
+//            throw new ContainerException();
         }
         self::$instances[$id] ??= $this->createInstance($id);
         return self::$instances[$id];

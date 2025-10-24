@@ -43,6 +43,8 @@ foreach ($result as $row) {
     $background_music = $row['background_music'];
     $background_music_2 = $row['background_music_2'];
     $login_cuidador_bg = $row['login_cuidador_bg'];
+    $ai_enabled = $row['ai_enabled'];
+    $ai_element_code = $row['ai_element_code'];
 }
 
 if (isset($_SESSION['user']['state_id']) and isset($_SESSION['user']['city_id'])) {
@@ -144,10 +146,10 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $advs = [];
 foreach ($result as $k => $row) {
     $advs[$row['adv_location']][] = [
-        'type' => $row['adv_type'],
-        'photo' => $row['adv_photo'],
-        'url' => $row['adv_url'],
-        'adsense_code' => $row['adv_adsense_code'],
+            'type' => $row['adv_type'],
+            'photo' => $row['adv_photo'],
+            'url' => $row['adv_url'],
+            'adsense_code' => $row['adv_adsense_code'],
     ];
 }
 
@@ -775,25 +777,25 @@ if (($_SESSION['user']['role'] ?? '') == 'Professional') {
 
 
 $buscaTipos = [
-    'Cuidador de adultos',
-    'Cuidador de crianças',
-    'Cuidador de gestantes',
-    'Cuidador de idosos',
-    'Cuidador para pós-cirúrgico',
-    'Cuidador para Diabéticos',
-    'Cuidador para Doença de Alzheimer',
-    'Cuidador para Doença de Parkinson',
-    'Cuidador para Limitações físicas',
-    'Cuidador para Necessidades especiais',
-    'Cuidador para Portadores de artrite',
-    'Cuidador para Pós-parto',
-    'Cuidador para Recém-nascidos',
+        'Cuidador de adultos',
+        'Cuidador de crianças',
+        'Cuidador de gestantes',
+        'Cuidador de idosos',
+        'Cuidador para pós-cirúrgico',
+        'Cuidador para Diabéticos',
+        'Cuidador para Doença de Alzheimer',
+        'Cuidador para Doença de Parkinson',
+        'Cuidador para Limitações físicas',
+        'Cuidador para Necessidades especiais',
+        'Cuidador para Portadores de artrite',
+        'Cuidador para Pós-parto',
+        'Cuidador para Recém-nascidos',
 //    'Cuidador para Recuperação de cirurgia',
-    'Cuidador para Recuperação de saúde',
-    'Cuidador para Solidão',
-    'Enfermeiro',
-    'Auxiliar de Enfermagem',
-    'Fisioterapeuta',
+        'Cuidador para Recuperação de saúde',
+        'Cuidador para Solidão',
+        'Enfermeiro',
+        'Auxiliar de Enfermagem',
+        'Fisioterapeuta',
 ];
 
 $letter_indexes = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',];
@@ -1075,9 +1077,10 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
         background-position-x: center;
         background-position-y: top;
         display: inline-block;
-        width: 16px;
-        height: 16px;
+        width: 24px;
+        height: 24px;
         border-radius: 50%;
+        margin-right: 4px;
     }
 
     @media only screen and (max-width: 767px) {
@@ -1126,6 +1129,10 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
     Seu navegador não suporta o elemento de áudio.
 </audio>
 
+<?php if ($ai_enabled) : ?>
+    <div><?= $ai_element_code ?></div>
+<?php endif; ?>
+
 <div class="top-header d-none d-lg-block">
     <hr class="border-white my-0" style="opacity: 255;">
     <div class="container">
@@ -1135,7 +1142,7 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
                     <a href="javascript:void(0);" role="button" class="ps-2 pe-3 text-white"
                        onclick="exibirModalBoasVindas();">Como funciona</a>
                     <a href="javascript:void(0);" role="button" class="px-2 text-white"
-                       onclick="exibirModalDivulgacao();">Divulgue gratuitamente</a>
+                       onclick="exibirModalDivulgacao();">Divulgue-se gratuitamente</a>
                 </div>
             </div>
             <div class="col-auto text-end">
@@ -1250,9 +1257,9 @@ $res1d = $q->fetchAll();
 
 
 $resTitle = [
-    '1' => 'Profissionais',
-    '2' => 'Todos',
-    '3' => 'Empresas',
+        '1' => 'Profissionais',
+        '2' => 'Todos',
+        '3' => 'Empresas',
 ];
 
 $arrLikeSearchProducts = [];
@@ -2239,7 +2246,7 @@ require_once('scripts_js.php');
             e.currentTarget.classList.add('active');
             $(e.currentTarget).find('.title').append('<span class="badge rounded-circle text-bg-success p-1"><i class="fa fa-check"></i></span>');
         }
-        $('#pills-products .nav_product').removeClass('disabled');
+        $('#pills-products .nav_product').show();
         $('#pills-products .list-group-item').show();
         $('#pills-products .list-group-item.text-muted').hide();
         if (e.currentTarget.classList.contains('active')) {
@@ -2249,39 +2256,57 @@ require_once('scripts_js.php');
             $('#pills-products .tab-content ul').each(function (i, ul) {
                 const visibleItems = $(ul).find('[data-family="' + e.currentTarget.dataset.family + '"]').length;
                 if (!visibleItems) {
-                    $('#nav_product_' + i + '_tab').addClass('disabled');
+                    $('#nav_product_' + i + '_tab').hide();
                     $('#pills_product_' + i + ' .list-group-item.text-muted').show();
                 }
             });
         }
-        atualizarUrl();
+        const active_element = $('.nav_product.active')[0];
+        if (!active_element.visible) {
+            const first_visible_element = $('.nav_product:visible').first()[0];
+            if (first_visible_element) {
+                $('#' + active_element.id).removeClass('active');
+                $(active_element.dataset.bsTarget).removeClass('active show');
+                $('#' + first_visible_element.id).addClass('active');
+                $(first_visible_element.dataset.bsTarget).addClass('active show');
+            }
+        }
     });
 
 
     $('#pills-services .family_link').on('click', function (e) {
-        const wasActive = e.currentTarget.classList.contains('active');
+        const hasActive = e.currentTarget.classList.contains('active');
         $('#pills-services .family_link').removeClass('active');
         $('#pills-services .family_link span').remove();
-        if (!wasActive) {
+        if (!hasActive) {
             e.currentTarget.classList.add('active');
             $(e.currentTarget).find('.title').append('<span class="badge rounded-circle text-bg-success p-1"><i class="fa fa-check"></i></span>');
         }
+        $('#pills-services .nav_service').show();
         $('#pills-services .list-group-item').show();
         $('#pills-services .list-group-item.text-muted').hide();
         if (e.currentTarget.classList.contains('active')) {
             $('#pills-services .list-group-item:not([data-family="' + e.currentTarget.dataset.family + '"])').hide();
         }
-        $('#pills-services .nav_service').removeClass('disabled');
         if ($('#pills-services .family_link.active').length) {
             $('#pills-services .tab-content ul').each(function (i, ul) {
                 const visibleItems = $(ul).find('[data-family="' + e.currentTarget.dataset.family + '"]').length;
                 if (!visibleItems) {
-                    $('#nav_service_' + i + '_tab').addClass('disabled');
+                    $('#nav_service_' + i + '_tab').hide();
                     $('#pills_service_' + i + ' .list-group-item.text-muted').show();
                 }
             });
         }
-        atualizarUrl();
+        const active_element = $('.nav_service.active')[0];
+        if (!active_element.visible) {
+            const first_visible_element = $('.nav_service:visible').first()[0];
+            if (first_visible_element) {
+                $('#' + active_element.id).removeClass('active');
+                $(active_element.dataset.bsTarget).removeClass('active show');
+                $('#' + first_visible_element.id).addClass('active');
+                $(first_visible_element.dataset.bsTarget).addClass('active show');
+            }
+        }
     });
 
 

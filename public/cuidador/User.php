@@ -381,7 +381,8 @@ function register($pdo): false|string
     if (!empty($user)) {
         $_SESSION['user'] = $user;
 
-        $statement = $pdo->prepare("SELECT welcome_message, welcome_image FROM tbl_settings WHERE id=1");
+        $statement = $pdo->prepare("SELECT welcome_message, welcome_image, whatsapp_api_instance, whatsapp_api_token 
+                                    FROM tbl_settings WHERE id=1");
         $statement->execute();
         $settings = $statement->fetch(PDO::FETCH_ASSOC);
         if ($user['phone'] && $settings['welcome_message']) {
@@ -401,9 +402,9 @@ function register($pdo): false|string
                     CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                     CURLOPT_CUSTOMREQUEST => 'POST',
                     CURLOPT_POSTFIELDS => [
-                        'instancia' => $_ENV['ENVIAME_INSTANCIA'],
+                        'instancia' => $settings['whatsapp_api_instance'] ?: $_ENV['ENVIAME_INSTANCIA'],
                         'contato' => $phone,
-                        'token' => $_ENV['ENVIAME_TOKEN'],
+                        'token' => $settings['whatsapp_api_token'] ?: $_ENV['ENVIAME_TOKEN'],
                         'mensagem' => $settings['welcome_message'],
                         'midia' => new CURLFile($dirname, $mimeType, $filename),
                     ],
@@ -419,10 +420,10 @@ function register($pdo): false|string
                     CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                     CURLOPT_CUSTOMREQUEST => 'POST',
                     CURLOPT_POSTFIELDS => json_encode([
-                        'instancia' => $_ENV['ENVIAME_INSTANCIA'],
-                        'token' => $_ENV['ENVIAME_TOKEN'],
+                        'instancia' => $settings['whatsapp_api_instance'] ?: $_ENV['ENVIAME_INSTANCIA'],
+                        'token' => $settings['whatsapp_api_token'] ?: $_ENV['ENVIAME_TOKEN'],
                         'mensagem' => $settings['welcome_message'],
-                        'para' => [$phone],
+                        'para' => $phone,
                         'delay' => '3',
                     ]),
                     CURLOPT_HTTPHEADER => [

@@ -217,6 +217,15 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
 
     <style>
 
+        label {
+            color: <?= '#' . $color_front_end ?> !important;
+            font-weight: bold;
+        }
+
+        .card, .single-cv {
+            border-radius: 7px;
+        }
+
         .form-control:focus,
         .custom-file-input:focus ~ .custom-file-label {
             border-color: <?= '#' . $color_front_end ?>;
@@ -481,10 +490,15 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
         #form_register .form-select.register_family_or_service {
             color: #fff;
             background-color: <?= '#' . $color_front_end ?>;
+            border-radius: 6px;
         }
 
         #form_register .form-select.register_family_or_service:disabled {
             color: #b5bcbf;
+        }
+
+        #form_register .form-check-input {
+            border: var(--bs-border-width) solid #0d6efd;
         }
     </style>
 
@@ -578,23 +592,24 @@ $serviceFamilies = array_column($result, 'name');
                     </div>
                     <div class="navbar-nav">
                         <?php if (isset($_SESSION['user'])): ?>
-                            <a class="nav-link text-white" href="<?= BASE_URL . 'privacy-policy?tab=1' ?>"><u>Portal de
+                            <a class="nav-link text-white" href="<?= BASE_URL . 'privacy-policy?tab=1' ?>"><u>Central de
                                     plantões</u></a>
                             <!--<a class="nav-link text-white" href="<?php /*= BASE_URL . 'central-vagas?tab=1' */ ?>"><u>Portal de
                                     vagas</u></a>-->
-                            <a class="nav-link text-white" href="<?= BASE_URL . 'cursos' ?>"><u>Portal de cursos</u></a>
-                            <a class="nav-link text-white" href="<?= BASE_URL ?>"><u>Clube de descontos</u></a>
+                            <a class="nav-link text-white" href="<?= BASE_URL . 'cursos' ?>"><u>Central de
+                                    cursos</u></a>
+                            <!--                            <a class="nav-link text-white" href="--><?php //= BASE_URL ?><!--"><u>Clube de descontos</u></a>-->
                         <?php else: ?>
                             <a class="nav-link text-white" role="button" data-bs-toggle="modal"
-                               data-bs-target="#modal_unauthorized" data-redirect="privacy-policy?tab=1">Portal de
+                               data-bs-target="#modal_unauthorized" data-redirect="privacy-policy?tab=1">Central de
                                 plantões</a>
                             <!--<a class="nav-link text-white" role="button" data-bs-toggle="modal"
                                data-bs-target="#modal_unauthorized" data-redirect="central-vagas?tab=1">Portal de
                                 vagas</a>-->
                             <a class="nav-link text-white" role="button" data-bs-toggle="modal"
-                               data-bs-target="#modal_unauthorized" data-redirect="cursos">Portal de cursos</a>
-                            <a class="nav-link text-white" role="button" data-bs-toggle="modal"
-                               data-bs-target="#modal_unauthorized" data-redirect="index">Clube de descontos</a>
+                               data-bs-target="#modal_unauthorized" data-redirect="cursos">Central de cursos</a>
+                            <!--<a class="nav-link text-white" role="button" data-bs-toggle="modal"
+                               data-bs-target="#modal_unauthorized" data-redirect="index">Clube de descontos</a>-->
                         <?php endif; ?>
                     </div>
                     <div class="navbar-nav">
@@ -911,8 +926,8 @@ $serviceFamilies = array_column($result, 'name');
         <div class="modal-content">
             <div class="modal-header justify-content-center"
                  style="border-bottom: 0; background: #fff; color: <?= '#' . $color_front_end ?>">
-                <h2 class="modal-title d-none d-sm-block" style="font-family: inherit; font-weight: bold;">
-                    CarePeople</h2>
+                <h4 class="modal-title d-none d-sm-block mb-3" style="font-family: inherit; font-weight: bold;">
+                    Cadastre-se gratuitamente preenchendo os campos abaixo</h4>
                 <div class="modal-title d-block d-sm-none">
                     <h4 style="font-family: inherit; font-weight: bold;">CarePeople</h4>
                 </div>
@@ -953,16 +968,16 @@ $serviceFamilies = array_column($result, 'name');
                                     <option value="<?= $professionalService ?>"><?= $professionalService ?></option>
                                 <?php endforeach; ?>
                             </select>
-                            <div class="form-check">
+                            <!--<div class="form-check">
                                 <input class="form-check-input" type="radio" name="user_type" id="role_affiliate"
                                        value="Affiliate">
                                 <label class="form-check-label" for="role_affiliate">3 - Afiliado</label>
-                            </div>
+                            </div>-->
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="user_type"
                                        id="role_product_company"
                                        value="Product Company">
-                                <label class="form-check-label" for="role_product_company">4 - Fornecedor de
+                                <label class="form-check-label" for="role_product_company">3 - Fornecedor de
                                     produtos</label>
                             </div>
                             <select id="product_family" name="product_family"
@@ -976,7 +991,7 @@ $serviceFamilies = array_column($result, 'name');
                                 <input class="form-check-input" type="radio" name="user_type"
                                        id="role_service_company"
                                        value="Service Company">
-                                <label class="form-check-label" for="role_service_company">5 - Fornecedor de
+                                <label class="form-check-label" for="role_service_company">4 - Fornecedor de
                                     serviços</label>
                             </div>
 
@@ -988,11 +1003,24 @@ $serviceFamilies = array_column($result, 'name');
                                 <?php endforeach; ?>
                             </select>
                         </div>
-                        <div class="col-12 col-sm-auto mt-2 mt-sm-0">
-                            <button id="btn_register_0" type="button" class="btn btn-success float-end"
-                                    onclick="register();" disabled>
-                                Finalizar cadastro
-                            </button>
+                        <div class="col-12 col-sm-3 mt-2 mt-sm-0">
+                            <!--<div class="row">
+                                <div class="col">
+                                    <button id="btn_register_0" type="button" class="btn btn-success float-end"
+                                            onclick="register();" disabled>
+                                        Finalizar cadastro
+                                    </button>
+                                </div>
+                            </div>-->
+                            <div class="row mt-4">
+                                <div class="col">
+                                    <label for="form_register_referral_affiliate_code" class="text-danger">Código do seu
+                                        indicador</label>
+                                    <input type="text" class="form-control rounded-2" name="referral_affiliate_code"
+                                           id="form_register_referral_affiliate_code" style="width: 150px;">
+                                    <span class="help-block text-danger"></span>
+                                </div>
+                            </div>
                         </div>
                         <div class="col-12 col-sm-auto d-none d-md-block">
                             <button type="button" class="btn btn-primary rounded-circle ml-3 btnAudioCadastro"
@@ -1144,6 +1172,23 @@ $serviceFamilies = array_column($result, 'name');
                     desejar.</p>
                 <br>
                 <p style="font-size: 18px;">Para entrar na plataforma, faça o login.</p>
+            </div>
+            <div class="modal-body text-center" id="welcome_message_2" style="display: none;">
+                <p style="font-size: 18px;">Seja <span id="welcome_status">bem-vindo</span> ao Ecossistema "CarePeople".
+                    Como afiliado você participará do resultado financeiro de todos os membros que você indicar e que
+                    vierem a efetivamente se inscrever no ecossistema, isso por todo o tempo que permanecerem ativos na
+                    plataforma.
+                </p>
+                <p style="font-size: 18px;">Quanto maior for o número de indicados se tornarem ativos, maior será sua
+                    participação nos resultados financeiros gerados por estes participantes.
+                </p>
+                <p style="font-size: 18px;">Faça login na plataforma e conheça a sua área de acompanhamento e controle
+                    dos seus indicados!</p>
+                <br>
+                <p style="font-size: 18px;">Não se esqueça, a sua opinião é muito importante para nós. Fale conosco
+                    sempre que desejar.</p>
+                <p style="font-size: 18px;">Para entrar na plataforma do ecossistema, faça login com o seu usuário e
+                    senha!</p>
             </div>
             <div class="modal-footer">
                 <button id="welcome_role" type="button" class="btn btn-primary" data-role="" onclick="welcome(this);">
