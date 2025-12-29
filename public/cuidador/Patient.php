@@ -433,8 +433,10 @@ function saveMedicine(PDO $pdo): false|string
     $patientId = $_POST['patient_id'] ?? null;
     $name = $_POST['name'] ?? null;
     $dosage = $_POST['dosage'] ?? null;
-    $weekday = $_POST['weekday'] ?? null;
     $time = $_POST['time'] ?? null;
+    $weekday = $_POST['weekday'] ?? null;
+    $indication = $_POST['indication'] ?? null;
+    $doctor = $_POST['doctor'] ?? null;
 
     $response = [];
 
@@ -449,6 +451,12 @@ function saveMedicine(PDO $pdo): false|string
     if (strlen($time) > 100) {
         $response['time'] = 'O horário deve conter até 100 caracteres.';
     }
+    if (strlen($indication) > 65535) {
+        $response['indication'] = 'A indicação deve conter até 65535 caracteres.';
+    }
+    if (strlen($doctor) > 255) {
+        $response['doctor'] = 'O(a) médico(a) deve conter até 255 caracteres.';
+    }
 
     if ($response) {
         return (json_encode($response));
@@ -458,8 +466,10 @@ function saveMedicine(PDO $pdo): false|string
         $patientId,
         $name,
         $dosage,
-        $weekday,
         $time,
+        $weekday,
+        $indication,
+        $doctor,
     ];
     $data = array_map(function ($value) {
         return is_string($value) && strlen($value) == 0 ? null : $value;
@@ -467,11 +477,12 @@ function saveMedicine(PDO $pdo): false|string
 
     if (empty($id)) {
         $statement = $pdo->prepare("INSERT INTO tbl_patient_medicines 
-                                    (patient_id,name,dosage,weekday,time,created_at,updated_at) 
-                                    VALUES (?,?,?,?,?,NOW(),NOW())");
+                                    (patient_id,name,dosage,time,weekday,indication, doctor,created_at,updated_at) 
+                                    VALUES (?,?,?,?,?,?,?,NOW(),NOW())");
     } else {
         $data[] = $id;
-        $statement = $pdo->prepare("UPDATE tbl_patient_medicines SET patient_id=?,name=?,dosage=?,weekday=?,time=?,updated_at=NOW() WHERE id=?");
+        $statement = $pdo->prepare("UPDATE tbl_patient_medicines SET patient_id=?,name=?,dosage=?,time=?,
+                                                    weekday=?,indication=?,doctor=?,updated_at=NOW() WHERE id=?");
     }
     $statement->execute($data);
 

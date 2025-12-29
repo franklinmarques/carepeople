@@ -69,10 +69,10 @@ if ($newsletter_status == 'Show' && isset($_POST['form_subscribe'])) {
                 $message = str_replace(['{{ color }}', '{{ message }}'], [$color_front_end, $verification_url], $template);
 
                 $headers = 'From: ' . $contact_email . "\r\n" .
-                    'Reply-To: ' . $contact_email . "\r\n" .
-                    'X-Mailer: PHP/' . phpversion() . "\r\n" .
-                    "MIME-Version: 1.0\r\n" .
-                    "Content-Type: text/html; charset=utf-8\r\n";
+                        'Reply-To: ' . $contact_email . "\r\n" .
+                        'X-Mailer: PHP/' . phpversion() . "\r\n" .
+                        "MIME-Version: 1.0\r\n" .
+                        "Content-Type: text/html; charset=utf-8\r\n";
 
                 // Sending the email
                 mail($to, $subject, $message, $headers);
@@ -148,6 +148,255 @@ if ($newsletter_status == 'Show'): ?>
     </div>
 <?php endif; ?>
 
+<div id="modal_cookies" class="modal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <ul class="nav nav-tabs nav-justified mb-3" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="mc_alert_tab" data-bs-toggle="tab"
+                                data-bs-target="#mc_alert_tab_pane" type="button" role="tab"
+                                aria-controls="mc_alert_tab_pane" aria-selected="true">Aviso de cookies
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="mc_privacy_policy_tab" data-bs-toggle="tab"
+                                data-bs-target="#mc_privacy_policy_tab_pane" type="button" role="tab"
+                                aria-controls="mc_privacy_policy_tab_pane" aria-selected="false">Política de privacidade
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="mc_preferences_tab" data-bs-toggle="tab"
+                                data-bs-target="#mc_preferences_tab_pane" type="button" role="tab"
+                                aria-controls="mc_preferences_tab_pane" aria-selected="false">Preferências
+                        </button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="myTabContent">
+                    <div class="tab-pane show active" id="mc_alert_tab_pane" role="tabpanel"
+                         aria-labelledby="mc_alert_tab" tabindex="0">
+                        <p>
+                            Quando você acessa este site, podem ser coletados alguns dados relacionados ao seu
+                            dispositivo, bem como cookies, a fim de que possamos operacionalizar os nossos sistemas e
+                            fornecer conteúdos personalizados para você. Para saber mais sobre cookies acesse a nossa
+                            Política de Privacidade.
+                        </p>
+                        <p>
+                            Para aceitar, clique no botão "Aceitar Cookies", ou, caso não aceite, personalize as suas
+                            preferências.
+                        </p>
+                        <div class="modal-footer">
+                            <button type="button" id="mc_confirm" class="btn btn-primary" onclick="aceitarCookies()">
+                                Aceitar cookies
+                            </button>
+                            <button type="button" id="mc_customize" class="btn btn-secondary"
+                                    onclick="irParaPersonalizarCookies()">Personalizar cookies
+                            </button>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="mc_privacy_policy_tab_pane" role="tabpanel"
+                         aria-labelledby="mc_privacy_policy_tab" tabindex="0">
+                        <div class="card" style="height: 370px;">
+                            <div class="card-body overflow-y-scroll p-5">
+                                <?= $page_content ?>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="mc_preferences_tab_pane" role="tabpanel"
+                         aria-labelledby="mc_preferences_tab" tabindex="0">
+                        <p>
+                            Cookies são pequenos arquivos de texto armazenados no computador ou dispositivos móveis do
+                            usuário. Os cookies armazenam informações relacionadas à sua navegação em nosso site, como a
+                            sua opção de idioma, seu tipo de navegador, entre outros. Isso nos permite facilitar a sua
+                            experiência, já que não necessitaremos solicitar, de maneira reiterada, uma mesma
+                            informação. Essas informações são utilizadas apenas para podermos aprimorar o gerenciamento
+                            do conteúdo disponível em nosso site.
+                        </p>
+
+
+                        <ul class="list-group">
+                            <li class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="me-auto">
+                                        <button class="btn btn-link shadow-none" type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#mc_collapse_1" aria-expanded="false"
+                                                aria-controls="mc_collapse_1">
+                                            <i class="fa fa-plus me-2"></i>Cookies necessários
+                                        </button>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <label>
+                                            <input class="form-check-input" type="checkbox" role="switch" checked
+                                                   disabled>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="collapse mc_collapsible" id="mc_collapse_1">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            Esses cookies (sessão de usuário e geolocalização) são considerados
+                                            fundamentais para viabilizar a manutenção do nosso site e a sua navegação.
+                                            Caso deseje prosseguir, não será possível desabilitar os cookies
+                                            necessários.
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="me-auto">
+                                        <button class="btn btn-link shadow-none" type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#mc_collapse_2" aria-expanded="false"
+                                                aria-controls="mc_collapse_2">
+                                            <i class="fa fa-plus me-2"></i>Cookies de desempenho
+                                        </button>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <label for="cw_checkbox_2"></label>
+                                        <input class="form-check-input" type="checkbox" role="switch"
+                                               id="cw_checkbox_2">
+                                    </div>
+                                </div>
+                                <div class="collapse mc_collapsible" id="mc_collapse_2">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            Esses cookies coletam informações sobre como você utiliza o nosso site,
+                                            assim podemos saber quais são as páginas mais e menos relevantes e melhorar
+                                            o seu desempenho. Esses tipos de cookies não coletam dados que identifiquem
+                                            você pessoalmente, ou seja, todas as informações reunidas por esses cookies
+                                            são coletadas de forma anônima <strong>(Não utilizados nesta versão do
+                                                site)</strong>.
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="me-auto">
+                                        <button class="btn btn-link shadow-none" type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#mc_collapse_3" aria-expanded="false"
+                                                aria-controls="mc_collapse_3">
+                                            <i class="fa fa-plus me-2"></i>Cookies de funcionalidades
+                                        </button>
+
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <label for="cw_checkbox_3"></label>
+                                        <input class="form-check-input" type="checkbox" role="switch"
+                                               id="cw_checkbox_3">
+                                    </div>
+                                </div>
+                                <div class="collapse mc_collapsible" id="mc_collapse_3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            Esse tipo de cookies nos permite lembrar as suas preferências,
+                                            possibilitando a adequação da forma por meio da qual exibimos o nosso
+                                            conteúdo <strong>(Não utilizados nesta versão do site)</strong>.
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="me-auto">
+                                        <button class="btn btn-link shadow-none" type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#mc_collapse_4" aria-expanded="false"
+                                                aria-controls="mc_collapse_4">
+                                            <i class="fa fa-plus me-2"></i>Cookies de publicidade
+                                        </button>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <label for="cw_checkbox_4"></label>
+                                        <input class="form-check-input" type="checkbox" role="switch"
+                                               id="cw_checkbox_4">
+                                    </div>
+                                </div>
+                                <div class="collapse mc_collapsible" id="mc_collapse_4">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            Esses cookies podem ser definidos em conjunto com parceiros publicitários,
+                                            permitindo a criação de anúncios capazes de melhor atender aos seus
+                                            interesses e preferências. Para isso, serão utilizados apenas a
+                                            identificação exclusiva do seu navegador e dispositivo da internet, sem
+                                            qualquer informação que o identifique diretamente <strong>(Não utilizados
+                                                nesta versão do site)</strong>.
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <div class="modal-footer">
+                            <button type="button" id="mc_refuse" class="btn btn-danger" onclick="rejeitarCookies()">
+                                Rejeitar todos
+                            </button>
+                            <button type="button" id="mc_confirm_customize" class="btn btn-primary"
+                                    onclick="aceitarCookiesPersonalizados()">Aceitar minhas escolhas
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const modalCookies = new bootstrap.Modal('#modal_cookies');
+    if (localStorage.getItem('cp_cookies') === null) {
+        modalCookies.show(true);
+    }
+
+    const aceitarCookies = () => {
+        salvarConfiguracoesDeCookies({
+            needed: true,
+            performance: true,
+            functionality: true,
+            advertising: true,
+        });
+    };
+
+    const aceitarCookiesPersonalizados = () => {
+        salvarConfiguracoesDeCookies({
+            needed: true,
+            performance: document.getElementById('cw_checkbox_2').checked,
+            functionality: document.getElementById('cw_checkbox_3').checked,
+            advertising: document.getElementById('cw_checkbox_4').checked,
+        });
+    };
+
+    const rejeitarCookies = () => {
+        salvarConfiguracoesDeCookies({
+            needed: false,
+            performance: false,
+            functionality: false,
+            advertising: false,
+        });
+    };
+
+    function salvarConfiguracoesDeCookies(config) {
+        localStorage.setItem('cp_cookies', JSON.stringify(config));
+        modalCookies.hide();
+    }
+
+    const tabTrigger = new bootstrap.Tab(document.querySelector('#mc_preferences_tab'));
+    const irParaPersonalizarCookies = () => {
+        tabTrigger.show();
+    };
+
+    const mcCollapsibles = document.getElementsByClassName('mc_collapsible');
+    for (const mcCollapsible of mcCollapsibles) {
+        mcCollapsible.addEventListener('show.bs.collapse', event => {
+            const button = event.target.previousElementSibling.querySelector('button')
+            button.innerHTML = button.innerHTML.replace('plus', 'minus');
+        });
+        mcCollapsible.addEventListener('hide.bs.collapse', event => {
+            const button = event.target.previousElementSibling.querySelector('button')
+            button.innerHTML = button.innerHTML.replace('minus', 'plus');
+        });
+    }
+
+</script>
 
 <div class="footer-area">
     <div class="container">

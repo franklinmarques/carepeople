@@ -195,7 +195,7 @@ function findZipCode($zipCode = null): false|string
     curl_setopt($ch, CURLOPT_SSLVERSION, 3);
     curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
     $result = json_decode(curl_exec($ch));
-    curl_close($ch);
+    unset($ch);
 
     if (isset($result->erro) or !isset($result->cep)) {
         return json_encode(['erro' => 'CEP não encontrado.']);

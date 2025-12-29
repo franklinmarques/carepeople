@@ -50,7 +50,7 @@ if (!(isset($_REQUEST['uf']) and isset($_REQUEST['lc']))) {
         curl_setopt($ch, CURLOPT_SSLVERSION, 3);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
         $resultCh = json_decode(curl_exec($ch));
-        curl_close($ch);
+        unset($ch);
 
         $uf = $resultCh->uf ?? null;
         $lc = $resultCh->localidade ?? null;
@@ -60,7 +60,7 @@ if (!(isset($_REQUEST['uf']) and isset($_REQUEST['lc']))) {
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
         $ipInfo = json_decode(curl_exec($ch));
-        curl_close($ch);
+        unset($ch);
 
         $statement = $pdo->prepare("SELECT a.city_name, b.state_code 
                                               FROM tbl_cities a
@@ -101,10 +101,10 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $advs = [];
 foreach ($result as $k => $row) {
     $advs[$row['adv_location']][] = [
-        'type' => $row['adv_type'],
-        'photo' => $row['adv_photo'],
-        'url' => $row['adv_url'],
-        'adsense_code' => $row['adv_adsense_code'],
+            'type' => $row['adv_type'],
+            'photo' => $row['adv_photo'],
+            'url' => $row['adv_url'],
+            'adsense_code' => $row['adv_adsense_code'],
     ];
 }
 
@@ -388,25 +388,6 @@ $cities = array_column($result, 'city_name', 'city_name');
                 </div>
             <?php endif; ?>
 
-            <div class="row">
-                <?php
-                foreach ($res as $row) {
-                    ?>
-                    <div class="col-md-4">
-                        <div class="service-item">
-                            <div class="icon"><img
-                                        src="<?= BASE_URL . 'assets/uploads/' . $row['photo'] ?>"
-                                        alt="<?= $row['name'] ?>"></div>
-                            <div class="title"><h2><strong><?= $row['name'] ?></strong></h2></div>
-                            <div class="desc"><p><?= $row['short_des'] ?></p></div>
-                            <div class="more"><a href="<?= BASE_URL . 'service.php?id=' . $row['id'] ?>">Leia
-                                    mais</a></div>
-                        </div>
-                    </div>
-                    <?php
-                }
-                ?>
-            </div>
             <div class="row">
                 <div class="col-md-12">
                     <div class="banner-carousel owl-carousel">
@@ -739,7 +720,8 @@ $cities = array_column($result, 'city_name', 'city_name');
                                 <div id="carousel_modal_offer" class="carousel slide"
                                      data-ride="carousel" data-interval="false">
                                     <ol class="carousel-indicators">
-                                        <li data-bs-target="#carousel_modal_offer" data-slide-to="0" class="active"></li>
+                                        <li data-bs-target="#carousel_modal_offer" data-slide-to="0"
+                                            class="active"></li>
                                         <li data-bs-target="#carousel_modal_offer" data-slide-to="1"></li>
                                         <li data-bs-target="#carousel_modal_offer" data-slide-to="2"></li>
                                     </ol>

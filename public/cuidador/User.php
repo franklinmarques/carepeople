@@ -248,7 +248,7 @@ function register($pdo): false|string
         curl_setopt($ch, CURLOPT_SSLVERSION, 3);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
         $resultZipCode = json_decode(curl_exec($ch));
-        curl_close($ch);
+        unset($ch);
 
         $uf = $resultZipCode->uf ?? null;
         $statement = $pdo->prepare("SELECT state_id FROM tbl_states WHERE state_code='$uf'");
@@ -436,7 +436,7 @@ function register($pdo): false|string
             $httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
             $curlError = curl_error($curl);
 
-            curl_close($curl);
+            unset($curl);
 
             $message = '';
             if ($curlError) {
@@ -478,7 +478,7 @@ function findZipCode(): false|string
     curl_setopt($ch, CURLOPT_SSLVERSION, 3);
     curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
     $result = json_decode(curl_exec($ch));
-    curl_close($ch);
+    unset($ch);
 
     if (isset($result->erro) or !isset($result->cep)) {
         return json_encode(['erro' => 'CEP não encontrado.']);
@@ -950,7 +950,7 @@ function saveInfo($pdo)
     curl_setopt($ch, CURLOPT_SSLVERSION, 3);
     curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
     $result = json_decode(curl_exec($ch));
-    curl_close($ch);
+    unset($ch);
 
     $zipCodeCity = null;
     $zipCodeState = null;

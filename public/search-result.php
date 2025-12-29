@@ -35,7 +35,7 @@ if (!(isset($_REQUEST['uf']) and isset($_REQUEST['lc']))) {
         curl_setopt($ch, CURLOPT_SSLVERSION, 3);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
         $resultCh = json_decode(curl_exec($ch));
-        curl_close($ch);
+        unset($ch);
 
         $uf = $resultCh->uf ?? null;
         $lc = $resultCh->localidade ?? null;
@@ -44,7 +44,7 @@ if (!(isset($_REQUEST['uf']) and isset($_REQUEST['lc']))) {
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
         $ipInfo = json_decode(curl_exec($ch));
-        curl_close($ch);
+        unset($ch);
 
         $statement = $pdo->prepare("SELECT a.city_name, b.state_code, b.state_name 
                                               FROM tbl_cities a

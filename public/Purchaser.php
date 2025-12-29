@@ -76,7 +76,7 @@ function newBudgeting($pdo)
         curl_setopt($ch, CURLOPT_SSLVERSION, 3);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
         $resultCurl = json_decode(curl_exec($ch));
-        curl_close($ch);
+        unset($ch);
 //        print_r($resultCurl);exit;
 
         if (empty($resultCurl->erro)) {

@@ -85,4 +85,50 @@
         });
     }
 
+    // const recognition = createRecognition();
+    let listening = false;
+
+    function toggleSpeech(elem, target) {
+        const recognition = createRecognition(elem, document.getElementById(target));
+        if (!recognition) return;
+        listening ? recognition.stop() : recognition.start();
+    }
+
+
+    function createRecognition(elem, target) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = SpeechRecognition !== undefined ? new SpeechRecognition() : null;
+        if (!recognition) {
+            alert('Speech Recognition not found!');
+            return null;
+        }
+        recognition.lang = 'pt-BR';
+        recognition.continuous = true;
+        recognition.onstart = () => {
+            listening = true;
+            console.log('Speech Recognition started');
+            elem.innerHTML = '<i class="fa fa-microphone-slash"></i></span>';
+        };
+        recognition.onend = () => {
+            listening = false;
+            console.log('Speech Recognition finished');
+            elem.innerHTML = '<i class="fa fa-microphone"></i></span>';
+        };
+        recognition.onerror = e => {
+            recognition.abort();
+            listening = false;
+            console.log('Speech Recognition error', e);
+        };
+        recognition.onresult = e => {
+            let text = e.results.length > 1 ? [] : [target.value];
+            for (const value of Object.values(e.results)) {
+                const word = value[0].transcript + '.';
+                text.push(word.charAt(0).toUpperCase() + word.slice(1));
+            }
+            target.value = text.join(' ');
+            console.log('Speech Recognition set results', e);
+        };
+        return recognition;
+    }
+
 </script>

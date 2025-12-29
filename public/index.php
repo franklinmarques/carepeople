@@ -45,6 +45,9 @@ foreach ($result as $row) {
     $login_cuidador_bg = $row['login_cuidador_bg'];
     $ai_enabled = $row['ai_enabled'];
     $ai_element_code = $row['ai_element_code'];
+    $audio_modal_how_it_works = $row['audio_modal_how_it_works'];
+    $audio_publish_for_free = $row['audio_publish_for_free'];
+    $audio_i_want_to_be_an_affiliate = $row['audio_i_want_to_be_an_affiliate'];
 }
 
 if (isset($_SESSION['user']['state_id']) and isset($_SESSION['user']['city_id'])) {
@@ -74,7 +77,7 @@ if (!((isset($_REQUEST['uf']) and isset($_REQUEST['uf'])) or ($uf and $lc))) {
         curl_setopt($ch, CURLOPT_SSLVERSION, 3);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
         $resultCh = json_decode(curl_exec($ch));
-        curl_close($ch);
+        unset($ch);
 
         $uf = $resultCh->uf ?? null;
         $lc = $resultCh->localidade ?? null;
@@ -83,7 +86,7 @@ if (!((isset($_REQUEST['uf']) and isset($_REQUEST['uf'])) or ($uf and $lc))) {
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
         $ipInfo = json_decode(curl_exec($ch));
-        curl_close($ch);
+        unset($ch);
 
         $statement = $pdo->prepare("SELECT a.city_name, b.state_code 
                                               FROM tbl_cities a
@@ -844,6 +847,10 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
     }
 
     @media only screen and (min-width: 768px) {
+        #background1 img {
+            max-width: 75%;
+        }
+
         #search_opportunities .input-group-sm > .custom-select,
         #search_opportunities .input-group-sm > .form-control:not(textarea) {
             height: calc(2em + .5rem + 2px);
@@ -1108,6 +1115,24 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
 
 </style>
 
+<audio id="background_audio_modal_how_it_works">
+    <source src="<?= $audio_modal_how_it_works ? BASE_URL . 'media/' . $audio_modal_how_it_works : '' ?>"
+            type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+</audio>
+
+<audio id="background_audio_publish_for_free">
+    <source src="<?= $audio_publish_for_free ? BASE_URL . 'media/' . $audio_publish_for_free : '' ?>" type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+</audio>
+
+<audio id="background_audio_i_want_to_be_an_affiliate">
+    <source src="<?= $audio_i_want_to_be_an_affiliate ? BASE_URL . 'media/' . $audio_i_want_to_be_an_affiliate : '' ?>"
+            type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+</audio>
+
+
 <audio id="background_music">
     <source src="<?= $background_music ? BASE_URL . 'assets/uploads/' . $background_music : '' ?>" type="audio/mpeg">
     Seu navegador não suporta o elemento de áudio.
@@ -1201,7 +1226,7 @@ $advertisers = $q->fetchAll();
 
         <h3 class="text-primary mb-0 py-3" style="font-weight: bold;"><?= $portal_mission ?></h3>
 
-        <?php if (($_SESSION['user']['role'] ?? null) === 'Contractor') : ?>
+        <?php if (false && ($_SESSION['user']['role'] ?? null) === 'Contractor') : ?>
             <div class="col-12 col-sm-auto">
                 <button type="button" class="btn btn-primary rounded-circle ml-3 btnAudioHomeProcura"
                         onclick="executarAudioHomeProcura();" style="width: 38px;">
@@ -1212,6 +1237,16 @@ $advertisers = $q->fetchAll();
 
     </div>
 </div>
+
+<?php if ($enable_background_image): ?>
+    <div id="background1" class="container">
+        <div class="row mb-3">
+            <div class="col text-center">
+                <img src="<?= BASE_URL . 'assets/uploads/' . $search_background_image ?>" alt="">
+            </div>
+        </div>
+    </div>
+<?php endif; ?>
 
 
 <?php

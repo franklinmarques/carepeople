@@ -2,6 +2,10 @@
 
 require_once('header.php');
 
+/**
+ * @var PDO $pdo
+ */
+
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
 $res = $statement->fetchAll(PDO::FETCH_ASSOC);
@@ -29,7 +33,7 @@ if (!(isset($_REQUEST['uf']) and isset($_REQUEST['uf']))) {
         curl_setopt($ch, CURLOPT_SSLVERSION, 3);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
         $resultCh = json_decode(curl_exec($ch));
-        curl_close($ch);
+        unset($ch);
 
         $uf = $resultCh->uf ?? null;
         $lc = $resultCh->localidade ?? null;
@@ -39,7 +43,7 @@ if (!(isset($_REQUEST['uf']) and isset($_REQUEST['uf']))) {
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
         $ipInfo = json_decode(curl_exec($ch));
-        curl_close($ch);
+        unset($ch);
 
         $statement = $pdo->prepare("SELECT a.city_name, b.state_code 
                                               FROM tbl_cities a
@@ -72,10 +76,10 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $advs = [];
 foreach ($result as $k => $row) {
     $advs[$row['adv_location']][] = [
-        'type' => $row['adv_type'],
-        'photo' => $row['adv_photo'],
-        'url' => $row['adv_url'],
-        'adsense_code' => $row['adv_adsense_code'],
+            'type' => $row['adv_type'],
+            'photo' => $row['adv_photo'],
+            'url' => $row['adv_url'],
+            'adsense_code' => $row['adv_adsense_code'],
     ];
 }
 $adv_top = $advs['Search Page (Top of Page)'] ?? [];

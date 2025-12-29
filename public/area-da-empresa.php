@@ -45,11 +45,10 @@ switch ($user['role']) {
 
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $search_photo = $row['search_photo'];
-    $color_front_end = $row['color_front_end'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$search_photo = $row['search_photo'];
+$color_front_end = $row['color_front_end'];
+$audio_company_area = $row['audio_company_area'];
 
 $languageList = [
         'af' => 'Africâner',
@@ -661,6 +660,12 @@ for ($i = 0; $i < $sheet_count; $i++) {
     </style>
 
 
+    <audio id="background_audio_company_area">
+        <source src="<?= $audio_company_area ? BASE_URL . 'media/' . $audio_company_area : '' ?>"
+                type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
     <div class="single-blog bg-area">
         <div class="container">
             <div class="row">
@@ -668,6 +673,10 @@ for ($i = 0; $i < $sheet_count; $i++) {
                     <h4>Área do fornecedor (<?= $categoryName ?: 'Serviços' ?>)</h4>
                 </div>
                 <div class="col-auto align-self-start text-end mb-2">
+                    <button type="button" class="btn btn-sm btn-primary rounded-circle btnAudio" style="width: 31px;"
+                            onclick="executarAudio();">
+                        <i class="fa fa-volume-up text-white"></i>
+                    </button>
                     <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"
                             data-bs-target="#modal_planos">Planos
                     </button>
@@ -681,7 +690,7 @@ for ($i = 0; $i < $sheet_count; $i++) {
             </div>
             <div class="row headline">
                 <div class="col">
-                    <h6>(Complete seu cadastro selecionando as opções 1 a 4 e preenchendo os campos)</h6>
+                    <h6>(Complete o seu cadastro selecionando as opções 1 a 4 e preenchendo os campos)</h6>
                 </div>
             </div>
             <div class="row">
@@ -1979,6 +1988,18 @@ for ($i = 0; $i < $sheet_count; $i++) {
             thousands: '.'
         });
 
+        function executarAudio() {
+            const background_music = document.getElementById('background_audio_company_area');
+            if (background_music !== null) {
+                if (!background_music.paused) {
+                    background_music.pause();
+                    $('.btnAudio i').removeClass('fa-volume-off').addClass('fa-volume-up');
+                } else {
+                    background_music.play();
+                    $('.btnAudio i').removeClass('fa-volume-up').addClass('fa-volume-off');
+                }
+            }
+        }
 
         const table_vacancy_job = $('#table_vacancy_job').DataTable({
             searching: false,

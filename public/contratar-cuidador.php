@@ -831,7 +831,6 @@ $advertisers = $q->fetchAll();
                                                 <button class="btn btn_solicitar_contato_sm"
                                                         style="border-radius: 0 !important;"
                                                         title="Se deseja que o fornecedor te contate, acione este botão."
-                                                        data-bs-toggle="tooltip" data-placement="bottom"
                                                         onclick="send_email_to_professional(<?= $userId ?>)">
                                                 </button>
                                             </div>
@@ -978,7 +977,6 @@ $advertisers = $q->fetchAll();
                                                 <button class="btn btn_solicitar_contato_sm"
                                                         style="border-radius: 0 !important;"
                                                         title="Se deseja que o fornecedor te contate, acione este botão."
-                                                        data-bs-toggle="tooltip" data-placement="bottom"
                                                         onclick="send_email_to_supplier(<?= $productId ?>)">
                                                 </button>
                                             </div>
@@ -1113,7 +1111,6 @@ $advertisers = $q->fetchAll();
                                                 <button class="btn btn_solicitar_contato_sm"
                                                         style="border-radius: 0 !important;"
                                                         title="Se deseja que o fornecedor te contate, acione este botão."
-                                                        data-bs-toggle="tooltip" data-placement="bottom"
                                                         onclick="send_email_to_supplier(<?= $productId ?>)">
                                                 </button>
                                             </div>
@@ -1384,7 +1381,6 @@ $advertisers = $q->fetchAll();
                     <div class="col-auto g-0">
                         <button class="btn btn_solicitar_contato" style="border-radius: 0 !important; box-shadow: none;"
                                 title="Se deseja que o fornecedor te contate, acione este botão."
-                                data-bs-toggle="tooltip" data-placement="bottom"
                                 onclick="send_email_to_professional(0)">
                         </button>
                     </div>
@@ -1856,7 +1852,6 @@ $advertisers = $q->fetchAll();
                     <!--                    </button>-->
                     <button class="btn btn_solicitar_contato" style="border-radius: 0 !important; box-shadow: none;"
                             title="Se deseja que o fornecedor te contate, acione este botão."
-                            data-bs-toggle="tooltip" data-placement="bottom"
                             onclick="send_email_to_professional(0)">
                     </button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
@@ -1880,7 +1875,6 @@ $advertisers = $q->fetchAll();
                             <button class="btn btn_solicitar_contato"
                                     style="border-radius: 0 !important; box-shadow: none;"
                                     title="Se deseja que o fornecedor te contate, acione este botão."
-                                    data-bs-toggle="tooltip" data-placement="bottom"
                                     onclick="send_email_to_professional(0)">
                             </button>
                         </div>

@@ -279,7 +279,7 @@ function register($pdo): false|string
         curl_setopt($ch, CURLOPT_SSLVERSION, 3);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
         $resultZipCode = json_decode(curl_exec($ch));
-        curl_close($ch);
+        unset($ch);
 
         $uf = $resultZipCode->uf ?? null;
         $statement = $pdo->prepare("SELECT state_id FROM tbl_states WHERE state_code='$uf'");
@@ -419,6 +419,7 @@ function register($pdo): false|string
                                     FROM tbl_settings WHERE id=1");
         $statement->execute();
         $settings = $statement->fetch(PDO::FETCH_ASSOC);
+        $mensagemErroWhatsapp = null;
         if ($user['phone'] && $settings['welcome_message']) {
             $curl = curl_init();
             $dirname = $_SERVER['DOCUMENT_ROOT'] . '/assets/uploads/' . $settings['welcome_image'];
@@ -470,7 +471,7 @@ function register($pdo): false|string
             $httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
             $curlError = curl_error($curl);
 
-            curl_close($curl);
+            unset($curl);
 
             $message = '';
             if ($curlError) {
@@ -480,12 +481,13 @@ function register($pdo): false|string
             } else {
                 $responseData = json_decode($response, true);
                 if (!(isset($responseData['mensagem']) && $responseData['mensagem'] === 'sucesso')) {
-                    $message .= 'Erro ao enviar mídia: ' . ($responseData['mensagem'] ?? 'Resposta inválida da API') . '<br>';
+                    $mensagemErroWhatsapp = 'Erro ao enviar mídia: ' . ($responseData['mensagem'] ?? 'Resposta inválida da API') . '<br>';
                 }
             }
             if ($message) {
                 return json_encode(['status' => false, 'error' => $message]);
             }
+            $message .= $mensagemErroWhatsapp;
         }
     }
 
@@ -532,7 +534,7 @@ function findZipCode(): false|string
     curl_setopt($ch, CURLOPT_SSLVERSION, 3);
     curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
     $result = json_decode(curl_exec($ch));
-    curl_close($ch);
+    unset($ch);
 
     if (isset($result->erro) or !isset($result->cep)) {
         return json_encode(['erro' => 'CEP não encontrado.']);
@@ -1016,7 +1018,7 @@ function saveInfo($pdo)
     curl_setopt($ch, CURLOPT_SSLVERSION, 3);
     curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
     $result = json_decode(curl_exec($ch));
-    curl_close($ch);
+    unset($ch);
 
     $zipCodeCity = null;
     $zipCodeState = null;

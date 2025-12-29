@@ -365,7 +365,7 @@ curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_SSLVERSION, 3);
 curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
 $resultZipCode = json_decode(curl_exec($ch));
-curl_close($ch);
+unset($ch);
 
 
 $statement = $pdo->prepare("SELECT a.state_id, b.city_id 

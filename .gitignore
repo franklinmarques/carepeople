@@ -105,3 +105,4 @@ nb-configuration.xml
 # User files
 public/assets/uploads/*
 public/images/*
+public/media/*

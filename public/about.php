@@ -50,6 +50,7 @@ $statement->execute();
 $row = $statement->fetch(PDO::FETCH_ASSOC);
 $search_photo = $row['search_photo'];
 $color_front_end = $row['color_front_end'];
+$audio_professional_area = $row['audio_professional_area'];
 
 $languageList = [
         'af' => 'Africâner',
@@ -672,6 +673,13 @@ $affiliates = $statement->fetchAll();
 
     </style>
 
+
+    <audio id="background_audio_professional_area">
+        <source src="<?= $audio_professional_area ? BASE_URL . 'media/' . $audio_professional_area : '' ?>"
+                type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
     <audio id="background_music">
         <source src="<?= BASE_URL . 'assets/uploads/Areadoprofissional.mp3' ?>" type="audio/mpeg">
         Seu navegador não suporta o elemento de áudio.
@@ -789,6 +797,15 @@ $affiliates = $statement->fetchAll();
                                                        class="form-control" readonly>
                                                 <span class="help-block text-danger"></span>
                                             </div>
+                                            <?php if (empty($_SESSION['user']['wanna_be_an_affiliate'])): ?>
+                                                <div class="col-12 col-md-3 mb-3 align-self-end">
+                                                    <button type="button" class="btn btn-sm btn-danger"
+                                                            data-bs-toggle="modal" data-bs-target="#modal_afiliado"
+                                                            title="Clique e conheça os benefícios de ser um afiliado">
+                                                        Conheça o Programa Afiliados
+                                                    </button>
+                                                </div>
+                                            <?php endif; ?>
                                             <?php if (empty($_SESSION['user']['wanna_be_an_affiliate'])): ?>
                                                 <div class="col-12 col-md-3 mb-3 align-self-end">
                                                     <button type="button" class="btn btn-sm btn-danger"
@@ -2338,9 +2355,14 @@ $affiliates = $statement->fetchAll();
             thousands: '.'
         });
 
+        if (localStorage.getItem('cp_autoexecute_audio') === null) {
+            executarAudio();
+            localStorage.setItem('cp_autoexecute_audio', 'true');
+        }
 
         function executarAudio() {
-            const background_music = document.getElementById('background_music');
+            // const background_music = document.getElementById('background_music');
+            const background_music = document.getElementById('background_audio_professional_area');
             if (background_music !== null) {
                 if (!background_music.paused) {
                     background_music.pause();

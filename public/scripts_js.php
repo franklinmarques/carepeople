@@ -198,6 +198,19 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
         $('#btn_register, #btn_register_0').prop('disabled', this.checked === false);
     });
 
+    function executarAudioPagina() {
+        const background_audio_pagina = document.getElementById('background_audio_pagina');
+        if (background_audio_pagina !== null) {
+            if (!background_audio_pagina.paused) {
+                background_audio_pagina.pause();
+                $('.btnAudioCadastro i').removeClass('fa-volume-off').addClass('fa-volume-up');
+            } else {
+                background_audio_pagina.play();
+                $('.btnAudioCadastro i').removeClass('fa-volume-up').addClass('fa-volume-off');
+            }
+        }
+    }
+
     function executarAudioCadastro() {
         const background_audio_cadastro = document.getElementById('background_audio_cadastro');
         if (background_audio_cadastro !== null) {

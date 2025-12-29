@@ -6,7 +6,7 @@ require_once('header.php');
  * @var PDO $pdo
  */
 
-$success_message = $error_message = $ext = '';
+$success_message = $info_message = $error_message = $ext = '';
 
 if (isset($_POST['form_logo'])) {
     $valid = 1;
@@ -840,6 +840,71 @@ if (isset($_POST['form_ai'])) {
     $success_message = 'Inteligência Artificial configurada com sucesso.';
 }
 
+if (isset($_POST['form_audio'])) {
+    $valid = 1;
+    $formAudio = [
+            'audio_home_page' => 'Áudio Home Page',
+            'audio_modal_register' => ' Áudio modal cadastre-se',
+            'audio_modal_how_it_works' => 'Áudio modal como funciona',
+            'audio_publish_for_free' => 'Áudio divulgue-se gratuitamente',
+            'audio_i_want_to_be_an_affiliate' => 'Áudio modal quero ser afiliado',
+            'audio_professional_area' => 'Áudio Área do Profissional',
+            'audio_customer_area' => 'Áudio Área do Cliente',
+            'audio_company_area' => 'Áudio Área da Empresa',
+    ];
+    $paths = $paths_tmp = [];
+    foreach ($formAudio as $field => $name) {
+        $path = $_FILES[$field]['name'] ?: null;
+        $path_tmp = $_FILES[$field]['tmp_name'] ?: null;
+        $paths[$field] = $path;
+        $paths_tmp[$field] = $path_tmp;
+        if (strlen($path ?? '') > 0) {
+            $ext = pathinfo($path, PATHINFO_EXTENSION);
+            $file_name = basename($path, '.' . $ext);
+            if ($ext != 'mp3' && $ext != 'wma' && $ext != 'wav' && $ext != 'ogg') {
+                $valid = 0;
+                $error_message .= 'Você deve fazer upload de um arquivo mp3, wma, wav ou ogg para o campo "' . $name . '"<br>';
+            }
+        }
+    }
+
+    if ($valid == 1) {
+        $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
+        $statement->execute();
+        $row = $statement->fetch(PDO::FETCH_ASSOC);
+
+        $audioFields = [];
+        foreach ($formAudio as $field => $name) {
+            $path = $paths[$field];
+            $path_tmp = $paths_tmp[$field];
+            $existingAudio = $row[$field];
+            if (is_file('../media/' . $existingAudio)) {
+                if ($path_tmp) {
+                    unlink('../media/' . $existingAudio);
+                } else {
+                    continue;
+                }
+            }
+
+            // updating the data
+            if ($path_tmp) {
+                $audioFields[$field] = $path;
+                move_uploaded_file($path_tmp, '../media/' . $path);
+            }
+        }
+
+        if ($audioFields) {
+            $fields = implode('=?, ', array_keys($audioFields)) . '=?';
+            $statement = $pdo->prepare("UPDATE tbl_settings SET $fields WHERE id=1");
+            $statement->execute(array_values($audioFields));
+
+            $success_message = 'Os Áudios de Ajuda foram atualizados com sucesso.';
+        } else {
+            $info_message = 'Nenhuma alteração nos Áudios de Ajuda é necessária.';
+        }
+    }
+}
+
 $formDeletePhoto = [
         'form_delete_photo_logo',
         'form_delete_photo_logo_admin',
@@ -881,6 +946,37 @@ foreach ($formDeletePhoto as $row) {
         $statement->execute();
 
         $success_message = 'Dados atualizados com sucesso.';
+    }
+}
+
+
+$formDeleteAudio = [
+        'form_delete_audio_home_page' => 'Áudio Home Page',
+        'form_delete_audio_modal_register' => ' Áudio modal cadastre-se',
+        'form_delete_audio_modal_how_it_works' => 'Áudio modal como funciona',
+        'form_delete_audio_publish_for_free' => 'Áudio divulgue-se gratuitamente',
+        'form_delete_audio_i_want_to_be_an_affiliate' => 'Áudio modal quero ser afiliado',
+        'form_delete_audio_professional_area' => 'Áudio Área do Profissional',
+        'form_delete_audio_customer_area' => 'Áudio Área do Cliente',
+        'form_delete_audio_company_area' => 'Áudio Área da Empresa',
+];
+
+foreach ($formDeleteAudio as $row => $name) {
+    if (array_key_exists($row, $_POST)) {
+        $audio = str_replace('form_delete_', '', $row);
+
+        $statement = $pdo->prepare("SELECT $audio AS delete_audio FROM tbl_settings WHERE id=1");
+        $statement->execute();
+        $row2 = $statement->fetch();
+        $deleteAudio = $row2['delete_audio'];
+        if (is_file('../media/' . $deleteAudio)) {
+            unlink('../media/' . $deleteAudio);
+        }
+
+        $statement = $pdo->prepare("UPDATE tbl_settings SET $audio=null WHERE id=1");
+        $statement->execute();
+
+        $success_message = "$name excluído com sucesso.";
     }
 }
 
@@ -968,6 +1064,14 @@ $whatsapp_api_instance = $row['whatsapp_api_instance'] ?? '';
 $whatsapp_api_token = $row['whatsapp_api_token'] ?? '';
 $ai_enabled = $row['ai_enabled'] ?? '';
 $ai_element_code = $row['ai_element_code'] ?? '';
+$audio_home_page = $row['audio_home_page'] ?? '';
+$audio_modal_register = $row['audio_modal_register'] ?? '';
+$audio_modal_how_it_works = $row['audio_modal_how_it_works'] ?? '';
+$audio_publish_for_free = $row['audio_publish_for_free'] ?? '';
+$audio_i_want_to_be_an_affiliate = $row['audio_i_want_to_be_an_affiliate'] ?? '';
+$audio_professional_area = $row['audio_professional_area'] ?? '';
+$audio_customer_area = $row['audio_customer_area'] ?? '';
+$audio_company_area = $row['audio_company_area'] ?? '';
 
 ?>
     <section class="content-header">
@@ -982,6 +1086,12 @@ $ai_element_code = $row['ai_element_code'] ?? '';
                 <?php if ($error_message): ?>
                     <div class="callout callout-danger">
                         <p><?= $error_message ?></p>
+                    </div>
+                <?php endif; ?>
+
+                <?php if ($info_message): ?>
+                    <div class="callout callout-info">
+                        <p><?= $info_message ?></p>
                     </div>
                 <?php endif; ?>
 
@@ -1094,6 +1204,12 @@ $ai_element_code = $row['ai_element_code'] ?? '';
                             <button class="nav-link" id="tab_17" data-bs-toggle="tab" data-bs-target="#tab_pane_17"
                                     type="button" role="tab" aria-controls="tab_pane_17" aria-selected="false">
                                 I. A.
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab_18" data-bs-toggle="tab" data-bs-target="#tab_pane_18"
+                                    type="button" role="tab" aria-controls="tab_pane_18" aria-selected="false">
+                                Áudios de ajuda
                             </button>
                         </li>
                     </ul>
@@ -2699,6 +2815,209 @@ $ai_element_code = $row['ai_element_code'] ?? '';
                                                 </button>
                                             </div>
                                         </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="tab-pane" id="tab_pane_18" role="tabpanel" aria-labelledby="tab_18" tabindex="0">
+                            <h3 style="font-size: 18px;">Áudios de Ajuda</h3>
+                            <form class="form-horizontal" action="" method="post" enctype="multipart/form-data">
+                                <div class="box box-info">
+                                    <div class="box-body">
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-end">
+                                                <strong>Áudio Home Page</strong>
+                                            </label>
+                                            <div class="col mb-3">
+                                                <input type="file" name="audio_home_page" class="form-control"
+                                                       accept="audio/*">
+                                                <?php if (strlen($audio_home_page) > 0): ?>
+                                                    <div class="help-block mt-2">
+                                                        <i>Áudio existente:
+                                                            <b><?= $audio_home_page ?></b>
+                                                        </i>
+                                                    </div>
+                                                <?php endif; ?>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_audio_home_page" <?= strlen($audio_home_page) > 0 ? '' : 'disabled' ?>>
+                                                    Excluir áudio existente
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-end">
+                                                <strong>Áudio modal cadastre-se</strong>
+                                            </label>
+                                            <div class="col mb-3">
+                                                <input type="file" name="audio_modal_register" class="form-control"
+                                                       accept="audio/*">
+                                                <?php if (strlen($audio_modal_register) > 0): ?>
+                                                    <div class="help-block mt-2">
+                                                        <i>Áudio existente:
+                                                            <b><?= $audio_modal_register ?></b>
+                                                        </i>
+                                                    </div>
+                                                <?php endif; ?>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_audio_modal_register" <?= strlen($audio_modal_register) > 0 ? '' : 'disabled' ?>>
+                                                    Excluir áudio existente
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-end">
+                                                <strong>Áudio modal como funciona</strong>
+                                            </label>
+                                            <div class="col mb-3">
+                                                <input type="file" name="audio_modal_how_it_works" class="form-control"
+                                                       accept="audio/*">
+                                                <?php if (strlen($audio_modal_how_it_works) > 0): ?>
+                                                    <div class="help-block mt-2">
+                                                        <i>Áudio existente:
+                                                            <b><?= $audio_modal_how_it_works ?></b>
+                                                        </i>
+                                                    </div>
+                                                <?php endif; ?>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_audio_modal_how_it_works" <?= strlen($audio_modal_how_it_works) > 0 ? '' : 'disabled' ?>>
+                                                    Excluir áudio existente
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-end">
+                                                <strong>Áudio divulgue-se gratuitamente</strong>
+                                            </label>
+                                            <div class="col mb-3">
+                                                <input type="file" name="audio_publish_for_free" class="form-control"
+                                                       accept="audio/*">
+                                                <?php if (strlen($audio_publish_for_free) > 0): ?>
+                                                    <div class="help-block mt-2">
+                                                        <i>Áudio existente:
+                                                            <b><?= $audio_publish_for_free ?></b>
+                                                        </i>
+                                                    </div>
+                                                <?php endif; ?>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_audio_publish_for_free" <?= strlen($audio_publish_for_free) > 0 ? '' : 'disabled' ?>>
+                                                    Excluir áudio existente
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-end">
+                                                <strong>Áudio modal quero ser afiliado</strong>
+                                            </label>
+                                            <div class="col mb-3">
+                                                <input type="file" name="audio_i_want_to_be_an_affiliate"
+                                                       class="form-control" accept="audio/*">
+                                                <?php if (strlen($audio_i_want_to_be_an_affiliate) > 0): ?>
+                                                    <div class="help-block mt-2">
+                                                        <i>Áudio existente:
+                                                            <b><?= $audio_i_want_to_be_an_affiliate ?></b>
+                                                        </i>
+                                                    </div>
+                                                <?php endif; ?>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_audio_i_want_to_be_an_affiliate" <?= strlen($audio_i_want_to_be_an_affiliate) > 0 ? '' : 'disabled' ?>>
+                                                    Excluir áudio existente
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-end">
+                                                <strong>Áudio Área do Profissional</strong>
+                                            </label>
+                                            <div class="col mb-3">
+                                                <input type="file" name="audio_professional_area" class="form-control"
+                                                       accept="audio/*">
+                                                <?php if (strlen($audio_professional_area) > 0): ?>
+                                                    <div class="help-block mt-2">
+                                                        <i>Áudio existente:
+                                                            <b><?= $audio_professional_area ?></b>
+                                                        </i>
+                                                    </div>
+                                                <?php endif; ?>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_audio_professional_area" <?= strlen($audio_professional_area) > 0 ? '' : 'disabled' ?>>
+                                                    Excluir áudio existente
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-end">
+                                                <strong>Áudio Área do Cliente</strong>
+                                            </label>
+                                            <div class="col mb-3">
+                                                <input type="file" name="audio_customer_area" class="form-control"
+                                                       accept="audio/*">
+                                                <?php if (strlen($audio_customer_area) > 0): ?>
+                                                    <div class="help-block mt-2">
+                                                        <i>Áudio existente:
+                                                            <b><?= $audio_customer_area ?></b>
+                                                        </i>
+                                                    </div>
+                                                <?php endif; ?>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_audio_customer_area" <?= strlen($audio_customer_area) > 0 ? '' : 'disabled' ?>>
+                                                    Excluir áudio existente
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="form-group row">
+                                            <label for="" class="col-sm-3 control-label text-end">
+                                                <strong>Áudio Área da Empresa</strong>
+                                            </label>
+                                            <div class="col mb-3">
+                                                <input type="file" name="audio_company_area" class="form-control"
+                                                       accept="audio/*">
+                                                <?php if (strlen($audio_company_area) > 0): ?>
+                                                    <div class="help-block mt-2">
+                                                        <i>Áudio existente:
+                                                            <b><?= $audio_company_area ?></b>
+                                                        </i>
+                                                    </div>
+                                                <?php endif; ?>
+                                            </div>
+                                            <div class="col-auto">
+                                                <button type="submit" class="btn btn-sm btn-danger pull-left"
+                                                        name="form_delete_audio_company_area" <?= strlen($audio_company_area) > 0 ? '' : 'disabled' ?>>
+                                                    Excluir áudio existente
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row pt-4">
+                                            <label for="" class="col-sm-2 control-label"></label>
+                                            <div class="col-sm-6">
+                                                <button type="submit" class="btn btn-success pull-left"
+                                                        name="form_audio">
+                                                    Salvar
+                                                </button>
+                                            </div>
+                                        </div>
+
                                     </div>
                                 </div>
                             </form>

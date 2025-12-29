@@ -56,7 +56,7 @@ if (!(isset($_REQUEST['uf']) and isset($_REQUEST['uf']))) {
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_SSLVERSION, 3);
         $resultCh = json_decode(curl_exec($ch));
-        curl_close($ch);
+        unset($ch);
 
         $uf = $resultCh->uf ?? null;
         $lc = $resultCh->localidade ?? null;
@@ -64,7 +64,7 @@ if (!(isset($_REQUEST['uf']) and isset($_REQUEST['uf']))) {
         curl_setopt($ch, CURLOPT_URL, 'http://ipinfo.io/' . ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0') . '/json');
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         $ipInfo = json_decode(curl_exec($ch));
-        curl_close($ch);
+        unset($ch);
 
         $statement = $pdo->prepare("SELECT a.city_name, b.state_code 
                                               FROM tbl_cities a

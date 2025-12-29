@@ -13,16 +13,16 @@ $tab = $_GET['tab'] ?? '1';
 $weekdaySearch = $_GET['semana'] ?? '';
 
 $menuLabels = [
-    '1' => 'Dados do acompanhado',
-    '2' => 'Telefones úteis',
-    '3' => 'Problemas de saúde',
-    '4' => 'Estado físico',
-    '5' => 'Estado mental',
-    '6' => 'Medicamentos',
-    '7' => 'Alimentação',
-    '8' => 'Dieta médica',
-    '9' => 'Cuidados especiais',
-    '10' => 'Plano de trabalho',
+        '1' => 'Dados do acompanhado',
+        '2' => 'Telefones úteis',
+        '3' => 'Problemas de saúde',
+        '4' => 'Estado físico',
+        '5' => 'Estado mental',
+        '6' => 'Medicamentos',
+        '7' => 'Alimentação',
+        '8' => 'Dieta médica',
+        '9' => 'Cuidados especiais',
+        '10' => 'Plano de trabalho',
 ];
 
 $statement = $pdo->prepare('SELECT * FROM tbl_patients WHERE id = ?');
@@ -62,15 +62,15 @@ $cities = array_column($result, 'city_name', 'city_id');
 
 $result = [];
 $tables = [
-    'useful_phones',
-    'health_problems',
-    'physical_states',
-    'mental_states',
-    'medicines',
-    'foods',
-    'medical_diets',
-    'special_care',
-    'work_plans',
+        'useful_phones',
+        'health_problems',
+        'physical_states',
+        'mental_states',
+        'medicines',
+        'foods',
+        'medical_diets',
+        'special_care',
+        'work_plans',
 ];
 foreach ($tables as $table) {
     $statement = $pdo->prepare("SELECT a.* FROM tbl_patient_$table a 
@@ -83,11 +83,11 @@ foreach ($tables as $table) {
 $usefulPhones = [];
 foreach ($result['useful_phones'] as $row) {
     $usefulPhones[] = [
-        $row['contact_name'],
-        $row['type'],
-        $row['phone'],
-        $row['cellphone'],
-        '<button onclick="edit_useful_phones(' . $row['id'] . ', \'' . $row['contact_name'] . '\')" class="btn btn-primary btn-sm" title="Editar telefones úteis"><i class="fa fa-pencil"></i></button>
+            $row['contact_name'],
+            $row['type'],
+            $row['phone'],
+            $row['cellphone'],
+            '<button onclick="edit_useful_phones(' . $row['id'] . ', \'' . $row['contact_name'] . '\')" class="btn btn-primary btn-sm" title="Editar telefones úteis"><i class="fa fa-pencil"></i></button>
          <button onclick="delete_useful_phones(' . $row['id'] . ', \'' . $row['contact_name'] . '\')" class="btn btn-danger btn-sm" title="Excluir telefones úteis"><i class="fa fa-trash"></i></button>'
     ];
 }
@@ -95,8 +95,8 @@ foreach ($result['useful_phones'] as $row) {
 $healthProblems = [];
 foreach ($result['health_problems'] as $row) {
     $healthProblems[] = [
-        $row['description'],
-        '<button onclick="edit_health_problem(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-primary btn-sm" title="Editar problema de saúde"><i class="fa fa-pencil"></i></button>
+            $row['description'],
+            '<button onclick="edit_health_problem(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-primary btn-sm" title="Editar problema de saúde"><i class="fa fa-pencil"></i></button>
          <button onclick="delete_health_problem(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-danger btn-sm" title="Excluir problema de saúde"><i class="fa fa-trash"></i></button>'
     ];
 }
@@ -105,8 +105,8 @@ foreach ($result['health_problems'] as $row) {
 $physycalStates = [];
 foreach ($result['physical_states'] as $row) {
     $physycalStates[] = [
-        $row['description'],
-        '<button onclick="edit_physical_state(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-primary btn-sm" title="Editar estado físico"><i class="fa fa-pencil"></i></button>
+            $row['description'],
+            '<button onclick="edit_physical_state(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-primary btn-sm" title="Editar estado físico"><i class="fa fa-pencil"></i></button>
          <button onclick="delete_physical_state(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-danger btn-sm" title="Excluir estado físico"><i class="fa fa-trash"></i></button>'
     ];
 }
@@ -115,8 +115,8 @@ foreach ($result['physical_states'] as $row) {
 $mentalStates = [];
 foreach ($result['mental_states'] as $row) {
     $mentalStates[] = [
-        $row['description'],
-        '<button onclick="edit_mental_state(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-primary btn-sm" title="Editar estado mental"><i class="fa fa-pencil"></i></button>
+            $row['description'],
+            '<button onclick="edit_mental_state(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-primary btn-sm" title="Editar estado mental"><i class="fa fa-pencil"></i></button>
          <button onclick="delete_mental_state(' . $row['id'] . ', \'' . $row['description'] . '\')" class="btn btn-danger btn-sm" title="Excluir estado mental"><i class="fa fa-trash"></i></button>'
     ];
 }
@@ -125,11 +125,11 @@ foreach ($result['mental_states'] as $row) {
 $medicines = [];
 foreach ($result['medicines'] as $row) {
     $medicines[] = [
-        $row['name'],
-        $row['dosage'],
-        $row['time'],
-        $row['weekday'],
-        '<button onclick="edit_medicine(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-primary btn-sm" title="Editar medicamento"><i class="fa fa-pencil"></i></button>
+            $row['name'],
+            $row['dosage'],
+            $row['time'],
+            $row['weekday'],
+            '<button onclick="edit_medicine(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-primary btn-sm" title="Editar medicamento"><i class="fa fa-pencil"></i></button>
          <button onclick="delete_medicine(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-danger btn-sm" title="Excluir medicamento"><i class="fa fa-trash"></i></button>'
     ];
 }
@@ -138,10 +138,10 @@ foreach ($result['medicines'] as $row) {
 $foods = [];
 foreach ($result['foods'] as $row) {
     $foods[] = [
-        $row['name'],
-        $row['permitted'],
-        $row['not_permitted'],
-        '<button onclick="edit_food(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-primary btn-sm" title="Editar alimentação"><i class="fa fa-pencil"></i></button>
+            $row['name'],
+            $row['permitted'],
+            $row['not_permitted'],
+            '<button onclick="edit_food(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-primary btn-sm" title="Editar alimentação"><i class="fa fa-pencil"></i></button>
          <button onclick="delete_food(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-danger btn-sm" title="Excluir alimentação"><i class="fa fa-trash"></i></button>'
     ];
 }
@@ -150,10 +150,10 @@ foreach ($result['foods'] as $row) {
 $medicalDiets = [];
 foreach ($result['medical_diets'] as $row) {
     $medicalDiets[] = [
-        $row['name'],
-        $row['weekday'],
-        $row['specifications'],
-        '<button onclick="edit_medical_diet(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-primary btn-sm" title="Editar dieta médica"><i class="fa fa-pencil"></i></button>
+            $row['name'],
+            $row['weekday'],
+            $row['specifications'],
+            '<button onclick="edit_medical_diet(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-primary btn-sm" title="Editar dieta médica"><i class="fa fa-pencil"></i></button>
          <button onclick="delete_medical_diet(' . $row['id'] . ', \'' . $row['name'] . '\')" class="btn btn-danger btn-sm" title="Excluir dieta médica"><i class="fa fa-trash"></i></button>'
     ];
 }
@@ -162,10 +162,10 @@ foreach ($result['medical_diets'] as $row) {
 $specialCare = [];
 foreach ($result['special_care'] as $row) {
     $specialCare[] = [
-        $row['id'],
-        $row['description'],
-        $row['orientation'],
-        '<button onclick="edit_special_care(' . $row['id'] . ')" class="btn btn-primary btn-sm" title="Editar cuidado especial"><i class="fa fa-pencil"></i></button>
+            $row['id'],
+            $row['description'],
+            $row['orientation'],
+            '<button onclick="edit_special_care(' . $row['id'] . ')" class="btn btn-primary btn-sm" title="Editar cuidado especial"><i class="fa fa-pencil"></i></button>
          <button onclick="delete_special_care(' . $row['id'] . ')" class="btn btn-danger btn-sm" title="Excluir cuidado especial"><i class="fa fa-trash"></i></button>'
     ];
 }
@@ -173,55 +173,55 @@ foreach ($result['special_care'] as $row) {
 
 $workPlans = [];
 $abbrWeekdays = [
-    'Domingo' => 'Dom',
-    'Segunda-feira' => 'Seg',
-    'Terça-feira' => 'Ter',
-    'Quarta-feira' => 'Qua',
-    'Quinta-feira' => 'Qui',
-    'Sexta-feira' => 'Sex',
-    'Sábado' => 'Sáb',
+        'Domingo' => 'Dom',
+        'Segunda-feira' => 'Seg',
+        'Terça-feira' => 'Ter',
+        'Quarta-feira' => 'Qua',
+        'Quinta-feira' => 'Qui',
+        'Sexta-feira' => 'Sex',
+        'Sábado' => 'Sáb',
 ];
 foreach ($result['work_plans'] as $row) {
     if ($weekdaySearch && $weekdaySearch !== $row['weekday']) {
         continue;
     }
     $workPlans[] = [
-        $row['weekday'],
-        $row['time'],
-        $row['activities'],
-        $row['details'],
-        '<button onclick="edit_work_plan(' . $row['id'] . ', \'' . $row['weekday'] . '-' . $row['time'] . '\')" class="btn btn-primary btn-sm" title="Editar plano de trabalho"><i class="fa fa-pencil"></i></button>
+            $row['weekday'],
+            $row['time'],
+            $row['activities'],
+            $row['details'],
+            '<button onclick="edit_work_plan(' . $row['id'] . ', \'' . $row['weekday'] . '-' . $row['time'] . '\')" class="btn btn-primary btn-sm" title="Editar plano de trabalho"><i class="fa fa-pencil"></i></button>
          <button onclick="delete_work_plan(' . $row['id'] . ', \'' . $row['weekday'] . '-' . $row['time'] . '\')" class="btn btn-danger btn-sm" title="Excluir plano de trabalho"><i class="fa fa-trash"></i></button>'
     ];
 }
 
 $workPlanDefaultActivities = [
-    'Acordar',
-    'Almoço',
-    'Assistir TV',
-    'Banho de sol',
-    'Banho de sol',
-    'Café da manhã',
-    'Caminhada',
-    'Ceia da noite',
-    'Colocar para dormir',
-    'Dar banho',
-    'Dar remédios',
-    'Fazer exercício',
-    'Fisioterapia',
-    'Jantar',
-    'Lanche da manhã',
-    'Lanche da tarde',
-    'Levar ao médico',
-    'Levar fazer exames',
-    'Medir batimentos cardíaco',
-    'Medir glicemia',
-    'Medir pressão',
-    'Medir taxa oxigenação',
-    'Medir temperatura',
-    'Mudar decúbito',
-    'Trocar curativos',
-    'Trocar fraldas',
+        'Acordar',
+        'Almoço',
+        'Assistir TV',
+        'Banho de sol',
+        'Banho de sol',
+        'Café da manhã',
+        'Caminhada',
+        'Ceia da noite',
+        'Colocar para dormir',
+        'Dar banho',
+        'Dar remédios',
+        'Fazer exercício',
+        'Fisioterapia',
+        'Jantar',
+        'Lanche da manhã',
+        'Lanche da tarde',
+        'Levar ao médico',
+        'Levar fazer exames',
+        'Medir batimentos cardíaco',
+        'Medir glicemia',
+        'Medir pressão',
+        'Medir taxa oxigenação',
+        'Medir temperatura',
+        'Mudar decúbito',
+        'Trocar curativos',
+        'Trocar fraldas',
 ];
 
 ?>
@@ -611,7 +611,12 @@ $workPlanDefaultActivities = [
                                                     <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form2_description">Problema de saúde (descreva
-                                                                abaixo o problema de saúde)</label>
+                                                                abaixo o problema de saúde)
+                                                                <span class="badge text-bg-primary rounded mb-1"
+                                                                      onclick="toggleSpeech(this, 'form2_description')">
+                                                                    <i class="fa fa-microphone"></i>
+                                                                </span>
+                                                            </label>
                                                             <textarea name="description" id="form2_description"
                                                                       class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
@@ -693,7 +698,12 @@ $workPlanDefaultActivities = [
                                                             <label for="form3_description">Aspectos físicos (descreva
                                                                 abaixo aspectos físicos do(a) acompanhado(a)).
                                                                 Dificuldade quanto à locomoção, fala, visão, audição,
-                                                                saúde bucal, problemas de pele, sobrepeso...</label>
+                                                                saúde bucal, problemas de pele, sobrepeso...
+                                                                <span class="badge text-bg-primary rounded mb-1"
+                                                                      onclick="toggleSpeech(this, 'form3_description')">
+                                                                    <i class="fa fa-microphone"></i>
+                                                                </span>
+                                                            </label>
                                                             <textarea name="description" id="form3_description"
                                                                       class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
@@ -776,7 +786,12 @@ $workPlanDefaultActivities = [
                                                                 abaixo aspectos relacionados ao estado mental do(a)
                                                                 acompanhado(a)).
                                                                 Acompanhado: depressivo, agitado, falta de memória,
-                                                                baixa cognição, hiper agitado...</label>
+                                                                baixa cognição, hiper agitado...
+                                                                <span class="badge text-bg-primary rounded mb-1"
+                                                                      onclick="toggleSpeech(this, 'form4_description')">
+                                                                    <i class="fa fa-microphone"></i>
+                                                                </span>
+                                                            </label>
                                                             <textarea name="description" id="form4_description"
                                                                       class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
@@ -933,7 +948,12 @@ $workPlanDefaultActivities = [
                                                     <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form5_indication">Indicação (hipertensão,
-                                                                calmante, etc.)</label>
+                                                                calmante, etc.)
+                                                                <span class="badge text-bg-primary rounded mb-1"
+                                                                      onclick="toggleSpeech(this, 'form5_indication')">
+                                                                    <i class="fa fa-microphone"></i>
+                                                                </span>
+                                                            </label>
                                                             <textarea id="form5_indication" name="indication"
                                                                       class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
@@ -1049,7 +1069,12 @@ $workPlanDefaultActivities = [
                                                     </div>
                                                     <div class="row mb-3">
                                                         <div class="col-12">
-                                                            <label for="form6_permitted">Permitidos</label>
+                                                            <label for="form6_permitted">Permitidos
+                                                                <span class="badge text-bg-primary rounded mb-1"
+                                                                      onclick="toggleSpeech(this, 'form6_permitted')">
+                                                                    <i class="fa fa-microphone"></i>
+                                                                </span>
+                                                            </label>
                                                             <textarea id="form6_permitted" name="permitted"
                                                                       class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
@@ -1057,7 +1082,12 @@ $workPlanDefaultActivities = [
                                                     </div>
                                                     <div class="row mb-3">
                                                         <div class="col-12">
-                                                            <label for="form6_not_permitted">Não permitidos</label>
+                                                            <label for="form6_not_permitted">Não permitidos
+                                                                <span class="badge text-bg-primary rounded mb-1"
+                                                                      onclick="toggleSpeech(this, 'form6_not_permitted')">
+                                                                    <i class="fa fa-microphone"></i>
+                                                                </span>
+                                                            </label>
                                                             <textarea id="form6_not_permitted" name="not_permitted"
                                                                       class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
@@ -1212,7 +1242,12 @@ $workPlanDefaultActivities = [
                                                     <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form7_specifications">Dieta médica
-                                                                especificada</label>
+                                                                especificada
+                                                                <span class="badge text-bg-primary rounded mb-1"
+                                                                      onclick="toggleSpeech(this, 'form7_specifications')">
+                                                                    <i class="fa fa-microphone"></i>
+                                                                </span>
+                                                            </label>
                                                             <textarea id="form7_specifications" name="specifications"
                                                                       class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
@@ -1312,13 +1347,23 @@ $workPlanDefaultActivities = [
                                                     <hr>
                                                     <div class="row mb-3">
                                                         <div class="col-6">
-                                                            <label for="form8_description">Cuidado especial</label>
+                                                            <label for="form8_description">Cuidado especial
+                                                                <span class="badge text-bg-primary rounded mb-1"
+                                                                      onclick="toggleSpeech(this, 'form8_description')">
+                                                                    <i class="fa fa-microphone"></i>
+                                                                </span>
+                                                            </label>
                                                             <textarea id="form8_description" name="description"
                                                                       class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
                                                         </div>
                                                         <div class="col-6">
-                                                            <label for="form8_orientation">Orientações</label>
+                                                            <label for="form8_orientation">Orientações
+                                                                <span class="badge text-bg-primary rounded mb-1"
+                                                                      onclick="toggleSpeech(this, 'form8_orientation')">
+                                                                    <i class="fa fa-microphone"></i>
+                                                                </span>
+                                                            </label>
                                                             <textarea id="form8_orientation" name="orientation"
                                                                       class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
@@ -1494,7 +1539,12 @@ $workPlanDefaultActivities = [
                                                     <div class="row mb-3">
                                                         <div class="col-12">
                                                             <label for="form9_activities">Outra atividade diferente das
-                                                                padrões</label>
+                                                                padrões
+                                                                <span class="badge text-bg-primary rounded mb-1"
+                                                                      onclick="toggleSpeech(this, 'form9_activities')">
+                                                                    <i class="fa fa-microphone"></i>
+                                                                </span>
+                                                            </label>
                                                             <textarea id="form9_activities" name="activities"
                                                                       class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>
@@ -1502,7 +1552,12 @@ $workPlanDefaultActivities = [
                                                     </div>
                                                     <div class="row mb-3">
                                                         <div class="col-12">
-                                                            <label for="form9_details">Detalhes da atividade</label>
+                                                            <label for="form9_details">Detalhes da atividade
+                                                                <span class="badge text-bg-primary rounded mb-1"
+                                                                      onclick="toggleSpeech(this, 'form9_details')">
+                                                                    <i class="fa fa-microphone"></i>
+                                                                </span>
+                                                            </label>
                                                             <textarea id="form9_details" name="details"
                                                                       class="form-control" rows="5"></textarea>
                                                             <span class="help-block text-danger"></span>

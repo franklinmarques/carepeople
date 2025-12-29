@@ -33,6 +33,8 @@ $color_front_end = $settings['color_front_end'] ?? null;
 $color_back_end = $settings['color_back_end'] ?? null;
 $top_bar_phone = $settings['top_bar_phone'] ?? null;
 $top_bar_email = $settings['top_bar_email'] ?? null;
+$audio_home_page = $settings['audio_home_page'] ?? null;
+$audio_modal_register = $settings['audio_modal_register'] ?? null;
 
 
 $statement = $pdo->prepare("SELECT b.*
@@ -405,6 +407,10 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
             height: 40px !important;
         }
 
+        .fale_conosco img {
+            height: 50px !important;
+        }
+
         .btn_home {
             font-size: 1rem;
             padding: 0 1px;
@@ -445,6 +451,10 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
 
             .logo img {
                 height: 20px !important;
+            }
+
+            .fale_conosco img {
+                height: 30px !important;
             }
 
             .top-header a.nav-link {
@@ -543,8 +553,13 @@ $serviceFamilies = array_column($result, 'name');
 
 ?>
 
+<audio id="background_audio_home">
+    <source src="<?= $audio_home_page ? BASE_URL . 'media/' . $audio_home_page : '' ?>" type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+</audio>
+
 <audio id="background_audio_cadastro">
-    <source src="<?= BASE_URL . 'media/Cadastro.mp3' ?>" type="audio/mpeg">
+    <source src="<?= $audio_modal_register ? BASE_URL . 'media/' . $audio_modal_register : '' ?>" type="audio/mpeg">
     Seu navegador não suporta o elemento de áudio.
 </audio>
 
@@ -567,19 +582,28 @@ $serviceFamilies = array_column($result, 'name');
                     <?php endif; ?>
                     <a class="btn btn-outline-light btn-sm ms-1 rounded-circle text-center btn_home"
                        href="<?= BASE_URL ?>"><i class="fa fa-home text-light"></i></a>
-                    <a class="btn btn-outline-light btn-sm ms-1 rounded-circle text-center btn_home"
-                       href="<?= BASE_URL ?>contact"><i class="fa fa-envelope text-light"></i></a>
+<!--                    <a class="btn btn-outline-light btn-sm ms-1 rounded-circle text-center btn_home"-->
+<!--                       href="--><?php //= BASE_URL ?><!--contact"><i class="fa fa-envelope text-light"></i></a>-->
+                    <button class="btn btn-outline-light btn-sm ms-1 rounded-circle text-center btn_home"
+                            onclick="executarAudioPagina();"><i class="fa fa-volume-off text-light"></i></button>
                 </div>
-
-                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
-                        aria-label="Toggle navigation">
-                    <?php if (isset($_SESSION['user'])): ?>
-                        <span class="text-white me-2"
-                              style="font-size: 16px;">Olá, <?= mb_strimwidth($_SESSION['user']['name'], 0, 12, '...') ?></span>
+                <div class="d-inline-flex align-items-center">
+                    <?php if ($cur_page == 'index.php'): ?>
+                        <a href="<?= $_ENV['WHATSAPP_URL'] ?? '#' ?>" target="_blank"
+                           class="d-block d-lg-none fale_conosco">
+                            <img src="<?= BASE_URL ?>images/whatsapp_contato.png" alt="" height="40">
+                        </a>
                     <?php endif; ?>
-                    <span class="fa fa-bars text-white"></span>
-                </button>
+                    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup"
+                            aria-expanded="false"
+                            aria-label="Toggle navigation">
+                        <?php if (isset($_SESSION['user'])): ?>
+                            <span class="text-white me-2" style="font-size: 16px;">Menu</span>
+                        <?php endif; ?>
+                        <span class="fa fa-bars text-white"></span>
+                    </button>
+                </div>
                 <div class="collapse navbar-collapse justify-content-between" id="navbarNavAltMarkup">
                     <div class="navbar-nav d-lg-none">
                         <hr class="d-lg-none my-1 opacity-50 text-white">
@@ -617,9 +641,7 @@ $serviceFamilies = array_column($result, 'name');
                             <div class="d-none d-lg-block">
                                 <div class="nav-item dropdown d-none d-lg-block">
                                     <a class="nav-link dropdown-toggle text-white" href="#" role="button"
-                                       data-bs-toggle="dropdown" aria-expanded="false">
-                                        Olá, <?= mb_strimwidth($_SESSION['user']['name'], 0, 12, '...') ?>
-                                    </a>
+                                       data-bs-toggle="dropdown" aria-expanded="false">Menu</a>
                                     <ul class="dropdown-menu">
                                         <li>
                                             <?php if ($_SESSION['user']['role'] == 'Admin'): ?>
@@ -661,6 +683,12 @@ $serviceFamilies = array_column($result, 'name');
                             </div>
                         <?php else: ?>
                             <hr class="d-lg-none my-1 opacity-50 text-white">
+                            <?php if ($cur_page == 'index.php'): ?>
+                                <a href="<?= $_ENV['WHATSAPP_URL'] ?? '#' ?>" target="_blank"
+                                   class="d-none d-lg-block fale_conosco">
+                                    <img src="<?= BASE_URL ?>images/whatsapp_contato.png" alt="" height="40">
+                                </a>
+                            <?php endif; ?>
                             <a class="nav-link text-white" role="button" data-bs-toggle="modal"
                                data-bs-target="#modal_login">Entrar</a>
                             <span class="d-none d-lg-block text-white py-2">|</span>
@@ -691,7 +719,7 @@ $serviceFamilies = array_column($result, 'name');
                     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
                     curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
                     $ipInfo = json_decode(curl_exec($ch));
-                    curl_close($ch);
+                    unset($ch);
 
                     $resultado = $ipInfo->city ?? '';
 

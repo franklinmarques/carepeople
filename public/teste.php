@@ -45,7 +45,7 @@ if (isset($_POST['form1'])) {
         ]);
 
         $response = json_decode(curl_exec($curl));
-        curl_close($curl);
+        unset($curl);
 
         if ($response->mensagem === 'sucesso') {
             $success_message = 'Mensagem enviada com sucesso, verifique o seu WhatsApp!';
@@ -86,7 +86,7 @@ if (isset($_POST['form2'])) {
         ]);
 
         $response = json_decode(curl_exec($curl));
-        curl_close($curl);
+        unset($curl);
 
         if ($response->status) {
             $success_message = 'Mídia enviada com sucesso, verifique o seu WhatsApp!';
@@ -128,7 +128,7 @@ if (isset($_POST['form3'])) {
         ]);
 
         $response = json_decode(curl_exec($curl));
-        curl_close($curl);
+        unset($curl);
 
         if ($response->status) {
             $success_message = 'Documento enviada com sucesso, verifique o seu WhatsApp!';

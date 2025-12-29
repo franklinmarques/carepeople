@@ -71,39 +71,39 @@ foreach ($result as $row) {
         default => 'default',
     };
     $activities[] = [
-        $row['time'] ? date('H:i', strtotime($row['time'])) : '',
-        $row['description'],
-        '<button onclick="view_details(' . $row['id'] . ', \'' . $row['description'] . '\');" class="btn btn-default rounded-circle btn-sm" title="Visualizar detalhes da atividade ' . lcfirst($row['occurrence'] ?? '') . '"><i class="fa fa-search"></i></button>
+            $row['time'] ? date('H:i', strtotime($row['time'])) : '',
+            $row['description'],
+            '<button onclick="view_details(' . $row['id'] . ', \'' . $row['description'] . '\');" class="btn btn-default rounded-circle btn-sm" title="Visualizar detalhes da atividade ' . lcfirst($row['occurrence'] ?? '') . '"><i class="fa fa-search"></i></button>
          <button onclick="check_occurrence(' . $row['id'] . ', \'' . $row['description'] . '\');" class="btn btn-' . $btnOccurrenceColor . ' rounded-circle btn-sm" title="Checar ocorrência ' . lcfirst($row['occurrence'] ?? '') . '"><i class="fa fa-check"></i></button>',
-        '<button onclick="edit_activity(' . $row['id'] . ', \'' . $row['description'] . '\');" class="btn btn-primary btn-sm" title="Editar cadastro"><i class="fa fa-pencil"></i></button>
+            '<button onclick="edit_activity(' . $row['id'] . ', \'' . $row['description'] . '\');" class="btn btn-primary btn-sm" title="Editar cadastro"><i class="fa fa-pencil"></i></button>
          <button onclick="delete_activity(' . $row['id'] . ', \'' . $row['description'] . '\');" class="btn btn-danger btn-sm" title="Excluir cadastro"><i class="fa fa-trash"></i></button>'
     ];
 }
 
 $fmt = new IntlDateFormatter(
-    'pt_BR',
-    IntlDateFormatter::FULL,
-    IntlDateFormatter::NONE,
-    'America/Sao_Paulo',
-    IntlDateFormatter::GREGORIAN
+        'pt_BR',
+        IntlDateFormatter::FULL,
+        IntlDateFormatter::NONE,
+        'America/Sao_Paulo',
+        IntlDateFormatter::GREGORIAN
 );
 $fmt2 = new IntlDateFormatter(
-    'pt_BR',
-    IntlDateFormatter::FULL,
-    IntlDateFormatter::NONE,
-    'America/Sao_Paulo',
-    IntlDateFormatter::GREGORIAN,
-    "EE, dd/MM/y"
+        'pt_BR',
+        IntlDateFormatter::FULL,
+        IntlDateFormatter::NONE,
+        'America/Sao_Paulo',
+        IntlDateFormatter::GREGORIAN,
+        "EE, dd/MM/y"
 );
 
 $weekdays = [
-    'Domingo',
-    'Segunda-feira',
-    'Terça-feira',
-    'Quarta-feira',
-    'Quinta-feira',
-    'Sexta-feira',
-    'Sábado',
+        'Domingo',
+        'Segunda-feira',
+        'Terça-feira',
+        'Quarta-feira',
+        'Quinta-feira',
+        'Sexta-feira',
+        'Sábado',
 ];
 ?>
 
@@ -648,14 +648,24 @@ $weekdays = [
                     </div>
                     <div class="row">
                         <div class="col-12">
-                            <label for="description">Atividade</label>
+                            <label for="description">Atividade
+                                <span class="badge text-bg-primary rounded mb-1"
+                                      onclick="toggleSpeech(this, 'description')">
+                                    <i class="fa fa-microphone"></i>
+                                </span>
+                            </label>
                             <textarea id="description" name="description" class="form-control" rows="3"></textarea>
                             <span class="help-block text-danger"></span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-12">
-                            <label for="details">Detalhes da atividade</label>
+                            <label for="details">Detalhes da atividade
+                                <span class="badge text-bg-primary rounded mb-1"
+                                      onclick="toggleSpeech(this, 'details')">
+                                    <i class="fa fa-microphone"></i>
+                                </span>
+                            </label>
                             <textarea id="details" name="details" class="form-control" rows="3"></textarea>
                             <span class="help-block text-danger"></span>
                         </div>
@@ -674,7 +684,12 @@ $weekdays = [
                     </div>
                     <div class="row">
                         <div class="col-12">
-                            <label for="occurrence_details">Detalhes da ocorrência</label>
+                            <label for="occurrence_details">Detalhes da ocorrência
+                                <span class="badge text-bg-primary rounded mb-1"
+                                      onclick="toggleSpeech(this, 'occurrence_details')">
+                                    <i class="fa fa-microphone"></i>
+                                </span>
+                            </label>
                             <textarea id="occurrence_details" name="occurrence_details" class="form-control"
                                       rows="3"></textarea>
                             <span class="help-block text-danger"></span>

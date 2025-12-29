@@ -953,7 +953,7 @@ function sendEmailToProfessional($pdo): string
         $httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
         $curlError = curl_error($curl);
 
-        curl_close($curl);
+        unset($curl);
 
         $message = '';
         if ($curlError) {
@@ -1084,7 +1084,7 @@ function sendEmailToSupplier($pdo): string
         $httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
         $curlError = curl_error($curl);
 
-        curl_close($curl);
+        unset($curl);
 
         $message = '';
         if ($curlError) {
