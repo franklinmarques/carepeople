@@ -450,7 +450,7 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
             }
 
             .logo img {
-                height: 20px !important;
+                height: 21px !important;
             }
 
             .fale_conosco img {
@@ -536,7 +536,7 @@ foreach ($result as $row) {
 }
 
 
-$statement = $pdo->prepare("SELECT name FROM tbl_service ORDER BY name ASC");
+$statement = $pdo->prepare("SELECT name FROM tbl_service WHERE category = 'Professional' ORDER BY name ASC");
 $statement->execute();
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $professionalServices = array_column($result, 'name');
@@ -582,24 +582,30 @@ $serviceFamilies = array_column($result, 'name');
                     <?php endif; ?>
                     <a class="btn btn-outline-light btn-sm ms-1 rounded-circle text-center btn_home"
                        href="<?= BASE_URL ?>"><i class="fa fa-home text-light"></i></a>
-<!--                    <a class="btn btn-outline-light btn-sm ms-1 rounded-circle text-center btn_home"-->
-<!--                       href="--><?php //= BASE_URL ?><!--contact"><i class="fa fa-envelope text-light"></i></a>-->
-                    <button class="btn btn-outline-light btn-sm ms-1 rounded-circle text-center btn_home"
-                            onclick="executarAudioPagina();"><i class="fa fa-volume-off text-light"></i></button>
+                    <!--                    <a class="btn btn-outline-light btn-sm ms-1 rounded-circle text-center btn_home"-->
+                    <!--                       href="-->
+                    <?php //= BASE_URL ?><!--contact"><i class="fa fa-envelope text-light"></i></a>-->
+                    <button class="btn btn-outline-light btn-sm ms-1 rounded-circle text-center btn_home btnAudioHome"
+                            onclick="executarAudioHome();">
+                        <i class="fa fa-volume-off text-light"></i>
+                    </button>
                 </div>
                 <div class="d-inline-flex align-items-center">
-                    <?php if ($cur_page == 'index.php'): ?>
-                        <a href="<?= $_ENV['WHATSAPP_URL'] ?? '#' ?>" target="_blank"
-                           class="d-block d-lg-none fale_conosco">
-                            <img src="<?= BASE_URL ?>images/whatsapp_contato.png" alt="" height="40">
-                        </a>
+                    <a href="<?= $_ENV['WHATSAPP_URL'] ?? '#' ?>" target="_blank"
+                       class="d-block d-lg-none fale_conosco">
+                        <img src="<?= BASE_URL ?>images/whatsapp_contato.png" alt="" height="40">
+                    </a>
+                    <?php if (!isset($_SESSION['user'])): ?>
+                        <a class="nav-link text-white ps-1 d-lg-none" role="button" data-bs-toggle="modal"
+                           data-bs-target="#modal_register">Cadastre-se</a>
                     <?php endif; ?>
                     <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
                             data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup"
-                            aria-expanded="false"
-                            aria-label="Toggle navigation">
+                            aria-expanded="false" aria-label="Toggle navigation">
                         <?php if (isset($_SESSION['user'])): ?>
-                            <span class="text-white me-2" style="font-size: 16px;">Menu</span>
+                            <span class="text-white me-2" style="font-size: 16px;">
+                                <?= mb_strimwidth(preg_replace('/\s+.*/', '', $_SESSION['user']['name']), 0, 10, '...') ?>
+                            </span>
                         <?php endif; ?>
                         <span class="fa fa-bars text-white"></span>
                     </button>
@@ -636,65 +642,78 @@ $serviceFamilies = array_column($result, 'name');
                                data-bs-target="#modal_unauthorized" data-redirect="index">Clube de descontos</a>-->
                         <?php endif; ?>
                     </div>
-                    <div class="navbar-nav">
+                    <div class="d-lg-inline-flex align-items-center">
                         <?php if (isset($_SESSION['user'])): ?>
-                            <div class="d-none d-lg-block">
-                                <div class="nav-item dropdown d-none d-lg-block">
-                                    <a class="nav-link dropdown-toggle text-white" href="#" role="button"
-                                       data-bs-toggle="dropdown" aria-expanded="false">Menu</a>
-                                    <ul class="dropdown-menu">
-                                        <li>
-                                            <?php if ($_SESSION['user']['role'] == 'Admin'): ?>
-                                                <a class="dropdown-item" href="<?= ADMIN_URL ?>" target="_blank">Área do
-                                                    administrador</a>
-                                            <?php elseif ($_SESSION['user']['role'] == 'Professional'): ?>
-                                                <a class="dropdown-item" href="<?= BASE_URL ?>about">Área do
-                                                    profissional</a>
-                                            <?php elseif (in_array($_SESSION['user']['role'], ['Product Company', 'Service Company'])): ?>
-                                                <a class="dropdown-item" href="<?= BASE_URL ?>area-da-empresa">Área do
-                                                    fornecedor</a>
-                                            <?php endif; ?>
-                                        </li>
-                                        <li><a class="dropdown-item" role="button" onclick="set_profile();">Editar
-                                                perfil</a></li>
-                                        <li>
-                                            <hr class="dropdown-divider">
-                                        </li>
-                                        <li><a class="dropdown-item" href="<?= BASE_URL . 'User.php/logout' ?>">Sair</a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="d-lg-none">
-                                <hr class="my-1 opacity-50 text-white">
-                                <?php if ($_SESSION['user']['role'] == 'Admin'): ?>
-                                    <a class="nav-link text-white" href="<?= ADMIN_URL ?>" target="_blank"><u>Área do
-                                            administrador</u></a>
-                                <?php elseif ($_SESSION['user']['role'] == 'Professional'): ?>
-                                    <a class="nav-link text-white" href="<?= BASE_URL ?>about"><u>Área do
-                                            profissional</u></a>
-                                <?php elseif (in_array($_SESSION['user']['role'], ['Product Company', 'Service Company'])): ?>
-                                    <a class="nav-link text-white" href="<?= BASE_URL ?>area-da-empresa"><u>Área do
-                                            fornecedor</u></a>
-                                <?php endif; ?>
-                                <a class="nav-link text-white" role="button" onclick="set_profile();">Editar perfil</a>
-                                <a class="nav-link text-white"
-                                   href="<?= BASE_URL . 'User.php/logout' ?>"><u>Sair</u></a>
-                            </div>
-                        <?php else: ?>
-                            <hr class="d-lg-none my-1 opacity-50 text-white">
-                            <?php if ($cur_page == 'index.php'): ?>
-                                <a href="<?= $_ENV['WHATSAPP_URL'] ?? '#' ?>" target="_blank"
-                                   class="d-none d-lg-block fale_conosco">
-                                    <img src="<?= BASE_URL ?>images/whatsapp_contato.png" alt="" height="40">
-                                </a>
-                            <?php endif; ?>
-                            <a class="nav-link text-white" role="button" data-bs-toggle="modal"
-                               data-bs-target="#modal_login">Entrar</a>
-                            <span class="d-none d-lg-block text-white py-2">|</span>
-                            <a class="nav-link text-white" role="button" data-bs-toggle="modal"
-                               data-bs-target="#modal_register">Cadastre-se</a>
+                            <a href="<?= $_ENV['WHATSAPP_URL'] ?? '#' ?>" target="_blank"
+                               class="d-none d-lg-block fale_conosco">
+                                <img src="<?= BASE_URL ?>images/whatsapp_contato.png" alt="" height="40">
+                            </a>
                         <?php endif; ?>
+                        <div class="navbar-nav">
+                            <?php if (isset($_SESSION['user'])): ?>
+                                <div class="d-none d-lg-block">
+                                    <div class="nav-item dropdown d-none d-lg-block">
+                                        <a class="nav-link dropdown-toggle text-white" href="#" role="button"
+                                           data-bs-toggle="dropdown" aria-expanded="false">
+                                            <?= mb_strimwidth(preg_replace('/\s+.*/', '', $_SESSION['user']['name']), 0, 10, '...') ?>
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li>
+                                                <?php if ($_SESSION['user']['role'] == 'Admin'): ?>
+                                                    <a class="dropdown-item" href="<?= ADMIN_URL ?>" target="_blank">Área
+                                                        do administrador</a>
+                                                <?php elseif ($_SESSION['user']['role'] == 'Professional'): ?>
+                                                    <a class="dropdown-item" href="<?= BASE_URL ?>about">Área do
+                                                        profissional</a>
+                                                <?php elseif (in_array($_SESSION['user']['role'], ['Product Company', 'Service Company'])): ?>
+                                                    <a class="dropdown-item" href="<?= BASE_URL ?>area-da-empresa">Área
+                                                        do fornecedor</a>
+                                                <?php endif; ?>
+                                            </li>
+                                            <li><a class="dropdown-item" role="button" onclick="set_profile();">Editar
+                                                    perfil</a></li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li><a class="dropdown-item"
+                                                   href="<?= BASE_URL . 'User.php/logout' ?>">Sair</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="d-lg-none">
+                                    <hr class="my-1 opacity-50 text-white">
+                                    <?php if ($_SESSION['user']['role'] == 'Admin'): ?>
+                                        <a class="nav-link text-white" href="<?= ADMIN_URL ?>" target="_blank"><u>Área
+                                                do
+                                                administrador</u></a>
+                                    <?php elseif ($_SESSION['user']['role'] == 'Professional'): ?>
+                                        <a class="nav-link text-white" href="<?= BASE_URL ?>about"><u>Área do
+                                                profissional</u></a>
+                                    <?php elseif (in_array($_SESSION['user']['role'], ['Product Company', 'Service Company'])): ?>
+                                        <a class="nav-link text-white" href="<?= BASE_URL ?>area-da-empresa"><u>Área do
+                                                fornecedor</u></a>
+                                    <?php endif; ?>
+                                    <a class="nav-link text-white" role="button" onclick="set_profile();">Editar
+                                        perfil</a>
+                                    <a class="nav-link text-white"
+                                       href="<?= BASE_URL . 'User.php/logout' ?>"><u>Sair</u></a>
+                                </div>
+                            <?php else: ?>
+                                <hr class="d-lg-none my-1 opacity-50 text-white">
+                                <?php if ($cur_page == 'index.php'): ?>
+                                    <a href="<?= $_ENV['WHATSAPP_URL'] ?? '#' ?>" target="_blank"
+                                       class="d-none d-lg-block fale_conosco">
+                                        <img src="<?= BASE_URL ?>images/whatsapp_contato.png" alt="" height="40">
+                                    </a>
+                                <?php endif; ?>
+                                <a class="nav-link text-white" role="button" data-bs-toggle="modal"
+                                   data-bs-target="#modal_login">Entrar</a>
+                                <span class="d-none d-lg-block text-white py-2">|</span>
+                                <a class="nav-link text-white" role="button" data-bs-toggle="modal"
+                                   data-bs-target="#modal_register">Cadastre-se</a>
+                            <?php endif; ?>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -996,11 +1015,6 @@ $serviceFamilies = array_column($result, 'name');
                                     <option value="<?= $professionalService ?>"><?= $professionalService ?></option>
                                 <?php endforeach; ?>
                             </select>
-                            <!--<div class="form-check">
-                                <input class="form-check-input" type="radio" name="user_type" id="role_affiliate"
-                                       value="Affiliate">
-                                <label class="form-check-label" for="role_affiliate">3 - Afiliado</label>
-                            </div>-->
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="user_type"
                                        id="role_product_company"
@@ -1032,18 +1046,10 @@ $serviceFamilies = array_column($result, 'name');
                             </select>
                         </div>
                         <div class="col-12 col-sm-3 mt-2 mt-sm-0">
-                            <!--<div class="row">
-                                <div class="col">
-                                    <button id="btn_register_0" type="button" class="btn btn-success float-end"
-                                            onclick="register();" disabled>
-                                        Finalizar cadastro
-                                    </button>
-                                </div>
-                            </div>-->
                             <div class="row mt-4">
                                 <div class="col">
-                                    <label for="form_register_referral_affiliate_code" class="text-danger">Código do seu
-                                        indicador</label>
+                                    <label for="form_register_referral_affiliate_code" class="text-danger">Código de
+                                        quem te indicou</label>
                                     <input type="text" class="form-control rounded-2" name="referral_affiliate_code"
                                            id="form_register_referral_affiliate_code" style="width: 150px;">
                                     <span class="help-block text-danger"></span>
@@ -1457,4 +1463,30 @@ $serviceFamilies = array_column($result, 'name');
 
 <script>
     const logo = '<a href="<?= BASE_URL ?>"><img src="<?= BASE_URL . 'assets/uploads/' . $logo ?>" alt=""></a>';
+
+    function executarAudioHome() {
+        const background_audio = document.getElementById('background_audio_home');
+        if (background_audio !== null) {
+            if (!background_audio.paused) {
+                background_audio.pause();
+                $('.btnAudioHome i').removeClass('fa-volume-off').addClass('fa-volume-up');
+            } else {
+                background_audio.play();
+                $('.btnAudioHome i').removeClass('fa-volume-up').addClass('fa-volume-off');
+            }
+        }
+    }
+
+    function executarAudioCadastro() {
+        const background_audio = document.getElementById('background_audio_cadastro');
+        if (background_audio !== null) {
+            if (!background_audio.paused) {
+                background_audio.pause();
+                $('.btnAudioCadastro i').removeClass('fa-volume-off').addClass('fa-volume-up');
+            } else {
+                background_audio.play();
+                $('.btnAudioCadastro i').removeClass('fa-volume-up').addClass('fa-volume-off');
+            }
+        }
+    }
 </script>

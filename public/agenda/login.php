@@ -31,10 +31,10 @@ if (is_file("../images/{$settings['login_cuidador_bg']}")) {
          style="padding-top: 12rem !important;">
         <div class="card text-center rounded m-auto" style="width: 20rem;">
             <div class="card-header p-2">
-                <h4 class="color-theme">Agenda do cuidador</h4>
+                <h4 class="color-theme">Agenda do profissional</h4>
             </div>
             <div class="card-body">
-                <h5 class="card-title">Entrar no portal</h5>
+                <h5 class="card-title">Entrar</h5>
                 <form id="form_login">
                     <?php $csrf->echoInputField(); ?>
                     <input type="hidden" name="redirect"/>
@@ -53,7 +53,7 @@ if (is_file("../images/{$settings['login_cuidador_bg']}")) {
                 </form>
             </div>
             <div class="card-footer text-body-secondary">
-                <a href="<?= APP_CUIDADOR_URL ?>esqueci-minha-senha.php" class="card-link"><u>Esqueci minha
+                <a href="<?= AGENDA_URL ?>esqueci-minha-senha.php" class="card-link"><u>Esqueci minha
                         senha</u></a>
             </div>
         </div>
@@ -74,7 +74,7 @@ if (is_file("../images/{$settings['login_cuidador_bg']}")) {
                 },
                 success: function (json) {
                     if (json.status) {
-                        window.location.href = '<?= APP_CUIDADOR_URL ?>index.php';
+                        window.location.href = '<?= AGENDA_URL ?>index.php';
                     } else {
                         $.each(json, function (key, value) {
                             $('#form_login [name="' + key + '"]').parent('.form-group').addClass('has-error');

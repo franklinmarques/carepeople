@@ -23,7 +23,9 @@ $statement = $pdo->prepare("SELECT * FROM tbl_user WHERE id=?");
 $statement->execute([$_SESSION['user']['id'] ?? null]);
 $user = $statement->fetch(PDO::FETCH_ASSOC);
 
-switch ($user['role']) {
+$userRole = $user['role'] ?? '';
+
+switch ($userRole) {
     case 'Company':
         $userLabel = 'da empresa';
         $userPage = 'area-da-empresa.php';
@@ -450,7 +452,7 @@ if (strlen($result['investment_value_company']) > 0) {
 $statement = $pdo->prepare("SELECT a.id, a.name, c.id AS product_id 
                                    FROM tbl_default_products a 
                                    INNER JOIN tbl_default_service_families b ON b.id = a.family_id AND b.name = ?
-                                   LEFT JOIN tbl_products c ON b.name = a.name AND c.company_user_id=? AND c.category = 'Product'
+                                   LEFT JOIN tbl_products c ON c.name = a.name AND c.company_user_id=? AND c.category = 'Product'
                                     ORDER BY a.name ASC");
 $statement->execute([$_SESSION['user']['family_or_service'] ?? null, $_SESSION['user']['id'] ?? null]);
 $defaultProductsResults = $statement->fetchAll(PDO::FETCH_ASSOC);
@@ -487,9 +489,21 @@ foreach ($defaultServicesResults as $dpr) {
 }
 
 $categoryName = ['Product Company' => 'produtos', 'Service Company' => 'serviços'];
-$categoryName = $categoryName[$_SESSION['user']['role']] ?? '';
+$categoryName = $categoryName[$userRole] ?? '';
 
 $planName = empty($_SESSION['user']['plan'] ?? '') ? 'Gratuito' : $_SESSION['user']['plan'];
+
+$roles = [
+        'Admin' => 'Administador(a)',
+        'Affiliate' => 'Afiliado(a)',
+        'Contractor' => 'Contratante',
+        'Professional' => 'Profissional',
+        'Product Company' => 'Fornecedor(a) de Produtos',
+        'Service Company' => 'Fornecedor(a) de Serviços',
+        'Medical Center' => 'Centro médico',
+        'Medicine Station' => 'Posto de medicamento',
+];
+
 
 /*$inputFileName = __DIR__ . '/assets/Tabela_de_Produtos.xlsx';
 $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($inputFileName);
@@ -792,18 +806,21 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                                     </button>
                                                 </div>
                                             <?php endif; ?>
-                                            <!--<div class="col-12 col-md-auto mb-3 align-self-end">
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="checkbox"
-                                                           name="wanna_be_an_affiliate"
-                                                           id="form_personal_data_wanna_be_an_affiliate"
-                                                           value="<?php /*= $_SESSION['user']['wanna_be_an_affiliate'] ?? '' */ ?>"<?php /*= $_SESSION['user']['wanna_be_an_affiliate'] ?? '' ? ' checked' : '' */ ?>>
-                                                    <label class="form-check-label"
-                                                           for="form_personal_data_wanna_be_an_affiliate">
-                                                        Quero ser afiliado
-                                                    </label>
-                                                </div>
-                                            </div>-->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12 col-md">
+                                                <label for="role">Papel</label>
+                                                <input type="text" id="role" name="role" class="form-control" readonly
+                                                       value="<?= $roles[$_SESSION['user']['role']] ?? '' ?>">
+                                                <span class="help-block text-danger"></span>
+                                            </div>
+                                            <div class="col-12 col-md">
+                                                <label for="family_or_service">Família</label>
+                                                <input type="text" id="family_or_service" name="family_or_service"
+                                                       class="form-control" readonly
+                                                       value="<?= $_SESSION['user']['family_or_service'] ?? '' ?>">
+                                                <span class="help-block text-danger"></span>
+                                            </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-md">
@@ -1038,13 +1055,6 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                                             id="btn_save_company_default_products"
                                                             onclick="save_company_default_products();">Salvar
                                                     </button>
-                                                    <!--<button type="button" class="btn btn-outline-primary"
-                                                            onclick="add_company_product();">
-                                                                <span class="d-none d-sm-block">
-                                                                    <i class="fa fa-plus"></i> Produto</span>
-                                                        <span class="d-block d-sm-none"><i
-                                                                    class="fa fa-plus"></i></span>
-                                                    </button>-->
                                                 </div>
                                             </div>
                                             <form id="form_company_default_products" type="post">
@@ -1241,19 +1251,19 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                                           method="post" autocomplete="off">
                                                         <input type="hidden" name="id" value="">
                                                         <input type="hidden" name="category" value="Service">
-                                                        <div class="row">
+                                                        <!--<div class="row">
                                                             <div class="col">
                                                                 <label for="service_family_name">Família</label>
                                                                 <select name="family_name" id="service_family_name"
                                                                         class="form-select">
                                                                     <option value="">Nenhum</option>
-                                                                    <?php foreach ($defaultServiceFamilies as $defaultServiceFamilyId => $defaultServiceFamilyName): ?>
-                                                                        <option value="<?= $defaultServiceFamilyId ?>"><?= $defaultServiceFamilyName ?></option>
-                                                                    <?php endforeach; ?>
+                                                                    <?php /*foreach ($defaultServiceFamilies as $defaultServiceFamilyId => $defaultServiceFamilyName): */?>
+                                                                        <option value="<?php /*= $defaultServiceFamilyId */?>"><?php /*= $defaultServiceFamilyName */?></option>
+                                                                    <?php /*endforeach; */?>
                                                                 </select>
                                                                 <span class="help-block text-danger"></span>
                                                             </div>
-                                                        </div>
+                                                        </div>-->
                                                         <div class="row">
                                                             <div class="col">
                                                                 <label for="service_name">Nome</label>

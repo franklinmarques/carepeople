@@ -207,12 +207,12 @@ foreach ($rowsProfessionals as $rowProfessional) {
     $experiences = $professionalExperiences[$rowProfessional['id']] ?? [];
 
     $availableProfessionals[$rowProfessional['id']] = [
-        'name' => $rowProfessional['name'],
-        'email' => $rowProfessional['email'],
-        'photo' => $rowProfessional['photo'],
-        'services1' => [$sevices[0] ?? null],
-        'services2' => [$sevices[1] ?? null],
-        'experiences' => $experiences,
+            'name' => $rowProfessional['name'],
+            'email' => $rowProfessional['email'],
+            'photo' => $rowProfessional['photo'],
+            'services1' => [$sevices[0] ?? null],
+            'services2' => [$sevices[1] ?? null],
+            'experiences' => $experiences,
     ];
 }
 if (count($availableProfessionals) % 2 == 1) {
@@ -228,12 +228,12 @@ foreach ($rowsOthers as $rowOther) {
     $experiences = $professionalExperiences[$rowOther['id']] ?? [];
 
     $availableOthers[$rowOther['id']] = [
-        'name' => $rowOther['name'],
-        'email' => $rowOther['email'],
-        'photo' => $rowOther['photo'],
-        'services1' => [$sevices[0] ?? null],
-        'services2' => [$sevices[1] ?? null],
-        'experiences' => $experiences,
+            'name' => $rowOther['name'],
+            'email' => $rowOther['email'],
+            'photo' => $rowOther['photo'],
+            'services1' => [$sevices[0] ?? null],
+            'services2' => [$sevices[1] ?? null],
+            'experiences' => $experiences,
     ];
 }
 if (count($availableOthers) % 2 == 1) {
@@ -1011,7 +1011,7 @@ $advertisers = $q->fetchAll();
                                                             </h5>
                                                             <p class="product_description mb-0">
                                                                 <strong>Site:</strong>
-                                                                <a href="<?= $availableProvider['company_url'] ?>"
+                                                                <a href="<?= ensureHttps($availableProvider['company_url']) ?>"
                                                                    target="_blank"><?= $availableProvider['company_url'] ?></a>
                                                             </p>
                                                         <?php endif; ?>
@@ -1021,9 +1021,9 @@ $advertisers = $q->fetchAll();
                                                                 $address .= " ({$availableProvider['complement']})";
                                                             }
                                                             $availableProvider['address'] = implode(' - ', array_filter([
-                                                                $availableProvider['neighborhood'],
-                                                                $availableProvider['city_name'],
-                                                                $availableProvider['state_code']
+                                                                    $availableProvider['neighborhood'],
+                                                                    $availableProvider['city_name'],
+                                                                    $availableProvider['state_code']
                                                             ]));
                                                             ?>
                                                             <p class="product_description mb-0">
@@ -1145,7 +1145,7 @@ $advertisers = $q->fetchAll();
                                                             </h5>
                                                             <p class="product_description mb-0">
                                                                 <strong>Site:</strong>
-                                                                <a href="<?= $availableService['company_url'] ?>"
+                                                                <a href="<?= ensureHttps($availableService['company_url']) ?>"
                                                                    target="_blank"><?= $availableService['company_url'] ?></a>
                                                             </p>
                                                         <?php endif; ?>
@@ -1155,9 +1155,9 @@ $advertisers = $q->fetchAll();
                                                                 $address .= " ({$availableService['complement']})";
                                                             }
                                                             $availableService['address'] = implode(' - ', array_filter([
-                                                                $availableService['neighborhood'],
-                                                                $availableService['city_name'],
-                                                                $availableService['state_code']
+                                                                    $availableService['neighborhood'],
+                                                                    $availableService['city_name'],
+                                                                    $availableService['state_code']
                                                             ]));
                                                             ?>
                                                             <p class="product_description mb-0">

@@ -18,14 +18,14 @@ $csrf::setSession();
 //$csrf = new CSRF_Protect();
 
 $guestRoutes = [
-    '/cuidador/login',
-    '/cuidador/login.php',
-    '/cuidador/esqueci-minha-senha',
-    '/cuidador/esqueci-minha-senha.php',
+    '/agenda/login',
+    '/agenda/login.php',
+    '/agenda/esqueci-minha-senha',
+    '/agenda/esqueci-minha-senha.php',
 ];
 
 if (!isset($_SESSION['user']) and !in_array($_SERVER['REQUEST_URI'], $guestRoutes)) {
-    header('location: ' . APP_CUIDADOR_URL . 'login.php');
+    header('location: ' . AGENDA_URL . 'login.php');
     exit;
 }
 
@@ -106,7 +106,7 @@ if (is_file("../images/{$row['login_cuidador_bg']}")) {
                 <div class="col-auto">
                     <div class="top-header-left">
                         <div class="btn btn-link logo" style="box-shadow: none;">
-                            <a href="<?= BASE_URL ?>cuidador">
+                            <a href="<?= BASE_URL ?>agenda">
                                 <img src="<?= BASE_URL . 'assets/uploads/' . $logo ?>" alt="">
                             </a>
                         </div>
@@ -115,14 +115,14 @@ if (is_file("../images/{$row['login_cuidador_bg']}")) {
                 </div>
                 <div class="col">
                     <div class="top-header-left">
-                        <a href="<?= APP_CUIDADOR_URL ?>plantoes" class="mx-1" style="color: #fff;"><u>Plantões</u></a>&emsp;
+                        <a href="<?= AGENDA_URL ?>plantoes" class="mx-1" style="color: #fff;"><u>Plantões</u></a>&emsp;
 <!--                        <a href="--><?php //= APP_CUIDADOR_URL ?><!--vagas" style="color: #fff;"><u>Vagas</u></a>&emsp;-->
-                        <a href="<?= APP_CUIDADOR_URL ?>cursos" class="mx-1" style="color: #fff;"><u>Cursos</u></a>
+                        <a href="<?= AGENDA_URL ?>cursos" class="mx-1" style="color: #fff;"><u>Cursos</u></a>
                     </div>
                 </div>
                 <div class="col-auto">
                     <div class="top-header-right">
-                        <a href="<?= APP_CUIDADOR_URL ?>logout" class="mx-1" style="color: #fff;"><u>Sair</u></a>
+                        <a href="<?= AGENDA_URL ?>logout" class="mx-1" style="color: #fff;"><u>Sair</u></a>
                     </div>
                 </div>
             <?php else: ?>

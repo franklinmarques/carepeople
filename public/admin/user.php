@@ -9,6 +9,7 @@ require_once('header.php');
 $uf = $_REQUEST['uf'] ?? '';
 $lc = $_REQUEST['lc'] ?? '';
 $rl = $_REQUEST['role'] ?? '';
+$fm = $_REQUEST['family'] ?? '';
 $af = $_REQUEST['af'] ?? '';
 $conv = $_REQUEST['conv'] ?? '';
 
@@ -37,6 +38,7 @@ $statement = $pdo->prepare("SELECT role FROM tbl_user
 $statement->execute([$uf, $lc]);
 $result = $statement->fetchAll();
 $roles = array_column($result, 'role', 'role');
+
 $roleNames = [
         'Admin' => 'Administador(a)',
         'Affiliate' => 'Afiliado(a)',
@@ -48,6 +50,15 @@ $roleNames = [
         'Medicine Station' => 'Posto de medicamento',
 ];
 $status = ['Active' => 'Ativo', 'Inactive' => 'Inativo'];
+
+$statement = $pdo->prepare("SELECT family_or_service FROM tbl_user 
+                                     WHERE CHAR_LENGTH(family_or_service) > 0 AND 
+                                           (state_id=? OR CHAR_LENGTH('$uf') = 0) AND 
+                                           (city_id=? OR CHAR_LENGTH('$lc') = 0) 
+                                     GROUP BY family_or_service ORDER BY family_or_service ASC");
+$statement->execute([$uf, $lc]);
+$result = $statement->fetchAll();
+$familiesOrServices = array_column($result, 'family_or_service', 'family_or_service');
 
 $sqlAf = $af == 1 ? 'a.wanna_be_an_affiliate IS NOT NULL' : ($af == 2 ? 'a.wanna_be_an_affiliate IS NULL' : "CHAR_LENGTH('$af') = 0");
 $sqlConv = $conv == 1 ? 'a.referral_affiliate_code IS NOT NULL' : ($conv == 2 ? 'a.referral_affiliate_code IS NULL' : "CHAR_LENGTH('$conv') = 0");
@@ -67,10 +78,11 @@ $sql = "SELECT a.*, d.city_name, e.state_name,
         WHERE (a.state_id=? OR CHAR_LENGTH('$uf') = 0) AND 
               (a.city_id=? OR CHAR_LENGTH('$lc') = 0) AND
               (a.role=? OR CHAR_LENGTH('$rl') = 0) AND
+              (a.family_or_service=? OR CHAR_LENGTH('$fm') = 0) AND
               ($sqlAf) AND ($sqlConv)
         ORDER BY a.created_at DESC";
 $statement = $pdo->prepare($sql);
-$statement->execute([$uf, $lc, $rl]);
+$statement->execute([$uf, $lc, $rl, $fm]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
@@ -141,6 +153,16 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                                         <option value="2"<?= $conv == 2 ? ' selected' : '' ?>>Somente não
                                             convidados
                                         </option>
+                                    </select>
+                                </div>
+                                <label for="family_or_service"
+                                       class="col-sm-1 control-label text-end"><strong>Família</strong></label>
+                                <div class="col-auto">
+                                    <select id="family_or_service" class="form-select" onchange="filter_user();">
+                                        <option value=""<?= strlen($fm) == 0 ? ' selected' : '' ?>>Todas</option>
+                                        <?php foreach ($familiesOrServices as $familyOrService): ?>
+                                            <option value="<?= $familyOrService ?>"<?= $familyOrService == $fm ? ' selected' : '' ?>><?= $roleNames[$familyOrService] ?? $familyOrService ?></option>
+                                        <?php endforeach; ?>
                                     </select>
                                 </div>
                             </div>
@@ -267,6 +289,7 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
             const state_id = document.getElementById('state_id')['value'];
             const city_id = document.getElementById('city_id')['value'];
             const role = document.getElementById('role')['value'];
+            const family = document.getElementById('family_or_service')['value'];
             const affiliate = document.getElementById('wanna_be_an_affiliate')['value'];
             const guest = document.getElementById('referral_affiliate_code')['value'];
 
@@ -281,6 +304,9 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
             }
             if (role.length > 0) {
                 q.push('role=' + role);
+            }
+            if (family.length > 0) {
+                q.push('family=' + family);
             }
             if (affiliate.length > 0) {
                 q.push('af=' + affiliate);

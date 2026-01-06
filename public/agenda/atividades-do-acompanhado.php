@@ -139,7 +139,7 @@ $weekdays = [
             <button type="button" class="btn btn-sm btn-primary rounded-circle btnAudio" style="width: 31px;"
                     onclick="executarAudio();">
                 <i class="fa fa-volume-up text-white"></i></button>
-            <a href="<?= APP_CUIDADOR_URL ?>index.php" class="btn btn-sm btn-primary">
+            <a href="<?= AGENDA_URL ?>index.php" class="btn btn-sm btn-primary">
                 <i class="fa fa-arrow-left"></i> Acompanhados
             </a>
         </div>
@@ -838,7 +838,7 @@ $weekdays = [
 
     function view_details(id, label) {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Activity.php/editActivity' ?>',
+            url: '<?= AGENDA_URL . 'Activity.php/editActivity' ?>',
             type: 'GET',
             data: {id: id},
             beforeSend: () => {
@@ -858,7 +858,7 @@ $weekdays = [
 
     function check_occurrence(id, label) {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Activity.php/checkOccurrence' ?>',
+            url: '<?= AGENDA_URL . 'Activity.php/checkOccurrence' ?>',
             type: 'GET',
             data: {id: id},
             beforeSend: () => {
@@ -881,7 +881,7 @@ $weekdays = [
 
     function save_occurrence() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Activity.php/saveOccurrence' ?>',
+            url: '<?= AGENDA_URL . 'Activity.php/saveOccurrence' ?>',
             type: 'POST',
             data: $('#form_occurrence').serialize(),
             beforeSend: function () {
@@ -920,7 +920,7 @@ $weekdays = [
 
     function load_activities() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Activity.php/loadActivities' ?>',
+            url: '<?= AGENDA_URL . 'Activity.php/loadActivities' ?>',
             type: 'POST',
             data: {
                 patient_id: '<?= $patientId ?>',
@@ -946,7 +946,7 @@ $weekdays = [
 
     function edit_agenda() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Activity.php/editAgenda' ?>',
+            url: '<?= AGENDA_URL . 'Activity.php/editAgenda' ?>',
             type: 'GET',
             data: {patient_id: <?= $patientId ?>},
             beforeSend: () => {
@@ -962,7 +962,7 @@ $weekdays = [
 
     function save_agenda() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Activity.php/saveAgenda' ?>',
+            url: '<?= AGENDA_URL . 'Activity.php/saveAgenda' ?>',
             type: 'POST',
             data: $('#form_agenda').serialize(),
             beforeSend: function () {
@@ -993,7 +993,7 @@ $weekdays = [
 
     function save_agenda2() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Activity.php/saveAgenda2' ?>',
+            url: '<?= AGENDA_URL . 'Activity.php/saveAgenda2' ?>',
             type: 'POST',
             data: $('#form_agenda2').serialize(),
             beforeSend: function () {
@@ -1024,7 +1024,7 @@ $weekdays = [
 
     function show_useful_phones() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Activity.php/showUsefulPhones' ?>',
+            url: '<?= AGENDA_URL . 'Activity.php/showUsefulPhones' ?>',
             type: 'GET',
             data: {patient_id: '<?= $patientId ?>'},
             success: function (json) {
@@ -1037,7 +1037,7 @@ $weekdays = [
 
     function show_medicine() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Activity.php/showMedicine' ?>',
+            url: '<?= AGENDA_URL . 'Activity.php/showMedicine' ?>',
             type: 'GET',
             data: {patient_id: '<?= $patientId ?>'},
             success: function (json) {
@@ -1050,7 +1050,7 @@ $weekdays = [
 
     function show_food() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Activity.php/showFood' ?>',
+            url: '<?= AGENDA_URL . 'Activity.php/showFood' ?>',
             type: 'GET',
             data: {patient_id: '<?= $patientId ?>'},
             success: function (json) {
@@ -1063,7 +1063,7 @@ $weekdays = [
 
     function show_medical_diet() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Activity.php/showMedicalDiet' ?>',
+            url: '<?= AGENDA_URL . 'Activity.php/showMedicalDiet' ?>',
             type: 'GET',
             data: {patient_id: '<?= $patientId ?>'},
             success: function (json) {
@@ -1076,7 +1076,7 @@ $weekdays = [
 
     function show_special_care() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Activity.php/showSpecialCare' ?>',
+            url: '<?= AGENDA_URL . 'Activity.php/showSpecialCare' ?>',
             type: 'GET',
             data: {patient_id: '<?= $patientId ?>'},
             success: function (json) {
@@ -1097,7 +1097,7 @@ $weekdays = [
 
     function edit_activity(id, label) {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Activity.php/editActivity' ?>',
+            url: '<?= AGENDA_URL . 'Activity.php/editActivity' ?>',
             type: 'GET',
             data: {id: id},
             beforeSend: () => {
@@ -1117,7 +1117,7 @@ $weekdays = [
 
     function save_activity() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Activity.php/saveActivity' ?>',
+            url: '<?= AGENDA_URL . 'Activity.php/saveActivity' ?>',
             type: 'POST',
             data: $('#form_activity').serialize(),
             beforeSend: function () {
@@ -1149,7 +1149,7 @@ $weekdays = [
     function delete_activity(id, label) {
         if (confirm('Deseja realmente excluir a atividade "' + label + '"?')) {
             $.ajax({
-                url: '<?= APP_CUIDADOR_URL . 'Activity.php/deleteActivity' ?>',
+                url: '<?= AGENDA_URL . 'Activity.php/deleteActivity' ?>',
                 type: 'POST',
                 data: {id: id},
                 success: function (json) {

@@ -242,6 +242,24 @@ $cur_page = substr($_SERVER["SCRIPT_NAME"], strrpos($_SERVER["SCRIPT_NAME"], "/"
                         </li>
                     </ul>
                 </li>
+                <li class="treeview <?= in_array($cur_page, ['leads-add.php', 'leads.php', 'leads-edit.php', 'marketing-campaigns.php', 'bank-of-professionals-add.php', 'bank-of-professionals-edit.php', 'bank-of-professionals.php']) ? 'active' : '' ?>">
+                    <a href="#">
+                        <i class="fa fa-hand-o-right"></i>
+                        <span>WhatsApp Market</span>
+                        <span class="pull-right-container">
+								<i class="fa fa-angle-left pull-right"></i>
+							</span>
+                    </a>
+                    <ul class="treeview-menu">
+                        <li><a href="leads.php"><i class="fa fa-circle-o"></i> Banco de Leads</a>
+                        </li>
+                        <li><a href="marketing-campaigns.php"><i class="fa fa-circle-o"></i> Campanhas de Marketing</a>
+                        </li>
+                        <li><a href="bank-of-professionals.php"><i class="fa fa-circle-o"></i> Banco de
+                                Profissionais</a>
+                        </li>
+                    </ul>
+                </li>
 
                 <li class="treeview <?= in_array($cur_page, ['partner-add.php', 'partner.php', 'partner-edit.php']) ? 'active' : '' ?>">
                     <a href="partner.php">

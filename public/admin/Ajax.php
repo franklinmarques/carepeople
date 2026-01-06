@@ -96,7 +96,7 @@ function searchCities($pdo): false|string
     $result = $statement->fetchAll();
 
     $selectedCity = in_array($city, array_column($result, 'city_id')) ? $city : '';
-    $cities = '<option value=""' . (empty($selectedCity) ? ' selected' : '') . '>Nenhum</option>';
+    $cities = '<option value=""' . (empty($selectedCity) ? ' selected' : '') . '>Nenhuma</option>';
 
     foreach ($result as $row) {
         $selected = ($selectedCity == $row['city_id'] ? ' selected' : '');

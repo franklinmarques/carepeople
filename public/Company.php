@@ -1263,13 +1263,14 @@ function saveDefaultProducts($pdo): false|string
     $statement->execute(array_merge($productIds, [$companyUserId]));
     $rows = $statement->fetchAll(PDO::FETCH_ASSOC);
     if ($rows) {
-        $values = implode(', ', array_pad([], count($rows), "(?, ?, 'Product', ?)"));
         $data = [];
         foreach ($rows as $row) {
             $data[] = $companyUserId;
             $data[] = $row['name'];
+            $data[] = 'Product';
             $data[] = $row['id'];
         }
+        $values = implode(', ', array_pad([], count($rows), "(?, ?, ?, ?)"));
         $statement = $pdo->prepare("INSERT INTO tbl_products (company_user_id,name,category,default_id) VALUES $values");
         $statement->execute($data);
     }
@@ -1498,7 +1499,7 @@ function saveService($pdo): false|string
 
     $id = $_POST['id'] ?? null;
     $name = $_POST['name'] ?? null;
-    $familyName = $_POST['family_name'] ?? null;
+    $familyName = $_POST['family_name'] ?? $_SESSION['user']['family_or_service'] ?? null;
     $category = $_POST['category'] ?? null;
     $photo = $_FILES['photo']['name'] ?? null;
     $metaTitle = $_POST['meta_title'] ?? null;

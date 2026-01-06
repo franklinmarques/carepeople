@@ -17,7 +17,7 @@ date_default_timezone_set('America/Sao_Paulo');
 
 define('BASE_URL', $_ENV['APP_URL'] ?? 'https://www.carepeople.com.br/');
 const ADMIN_URL = BASE_URL . 'admin' . '/';
-const APP_CUIDADOR_URL = BASE_URL . 'cuidador' . '/';
+const AGENDA_URL = BASE_URL . 'agenda' . '/';
 
 $dbhost = $_ENV['DB_HOST'] ?? '192.185.176.95';
 $dbname = $_ENV['DB_NAME'] ?? 'abcbr304_carepeople';

@@ -24,7 +24,6 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
 <script src="<?= BASE_URL ?>js/datatables.min.js"></script>
 <script src="<?= BASE_URL ?>js/owl.carousel.min.js"></script>
 <script src="<?= BASE_URL ?>js/inputmask.js"></script>
-<!-- <script src="<?php //echo BASE_URL; ?>js/tiny-slider.js"></script> -->
 <script src="<?= BASE_URL ?>js/jquery.slicknav.min.js"></script>
 <script src="<?= BASE_URL ?>js/filterizr.min.js"></script>
 <script src="<?= BASE_URL ?>js/jquery.collapse.js"></script>
@@ -197,32 +196,6 @@ $unauthorizedUrl = !isset($_SESSION['user']) ? $privateUrls : [];
     $('#form_register_terms_and_conditions').on('change', function () {
         $('#btn_register, #btn_register_0').prop('disabled', this.checked === false);
     });
-
-    function executarAudioPagina() {
-        const background_audio_pagina = document.getElementById('background_audio_pagina');
-        if (background_audio_pagina !== null) {
-            if (!background_audio_pagina.paused) {
-                background_audio_pagina.pause();
-                $('.btnAudioCadastro i').removeClass('fa-volume-off').addClass('fa-volume-up');
-            } else {
-                background_audio_pagina.play();
-                $('.btnAudioCadastro i').removeClass('fa-volume-up').addClass('fa-volume-off');
-            }
-        }
-    }
-
-    function executarAudioCadastro() {
-        const background_audio_cadastro = document.getElementById('background_audio_cadastro');
-        if (background_audio_cadastro !== null) {
-            if (!background_audio_cadastro.paused) {
-                background_audio_cadastro.pause();
-                $('.btnAudioCadastro i').removeClass('fa-volume-off').addClass('fa-volume-up');
-            } else {
-                background_audio_cadastro.play();
-                $('.btnAudioCadastro i').removeClass('fa-volume-up').addClass('fa-volume-off');
-            }
-        }
-    }
 
     function welcome(elem) {
         $('#modal_welcome_new_user').modal('hide');

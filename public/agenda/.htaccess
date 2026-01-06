@@ -1,0 +1,2 @@
+ErrorDocument 404 /agenda/404.php
+ErrorDocument 500 /agenda/500.php

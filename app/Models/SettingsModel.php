@@ -88,6 +88,8 @@ class SettingsModel extends Model
     public string $meta_description_search_result_page;
     public string $top_bar_phone;
     public string $top_bar_email;
+    public string $audio_home_page;
+    public string $audio_modal_register;
 
     public function __construct()
     {

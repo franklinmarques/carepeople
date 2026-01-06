@@ -13,4 +13,4 @@ $csrf::setSession();
 unset($_SESSION['user']);
 $csrf::setCookie(strtotime('-1 hour'));
 
-header('location: ' . BASE_URL . 'cuidador/login.php');
+header('location: ' . BASE_URL . 'agenda/login.php');

@@ -20,6 +20,7 @@ $csrf::setSession();
 
 $function = str_replace('/', '', $_SERVER['PATH_INFO']);
 
+
 switch ($function) {
     case 'login':
         echo login($pdo);
@@ -103,13 +104,13 @@ function login($pdo = null): false|string
         $response['email'] = 'O e-mail é obrigatório.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $response['email'] = 'O e-mail é inválido.';
-    } elseif (strlen($email) > 255) {
+    } elseif (strlen($email ?? '') > 255) {
         $response['email'] = 'O e-mail não pode ultrapassar 255 caracteres.';
     }
 
     if (strlen($password ?? '') == 0) {
         $response['password'] = 'A senha é obrigatória.';
-    } elseif (strlen($password) > 255) {
+    } elseif (strlen($password ?? '') > 255) {
         $response['password'] = 'A senha deve conter até 255 caracteres.';
     }
 
@@ -178,7 +179,7 @@ function forgetPassword($pdo): false|string
         $response['email'] = 'O e-mail de recuperação é obrigatório.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $response['email'] = 'O e-mail de recuperação é inválido.';
-    } elseif (strlen($email) > 255) {
+    } elseif (strlen($email ?? '') > 255) {
         $response['email'] = 'O e-mail de recuperação não pode ultrapassar 255 caracteres.';
     }
 
@@ -258,7 +259,7 @@ function register($pdo): false|string
 
     if (strlen($name ?? '') == 0) {
         $response['name'] = 'O nome é obrigatório.';
-    } elseif (strlen($name) > 255) {
+    } elseif (strlen($name ?? '') > 255) {
         $response['name'] = 'O nome deve conter até 255 caracteres.';
     }
 
@@ -320,17 +321,17 @@ function register($pdo): false|string
         $response['city_id'] = 'A cidade é obrigatória.';
     }
 
-//    if (strlen($neighborhood) == 0) {
+//    if (strlen($neighborhood ?? '') == 0) {
 //        $response['neighborhood'] = 'O bairro é obrigatório.';
-//    } elseif (strlen($neighborhood) > 255) {
+//    } elseif (strlen($neighborhood ?? '') > 255) {
 //        $response['neighborhood'] = 'O bairro deve conter até 255 caracteres.';
 //    }
 
-//    if (strlen($rg) == 0 or $role == 'Company') {
+//    if (strlen($rg ?? '') == 0 or $role == 'Company') {
 //        $rg = null;
 //    }
 
-//    if (strlen($cnpj) == 0) {
+//    if (strlen($cnpj ?? '') == 0) {
 //        $cnpj = null;
 //    }
 
@@ -342,7 +343,7 @@ function register($pdo): false|string
         $response['email'] = 'O e-mail é obrigatório.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $response['email'] = 'O e-mail é inválido.';
-    } elseif (strlen($email) > 255) {
+    } elseif (strlen($email ?? '') > 255) {
         $response['email'] = 'O e-mail não pode ultrapassar 255 caracteres.';
     } else {
         $statement = $pdo->prepare("SELECT * FROM tbl_user WHERE email=?");
@@ -361,7 +362,7 @@ function register($pdo): false|string
 
     if (strlen($confirmPassword ?? '') == 0) {
         $response['confirm_password'] = 'A confirmação de senha é obrigatória.';
-    } elseif (strlen($confirmPassword) > 255) {
+    } elseif (strlen($confirmPassword ?? '') > 255) {
         $response['confirm_password'] = 'A confirmação de senha deve conter até 255 caracteres.';
     } elseif ($confirmPassword !== $password) {
         $response['confirm_password'] = 'A confirmação de senha deve ser igual ao campo senha.';
@@ -767,7 +768,7 @@ function saveProfile($pdo)
 
     if (strlen($name ?? '') == 0) {
         $response['name'] = 'O nome é obrigatório.';
-    } elseif (strlen($name) > 255) {
+    } elseif (strlen($name ?? '') > 255) {
         $response['name'] = 'O nome deve conter até 255 caracteres.';
     }
 
@@ -851,12 +852,12 @@ function savePhotoVideo($pdo)
         die;
     }
 
-    $prefix = match ($_SESSION['user']['role'] ?? null) {
-        'Professional' => 'fp',
-        'Product Company' => 'lp',
-        'Service Company' => 'ls',
-        default => '',
-    };
+    $prefix = ($id . '-') . match ($_SESSION['user']['role'] ?? null) {
+            'Professional' => 'fp',
+            'Product Company' => 'lp',
+            'Service Company' => 'ls',
+            default => '',
+        };
 
     if (strlen($photo ?? '') > 0) {
         $ext = pathinfo($photo, PATHINFO_EXTENSION);
@@ -963,7 +964,7 @@ function saveInfo($pdo)
     }
 
     if ($role == 'Company Product' || $role == 'Company Service') {
-        /*if (strlen($cnpj) == 0) {
+        /*if (strlen($cnpj ?? '') == 0) {
             $response['cnpj'] = 'O CNPJ é obrigatório.';
         }*/
         $rg = null;
@@ -983,7 +984,7 @@ function saveInfo($pdo)
         $rg = null;
     }
 
-//    if (strlen($rgExpeditionDate) == 0) {
+//    if (strlen($rgExpeditionDate ?? '') == 0) {
 //        $rgExpeditionDate = null;
 //    } else {
 //        $rgExpeditionDate = date('Y-m-d', strtotime(str_replace('/', '-', $rgExpeditionDate)));
@@ -1183,6 +1184,7 @@ function savePersonalData($pdo): false|string
     $companyUrl = $_POST['company_url'] ?? null;
     $email = $_POST['email'] ?? ($_SESSION['user']['email'] ?? null);
     $professionalRegistration = $_POST['professional_registration'] ?? null;
+    $status = $_POST['status'] ?? null;
     $regulatoryBody = $_POST['regulatory_body'] ?? null;
     $wannaBeAnAffiliate = $_POST['wanna_be_an_affiliate'] ?? null;
 
@@ -1220,6 +1222,7 @@ function savePersonalData($pdo): false|string
         $companyUrl,
         $email,
         $professionalRegistration,
+        $status,
         $regulatoryBody,
         $wannaBeAnAffiliate,
         $id
@@ -1228,7 +1231,7 @@ function savePersonalData($pdo): false|string
     $statement2 = $pdo->prepare("SELECT name, cnpj, phone, rg, expedition_date, emitter_organ, 
                                         emitter_state_id, mother_name, address, address_number, 
                                         neighborhood, city_id, state_id, zip_code, company_url, 
-                                        email, professional_registration, regulatory_body, 
+                                        email, professional_registration, status, regulatory_body, 
                                         wanna_be_an_affiliate
                                  FROM tbl_user WHERE id=?");
     $statement2->execute([$id]);
@@ -1245,8 +1248,8 @@ function savePersonalData($pdo): false|string
     $statement1 = $pdo->prepare("UPDATE tbl_user SET name=?, cnpj=?, phone=?, rg=?, expedition_date=?, 
                     emitter_organ=?, emitter_state_id=?, mother_name=?, address=?, address_number=?, 
                     neighborhood=?,  city_id=?, state_id=?, zip_code=?, company_url=?, email=?, 
-                    professional_registration=?,  regulatory_body=?, wanna_be_an_affiliate=?, updated_at=NOW() 
-                WHERE id=?");
+                    professional_registration=?, status=?, regulatory_body=?, wanna_be_an_affiliate=?, 
+                    updated_at=NOW() WHERE id=?");
     $statement1->execute($data);
 
     $statement2 = $pdo->prepare("SELECT * FROM tbl_user WHERE id=?");

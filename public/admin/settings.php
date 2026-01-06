@@ -980,6 +980,10 @@ foreach ($formDeleteAudio as $row => $name) {
     }
 }
 
+$statement = $pdo->prepare("SELECT * FROM tbl_leads ORDER BY data_contato DESC");
+$statement->execute();
+$leads = $statement->fetchAll(PDO::FETCH_ASSOC);
+
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
 $row = $statement->fetch(PDO::FETCH_ASSOC);
@@ -1210,6 +1214,12 @@ $audio_company_area = $row['audio_company_area'] ?? '';
                             <button class="nav-link" id="tab_18" data-bs-toggle="tab" data-bs-target="#tab_pane_18"
                                     type="button" role="tab" aria-controls="tab_pane_18" aria-selected="false">
                                 Áudios de ajuda
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab_19" data-bs-toggle="tab" data-bs-target="#tab_pane_19"
+                                    type="button" role="tab" aria-controls="tab_pane_19" aria-selected="false">
+                                Banco de Leads
                             </button>
                         </li>
                     </ul>
@@ -3021,6 +3031,40 @@ $audio_company_area = $row['audio_company_area'] ?? '';
                                     </div>
                                 </div>
                             </form>
+                        </div>
+
+                        <div class="tab-pane" id="tab_pane_19" role="tabpanel" aria-labelledby="tab_19" tabindex="0">
+                            <h3 style="font-size: 18px;">Banco de Leads</h3>
+                            <table id="example1" class="table table-bordered table-striped table-sm">
+                                <thead class="thead-dark">
+                                <tr>
+                                    <th scope="col">Data/hora</th>
+                                    <th scope="col">Nome contato</th>
+                                    <th scope="col">Celular</th>
+                                    <th scope="col">Mensagem</th>
+                                    <th scope="col">Estágio</th>
+                                    <th scope="col" data-searchable="false" data-orderable="false">Ações</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <?php foreach ($leads as $i => $row): ?>
+                                    <tr>
+                                        <td><?= $row['data_contato'] ?></td>
+                                        <td><?= $row['nome'] ?></td>
+                                        <td><?= $row['contato'] ?></td>
+                                        <td><?= $row['mensagem_inicial'] ?></td>
+                                        <td><?= $row['etapa'] ?></td>
+                                        <td class="text-nowrap">
+                                            <a href="leads-edit.php?id=<?= $row['id'] ?>"
+                                               class="btn btn-primary btn-sm">Editar</a>
+                                            <a href="#" class="btn btn-danger btn-sm"
+                                               data-href="leads-delete.php?id=<?= $row['id'] ?>"
+                                               data-bs-toggle="modal" data-bs-target="#confirm-delete">Excluir</a>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                                </tbody>
+                            </table>
                         </div>
 
                     </div>

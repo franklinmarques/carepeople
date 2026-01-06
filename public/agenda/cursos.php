@@ -82,7 +82,7 @@ $courses = $statement->fetchAll(PDO::FETCH_ASSOC);
                     <button type="button" class="btn btn-sm btn-primary rounded-circle btnAudio" style="width: 31px;"
                             onclick="executarAudio();">
                         <i class="fa fa-volume-up text-white"></i></button>
-                    <a href="<?= APP_CUIDADOR_URL ?>index.php" class="btn btn-sm btn-primary">
+                    <a href="<?= AGENDA_URL ?>index.php" class="btn btn-sm btn-primary">
                         <i class="fa fa-arrow-left"></i> Acompanhados
                     </a>
                 </div>

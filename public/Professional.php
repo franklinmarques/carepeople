@@ -172,31 +172,31 @@ function saveCourseInformationRequest($pdo)
 
     $response = [];
 
-    if (strlen($name) == 0) {
+    if (strlen($name ?? '') == 0) {
         $response['name'] = 'O nome é obrigatório.';
-    } elseif (strlen($name) > 255) {
+    } elseif (strlen($name ?? '') > 255) {
         $response['name'] = 'O nome deve conter até 255 caracteres.';
     }
 
-    if (strlen($lastName) == 0) {
+    if (strlen($lastName ?? '') == 0) {
         $response['last_name'] = 'O sobrenome é obrigatório.';
-    } elseif (strlen($lastName) > 255) {
+    } elseif (strlen($lastName ?? '') > 255) {
         $response['last_name'] = 'O sobrenome deve conter até 255 caracteres.';
     }
 
-    if (strlen($phone) > 50) {
+    if (strlen($phone ?? '') > 50) {
         $response['phone'] = 'O campo telefone deve conter até 50 caracteres.';
     }
 
-    if (strlen($email) == 0) {
+    if (strlen($email ?? '') == 0) {
         $response['email'] = 'O e-mail é obrigatório.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $response['email'] = 'O e-mail é inválido.';
-    } elseif (strlen($email) > 255) {
+    } elseif (strlen($email ?? '') > 255) {
         $response['email'] = 'O e-mail não pode ultrapassar 255 caracteres.';
     }
 
-    if (strlen($zipCode) > 0) {
+    if (strlen($zipCode ?? '') > 0) {
         $zipCode = preg_replace("/[^0-9\-]/", "", $zipCode);
         if (!preg_match('/^\d{5}-\d{3}$/', $zipCode)) {
             $response['zip_code'] = 'O CEP deve conter um formato válido.';
@@ -209,7 +209,7 @@ function saveCourseInformationRequest($pdo)
         return (json_encode($response));
     }
 
-    if (strlen($contactType) == 0) {
+    if (strlen($contactType ?? '') == 0) {
         $contactType = null;
     }
 
@@ -262,7 +262,7 @@ function savePhotoVideo($pdo)
         die;
     }
 
-    if (strlen($photo) > 0) {
+    if (strlen($photo ?? '') > 0) {
         $ext = pathinfo($photo, PATHINFO_EXTENSION);
         if (!in_array(strtolower($ext), ['jpg', 'png', 'jpeg', 'gif'])) {
             $response['photo'] = 'Você deve fazer o upload de arquivos jpg, jpeg, gif ou png.';
@@ -283,7 +283,7 @@ function savePhotoVideo($pdo)
         }
     }
 
-    if (strlen($video) > 0) {
+    if (strlen($video ?? '') > 0) {
         $ext = pathinfo($video, PATHINFO_EXTENSION);
         if (!in_array(strtolower($ext), ['mp4', 'avi', 'mpeg', 'mpg', 'mov', 'wmv', 'flv', 'ogg'])) {
             $response['video'] = 'Você deve fazer o upload de arquivos mp4, avi, mpeg, mpg,mov, wmv, flv, ogg.';
@@ -405,12 +405,12 @@ function saveProfessionalServiceProvided($pdo)
 
     $response = [];
 
-    if (strlen($description) == 0) {
+    if (strlen($description ?? '') == 0) {
         $response['description'] = 'O serviço é obrigatório.';
-    } elseif (strlen($description) > 65535) {
+    } elseif (strlen($description ?? '') > 65535) {
         $response['description'] = 'O serviço deve conter até 65535 caracteres.';
     }
-    if (strlen($userId) == 0) {
+    if (strlen($userId ?? '') == 0) {
         $response['user_id'] = 'Profissional não encontrado.';
     }
 
@@ -462,18 +462,18 @@ function saveProfessionalCourse($pdo)
 
     $response = [];
 
-    if (strlen($course) == 0) {
+    if (strlen($course ?? '') == 0) {
         $response['course'] = 'O curso é obrigatório.';
-    } elseif (strlen($course) > 255) {
+    } elseif (strlen($course ?? '') > 255) {
         $response['course'] = 'O curso deve conter até 255 caracteres.';
     }
-    if (strlen($year) == 0) {
+    if (strlen($year ?? '') == 0) {
         $year = null;
     }
-    if (strlen($status) == 0) {
+    if (strlen($status ?? '') == 0) {
         $status = null;
     }
-    if (strlen($userId) == 0) {
+    if (strlen($userId ?? '') == 0) {
         $response['user_id'] = 'Profissional não encontrado.';
     }
 
@@ -527,15 +527,15 @@ function saveProfessionalExperience($pdo)
 
     $response = [];
 
-    if (strlen($description) == 0) {
+    if (strlen($description ?? '') == 0) {
         $response['description'] = 'A experiência é obrigatória.';
-    } elseif (strlen($description) > 4294967295) {
+    } elseif (strlen($description ?? '') > 4294967295) {
         $response['description'] = 'A experiência deve conter até 4294967295 caracteres.';
     }
-    if (strlen($year) == 0) {
+    if (strlen($year ?? '') == 0) {
         $year = null;
     }
-    if (strlen($userId) == 0) {
+    if (strlen($userId ?? '') == 0) {
         $response['user_id'] = 'Profissional não encontrado.';
     }
 
@@ -574,7 +574,7 @@ function saveProfessionalSpecialties($pdo): false|string
     $userId = $_SESSION['user']['id'] ?? null;
     $specialtyIds = $_POST['specialty_id'] ?? [];
     $response = [];
-    if (strlen($userId) == 0) {
+    if (strlen($userId ?? '') == 0) {
         $response['user_id'] = 'Profissional não encontrado.';
     }
     if ($response) {
@@ -617,7 +617,7 @@ function saveProfessionalSpecialties_old($pdo): false|string
     $userId = $_SESSION['user']['id'] ?? null;
     $specialtyIds = $_POST['specialty_id'] ?? [];
     $response = [];
-    if (strlen($userId) == 0) {
+    if (strlen($userId ?? '') == 0) {
         $response['user_id'] = 'Profissional não encontrado.';
     }
     if ($response) {
@@ -669,12 +669,12 @@ function saveProfessionalPreference($pdo)
 
     $response = [];
 
-    if (strlen($description) == 0) {
+    if (strlen($description ?? '') == 0) {
         $response['description'] = 'A preferência profissional é obrigatória.';
-    } elseif (strlen($description) > 4294967295) {
+    } elseif (strlen($description ?? '') > 4294967295) {
         $response['description'] = 'A preferência profissional deve conter até 4294967295 caracteres.';
     }
-    if (strlen($userId) == 0) {
+    if (strlen($userId ?? '') == 0) {
         $response['user_id'] = 'Profissional não encontrado.';
     }
 
@@ -725,12 +725,12 @@ function saveProfessionalRestriction($pdo)
 
     $response = [];
 
-    if (strlen($description) == 0) {
+    if (strlen($description ?? '') == 0) {
         $response['description'] = 'A restrição é obrigatória.';
-    } elseif (strlen($description) > 4294967295) {
+    } elseif (strlen($description ?? '') > 4294967295) {
         $response['description'] = 'A restrição deve conter até 4294967295 caracteres.';
     }
-    if (strlen($userId) == 0) {
+    if (strlen($userId ?? '') == 0) {
         $response['user_id'] = 'Profissional não encontrado.';
     }
 

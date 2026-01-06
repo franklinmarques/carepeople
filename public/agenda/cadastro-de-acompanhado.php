@@ -277,7 +277,7 @@ $workPlanDefaultActivities = [
                 <button type="button" class="btn btn-sm btn-primary rounded-circle btnAudio" style="width: 31px;"
                         onclick="executarAudio();">
                     <i class="fa fa-volume-up text-white"></i></button>
-                <a href="<?= APP_CUIDADOR_URL ?>index.php" class="btn btn-sm btn-primary">
+                <a href="<?= AGENDA_URL ?>index.php" class="btn btn-sm btn-primary">
                     <i class="fa fa-arrow-left"></i> Acompanhados
                 </a>
             </div>
@@ -1683,7 +1683,7 @@ $workPlanDefaultActivities = [
 
     function save_patient() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/savePatient' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/savePatient' ?>',
             type: 'POST',
             data: $('#form_patient').serialize(),
             beforeSend: function () {
@@ -1691,7 +1691,7 @@ $workPlanDefaultActivities = [
             },
             success: function (json) {
                 if (json.status) {
-                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + json.id + '&tab=2';
+                    location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + json.id + '&tab=2';
                 } else {
                     $.each(json, function (key, value) {
                         let elem = '#form_patient [name="' + key + '"]';
@@ -1746,7 +1746,7 @@ $workPlanDefaultActivities = [
 
     function edit_useful_phones(id, label) {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editUsefulPhones' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/editUsefulPhones' ?>',
             type: 'GET',
             data: {id: id},
             beforeSend: () => {
@@ -1766,7 +1766,7 @@ $workPlanDefaultActivities = [
 
     function save_useful_phones() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/saveUsefulPhones' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/saveUsefulPhones' ?>',
             type: 'POST',
             data: $('#form_useful_phones').serialize(),
             beforeSend: function () {
@@ -1776,7 +1776,7 @@ $workPlanDefaultActivities = [
                 if (json.status) {
                     alert(json.message);
                     $('#modal_useful_phones').modal('hide');
-                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=2';
+                    location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=2';
                 } else {
                     $.each(json, function (key, value) {
                         let elem = '#form_useful_phones [name="' + key + '"]';
@@ -1798,12 +1798,12 @@ $workPlanDefaultActivities = [
     function delete_useful_phones(id, label) {
         if (confirm('Deseja realmente excluir telefones úteis de "' + label + '"?')) {
             $.ajax({
-                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteUsefulPhones' ?>',
+                url: '<?= AGENDA_URL . 'Patient.php/deleteUsefulPhones' ?>',
                 type: 'POST',
                 data: {id: id},
                 success: json => {
                     if (json.status) {
-                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=2';
+                        location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=2';
                     }
                 },
                 error: () => {
@@ -1845,7 +1845,7 @@ $workPlanDefaultActivities = [
 
     function edit_health_problem(id, label) {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editHealthProblem' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/editHealthProblem' ?>',
             type: 'GET',
             data: {id: id},
             beforeSend: () => {
@@ -1865,7 +1865,7 @@ $workPlanDefaultActivities = [
 
     function save_health_problem() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/saveHealthProblem' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/saveHealthProblem' ?>',
             type: 'POST',
             data: $('#form_health_problem').serialize(),
             beforeSend: function () {
@@ -1875,7 +1875,7 @@ $workPlanDefaultActivities = [
                 if (json.status) {
                     alert(json.message);
                     $('#modal_health_problem').modal('hide');
-                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=3';
+                    location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=3';
                 } else {
                     $.each(json, function (key, value) {
                         let elem = '#form_health_problem [name="' + key + '"]';
@@ -1897,12 +1897,12 @@ $workPlanDefaultActivities = [
     function delete_health_problems(id, label) {
         if (confirm('Deseja realmente excluir o problema de saúde "' + label + '"?')) {
             $.ajax({
-                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteHealthProblem' ?>',
+                url: '<?= AGENDA_URL . 'Patient.php/deleteHealthProblem' ?>',
                 type: 'POST',
                 data: {id: id},
                 success: json => {
                     if (json.status) {
-                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=3';
+                        location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=3';
                     }
                 },
                 error: () => {
@@ -1944,7 +1944,7 @@ $workPlanDefaultActivities = [
 
     function edit_physical_state(id, label) {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editPhysicalState' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/editPhysicalState' ?>',
             type: 'GET',
             data: {id: id},
             beforeSend: () => {
@@ -1964,7 +1964,7 @@ $workPlanDefaultActivities = [
 
     function save_physical_state() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/savePhysicalState' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/savePhysicalState' ?>',
             type: 'POST',
             data: $('#form_physical_state').serialize(),
             beforeSend: function () {
@@ -1974,7 +1974,7 @@ $workPlanDefaultActivities = [
                 if (json.status) {
                     alert(json.message);
                     $('#modal_physical_state').modal('hide');
-                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=4';
+                    location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=4';
                 } else {
                     $.each(json, function (key, value) {
                         let elem = '#form_physical_state [name="' + key + '"]';
@@ -1996,12 +1996,12 @@ $workPlanDefaultActivities = [
     function delete_physical_state(id, label) {
         if (confirm('Deseja realmente excluir o estado físico "' + label + '"?')) {
             $.ajax({
-                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deletePhysicalState' ?>',
+                url: '<?= AGENDA_URL . 'Patient.php/deletePhysicalState' ?>',
                 type: 'POST',
                 data: {id: id},
                 success: json => {
                     if (json.status) {
-                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=4';
+                        location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=4';
                     }
                 },
                 error: () => {
@@ -2043,7 +2043,7 @@ $workPlanDefaultActivities = [
 
     function edit_mental_state(id, label) {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editMentalState' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/editMentalState' ?>',
             type: 'GET',
             data: {id: id},
             beforeSend: () => {
@@ -2063,7 +2063,7 @@ $workPlanDefaultActivities = [
 
     function save_mental_state() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/saveMentalState' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/saveMentalState' ?>',
             type: 'POST',
             data: $('#form_mental_state').serialize(),
             beforeSend: function () {
@@ -2073,7 +2073,7 @@ $workPlanDefaultActivities = [
                 if (json.status) {
                     alert(json.message);
                     $('#modal_mental_state').modal('hide');
-                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=5';
+                    location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=5';
                 } else {
                     $.each(json, function (key, value) {
                         let elem = '#form_mental_state [name="' + key + '"]';
@@ -2095,12 +2095,12 @@ $workPlanDefaultActivities = [
     function delete_mental_state(id, label) {
         if (confirm('Deseja realmente excluir o estado mental "' + label + '"?')) {
             $.ajax({
-                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteMentalState' ?>',
+                url: '<?= AGENDA_URL . 'Patient.php/deleteMentalState' ?>',
                 type: 'POST',
                 data: {id: id},
                 success: json => {
                     if (json.status) {
-                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=5';
+                        location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=5';
                     }
                 },
                 error: () => {
@@ -2121,7 +2121,7 @@ $workPlanDefaultActivities = [
         processing: true,
         serverSide: true,
         ajax: {
-            url: '<?= APP_CUIDADOR_URL . 'Activity.php/listMedicines' ?>',
+            url: '<?= AGENDA_URL . 'Activity.php/listMedicines' ?>',
             type: 'POST',
             data: function (d) {
                 d.patient_id = '<?= $patientId ?>';
@@ -2165,7 +2165,7 @@ $workPlanDefaultActivities = [
 
     function edit_medicine(id, label) {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editMedicine' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/editMedicine' ?>',
             type: 'GET',
             data: {id: id},
             beforeSend: () => {
@@ -2185,7 +2185,7 @@ $workPlanDefaultActivities = [
 
     function save_medicine() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/saveMedicine' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/saveMedicine' ?>',
             type: 'POST',
             data: $('#form_medicine').serialize(),
             beforeSend: function () {
@@ -2195,7 +2195,7 @@ $workPlanDefaultActivities = [
                 if (json.status) {
                     alert(json.message);
                     $('#modal_medicine').modal('hide');
-                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=6';
+                    location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=6';
                 } else {
                     $.each(json, function (key, value) {
                         let elem = '#form_medicine [name="' + key + '"]';
@@ -2217,12 +2217,12 @@ $workPlanDefaultActivities = [
     function delete_medicine(id, label) {
         if (confirm('Deseja realmente excluir o medicamento "' + label + '"?')) {
             $.ajax({
-                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteMedicine' ?>',
+                url: '<?= AGENDA_URL . 'Patient.php/deleteMedicine' ?>',
                 type: 'POST',
                 data: {id: id},
                 success: json => {
                     if (json.status) {
-                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=6';
+                        location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=6';
                     }
                 },
                 error: () => {
@@ -2268,7 +2268,7 @@ $workPlanDefaultActivities = [
 
     function edit_food(id, label) {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editFood' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/editFood' ?>',
             type: 'GET',
             data: {id: id},
             beforeSend: () => {
@@ -2288,7 +2288,7 @@ $workPlanDefaultActivities = [
 
     function save_food() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/saveFood' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/saveFood' ?>',
             type: 'POST',
             data: $('#form_food').serialize(),
             beforeSend: function () {
@@ -2298,7 +2298,7 @@ $workPlanDefaultActivities = [
                 if (json.status) {
                     alert(json.message);
                     $('#modal_food').modal('hide');
-                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=7';
+                    location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=7';
                 } else {
                     $.each(json, function (key, value) {
                         let elem = '#form_food [name="' + key + '"]';
@@ -2320,12 +2320,12 @@ $workPlanDefaultActivities = [
     function delete_food(id, label) {
         if (confirm('Deseja realmente excluir a alimentação "' + label + '"?')) {
             $.ajax({
-                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteFood' ?>',
+                url: '<?= AGENDA_URL . 'Patient.php/deleteFood' ?>',
                 type: 'POST',
                 data: {id: id},
                 success: json => {
                     if (json.status) {
-                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=7';
+                        location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=7';
                     }
                 },
                 error: () => {
@@ -2346,7 +2346,7 @@ $workPlanDefaultActivities = [
         processing: true,
         serverSide: true,
         ajax: {
-            url: '<?= APP_CUIDADOR_URL . 'Activity.php/listMedicalDiets' ?>',
+            url: '<?= AGENDA_URL . 'Activity.php/listMedicalDiets' ?>',
             type: 'POST',
             data: function (d) {
                 d.patient_id = '<?= $patientId ?>';
@@ -2384,7 +2384,7 @@ $workPlanDefaultActivities = [
 
     function edit_medical_diet(id, label) {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editMedicalDiet' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/editMedicalDiet' ?>',
             type: 'GET',
             data: {id: id},
             beforeSend: () => {
@@ -2404,7 +2404,7 @@ $workPlanDefaultActivities = [
 
     function save_medical_diet() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/saveMedicalDiet' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/saveMedicalDiet' ?>',
             type: 'POST',
             data: $('#form_medical_diet').serialize(),
             beforeSend: function () {
@@ -2414,7 +2414,7 @@ $workPlanDefaultActivities = [
                 if (json.status) {
                     alert(json.message);
                     $('#modal_medical_diet').modal('hide');
-                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=8';
+                    location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=8';
                 } else {
                     $.each(json, function (key, value) {
                         let elem = '#form_medical_diet [name="' + key + '"]';
@@ -2436,12 +2436,12 @@ $workPlanDefaultActivities = [
     function delete_medical_diet(id, label) {
         if (confirm('Deseja realmente excluir a dieta médica "' + label + '"?')) {
             $.ajax({
-                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteMedicalDiet' ?>',
+                url: '<?= AGENDA_URL . 'Patient.php/deleteMedicalDiet' ?>',
                 type: 'POST',
                 data: {id: id},
                 success: json => {
                     if (json.status) {
-                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=8';
+                        location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=8';
                     }
                 },
                 error: () => {
@@ -2487,7 +2487,7 @@ $workPlanDefaultActivities = [
 
     function edit_special_care(id) {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editSpecialCare' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/editSpecialCare' ?>',
             type: 'GET',
             data: {id: id},
             beforeSend: () => {
@@ -2507,7 +2507,7 @@ $workPlanDefaultActivities = [
 
     function save_special_care() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/saveSpecialCare' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/saveSpecialCare' ?>',
             type: 'POST',
             data: $('#form_special_care').serialize(),
             beforeSend: function () {
@@ -2517,7 +2517,7 @@ $workPlanDefaultActivities = [
                 if (json.status) {
                     alert(json.message);
                     $('#modal_special_care').modal('hide');
-                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=9';
+                    location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=9';
                 } else {
                     $.each(json, function (key, value) {
                         let elem = '#form_special_care [name="' + key + '"]';
@@ -2539,12 +2539,12 @@ $workPlanDefaultActivities = [
     function delete_special_care(id) {
         if (confirm('Deseja realmente excluir o cuidado especial "#' + id + '"?')) {
             $.ajax({
-                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteSpecialCare' ?>',
+                url: '<?= AGENDA_URL . 'Patient.php/deleteSpecialCare' ?>',
                 type: 'POST',
                 data: {id: id},
                 success: json => {
                     if (json.status) {
-                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=9';
+                        location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=9';
                     }
                 },
                 error: () => {
@@ -2604,7 +2604,7 @@ $workPlanDefaultActivities = [
 
     function edit_work_plan(id, label) {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/editWorkPlan' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/editWorkPlan' ?>',
             type: 'GET',
             data: {id: id},
             beforeSend: () => {
@@ -2624,7 +2624,7 @@ $workPlanDefaultActivities = [
 
     function save_work_plan() {
         $.ajax({
-            url: '<?= APP_CUIDADOR_URL . 'Patient.php/saveWorkPlan' ?>',
+            url: '<?= AGENDA_URL . 'Patient.php/saveWorkPlan' ?>',
             type: 'POST',
             data: $('#form_work_plan').serialize(),
             beforeSend: function () {
@@ -2634,7 +2634,7 @@ $workPlanDefaultActivities = [
                 if (json.status) {
                     alert(json.message);
                     $('#modal_work_plan').modal('hide');
-                    location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=10';
+                    location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=10';
                 } else {
                     $.each(json, function (key, value) {
                         let elem = '#form_work_plan [name="' + key + '"]';
@@ -2656,12 +2656,12 @@ $workPlanDefaultActivities = [
     function delete_work_plan(id, label) {
         if (confirm('Deseja realmente excluir o plano de trabalho "' + label + '"?')) {
             $.ajax({
-                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deleteWorkPlan' ?>',
+                url: '<?= AGENDA_URL . 'Patient.php/deleteWorkPlan' ?>',
                 type: 'POST',
                 data: {id: id},
                 success: json => {
                     if (json.status) {
-                        location.href = '<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=10';
+                        location.href = '<?= AGENDA_URL ?>cadastro-de-acompanhado.php?id=' + <?= $patientId ?> + '&tab=10';
                     }
                 },
                 error: () => {

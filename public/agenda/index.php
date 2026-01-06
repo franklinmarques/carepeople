@@ -16,8 +16,8 @@ $patients = [];
 foreach ($result as $row) {
     $patients[] = [
         $row['name'],
-        '<a href="' . APP_CUIDADOR_URL . 'cadastro-de-acompanhado?id=' . $row['id'] . '" class="btn btn-primary btn-sm" title="Editar cadastro"><i class="fa fa-pencil"></i></a>
-         <a href="' . APP_CUIDADOR_URL . 'atividades-do-acompanhado?id=' . $row['id'] . '" class="btn btn-success btn-sm" title="Atendimento">Atender</a>
+        '<a href="' . AGENDA_URL . 'cadastro-de-acompanhado?id=' . $row['id'] . '" class="btn btn-primary btn-sm" title="Editar cadastro"><i class="fa fa-pencil"></i></a>
+         <a href="' . AGENDA_URL . 'atividades-do-acompanhado?id=' . $row['id'] . '" class="btn btn-success btn-sm" title="Atendimento">Atender</a>
          <button onclick="delete_patient(' . $row['id'] . ', \'' . $row['name'] . '\');" class="btn btn-danger btn-sm" title="Excluir cadastro"><i class="fa fa-trash"></i></button>'
     ];
 }
@@ -63,7 +63,7 @@ foreach ($result as $row) {
             <button type="button" class="btn btn-sm btn-primary rounded-circle btnAudio" style="width: 31px;"
                     onclick="executarAudio();">
                 <i class="fa fa-volume-up text-white"></i></button>
-            <a href="<?= APP_CUIDADOR_URL ?>cadastro-de-acompanhado.php" class="btn btn-sm btn-outline-primary">
+            <a href="<?= AGENDA_URL ?>cadastro-de-acompanhado.php" class="btn btn-sm btn-outline-primary">
                 <i class="fa fa-plus"></i> Novo acompanhado
             </a>
         </div>
@@ -123,7 +123,7 @@ foreach ($result as $row) {
     function delete_patient(id, label) {
         if (confirm('Deseja realmente excluir o paciente "' + label + '"?')) {
             $.ajax({
-                url: '<?= APP_CUIDADOR_URL . 'Patient.php/deletePatient' ?>',
+                url: '<?= AGENDA_URL . 'Patient.php/deletePatient' ?>',
                 type: 'POST',
                 data: {id: id},
                 success: function (json) {

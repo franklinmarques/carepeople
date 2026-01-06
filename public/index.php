@@ -8,47 +8,45 @@ require_once('header.php');
 
 $statement = $pdo->prepare("SELECT * FROM tbl_settings WHERE id=1");
 $statement->execute();
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
-foreach ($result as $row) {
-    $total_recent_news_home_page = $row['total_recent_news_home_page'];
-    $search_title = $row['search_title'];
-    $search_transition = $row['search_transition'] == 'fade' ? 'slide carousel-fade' : $row['search_transition'];
-    $search_photo = $row['search_photo'];
-    $duration_photo = $row['duration_photo'];
-    $search_second_photo = $row['search_second_photo'];
-    $duration_second_photo = $row['duration_second_photo'];
-    $search_third_photo = $row['search_third_photo'];
-    $duration_third_photo = $row['duration_third_photo'];
-    $search_background_image = $row['search_background_image'];
-    $enable_background_image = $row['enable_background_image'];
-    $testimonial_title = $row['testimonial_title'];
-    $testimonial_photo = $row['testimonial_photo'];
-    $testimonial_status = $row['testimonial_status'];
-    $what_we_do_title = $row['what_we_do_title'];
-    $what_we_do_title_2 = $row['what_we_do_title_2'];
-    $what_we_do_title_3 = $row['what_we_do_title_3'];
-    $what_we_do_status = $row['what_we_do_status'];
-    $job_by_company_title = $row['job_by_company_title'];
-    $job_by_company_status = $row['job_by_company_status'];
-    $job_by_category_title = $row['job_by_category_title'];
-    $job_by_category_status = $row['job_by_category_status'];
-    $latest_news_title = $row['latest_news_title'];
-    $latest_news_status = $row['latest_news_status'];
-    $partner_title = $row['partner_title'];
-    $partner_status = $row['partner_status'];
-    $color_front_end = $row['color_front_end'];
-    $how_many_result_per_page = $row['how_many_result_per_page'];
-    $default_location = $row['default_location'];
-    $portal_mission = $row['portal_mission'];
-    $background_music = $row['background_music'];
-    $background_music_2 = $row['background_music_2'];
-    $login_cuidador_bg = $row['login_cuidador_bg'];
-    $ai_enabled = $row['ai_enabled'];
-    $ai_element_code = $row['ai_element_code'];
-    $audio_modal_how_it_works = $row['audio_modal_how_it_works'];
-    $audio_publish_for_free = $row['audio_publish_for_free'];
-    $audio_i_want_to_be_an_affiliate = $row['audio_i_want_to_be_an_affiliate'];
-}
+$row = $statement->fetch(PDO::FETCH_ASSOC);
+$total_recent_news_home_page = $row['total_recent_news_home_page'];
+$search_title = $row['search_title'];
+$search_transition = $row['search_transition'] == 'fade' ? 'slide carousel-fade' : $row['search_transition'];
+$search_photo = $row['search_photo'];
+$duration_photo = $row['duration_photo'];
+$search_second_photo = $row['search_second_photo'];
+$duration_second_photo = $row['duration_second_photo'];
+$search_third_photo = $row['search_third_photo'];
+$duration_third_photo = $row['duration_third_photo'];
+$search_background_image = $row['search_background_image'];
+$enable_background_image = $row['enable_background_image'];
+$testimonial_title = $row['testimonial_title'];
+$testimonial_photo = $row['testimonial_photo'];
+$testimonial_status = $row['testimonial_status'];
+$what_we_do_title = $row['what_we_do_title'];
+$what_we_do_title_2 = $row['what_we_do_title_2'];
+$what_we_do_title_3 = $row['what_we_do_title_3'];
+$what_we_do_status = $row['what_we_do_status'];
+$job_by_company_title = $row['job_by_company_title'];
+$job_by_company_status = $row['job_by_company_status'];
+$job_by_category_title = $row['job_by_category_title'];
+$job_by_category_status = $row['job_by_category_status'];
+$latest_news_title = $row['latest_news_title'];
+$latest_news_status = $row['latest_news_status'];
+$partner_title = $row['partner_title'];
+$partner_status = $row['partner_status'];
+$color_front_end = $row['color_front_end'];
+$how_many_result_per_page = $row['how_many_result_per_page'];
+$default_location = $row['default_location'];
+$portal_mission = $row['portal_mission'];
+$background_music = $row['background_music'];
+$background_music_2 = $row['background_music_2'];
+$login_cuidador_bg = $row['login_cuidador_bg'];
+$ai_enabled = $row['ai_enabled'];
+$ai_element_code = $row['ai_element_code'];
+$audio_modal_how_it_works = $row['audio_modal_how_it_works'];
+$audio_publish_for_free = $row['audio_publish_for_free'];
+$audio_i_want_to_be_an_affiliate = $row['audio_i_want_to_be_an_affiliate'];
 
 if (isset($_SESSION['user']['state_id']) and isset($_SESSION['user']['city_id'])) {
     $statement = $pdo->prepare("SELECT a.city_name, b.state_code 
@@ -1165,7 +1163,7 @@ $buscaProdutos = array_column($companyProductsResult, 'name');
             <div class="col">
                 <div class="top-header-left">
                     <a href="javascript:void(0);" role="button" class="ps-2 pe-3 text-white"
-                       onclick="exibirModalBoasVindas();">Como funciona</a>
+                       onclick="exibirModalComoFunciona();">Como funciona</a>
                     <a href="javascript:void(0);" role="button" class="px-2 text-white"
                        onclick="exibirModalDivulgacao();">Divulgue-se gratuitamente</a>
                 </div>
@@ -2105,12 +2103,12 @@ foreach ($submenuPrivacy as $k => $submenu) {
     </div>
 <?php endif; ?>
 
-<div id="modal_boas_vindas" class="modal fade" tabindex="-1" role="dialog">
+<div id="modal_como_funciona" class="modal fade" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <button class="btn btn-primary rounded-circle ml-3 btnAudioBoasVindas"
-                        onclick="executarAudioBoasVindas();" style="width: 38px;">
+                        onclick="executarAudioComoFunciona();" style="width: 38px;">
                     <i class="fa fa-volume-up text-white"></i>
                 </button>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -2199,8 +2197,8 @@ require_once('scripts_js.php');
 
 <script>
 
-    function exibirModalBoasVindas() {
-        $('#modal_boas_vindas').modal('show');
+    function exibirModalComoFunciona() {
+        $('#modal_como_funciona').modal('show');
     }
 
     function exibirModalDivulgacao() {
@@ -2212,8 +2210,8 @@ require_once('scripts_js.php');
     }
 
 
-    function executarAudioBoasVindas() {
-        const background_music = document.getElementById('background_music');
+    function executarAudioComoFunciona() {
+        const background_music = document.getElementById('background_audio_modal_how_it_works');
         if (background_music !== null) {
             if (!background_music.paused) {
                 background_music.pause();
@@ -2227,7 +2225,7 @@ require_once('scripts_js.php');
 
 
     function executarAudioDivulgacao() {
-        const background_music = document.getElementById('background_music_2');
+        const background_music = document.getElementById('background_audio_publish_for_free');
         if (background_music !== null) {
             if (!background_music.paused) {
                 background_music.pause();
@@ -2241,7 +2239,7 @@ require_once('scripts_js.php');
 
 
     function executarAudioAfiliados() {
-        const background_music = document.getElementById('background_music_3');
+        const background_music = document.getElementById('background_audio_i_want_to_be_an_affiliate');
         if (background_music !== null) {
             if (!background_music.paused) {
                 background_music.pause();

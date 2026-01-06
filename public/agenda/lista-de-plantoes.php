@@ -154,7 +154,7 @@ $adv_bottom = $advs['Search Page (Bottom of Page)'] ?? [];
                     <?php endif; ?>
                 </div>
                 <div class="col-auto align-self-end text-end mb-2">
-                    <a href="<?= APP_CUIDADOR_URL ?>plantoes.php<?= $uri ? '?' . $uri : '' ?>"
+                    <a href="<?= AGENDA_URL ?>plantoes.php<?= $uri ? '?' . $uri : '' ?>"
                        class="btn btn-sm btn-primary">
                         <i class="fa fa-arrow-left"></i> Plantões
                     </a>

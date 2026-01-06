@@ -92,3 +92,9 @@ function removeAccents($str): false|string
 {
     return iconv('UTF-8', 'ASCII', $str);
 }
+
+function ensureHttps($url): string
+{
+    $parsed = parse_url($url);
+    return (empty($parsed['scheme']) ? 'https://' : '') . $url;
+}

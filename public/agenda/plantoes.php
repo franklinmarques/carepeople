@@ -257,7 +257,7 @@ $states = array_column($result, 'state_code', 'state_id');
                 <button type="button" class="btn btn-sm btn-primary rounded-circle btnAudio" style="width: 31px;"
                         onclick="executarAudio();">
                     <i class="fa fa-volume-up text-white"></i></button>
-                <a href="<?= APP_CUIDADOR_URL ?>index.php" class="btn btn-sm btn-primary">
+                <a href="<?= AGENDA_URL ?>index.php" class="btn btn-sm btn-primary">
                     <i class="fa fa-arrow-left"></i> Acompanhados
                 </a>
             </div>
@@ -652,7 +652,7 @@ $states = array_column($result, 'state_code', 'state_id');
 
         function edit_duty(id, label) {
             $.ajax({
-                url: '<?= APP_CUIDADOR_URL . 'Duty.php/editDuty' ?>',
+                url: '<?= AGENDA_URL . 'Duty.php/editDuty' ?>',
                 type: 'GET',
                 data: {id: id},
                 beforeSend: () => {
@@ -681,7 +681,7 @@ $states = array_column($result, 'state_code', 'state_id');
 
         function search_cities() {
             $.ajax({
-                url: '<?= APP_CUIDADOR_URL . 'Duty.php/searchCities' ?>',
+                url: '<?= AGENDA_URL . 'Duty.php/searchCities' ?>',
                 type: 'GET',
                 data: {state_id: $('#state_id').val()},
                 beforeSend: function () {
@@ -698,7 +698,7 @@ $states = array_column($result, 'state_code', 'state_id');
 
         function save_duty() {
             $.ajax({
-                url: '<?= APP_CUIDADOR_URL . 'Duty.php/saveDuty' ?>',
+                url: '<?= AGENDA_URL . 'Duty.php/saveDuty' ?>',
                 type: 'POST',
                 data: $('#form_duty').serialize(),
                 beforeSend: function () {
@@ -730,7 +730,7 @@ $states = array_column($result, 'state_code', 'state_id');
         function delete_duty(id, label) {
             if (confirm('Deseja realmente excluir a atividade "' + label + '"?')) {
                 $.ajax({
-                    url: '<?= APP_CUIDADOR_URL . 'Duty.php/deleteDuty' ?>',
+                    url: '<?= AGENDA_URL . 'Duty.php/deleteDuty' ?>',
                     type: 'POST',
                     data: {id: id},
                     success: function (json) {
@@ -750,7 +750,7 @@ $states = array_column($result, 'state_code', 'state_id');
             let st = $('#st').val();
             let ct = $('#ct').val();
             let lc = $('#lc').val();
-            window.location.href = '<?= APP_CUIDADOR_URL ?>' + 'lista-de-plantoes.php?kw=' + kw + '&st=' + st + '&ct=' + ct + '&lc=' + lc + '&p=1';
+            window.location.href = '<?= AGENDA_URL ?>' + 'lista-de-plantoes.php?kw=' + kw + '&st=' + st + '&ct=' + ct + '&lc=' + lc + '&p=1';
         }
 
     </script>

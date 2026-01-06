@@ -28,7 +28,7 @@ include('header.php');
                 </form>
             </div>
             <div class="card-footer text-body-secondary">
-                <a href="<?= APP_CUIDADOR_URL ?>login.php" class="card-link"><u>Entrar no portal</u></a>
+                <a href="<?= AGENDA_URL ?>login.php" class="card-link"><u>Entrar no portal</u></a>
             </div>
         </div>
     </div>
@@ -48,7 +48,7 @@ include('header.php');
                 },
                 success: function (json) {
                     if (json.status) {
-                        window.location.href = '<?= APP_CUIDADOR_URL ?>index.php';
+                        window.location.href = '<?= AGENDA_URL ?>index.php';
                     } else {
                         $.each(json, function (key, value) {
                             $('#form_forget_password [name="' + key + '"]').parent('.form-group').addClass('has-error');
