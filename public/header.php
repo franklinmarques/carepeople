@@ -104,9 +104,9 @@ $deficiencies = array_column($rowDeficiencies, 'name', 'id');
     $meta_keyword = '';
     $meta_title = '';
 
-    if ($_SERVER['REDIRECT_STATUS'] == '404') {
+    if ($_SERVER['REDIRECT_STATUS'] ?? null == '404') {
         $meta_title = 'CarePeople - 404';
-    } elseif ($_SERVER['REDIRECT_STATUS'] == '500') {
+    } elseif ($_SERVER['REDIRECT_STATUS'] ?? null == '500') {
         $meta_title = 'CarePeople - 500';
     }
 
