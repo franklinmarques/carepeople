@@ -21,8 +21,9 @@ $tab_preference = 9;
 $tab_restriction = 10;
 $tab_video = 12;
 
-$userId = $_SESSION['user']['id'] ?? null;
-$statement = $pdo->prepare("SELECT * FROM tbl_user WHERE id=?");
+
+$userId = $_SESSION['user']['role'] == 'Admin' && isset($_GET['id']) ? $_GET['id'] : $_SESSION['user']['id'] ?? null;
+$statement = $pdo->prepare("SELECT a.*, b.city_name FROM tbl_user a LEFT JOIN tbl_cities b ON b.city_id = a.city_id WHERE a.id=?");
 $statement->execute([$userId]);
 $user = $statement->fetch(PDO::FETCH_ASSOC);
 
@@ -140,10 +141,6 @@ foreach ($months as $month => $monthName) {
     $optionMonths .= '<option value="' . $month . '">' . $monthName . '</option>' . "\n";
 }
 
-
-$statement = $pdo->prepare("SELECT a.*, b.city_name FROM tbl_user a LEFT JOIN tbl_cities b ON b.city_id = a.city_id WHERE a.id=?");
-$statement->execute([$userId]);
-$user = $statement->fetch(PDO::FETCH_ASSOC);
 
 $statement = $pdo->prepare("SELECT a.* FROM tbl_curriculum_vitae a INNER JOIN tbl_user b ON b.id = a.user_id WHERE a.user_id=?");
 $statement->execute([$userId]);
@@ -335,7 +332,7 @@ if ($uf === '1') {
                                           LEFT JOIN tbl_states c ON c.state_id = b.state_id AND c.state_capital_id = a.city_id
                                           WHERE b.state_id=?
                                           ORDER BY c.state_id DESC, a.city_name ASC');
-    $statement->execute([$_SESSION['user']['state_id'] ?? null]);
+    $statement->execute([$user['state_id'] ?? null]);
 }
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $cities = array_column($result, 'city_name', 'city_id');
@@ -468,7 +465,7 @@ foreach ($professionalRestrictionsResult as $professionalRestrictionResult) {
     ];
 }
 
-$userFamilyOrService = $_SESSION['user']['family_or_service'] ?? null;
+$userFamilyOrService = $user['family_or_service'] ?? null;
 $statement = $pdo->prepare("SELECT a.id, a.name, b.service_id, c.family_id
                                   FROM tbl_service a 
                                   LEFT JOIN tbl_professional_services b ON b.service_id = a.id AND b.user_id = ?
@@ -507,7 +504,7 @@ $statement = $pdo->prepare("SELECT * FROM tbl_professional_references WHERE user
 $statement->execute([$userId]);
 $references = $statement->fetch();
 
-$planName = empty($_SESSION['user']['plan'] ?? '') ? 'Gratuito' : $_SESSION['user']['plan'];
+$planName = empty($user['plan'] ?? '') ? 'Gratuito' : $user['plan'];
 
 $statement = $pdo->prepare("SELECT name, 
                                         DATE_FORMAT(created_at, '%d/%m/%Y') as created_at,
@@ -791,18 +788,18 @@ $affiliates = $statement->fetchAll();
                                             <div class="col-12 col-md mb-3">
                                                 <label for="form_personal_data_name">Nome</label>
                                                 <input type="text" id="form_personal_data_name" class="form-control"
-                                                       name="name" value="<?= $_SESSION['user']['name'] ?? '' ?>">
+                                                       name="name" value="<?= $user['name'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-auto mb-3">
                                                 <label for="form_personal_data_id" class="text-danger">Seu código de
                                                     usuário</label>
                                                 <input type="text" id="form_personal_data_id" name="id"
-                                                       value="<?= $_SESSION['user']['id'] ?? '' ?>"
+                                                       value="<?= $user['id'] ?? '' ?>"
                                                        class="form-control" readonly>
                                                 <span class="help-block text-danger"></span>
                                             </div>
-                                            <?php if (empty($_SESSION['user']['wanna_be_an_affiliate'])): ?>
+                                            <?php if (empty($user['wanna_be_an_affiliate'])): ?>
                                                 <div class="col-12 col-md-3 mb-3 align-self-end">
                                                     <button type="button" class="btn btn-sm btn-danger"
                                                             data-bs-toggle="modal" data-bs-target="#modal_afiliado"
@@ -813,7 +810,7 @@ $affiliates = $statement->fetchAll();
                                                     <input class="form-check-input" type="checkbox"
                                                            name="wanna_be_an_affiliate"
                                                            id="form_personal_data_wanna_be_an_affiliate"
-                                                           value="<?php /*= $_SESSION['user']['wanna_be_an_affiliate'] ?? '' */ ?>"<?php /*= $_SESSION['user']['wanna_be_an_affiliate'] ?? '' ? ' checked' : '' */ ?>>
+                                                           value="<?php /*= $user['wanna_be_an_affiliate'] ?? '' */ ?>"<?php /*= $user['wanna_be_an_affiliate'] ?? '' ? ' checked' : '' */ ?>>
                                                     <label class="form-check-label"
                                                            for="form_personal_data_wanna_be_an_affiliate">
                                                         Quero ser afiliado
@@ -828,17 +825,17 @@ $affiliates = $statement->fetchAll();
                                                     profissional</label>
                                                 <input type="text" id="form_personal_data_professional_registration"
                                                        name="professional_registration" class="form-control"
-                                                       value="<?= $_SESSION['user']['professional_registration'] ?? '' ?>">
+                                                       value="<?= $user['professional_registration'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-auto mb-3">
                                                 <label for="form_personal_data_status">Status registro</label>
                                                 <select id="form_personal_data_status" name="status"
                                                         class="form-select">
-                                                    <option value="Active"<?= ($_SESSION['user']['status'] ?? '') == 'Active' ? ' selected' : '' ?>>
+                                                    <option value="Active"<?= ($user['status'] ?? '') == 'Active' ? ' selected' : '' ?>>
                                                         Ativo
                                                     </option>
-                                                    <option value="Inactive"<?= ($_SESSION['user']['status'] ?? '') == 'Inactive' ? ' selected' : '' ?>>
+                                                    <option value="Inactive"<?= ($user['status'] ?? '') == 'Inactive' ? ' selected' : '' ?>>
                                                         Inativo
                                                     </option>
                                                 </select>
@@ -849,7 +846,7 @@ $affiliates = $statement->fetchAll();
                                                     regulamentador</label>
                                                 <input type="text" id="form_personal_data_regulatory_body"
                                                        name="regulatory_body" class="form-control"
-                                                       value="<?= $_SESSION['user']['regulatory_body'] ?? '' ?>">
+                                                       value="<?= $user['regulatory_body'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-auto mb-3">
@@ -864,11 +861,11 @@ $affiliates = $statement->fetchAll();
                                                 <label for="form_personal_data_state_id">Estado</label>
                                                 <select id="form_personal_data_state_id" name="state_id"
                                                         class="form-select" onchange="search_cities_personal_data();">
-                                                    <option value=""<?= empty($_SESSION['user']['state_id'] ?? '') ? ' selected' : '' ?>>
+                                                    <option value=""<?= empty($user['state_id'] ?? '') ? ' selected' : '' ?>>
                                                         Estado
                                                     </option>
                                                     <?php foreach ($states as $stateId => $stateCode): ?>
-                                                        <option value="<?= $stateId ?>"<?= ($_SESSION['user']['state_id'] ?? '') == $stateId ? ' selected' : '' ?>><?= $stateCode ?></option>
+                                                        <option value="<?= $stateId ?>"<?= ($user['state_id'] ?? '') == $stateId ? ' selected' : '' ?>><?= $stateCode ?></option>
                                                     <?php endforeach; ?>
                                                 </select>
                                                 <span class="help-block text-danger"></span>
@@ -877,11 +874,11 @@ $affiliates = $statement->fetchAll();
                                                 <label for="form_personal_data_city_id">Cidade</label>
                                                 <select id="form_personal_data_city_id" name="city_id"
                                                         class="form-select">
-                                                    <option value=""<?= empty($_SESSION['user']['city_id'] ?? '') ? ' selected' : '' ?>>
+                                                    <option value=""<?= empty($user['city_id'] ?? '') ? ' selected' : '' ?>>
                                                         Cidade
                                                     </option>
                                                     <?php foreach ($cities as $cityId => $cityName): ?>
-                                                        <option value="<?= $cityId ?>"<?= ($_SESSION['user']['city_id'] ?? '') == $cityId ? ' selected' : '' ?>><?= $cityName ?></option>
+                                                        <option value="<?= $cityId ?>"<?= ($user['city_id'] ?? '') == $cityId ? ' selected' : '' ?>><?= $cityName ?></option>
                                                     <?php endforeach; ?>
                                                 </select>
                                                 <span class="help-block text-danger"></span>
@@ -890,7 +887,7 @@ $affiliates = $statement->fetchAll();
                                                 <label for="form_personal_data_phone">Telefone/WhatsApp</label>
                                                 <input type="text" id="form_personal_data_phone"
                                                        class="form-control phone"
-                                                       name="phone" value="<?= $_SESSION['user']['phone'] ?? '' ?>">
+                                                       name="phone" value="<?= $user['phone'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
@@ -900,14 +897,14 @@ $affiliates = $statement->fetchAll();
                                                 <input type="text" id="form_personal_data_neighborhood"
                                                        name="neighborhood"
                                                        class="form-control"
-                                                       value="<?= $_SESSION['user']['neighborhood'] ?? '' ?>">
+                                                       value="<?= $user['neighborhood'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-4 mb-3">
                                                 <label for="form_personal_data_zip_code">CEP (somente números)</label>
                                                 <input type="text" id="form_personal_data_zip_code" name="zip_code"
                                                        class="form-control zip_code"
-                                                       value="<?= $_SESSION['user']['zip_code'] ?? '' ?>">
+                                                       value="<?= $user['zip_code'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
@@ -1031,7 +1028,7 @@ $affiliates = $statement->fetchAll();
                                             <div class="col mb-3">
                                                 <label for="form_personal_data_email">E-mail *</label>
                                                 <input type="email" id="form_personal_data_email" class="form-control"
-                                                       name="email" value="<?= $_SESSION['user']['email'] ?? '' ?>">
+                                                       name="email" value="<?= $user['email'] ?? '' ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
@@ -1599,7 +1596,7 @@ $affiliates = $statement->fetchAll();
 
                                 <div class="tab-pane<?= $tab === '11' ? ' show active' : '' ?>" id="tab_11"
                                      role="tabpanel" aria-labelledby="id_tab_11">
-                                    <?php if (empty($_SESSION['user']['wanna_be_an_affiliate'])): ?>
+                                    <?php if (empty($user['wanna_be_an_affiliate'])): ?>
                                         <div class="col-12 col-md-3 mb-3 align-self-end">
                                             <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal"
                                                     data-bs-target="#modal_afiliado"
@@ -1614,7 +1611,7 @@ $affiliates = $statement->fetchAll();
                                                 <div class="input-group">
                                                     <input type="text" class="form-control" name="chave_pix"
                                                            id="chave_pix" aria-describedby="chave_pix_addon"
-                                                           value="<?= $_SESSION['user']['pix_key'] ?? '' ?>">
+                                                           value="<?= $user['pix_key'] ?? '' ?>">
                                                     <button class="btn btn-outline-secondary" type="button"
                                                             id="chave_pix_addon" onclick="salvarChavePix();">Salvar
                                                     </button>
@@ -2071,11 +2068,11 @@ $affiliates = $statement->fetchAll();
                                                     <label for="st2">Estado</label>
                                                     <select id="st2" class="form-select"
                                                             onchange="search_cities_shifts();">
-                                                        <option value=""<?php /*= empty($_SESSION['user']['state_id'] ?? '') ? ' selected' : '' */ ?>>
+                                                        <option value=""<?php /*= empty($user['state_id'] ?? '') ? ' selected' : '' */ ?>>
                                                             Todos
                                                         </option>
                                                         <?php /*foreach ($states as $stateCode): */ ?>
-                                                            <option value="<?php /*= $stateCode */ ?>"<?php /*= ($_SESSION['user']['state_id'] ?? '') == $stateCode ? ' selected' : '' */ ?>><?php /*= $stateCode */ ?></option>
+                                                            <option value="<?php /*= $stateCode */ ?>"<?php /*= ($user['state_id'] ?? '') == $stateCode ? ' selected' : '' */ ?>><?php /*= $stateCode */ ?></option>
                                                         <?php /*endforeach; */ ?>
                                                     </select>
                                                     <span class="help-block text-danger"></span>
@@ -2083,11 +2080,11 @@ $affiliates = $statement->fetchAll();
                                                 <div class="col">
                                                     <label for="ct2">Cidade</label>
                                                     <select id="ct2" class="form-select">
-                                                        <option value=""<?php /*= empty($_SESSION['user']['city_id'] ?? '') ? ' selected' : '' */ ?>>
+                                                        <option value=""<?php /*= empty($user['city_id'] ?? '') ? ' selected' : '' */ ?>>
                                                             Todas
                                                         </option>
                                                         <?php /*foreach ($cities as $cityName): */ ?>
-                                                            <option value="<?php /*= $cityName */ ?>"<?php /*= ($_SESSION['user']['city_id'] ?? '') == $cityName ? ' selected' : '' */ ?>><?php /*= $cityName */ ?></option>
+                                                            <option value="<?php /*= $cityName */ ?>"<?php /*= ($user['city_id'] ?? '') == $cityName ? ' selected' : '' */ ?>><?php /*= $cityName */ ?></option>
                                                         <?php /*endforeach; */ ?>
                                                     </select>
                                                     <span class="help-block text-danger"></span>
@@ -2192,7 +2189,7 @@ $affiliates = $statement->fetchAll();
                                                 <label for="url_site_pessoal" class="visually-hidden">URL site
                                                     pessoal</label>
                                                 <input type="text" id="url_site_pessoal" class="form-control"
-                                                       value="<?= BASE_URL . 'perfil?codigo=' . $_SESSION['user']['id'] ?>"
+                                                       value="<?= BASE_URL . 'perfil?codigo=' . $user['id'] ?>"
                                                        readonly aria-describedby="button-addon2">
                                                 <button class="btn btn-outline-secondary" type="button"
                                                         onclick="copyToClipboard()" style="border-radius: 0;"
@@ -2248,7 +2245,7 @@ $affiliates = $statement->fetchAll();
                         <tr>
                             <td>Encontrar plantões</td>
                             <td class="text-center"><i class="fa fa-check text-success"></i></td>
-                            <td></td>
+                            <td class="text-center"><i class="fa fa-check text-success"></i></td>
                         </tr>
                         <tr>
                             <td>Receber notificação de plantões</td>

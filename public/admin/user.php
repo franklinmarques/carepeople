@@ -83,7 +83,7 @@ $sql = "SELECT a.*, d.city_name, e.state_name,
         ORDER BY a.created_at DESC";
 $statement = $pdo->prepare($sql);
 $statement->execute([$uf, $lc, $rl, $fm]);
-$result = $statement->fetchAll(PDO::FETCH_ASSOC);
+$users = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
     <section class="content-header">
@@ -217,36 +217,46 @@ $result = $statement->fetchAll(PDO::FETCH_ASSOC);
                             </tr>
                             </thead>
                             <tbody>
-                            <?php foreach ($result as $i => $row): ?>
+                            <?php foreach ($users as $i => $user): ?>
                                 <tr>
                                     <th scope="row" class="text-end"><?= $i + 1 ?></th>
-                                    <td><?= $roleNames[$row['role']] ?? $row['role'] ?></td>
-                                    <td><?= $row['family_or_service'] ?></td>
-                                    <td><?= $status[$row['status']] ?? $row['status'] ?></td>
-                                    <td><?= $row['name'] ?></td>
-                                    <td><?= $row['email'] ?></td>
-                                    <td><?= $row['phone'] ?></td>
-                                    <td><?= $row['city_name'] ?></td>
-                                    <td><?= $row['state_name'] ?></td>
-                                    <td><?= $row['total_value_per_month'] ?></td>
+                                    <td><?= $roleNames[$user['role']] ?? $user['role'] ?></td>
+                                    <td><?= $user['family_or_service'] ?></td>
+                                    <td><?= $status[$user['status']] ?? $user['status'] ?></td>
+                                    <td><?= $user['name'] ?></td>
+                                    <td><?= $user['email'] ?></td>
+                                    <td><?= $user['phone'] ?></td>
+                                    <td><?= $user['city_name'] ?></td>
+                                    <td><?= $user['state_name'] ?></td>
+                                    <td><?= $user['total_value_per_month'] ?></td>
                                     <td class="text-center">
-                                        <?= $row['wanna_be_an_affiliate'] ? '<i class="fa fa-check text-success"></i>' : '' ?>
+                                        <?= $user['wanna_be_an_affiliate'] ? '<i class="fa fa-check text-success"></i>' : '' ?>
                                     </td>
-                                    <td><?= $row['create_date'] ?></td>
+                                    <td><?= $user['create_date'] ?></td>
                                     <td class="text-nowrap">
                                         <div class="btn-block">
-                                            <a href="user-edit.php?id=<?= $row['id'] ?>" class="btn btn-primary btn-sm">Editar</a>
-                                            <a href="user-issue-billet.php?id=<?= $row['id'] ?>"
+                                            <a href="user-edit.php?id=<?= $user['id'] ?>"
+                                               class="btn btn-primary btn-sm">Editar</a>
+                                            <a href="user-issue-billet.php?id=<?= $user['id'] ?>"
                                                class="btn btn-primary btn-sm">Boleto</a>
-                                            <?php if ($row['status'] == 'Active') : ?>
-                                                <a href="user-edit.php?id=<?= $row['id'] ?>"
+                                            <?php if ($user['role'] == 'Professional') : ?>
+                                                <a href="<?= BASE_URL ?>about.php?id=<?= $user['id'] ?>" target="_blank"
+                                                   class="btn btn-info btn-sm">Perfil</a>
+                                            <?php elseif (in_array($user['role'], ['Product Company', 'Service Company'])) : ?>
+                                                <a href="<?= BASE_URL ?>area-da-empresa.php?id=<?= $user['id'] ?>"
+                                                   target="_blank" class="btn btn-info btn-sm">Perfil</a>
+                                            <?php else: ?>
+                                                <button class="btn btn-info btn-sm" disabled>Perfil</button>
+                                            <?php endif; ?>
+                                            <?php if ($user['status'] == 'Active') : ?>
+                                                <a href="user-edit.php?id=<?= $user['id'] ?>"
                                                    class="btn btn-warning btn-sm">Desativar</a>
                                             <?php else: ?>
-                                                <a href="user-edit.php?id=<?= $row['id'] ?>"
+                                                <a href="user-edit.php?id=<?= $user['id'] ?>"
                                                    class="btn btn-success btn-sm">Ativar</a>
                                             <?php endif; ?>
                                             <a href="#" class="btn btn-danger btn-sm"
-                                               data-href="user-delete.php?id=<?= $row['id'] ?>" data-bs-toggle="modal"
+                                               data-href="user-delete.php?id=<?= $user['id'] ?>" data-bs-toggle="modal"
                                                data-bs-target="#confirm-delete">Excluir</a>
                                         </div>
                                     </td>

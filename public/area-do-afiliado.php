@@ -19,8 +19,9 @@ $tabShifts = 7;
 $tabSearchShifts = 8;
 
 
-$statement = $pdo->prepare("SELECT * FROM tbl_user WHERE id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$userId = $_SESSION['user']['role'] == 'Admin' && isset($_GET['id']) ? $_GET['id'] : $_SESSION['user']['id'] ?? null;
+$statement = $pdo->prepare("SELECT a.*, b.city_name FROM tbl_user a LEFT JOIN tbl_cities b ON b.city_id = a.city_id WHERE a.id=?");
+$statement->execute([$userId]);
 $user = $statement->fetch(PDO::FETCH_ASSOC);
 
 switch ($user['role']) {
@@ -139,17 +140,13 @@ foreach ($months as $month => $monthName) {
 }
 
 
-$statement = $pdo->prepare("SELECT a.*, b.city_name FROM tbl_user a LEFT JOIN tbl_cities b ON b.city_id = a.city_id WHERE a.id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
-$user = $statement->fetch(PDO::FETCH_ASSOC);
-
 $statement = $pdo->prepare("SELECT a.* FROM tbl_curriculum_vitae a INNER JOIN tbl_user b ON b.id = a.user_id WHERE a.user_id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$user['id'] ?? null]);
 $curriculumVitae = $statement->fetch(PDO::FETCH_ASSOC);
 
 
 $statement = $pdo->prepare("SELECT * FROM tbl_cv_professional_experience WHERE cv_user_id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$user['id'] ?? null]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $professionalExperience = [];
 foreach ($result as $row) {
@@ -177,7 +174,7 @@ $statement = $pdo->prepare("SELECT a.*, b.state_code, c.city_name,
                                       LEFT JOIN tbl_states b ON b.state_id = a.state_id
                                       LEFT JOIN tbl_cities c ON c.city_id = a.city_id
                                       WHERE a.company_id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$user['id'] ?? null]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $jobExchanges = [];
 foreach ($result as $row) {
@@ -208,7 +205,7 @@ $statusAcademicTraining = [
 ];
 
 $statement = $pdo->prepare("SELECT * FROM tbl_cv_academic_training WHERE cv_user_id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$user['id'] ?? null]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $academicTraining = [];
 foreach ($result as $row) {
@@ -233,7 +230,7 @@ $levelLanguage = [
 ];
 
 $statement = $pdo->prepare("SELECT * FROM tbl_cv_languages WHERE cv_user_id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$user['id'] ?? null]);
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $language = [];
 foreach ($result as $row) {
@@ -333,7 +330,7 @@ if ($uf === '1') {
                                           LEFT JOIN tbl_states c ON c.state_id = b.state_id AND c.state_capital_id = a.city_id
                                           WHERE b.state_id=?
                                           ORDER BY c.state_id DESC, a.city_name ASC');
-    $statement->execute([$_SESSION['user']['state_id'] ?? null]);
+    $statement->execute([$user['state_id'] ?? null]);
 }
 $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 $cities = array_column($result, 'city_name', 'city_id');
@@ -345,7 +342,7 @@ $sql = "SELECT a.*, b.name AS ka, c.name AS sp, d.photo, e.id AS requested,
         INNER JOIN tbl_user d ON d.id = a.company_id
         LEFT JOIN tbl_courses_knowledge_areas b ON b.id = a.knowledge_area_id 
         LEFT JOIN tbl_courses_specializations c ON c.id = a.specialization_id 
-        LEFT JOIN tbl_courses_potential_customers e ON e.course_id = a.id AND e.user_id = '{$_SESSION['user']['id']}'
+        LEFT JOIN tbl_courses_potential_customers e ON e.course_id = a.id AND e.user_id = '{$user['id']}'
         LEFT JOIN tbl_states f ON f.state_id = d.state_id
         LEFT JOIN tbl_cities g ON g.city_id = g.city_id
         WHERE a.keywords LIKE ? AND b.name=? 
@@ -370,7 +367,7 @@ $sql = "SELECT a.*, b.name AS ka, c.name AS sp, d.photo, e.id AS requested,
         INNER JOIN tbl_user d ON d.id = a.company_id
         LEFT JOIN tbl_courses_knowledge_areas b ON b.id = a.knowledge_area_id 
         LEFT JOIN tbl_courses_specializations c ON c.id = a.specialization_id 
-        LEFT JOIN tbl_courses_potential_customers e ON e.course_id = a.id AND e.user_id = '{$_SESSION['user']['id']}'
+        LEFT JOIN tbl_courses_potential_customers e ON e.course_id = a.id AND e.user_id = '{$user['id']}'
         LEFT JOIN tbl_states f ON f.state_id = d.state_id
         LEFT JOIN tbl_cities g ON g.city_id = g.city_id
         WHERE a.keywords LIKE ? AND b.name=? 
@@ -391,7 +388,7 @@ $courses2 = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $statement = $pdo->prepare("SELECT * FROM tbl_products 
                                   WHERE category = 'Product' AND default_id IS NULL AND company_user_id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$user['id'] ?? null]);
 $companyProductsResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $companyProducts = [];
@@ -405,7 +402,7 @@ foreach ($companyProductsResult as $companyProductResult) {
 
 $statement = $pdo->prepare("SELECT * FROM tbl_products 
                                   WHERE category = 'Service' AND default_id IS NULL AND company_user_id=?");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$user['id'] ?? null]);
 $companyServicesResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $companyServices = [];
@@ -421,7 +418,7 @@ foreach ($companyServicesResult as $companyServiceResult) {
 $statement = $pdo->prepare("SELECT * FROM tbl_professional_courses 
                                   WHERE user_id=? 
                                   ORDER BY course ASC");
-$statement->execute([$_SESSION['user']['id'] ?? null]);
+$statement->execute([$user['id'] ?? null]);
 $professionalCoursesResult = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 $professionalCourses = [];
@@ -453,7 +450,7 @@ $statement = $pdo->prepare("SELECT a.id, a.name, c.id AS product_id
                                    INNER JOIN tbl_default_service_families b ON b.id = a.family_id AND b.name = ?
                                    LEFT JOIN tbl_products c ON b.name = a.name AND c.company_user_id=? AND c.category = 'Product'
                                     ORDER BY a.name ASC");
-$statement->execute([$_SESSION['user']['family_or_service'] ?? null, $_SESSION['user']['id'] ?? null]);
+$statement->execute([$user['family_or_service'] ?? null, $user['id'] ?? null]);
 $defaultProductsResults = $statement->fetchAll(PDO::FETCH_ASSOC);
 $companyDefaultProducts = [];
 foreach ($defaultProductsResults as $dpr) {
@@ -466,7 +463,7 @@ foreach ($defaultProductsResults as $dpr) {
 }
 
 $statement = $pdo->prepare("SELECT id, name FROM tbl_default_service_families WHERE role = ? ORDER BY name ASC");
-$statement->execute([$_SESSION['user']['role'] ?? null]);
+$statement->execute([$user['role'] ?? null]);
 $defaultServiceFamiliesResults = $statement->fetchAll(PDO::FETCH_ASSOC);
 $defaultServiceFamilies = array_column($defaultServiceFamiliesResults, 'name', 'id');
 
@@ -475,7 +472,7 @@ $statement = $pdo->prepare("SELECT a.id, a.name, b.name AS family, c.id AS produ
                                    INNER JOIN tbl_default_service_families b ON b.id = a.family_id AND b.name = ?
                                    LEFT JOIN tbl_products c ON c.name = a.name AND c.company_user_id=? AND c.category = 'Service'
                                     ORDER BY a.name ASC");
-$statement->execute([$_SESSION['user']['family_or_service'] ?? null, $_SESSION['user']['id'] ?? null]);
+$statement->execute([$user['family_or_service'] ?? null, $user['id'] ?? null]);
 $defaultServicesResults = $statement->fetchAll(PDO::FETCH_ASSOC);
 $companyDefaultServices = [];
 foreach ($defaultServicesResults as $dpr) {
@@ -488,7 +485,7 @@ foreach ($defaultServicesResults as $dpr) {
 }
 
 $categoryName = ['Product Company' => 'produtos', 'Service Company' => 'serviços'];
-$categoryName = $categoryName[$_SESSION['user']['role']] ?? '';
+$categoryName = $categoryName[$user['role']] ?? '';
 
 /*$inputFileName = __DIR__ . '/assets/Tabela_de_Produtos.xlsx';
 $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($inputFileName);
@@ -735,13 +732,13 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                             <div class="col-12 col-md">
                                                 <label for="name">Nome</label>
                                                 <input type="text" id="name" class="form-control" name="name"
-                                                       value="<?= $_SESSION['user']['name'] ?>">
+                                                       value="<?= $user['name'] ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                             <div class="col-12 col-md-auto mb-3">
                                                 <label for="form_id">Código do afiliado</label>
                                                 <input type="text" id="form_id" name="id"
-                                                       value="<?= $_SESSION['user']['id'] ?? '' ?>"
+                                                       value="<?= $user['id'] ?? '' ?>"
                                                        class="form-control" readonly>
                                                 <span class="help-block text-danger"></span>
                                             </div>
@@ -751,7 +748,7 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                                 <label for="phone">Telefone (WhatsApp)</label>
                                                 <input type="text" id="phone" name="phone" class="form-control phone"
                                                        placeholder="Telefone (WhatsApp)"
-                                                       value="<?= $_SESSION['user']['phone'] ?>">
+                                                       value="<?= $user['phone'] ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
@@ -760,11 +757,11 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                                 <label for="state_id">Estado</label>
                                                 <select name="state_id" id="state_id" class="form-select"
                                                         onchange="search_cities_personal_data();">
-                                                    <option value=""<?= empty($_SESSION['user']['state_id']) ? ' selected' : '' ?>>
+                                                    <option value=""<?= empty($user['state_id']) ? ' selected' : '' ?>>
                                                         Estado
                                                     </option>
                                                     <?php foreach ($states as $stateId => $stateCode): ?>
-                                                        <option value="<?= $stateId ?>"<?= $_SESSION['user']['state_id'] == $stateId ? ' selected' : '' ?>><?= $stateCode ?></option>
+                                                        <option value="<?= $stateId ?>"<?= $user['state_id'] == $stateId ? ' selected' : '' ?>><?= $stateCode ?></option>
                                                     <?php endforeach; ?>
                                                 </select>
                                                 <span class="help-block text-danger"></span>
@@ -772,11 +769,11 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                             <div class="col">
                                                 <label for="city_id">Cidade</label>
                                                 <select name="city_id" id="city_id" class="form-select">
-                                                    <option value=""<?= empty($_SESSION['user']['city_id']) ? ' selected' : '' ?>>
+                                                    <option value=""<?= empty($user['city_id']) ? ' selected' : '' ?>>
                                                         Cidade
                                                     </option>
                                                     <?php foreach ($cities as $cityId => $cityName): ?>
-                                                        <option value="<?= $cityId ?>"<?= $_SESSION['user']['city_id'] == $cityId ? ' selected' : '' ?>><?= $cityName ?></option>
+                                                        <option value="<?= $cityId ?>"<?= $user['city_id'] == $cityId ? ' selected' : '' ?>><?= $cityName ?></option>
                                                     <?php endforeach; ?>
                                                 </select>
                                                 <span class="help-block text-danger"></span>
@@ -785,7 +782,7 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                                 <label for="zip_code">CEP (somente números)</label>
                                                 <input type="text" id="zip_code" name="zip_code"
                                                        class="form-control zip_code"
-                                                       value="<?= $_SESSION['user']['zip_code'] ?>">
+                                                       value="<?= $user['zip_code'] ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
@@ -810,7 +807,7 @@ for ($i = 0; $i < $sheet_count; $i++) {
                                             <div class="col">
                                                 <label>E-mail *</label>
                                                 <input type="email" id="email" class="form-control" name="email"
-                                                       value="<?= $_SESSION['user']['email'] ?>">
+                                                       value="<?= $user['email'] ?>">
                                                 <span class="help-block text-danger"></span>
                                             </div>
                                         </div>
@@ -2012,7 +2009,7 @@ for ($i = 0; $i < $sheet_count; $i++) {
             $('#modal_job_exchange .modal-title').html('Adicionar plantão');
             $.ajax({
                 url: '<?= BASE_URL . 'Company.php/getUser' ?>',
-                data: {'user_id': '<?= $_SESSION['user']['id'] ?>'},
+                data: {'user_id': '<?= $user['id'] ?>'},
                 success: function ({erro, name, state_id, cities, city_id}) {
                     if (erro) {
                         alert(erro);
